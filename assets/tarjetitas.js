@@ -625,31 +625,60 @@ const zipCrcTable=Uint32Array.from({length:256},(_,n)=>{
  for(let i=0;i<8;i++)n=n&1?(n>>>1)^0xedb88320:n>>>1;
  return n;
 });
+function pngCrc(bytes){
+ let crc=0xffffffff;
+ for(let i=0;i<bytes.length;i++)crc=(crc>>>8)^zipCrcTable[(crc^bytes[i])&255];
+ return (crc^0xffffffff)>>>0;
+}
 function makePngZip(entries){
  const parts=[],directory=[];
  let offset=0,directorySize=0;
- for(const {name,bytes} of entries){
-  // Internal filenames use ASCII only.
-  const filename=Uint8Array.from(name,c=>c.charCodeAt(0)),size=bytes.length;
-  let crc=0xffffffff;
-  for(let i=0;i<size;i++)crc=(crc>>>8)^zipCrcTable[(crc^bytes[i])&255];
-  crc=(crc^0xffffffff)>>>0;
+ for(const {name,bytes,blob,crc:knownCrc} of entries){
+  // Internal filenames use ASCII only. Blob parts avoid retaining every PNG as a JS byte array.
+  const filename=Uint8Array.from(name,c=>c.charCodeAt(0)),size=blob?.size??bytes.length;
+  const crc=knownCrc??pngCrc(bytes);
+  if(offset+size+filename.length+30>0xffffffff)throw Error('El ZIP supera el tamaño máximo. Elige menos formatos o un rango más corto.');
   const local=new DataView(new ArrayBuffer(30));
   local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(12,33,true);
   local.setUint32(14,crc,true);local.setUint32(18,size,true);local.setUint32(22,size,true);local.setUint16(26,filename.length,true);
-  parts.push(local.buffer,filename,bytes);
+  parts.push(local.buffer,filename,blob??bytes);
   const central=new DataView(new ArrayBuffer(46));
   central.setUint32(0,0x02014b50,true);central.setUint16(4,20,true);central.setUint16(6,20,true);central.setUint16(14,33,true);
   central.setUint32(16,crc,true);central.setUint32(20,size,true);central.setUint32(24,size,true);central.setUint16(28,filename.length,true);central.setUint32(42,offset,true);
   directory.push(central.buffer,filename);directorySize+=46+filename.length;
   offset+=30+filename.length+size;
  }
+ if(offset+directorySize+22>0xffffffff)throw Error('El ZIP supera el tamaño máximo.');
  const end=new DataView(new ArrayBuffer(22));
  end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
  end.setUint32(12,directorySize,true);end.setUint32(16,offset,true);
  return new Blob([...parts,...directory,end.buffer],{type:'application/zip'});
 }
-const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip};
+const BATCH_LIMIT=100;
+function batchRange(start,end,limit){
+ const first=Number(start),last=Number(end);
+ if(!Number.isInteger(first)||!Number.isInteger(last)||first<1||last<first||last>limit)
+  return {error:'Escribe un rango válido entre 1 y '+limit+'.'};
+ if(last-first+1>BATCH_LIMIT)return {error:'Puedes generar hasta '+BATCH_LIMIT+' tarjetas por lote.'};
+ return {first,last,count:last-first+1};
+}
+function batchPools(lists,seed){
+ const shuffle=(pool,key)=>{
+  const values=[...pool],r=rng(seed+'|'+key);
+  for(let i=values.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[values[i],values[j]]=[values[j],values[i]];}
+  return values;
+ };
+ const common=shuffle(lists.backgrounds||[],'comun'),out={common};
+ for(const key of BACKGROUND_FORMATS)out[key]=shuffle(lists.backgroundsByFormat?.[key]||[],key);
+ return out;
+}
+function batchBackground(design,pools,key,index){
+ const pool=pools[key]?.length?pools[key]:pools.common;
+ const fallback=pools.common;
+ return {...design,background:pool.length?pool[index%pool.length]:design.background,
+  fallbackBackground:fallback.length?fallback[index%fallback.length]:design.fallbackBackground};
+}
+const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
@@ -660,16 +689,17 @@ function request(url){
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),8500);
  return fetch(url,{signal:abort.signal,...(url===files.manifest?{cache:'no-cache'}:{})}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(timer));
 }
-function loadImage(path){
+function loadImage(path,cache=images){
  if(!path)return Promise.resolve(null);
- if(images.has(path))return images.get(path);
+ if(cache.has(path)){const hit=cache.get(path);if(cache!==images){cache.delete(path);cache.set(path,hit);}return hit;}
  const p=new Promise(resolve=>{
   const image=new Image();
   const done=ok=>{clearTimeout(timer);image.onload=image.onerror=null;resolve(ok&&image.naturalWidth?image:null);};
   const timer=setTimeout(()=>done(false),4400);
   image.onload=()=>done(true);image.onerror=()=>done(false);image.src=path;
  });
- images.set(path,p);
+ cache.set(path,p);
+ if(cache!==images&&cache.size>48)cache.delete(cache.keys().next().value);
  return p;
 }
 let searchMatches=[];
@@ -796,9 +826,10 @@ function choose(item){
  syncEditFields();updateSocial(displayedItem(),state.kind);void render();
 }
 const trioFormats=['1-1','3-4','9-16'];
-let preparingTrio=false,initializing=true;
+let preparingTrio=false,initializing=true,batchRunning=false,batchStopped=false;
 function syncTrio(){
- $('downloadThree').disabled=initializing||preparingTrio||!state.item;
+ $('downloadThree').disabled=initializing||preparingTrio||batchRunning||!state.item;
+ syncBatch();
 }
 function clickSnapshot(){
  const item=displayedItem();
@@ -811,8 +842,8 @@ function frameFor(snapshot,format,size){
  const design=compose(day,item.id,revision,[1080,H*1080/W],lists,palette,format);
  return {format:size,item,kind,design,images:{},scale,furigana};
 }
-async function frameImages(design,snapshot,valid=()=>true){
- const art=name=>loadImage(name&&'data/palabras/'+name);
+async function frameImages(design,snapshot,valid=()=>true,cache=images){
+ const art=name=>loadImage(name&&'data/palabras/'+name,cache);
  const backgroundReady=art(design.background).then(image=>{
   if(image||!valid()||design.fallbackBackground===design.background)return image;
   return art(design.fallbackBackground);
@@ -852,12 +883,15 @@ $('random').onclick=()=>{
 };
 $('design').onclick=()=>{state.revision++;void render();};
 document.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>format(b.dataset.format));
-$('custom').onclick=()=>{
+function customSize(){
  const w=Number($('customWidth').value),h=Number($('customHeight').value);
- if(!Number.isInteger(w)||!Number.isInteger(h)||w<360||w>2160||h<360||h>2400||w/h<.48||w/h>1.35){
-  $('status').textContent='Usa un ancho entre 360 y 2160 px, un alto entre 360 y 2400 px y una proporción de 0,48 a 1,35.';return;
- }
- $('status').textContent='';format('custom',[w,h]);
+ return Number.isInteger(w)&&Number.isInteger(h)&&w>=360&&w<=2160&&h>=360&&h<=2400&&w/h>=.48&&w/h<=1.35?[w,h]:null;
+}
+const customError='Usa un ancho entre 360 y 2160 px, un alto entre 360 y 2400 px y una proporción de 0,48 a 1,35.';
+$('custom').onclick=()=>{
+ const size=customSize();
+ if(!size){$('status').textContent=customError;return;}
+ $('status').textContent='';format('custom',size);
 };
 async function decodeLocalPortrait(file){
  if(file.size>15*1024*1024)throw Error('Elige una imagen de menos de 15 MB.');
@@ -924,7 +958,7 @@ function canvasPng(canvas){
  },'image/png'));
 }
 $('downloadThree').onclick=async()=>{
- if(preparingTrio||initializing||!state.item)return;
+ if(preparingTrio||batchRunning||initializing||!state.item)return;
  const snapshot=clickSnapshot();
  preparingTrio=true;syncTrio();
  const button=$('downloadThree'),status=$('status');
@@ -952,6 +986,92 @@ $('downloadThree').onclick=async()=>{
   preparingTrio=false;button.removeAttribute('aria-busy');syncTrio();
  }
 };
+const batchSizeFields=()=>Array.from(document.querySelectorAll('[name="batchSize"]'));
+const storedBatchKind=()=>$('batchKind').value;
+function readBatch(){
+ const kind=storedBatchKind(),rows=state.catalog.cards[kind];
+ const range=batchRange($('batchStart').value,$('batchEnd').value,rows.length);
+ const keys=batchSizeFields().filter(x=>x.checked).map(x=>x.value);
+ const custom=keys.includes('custom')?customSize():null;
+ return {kind,rows,range,keys,custom,error:range.error||(!keys.length?'Elige al menos un tamaño.':keys.includes('custom')&&!custom?'Revisa el ancho y el alto en Más opciones. '+customError:'')};
+}
+function syncBatch(){
+ const {rows,range,keys,error}=readBatch();
+ for(const id of ['batchKind','batchStart','batchEnd','batchSizes'])$(id).disabled=initializing||batchRunning;
+ $('batchStart').max=$('batchEnd').max=String(rows.length);
+ $('batchRange').textContent='Numeración original: 1 a '+rows.length+'. Hasta 100 tarjetas por lote.';
+ $('batchCount').textContent=initializing?'Cargando catálogo…':error||range.count+' '+(range.count===1?'tarjeta':'tarjetas')+' · '+range.count*keys.length+' PNG';
+ $('batchDownload').disabled=initializing||batchRunning||preparingTrio||!!error;
+}
+$('batchKind').onchange=()=>{
+ $('batchStart').value='1';$('batchEnd').value=String(Math.min(BATCH_LIMIT,state.catalog.cards[storedBatchKind()].length));
+ syncBatch();
+};
+for(const id of ['batchStart','batchEnd','customWidth','customHeight'])$(id).addEventListener('input',syncBatch);
+$('batchSizes').onchange=syncBatch;
+$('batchCards').addEventListener('toggle',()=>{
+ if(!$('batchCards').open||initializing||batchRunning)return;
+ $('batchKind').value=state.kind;$('batchKind').onchange();
+});
+$('batchCancel').onclick=()=>{batchStopped=true;$('batchCancel').disabled=true;$('batchStatus').textContent='Cancelando…';};
+$('batchForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(initializing||preparingTrio||batchRunning)return;
+ const {kind,rows,range,keys,custom,error}=readBatch();
+ const status=$('batchStatus'),progress=$('batchProgress');
+ if(error){status.textContent=error;return;}
+ // Freeze options and local edits so changing the preview won't affect the ZIP.
+ const cards=rows.slice(range.first-1,range.last).map(item=>({index:item.number,item:{...item,...getEdit(kind,item)}}));
+ const snapshot={...clickSnapshot(),kind};
+ const seed=String(Date.now())+'|'+String(Math.random());
+ const pools=batchPools(snapshot.lists,seed),revision=hash(seed);
+ const scratch=document.createElement('canvas'),cache=new Map(),entries=[];
+ const prefix='asallam-'+LABELS[kind].toLowerCase();
+ const total=range.count*keys.length;
+ batchRunning=true;batchStopped=false;syncTrio();
+ $('batchDownload').setAttribute('aria-busy','true');
+ $('batchCancel').hidden=false;$('batchCancel').disabled=false;
+ progress.hidden=false;progress.max=total;progress.value=0;
+ status.textContent='Preparando '+total+' PNG. Mantén esta pestaña abierta.';
+ try{
+  for(let i=0;i<cards.length&&!batchStopped;i++){
+   const {index,item}=cards[i],card={...snapshot,revision:revision+i,item};
+   for(const key of keys){
+    if(batchStopped)break;
+    const size=key==='custom'?custom:FORMATS[key],frame=frameFor(card,key,size);
+    frame.design=batchBackground(frame.design,pools,key,i);
+    frame.images=await frameImages(frame.design,card,()=>!batchStopped,cache);
+    if(batchStopped)break;
+    drawCard(scratch,frame);
+    const blob=await canvasPng(scratch),crc=pngCrc(new Uint8Array(await blob.arrayBuffer()));
+    if(batchStopped)break;
+    const dir=key==='custom'?size.join('x'):key;
+    entries.push({name:dir+'/'+prefix+'-'+String(index).padStart(3,'0')+'.png',blob,crc});
+    progress.value=entries.length;
+    if(entries.length%keys.length===0||entries.length===1)
+     status.textContent='Generados '+entries.length+' de '+total+' PNG.';
+    // Let the browser paint progress and process cancel clicks.
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+  }
+  if(batchStopped){status.textContent='Lote cancelado. No se descargó ningún archivo.';return;}
+  const zip=makePngZip(entries),url=URL.createObjectURL(zip),a=document.createElement('a');
+  try{
+   a.download=prefix+'-'+range.first+'-a-'+range.last+'-'+keys.length+'-tamanos.zip';
+   a.href=url;document.body.append(a);a.click();
+  }finally{
+   a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  status.textContent='ZIP listo: '+range.count+' '+(range.count===1?'tarjeta':'tarjetas')+' en '+keys.length+' '+(keys.length===1?'tamaño':'tamaños')+' ('+total+' PNG).';
+ }catch(e){
+  status.textContent=batchStopped?'Lote cancelado. No se descargó ningún archivo.':
+   'No se pudo preparar el ZIP. Prueba con menos tamaños o un rango más corto.';
+ }finally{
+  cache.clear();scratch.width=scratch.height=1;
+  if(batchStopped)progress.hidden=true;
+  batchRunning=false;$('batchCancel').hidden=true;$('batchDownload').removeAttribute('aria-busy');syncTrio();
+ }
+};
 async function init(){
  const controls=['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($);
  controls.forEach(x=>x.disabled=true);$('status').textContent='Cargando tarjetas…';
@@ -966,4 +1086,5 @@ async function init(){
 }
 init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
