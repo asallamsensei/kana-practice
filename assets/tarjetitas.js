@@ -4,7 +4,7 @@
 const TZ='America/Bogota';
 const FORMATS={'1-1':[1080,1080],'3-4':[1080,1440],'9-16':[1080,1920],'4-5':[1080,1350]};
 const BACKGROUND_FORMATS=['1-1','3-4','9-16'];
-const MAX_CHARACTERS=300,CAST_RELEASE='chibi-original-20261128';
+const MAX_CHARACTERS=300,CAST_RELEASE='escala-visual-20261128';
 const THEMES=[
  {name:'Durazno y lavanda',base:'#fbefd9',top:'#f7e4d4',mid:'#f1e5fb',accent:'#8c4765',doodle:'#df8da6',ink:'#32283f',panel:'#fffaf0f1',soft:'#5e4263'},
  {name:'Laguna menta',base:'#fff2dd',top:'#e2f0dc',mid:'#d5ebf1',accent:'#28695c',doodle:'#86bba7',ink:'#263a38',panel:'#fffff1f3',soft:'#3c625d'},
@@ -44,7 +44,9 @@ function manifestLists(raw){
   const pool=items(raw?.backgroundsByFormat?.[key],imageTypes);
   if(pool.length)backgroundsByFormat[key]=pool;
  }
- return {backgrounds:items(raw?.backgrounds,imageTypes),backgroundsByFormat,characters:items(raw?.characters,'png',MAX_CHARACTERS),portrait:assetName(raw?.portrait,imageTypes)};
+ const characters=items(raw?.characters,'png',MAX_CHARACTERS);
+ const characterScales=castScalesFor(characters,raw?.characterScales);
+ return {backgrounds:items(raw?.backgrounds,imageTypes),backgroundsByFormat,characters,characterScales,portrait:assetName(raw?.portrait,imageTypes)};
 }
 function compose(day,itemId,revision,format,lists,palette,formatKey){
  const r=rng([day,itemId,revision,'diseño-v1'].join('|'));
@@ -99,11 +101,31 @@ function spriteCrop(image,ctx){
 // Use the same rendered height of visible ink, not the PNG's dimensions.
 // A wider or more crowded design can go down a step, but all figures go together.
 const CAST_HEIGHT=240;
-function slenderBoost(crop){
+// The visual pass records integer percentages per PNG. An unreviewed sprite is neutral.
+const scaleIsValid=value=>Number.isInteger(value)&&value>=100&&value<=130;
+const castNames=d=>[...d.characters,d.extraCharacter,...d.guests.flat()].filter(Boolean);
+function castScalesFor(names,source){
+ return Object.fromEntries([...new Set(names)].map(name=>{
+  const value=source&&Object.hasOwn(source,name)?source[name]:null;
+  return [name,scaleIsValid(value)?value:100];
+ }));
+}
+// Kept ONLY to reproduce historical castStyle 2 recipes, never for new cards.
+function legacySlenderBoost(crop){
  if(!crop.inkW||!crop.inkH)return 0;
  return Math.max(0,Math.min(.15,(.72-crop.inkW/crop.inkH)*.85));
 }
-function uniformCast(w,h,images,design,cropFor,textBounds,castStyle=1){
+function uniformCast(w,h,images,design,cropFor,textBounds,castStyle=1,castScales){
+ const scalesByImage=new Map();
+ if(castStyle===3){
+  const add=(image,name)=>{
+   if(image&&name)scalesByImage.set(image,castScalesFor([name],castScales)[name]/100-1);
+  };
+  images.characters?.forEach((image,i)=>add(image,design.characters[i]));
+  add(images.extraCharacter,design.extraCharacter);
+  images.guests?.forEach((group,j)=>group.forEach((image,i)=>add(image,design.guests[j][i])));
+ }
+ const extra=(image,crop)=>castStyle===3?(scalesByImage.get(image)||0):castStyle===2?legacySlenderBoost(crop):0;
  const cast=(images.characters||[images.character]).filter(Boolean);
  if(!cast.length&&!images.extraCharacter)return [];
  const upper=design.manual?images.characters[0]:(cast.length>=3?cast[0]:null);
@@ -125,7 +147,7 @@ function uniformCast(w,h,images,design,cropFor,textBounds,castStyle=1){
   let cursor=0;
   for(const i of indexes){
    const image=sprites[i],crop=cropFor(image);
-   const visibleHeight=height*(1+slenderBoost(crop)*strength);
+   const visibleHeight=height*(1+extra(image,crop)*strength);
    const scale=visibleHeight/(crop.inkH||crop.h);
    const width=crop.w*scale,hh=crop.h*scale;
    const previous=parts.at(-1),overlap=previous?.w?Math.min(previous.w,width)*(anchor==='bottom'?.20:.15):0;
@@ -187,10 +209,10 @@ function uniformCast(w,h,images,design,cropFor,textBounds,castStyle=1){
  // Establish the old layout first so no one gets smaller or disappears just to enlarge a neighbor.
  const fallback=!best&&lower.length?spot(row(lower,150,'bottom'),'bottom',textBounds):null;
  const groups=best?best.groups:fallback?[fallback]:[];
- if(castStyle!==2)return groups;
+ if(castStyle!==2&&castStyle!==3)return groups;
  for(let i=0;i<groups.length;i++){
   const base=groups[i],{zone}=base;
-  if(!base.parts.some(p=>slenderBoost(p.crop)>0))continue;
+  if(!base.parts.some(p=>extra(p.image,p.crop)>0))continue;
   const sprites=[...base.parts.filter(p=>p.anchor),...base.parts.filter(p=>!p.anchor)].map(p=>p.image);
   const obstacles=[...textBounds,...groups.filter((_,j)=>i!==j)];
   for(const strength of [1,.67,.34]){
@@ -578,7 +600,7 @@ function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeSty
  }
 }
 function drawCard(canvas,card){
- const {format,item,kind,design,images,scale,furigana=true,typeStyle=1,castStyle=1}=card;
+ const {format,item,kind,design,images,scale,furigana=true,typeStyle=1,castStyle=1,castScales}=card;
  const [W,H]=format,w=1080,h=H*1080/W;
  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Tu navegador no pudo preparar la tarjeta.');
@@ -601,7 +623,7 @@ function drawCard(canvas,card){
  write(ctx,'✦  '+cardLabel(kind,item),99,95,30,820,t.accent);
  const bounds=[title];
  writeBody(ctx,w,h,item,kind,t,scale,Boolean(image),furigana,bounds,typeStyle);
- const groups=uniformCast(w,h,images,design,asset=>spriteCrop(asset,ctx),bounds,castStyle);
+ const groups=uniformCast(w,h,images,design,asset=>spriteCrop(asset,ctx),bounds,castStyle,castScales);
  if(card.recordDesign)card.renderedSprites=new Set(groups.flatMap(group=>group.parts.map(part=>part.image)));
  if(!groups.some(group=>group.zone==='top'))write(ctx,'日本語',w-88,95,32,750,t.ink,JP_FONT,'right');
  const r=rng(design.seed),stageMid=h*ART_TOP+(h-ART_BOTTOM-h*ART_TOP)*.54;
@@ -776,8 +798,14 @@ function parseRecipes(text){
       !Number.isInteger(a.bottomCount)||a.bottomCount<1||a.bottomCount>3||
       !Array.isArray(a.characters)||a.characters.length>4||!Array.isArray(a.guests)||a.guests.length!==2||
       a.guests.some(g=>!Array.isArray(g)||g.length>2)||!Number.isFinite(r.scale)||r.scale<.5||r.scale>1.5||
-      (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||(r.castStyle!==undefined&&![1,2].includes(r.castStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
+      (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||(r.castStyle!==undefined&&![1,2,3].includes(r.castStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
   [a.background,...a.characters,a.extraCharacter,...a.guests.flat(),r.portrait].forEach(recipeAsset);
+  if(r.castStyle===3){
+   const scales=r.castScales,names=new Set(castNames(a));
+   if(!scales||typeof scales!=='object'||Array.isArray(scales)||
+      Object.keys(scales).length!==names.size||[...names].some(n=>!Object.hasOwn(scales,n)||!scaleIsValid(scales[n])))
+    throw Error('El TXT tiene un ajuste de personajes incompleto o no válido.');
+  }
   records.set(r.code,r);
  }
  if(!records.size)throw Error('No encontré recetas en el TXT.');
@@ -802,6 +830,10 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
  return {code,file,visible,kind:frame.kind,format:frame.format,scale:frame.scale,furigana:Boolean(frame.furigana),
   item:{jp,romaji,es,number,ruby,extra,example},
   typeStyle:frame.typeStyle??1,castStyle:frame.castStyle??1,
+  ...(frame.castStyle===3?{castScales:castScalesFor([
+   ...d.characters.filter((_,i)=>a.characters[i]),...(a.extraCharacter?[d.extraCharacter]:[]),
+   ...d.guests.flatMap((g,j)=>g.filter((_,i)=>a.guests[j][i]))
+  ],frame.castScales)}:{}),
   localPortrait:Boolean(snapshot.localPortrait&&a.portrait),
   portrait:a.portrait&&!snapshot.localPortrait?snapshot.lists.portrait:null,
   design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,...(d.manual?{manual:true}:{}),background:a.backgroundName||null,
@@ -812,7 +844,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
 function appendRecipes(entries,records){
  entries.push({name:'recetas-tarjetitas.txt',bytes:new TextEncoder().encode(recipeDocument(records))});
 }
-const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,slenderBoost,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
+const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,castScalesFor,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
@@ -988,7 +1020,7 @@ function frameFor(snapshot,format,size){
   Object.assign(design,snapshot.mainOverride);
   if(Object.hasOwn(snapshot.mainOverride,'background'))design.fallbackBackground=null;
  }
- return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:2};
+ return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,castScales:castScalesFor(castNames(design),lists.characterScales)};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
  const art=name=>loadImage(name&&'data/palabras/'+name,cache);
@@ -1432,7 +1464,10 @@ $('recipeApply').onclick=async ()=>{
  if(!r)return;
  const {updates,error}=designChanges('recipe',r.design,whichOriginalSlots);
  if(error){recipeStatus().textContent=error;return;}
- await renderReplay({...r,design:{...r.design,...updates}},++replayRun);
+ const design={...r.design,...updates};
+ // An edited v3 recipe keeps recorded values for old sprites and uses today's review for replacements.
+ const castScales=r.castStyle===3?castScalesFor(castNames(design),{...state.lists.characterScales,...r.castScales}):r.castScales;
+ await renderReplay({...r,design,castScales},++replayRun);
 };
 $('recipeReset').onclick=()=>{if(replayOriginal)void renderReplay(replayOriginal,++replayRun,true);};
 $('recipeVariant').onclick=async ()=>{
