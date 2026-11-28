@@ -63,6 +63,15 @@ button{cursor:pointer;line-height:1.2}button:disabled{cursor:wait;opacity:.6}but
 <div class="row"><button id="recipeShow" type="submit" disabled>Recuperar diseño</button><button id="recipeDownload" type="button" hidden>Descargar PNG recuperado</button></div>
 <p class="status" id="recipeStatus" role="status"></p>
 <canvas id="recipeCanvas" aria-label="Vista de la tarjeta recuperada" role="img" hidden></canvas>
+<details id="recipeEditor" hidden><summary>Personalizar el diseño recuperado</summary>
+<div class="batch-form">
+<div class="box"><label for="recipeBackground">Fondo de la tarjeta recuperada</label><select id="recipeBackground"></select>
+<label for="recipePalette">Familia de color del diseño recuperado</label><select id="recipePalette"></select></div>
+<fieldset><legend>Personajes que quieres usar</legend><div id="recipeCast" class="box"></div>
+<p class="note">Puedes dejar espacios sin personaje. Si no caben todos, se prioriza que se lea el texto.</p></fieldset>
+<div class="row"><button id="recipeApply" type="button">Aplicar personalización</button><button id="recipeReset" type="button">Volver al diseño original</button></div>
+<button id="recipeVariant" type="button" class="primary" hidden>Guardar variante (PNG + TXT)</button>
+</div></details>
 </form>
 </details>
 <details class="social" id="editCard"><summary>Editar tarjeta</summary>
@@ -87,7 +96,8 @@ button{cursor:pointer;line-height:1.2}button:disabled{cursor:wait;opacity:.6}but
 <p class="status" id="status" role="status"></p>
 </section></div></main>
 <footer><a href="./">asallamsensei.com</a></footer>
-</div><script src="assets/tarjetitas.js?v=recetas-20261128" data-background-manifest="manifest-fondos-vivos.json" defer></script></body></html>
+</div><script src="assets/tarjetitas.js?v=editor-recetas-20261128" data-background-manifest="manifest-fondos-vivos.json" defer></script></body></html>
+
 
 
 

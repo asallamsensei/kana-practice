@@ -102,8 +102,8 @@ const CAST_HEIGHT=240;
 function uniformCast(w,h,images,design,cropFor,textBounds){
  const cast=(images.characters||[images.character]).filter(Boolean);
  if(!cast.length&&!images.extraCharacter)return [];
- const upper=cast.length>=3?cast[0]:null;
- const lower=(upper?cast.slice(1):cast).slice(0,design.bottomCount||3);
+ const upper=design.manual?images.characters[0]:(cast.length>=3?cast[0]:null);
+ const lower=design.manual?images.characters.slice(1).filter(Boolean):(upper?cast.slice(1):cast).slice(0,design.bottomCount||3);
  const rightGuests=(images.guests?.[0]||[]).filter(Boolean).slice(0,2);
  const leftGuests=(images.guests?.[1]||[]).filter(Boolean).slice(0,2);
  const lean=rng(design.seed)()<.5;
@@ -717,7 +717,7 @@ function parseRecipes(text){
       ['jp','romaji','es','extra','example'].some(k=>typeof item[k]!=='string'||item[k].length>2000)||
       !Array.isArray(item.ruby)||item.ruby.length>300||
       item.ruby.some(t=>typeof t?.base!=='string'||t.base.length>2000||(t.ruby!==undefined&&(typeof t.ruby!=='string'||t.ruby.length>2000)))||
-      !a||!Number.isInteger(a.theme)||!THEMES[a.theme]||!Number.isFinite(a.seed)||a.seed<0||a.seed>=1||
+      !a||(a.manual!==undefined&&typeof a.manual!=='boolean')||!Number.isInteger(a.theme)||!THEMES[a.theme]||!Number.isFinite(a.seed)||a.seed<0||a.seed>=1||
       !Number.isInteger(a.bottomCount)||a.bottomCount<1||a.bottomCount>3||
       !Array.isArray(a.characters)||a.characters.length>4||!Array.isArray(a.guests)||a.guests.length!==2||
       a.guests.some(g=>!Array.isArray(g)||g.length>2)||!Number.isFinite(r.scale)||r.scale<.5||r.scale>1.5||
@@ -748,7 +748,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
   item:{jp,romaji,es,number,ruby,extra,example},
   localPortrait:Boolean(snapshot.localPortrait&&a.portrait),
   portrait:a.portrait&&!snapshot.localPortrait?snapshot.lists.portrait:null,
-  design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,background:a.backgroundName||null,
+  design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,...(d.manual?{manual:true}:{}),background:a.backgroundName||null,
    characters:d.characters.map((name,i)=>a.characters[i]?name:null),
    extraCharacter:a.extraCharacter?d.extraCharacter:null,
    guests:d.guests.map((group,j)=>group.map((name,i)=>a.guests[j][i]?name:null))}};
@@ -1156,10 +1156,50 @@ $('batchForm').onsubmit=async e=>{
   batchRunning=false;$('batchCancel').hidden=true;$('batchDownload').removeAttribute('aria-busy');syncTrio();
  }
 };
-let replayRecipes=new Map(),replayRun=0,replayShown=null;
+let replayRecipes=new Map(),replayRun=0,replayShown=null,replayOriginal=null,replayFrame=null,whichOriginalSlots=[];
+const playerSlots=[
+ ['recipeTop','Arriba'],['recipeTopGuest1','Arriba · acompañante 1'],['recipeTopGuest2','Arriba · acompañante 2'],
+ ['recipeLeft','Costado'],['recipeLeftGuest1','Costado · acompañante 1'],['recipeLeftGuest2','Costado · acompañante 2'],
+ ['recipeBottom1','Abajo · personaje 1'],['recipeBottom2','Abajo · personaje 2'],['recipeBottom3','Abajo · personaje 3']
+];
+function visualName(value){
+ return value.replace(/\.(png|webp|jpe?g)$/i,'').replace(/^(?:chibi-original-|chibi-|anime-|fondo-anime-)/,'')
+  .replace(/^(?:1-1|3-4|9-16)-/,'').replace(/-(?:cien|vivo|vivos)$/,'').replace(/-/g,' ');
+}
+function buildOptions(control,names,empty,chosen){
+ const options=new Set(names.filter(Boolean));
+ if(chosen)options.add(chosen);
+ const sorted=[...options].sort((a,b)=>visualName(a).localeCompare(visualName(b),'es'));
+ control.replaceChildren(new Option(empty,''),...sorted.map(name=>new Option(visualName(name),name)));
+ control.value=chosen||'';
+}
+function editorDefaults(r){
+ const d=r.design,cast=d.characters.filter(Boolean);
+ const shown=new Set(Array.isArray(r.visible)?r.visible:[...cast,d.extraCharacter,...d.guests.flat()]);
+ const keep=name=>shown.has(name)?name||'':'';
+ const top=d.manual?d.characters[0]:cast.length>=3?cast[0]:null;
+ const bottom=d.manual?d.characters.slice(1):(top?cast.slice(1):cast).slice(0,d.bottomCount);
+ return [keep(top),keep(d.guests[0][0]),keep(d.guests[0][1]),keep(d.extraCharacter),keep(d.guests[1][0]),keep(d.guests[1][1]),keep(bottom[0]),keep(bottom[1]),keep(bottom[2])];
+}
+function showEditor(r){
+ const backgrounds=[...state.lists.backgrounds,...Object.values(state.lists.backgroundsByFormat).flat(),r.design.background];
+ buildOptions($('recipeBackground'),backgrounds,'Papel del generador',r.design.background);
+ const palette=$('recipePalette');palette.replaceChildren(...THEMES.map((t,i)=>new Option(t.name,String(i))));palette.value=String(r.design.theme);
+ whichOriginalSlots=editorDefaults(r);
+ const names=[...state.lists.characters,...r.design.characters,r.design.extraCharacter,...r.design.guests.flat()];
+ const options=document.createDocumentFragment();
+ for(let i=0;i<playerSlots.length;i++){
+  const [id,text]=playerSlots[i],label=document.createElement('label'),select=document.createElement('select');
+  label.htmlFor=id;label.textContent=text;select.id=id;
+  buildOptions(select,names,'Sin personaje',whichOriginalSlots[i]);
+  options.append(label,select);
+ }
+ $('recipeCast').replaceChildren(options);$('recipeEditor').hidden=false;
+}
 const recipeStatus=()=>$('recipeStatus'),recipeInput=()=>$('recipeCode');
 function clearReplay(){
- replayShown=null;$('recipeCanvas').hidden=true;$('recipeDownload').hidden=true;
+ replayShown=replayOriginal=replayFrame=null;$('recipeCanvas').hidden=true;$('recipeDownload').hidden=true;
+ $('recipeEditor').hidden=true;$('recipeEditor').open=false;$('recipeVariant').hidden=true;
 }
 $('recipeFile').onchange=async e=>{
  const run=++replayRun;
@@ -1187,8 +1227,13 @@ $('replayForm').onsubmit=async e=>{
  clearReplay();
  const key=recipeInput().value.trim().toUpperCase(),r=replayRecipes.get(key);
  if(!r){status.textContent='No encontré ese código en este TXT.';return;}
+ await renderReplay(r,run,true);
+};
+async function renderReplay(r,run,original=false){
+ const status=recipeStatus();
  if(r.localPortrait&&!state.localPortrait){status.textContent='Esta tarjeta usaba una foto local. Carga la misma foto en Más opciones y vuelve a recuperar el diseño.';return;}
- status.textContent='Recuperando diseño…';
+ status.textContent=original?'Recuperando diseño…':'Preparando la variante…';
+ $('recipeDownload').disabled=true;$('recipeVariant').disabled=true;
  try{
   const shot={...r,localPortrait:r.localPortrait?state.localPortrait:null,lists:{portrait:r.portrait}};
   const design={...r.design,fallbackBackground:null};
@@ -1197,15 +1242,55 @@ $('replayForm').onsubmit=async e=>{
   if((design.background&&!loaded.background)||(r.portrait&&!loaded.portrait)||
       design.characters.some((n,i)=>n&&!loaded.characters[i])||(design.extraCharacter&&!loaded.extraCharacter)||
       design.guests.some((g,j)=>g.some((n,i)=>n&&!loaded.guests[j][i])))throw Error('No se pudo cargar algún recurso original. Vuelve a intentar.');
-  const cv=$('recipeCanvas');
-  drawCard(cv,{...r,design,images:loaded});cv.hidden=false;
-  replayShown=r;$('recipeDownload').hidden=false;
-  status.textContent='Diseño recuperado: '+r.item.jp+' · '+r.format.join(' × ')+' px.';
- }catch(err){if(run===replayRun)status.textContent=err.message;}
+  const cv=$('recipeCanvas'),frame={...r,design,images:loaded,recordDesign:true};
+  drawCard(cv,frame);cv.hidden=false;
+  replayFrame={frame,shot};replayShown=r;
+  $('recipeDownload').hidden=!original;$('recipeDownload').disabled=false;
+  $('recipeVariant').hidden=original;$('recipeVariant').disabled=false;
+  if(original){replayOriginal=r;showEditor(r);}
+  status.textContent=original?'Diseño original recuperado: '+r.item.jp+' · '+r.format.join(' × ')+' px.':
+   'Variante lista. Personajes visibles: '+frame.renderedSprites.size+'.';
+ }catch(err){if(run===replayRun){status.textContent=err.message;$('recipeDownload').disabled=!replayShown;$('recipeVariant').disabled=!replayShown;}}
+}
+$('recipeApply').onclick=async ()=>{
+ const r=replayOriginal;
+ if(!r)return;
+ const chosen=playerSlots.map(([id])=>$(id).value),present=chosen.filter(Boolean);
+ if(new Set(present).size!==present.length){recipeStatus().textContent='No repitas el mismo personaje en dos espacios.';return;}
+ const [top,top1,top2,left,left1,left2,b1,b2,b3]=chosen;
+ if((!top&&(top1||top2))||(!left&&(left1||left2))){
+  recipeStatus().textContent='Para dejar un acompañante, elige también el personaje principal de esa zona.';return;
+ }
+ const manual=chosen.some((x,i)=>x!==whichOriginalSlots[i]);
+ const design={...r.design,background:$('recipeBackground').value||null,theme:Number($('recipePalette').value)};
+ if(manual)Object.assign(design,{manual:true,bottomCount:3,characters:[top,b1,b2,b3].map(n=>n||null),
+  extraCharacter:left||null,guests:[[top1,top2].filter(Boolean),[left1,left2].filter(Boolean)]});
+ await renderReplay({...r,design},++replayRun);
+};
+$('recipeReset').onclick=()=>{if(replayOriginal)void renderReplay(replayOriginal,++replayRun,true);};
+$('recipeVariant').onclick=async ()=>{
+ const r=replayShown,saved=replayFrame,button=$('recipeVariant');
+ if(!r||!saved||r===replayOriginal)return;
+ button.disabled=true;
+ try{
+  const [,number,...parts]=r.code.split('-'),formatCode=parts.join('-');
+  const codeKey=formatCode.includes('X')?'custom':formatCode;
+  const prefix=recipePrefix(),stem=r.file.split('/').pop().split('-T')[0];
+  const recipe=captureRecipe(saved.frame,saved.shot,Number(number),codeKey,prefix,stem);
+  const png=await canvasPng($('recipeCanvas'));
+  if(replayShown!==r)return;
+  const entries=[{name:recipe.file,bytes:new Uint8Array(await png.arrayBuffer())}];
+  appendRecipes(entries,[recipe]);
+  const a=document.createElement('a'),url=URL.createObjectURL(makePngZip(entries));
+  try{a.download='asallam-variante-'+recipe.code+'.zip';a.href=url;document.body.append(a);a.click();}
+  finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  recipeStatus().textContent='Variante guardada con el código '+recipe.code+'.';
+ }catch(e){recipeStatus().textContent='No se pudo guardar la variante.';}
+ finally{if(replayShown===r)button.disabled=false;}
 };
 $('recipeDownload').onclick=async ()=>{
  const r=replayShown;
- if(!r)return;
+ if(!r||r!==replayOriginal)return;
  try{
   const blob=await canvasPng($('recipeCanvas'));
   if(replayShown!==r)return;
@@ -1228,6 +1313,7 @@ async function init(){
 }
 init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
