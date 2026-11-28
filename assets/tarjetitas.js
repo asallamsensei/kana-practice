@@ -899,25 +899,33 @@ $('resetCard').onclick=()=>{
  if(!state.item)return;
  saveEdit({});syncEditFields();updateSocial(displayedItem(),state.kind);void render();
 };
+let mainOverride=null,mainReady=null,mainBase=null,mainSlots=[],mainSync=true;
+function resetMainEditor(){
+ mainOverride=null;mainSync=true;mainBase=null;$('mainStatus').textContent='';
+}
 function choose(item){
- state.item=item;state.revision=0;$('selection').value=item.id;
+ resetMainEditor();state.item=item;state.revision=0;$('selection').value=item.id;
  syncEditFields();updateSocial(displayedItem(),state.kind);void render();
 }
 const trioFormats=['1-1','3-4','9-16'];
 let preparingTrio=false,initializing=true,batchRunning=false,batchStopped=false;
 function syncTrio(){
- $('downloadThree').disabled=initializing||preparingTrio||batchRunning||!state.item;
+ $('downloadThree').disabled=initializing||preparingTrio||batchRunning||batchSampleBusy||!state.item;
  syncBatch();
 }
 function clickSnapshot(){
  const item=displayedItem();
  const {kind,day,revision,lists,palette,scale,furigana,localPortrait}=state;
- return {item,kind,day,revision,lists,palette,scale,furigana,localPortrait};
+ return {item,kind,day,revision,lists,palette,scale,furigana,localPortrait,mainOverride};
 }
 function frameFor(snapshot,format,size){
  const {item,kind,day,revision,lists,palette,scale,furigana}=snapshot;
  const [W,H]=size;
  const design=compose(day,item.id,revision,[1080,H*1080/W],lists,palette,format);
+ if(snapshot.mainOverride){
+  Object.assign(design,snapshot.mainOverride);
+  if(Object.hasOwn(snapshot.mainOverride,'background'))design.fallbackBackground=null;
+ }
  return {format:size,item,kind,design,images:{},scale,furigana};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
@@ -937,6 +945,8 @@ async function frameImages(design,snapshot,valid=()=>true,cache=images){
 async function render(){
  const token=++state.token,snapshot=clickSnapshot(),{item,kind}=snapshot;
  if(!item)return;
+ mainReady=null;$('mainApply').disabled=true;
+ checkSample();
  const [W,H]=state.size,frame=frameFor(snapshot,state.format,state.size);
  $('dimensions').textContent=W+' × '+H+' px';
  $('card-description').textContent=[cardLabel(kind,item),item.jp,item.romaji,item.es,item.extra,item.example].filter(Boolean).join('. ');
@@ -944,11 +954,18 @@ async function render(){
  drawCard(canvas,frame);$('download').disabled=true;
  frame.images=await frameImages(frame.design,snapshot,()=>token===state.token);
  if(token!==state.token)return;
- drawCard(canvas,frame);$('download').disabled=false;
+ frame.recordDesign=true;drawCard(canvas,frame);$('download').disabled=false;
+ mainReady={frame,snapshot};
+ $('mainReset').disabled=!mainOverride;
+ if($('mainEditor').open){
+  if(mainSync||!mainBase)syncMainEditor();
+  $('mainApply').disabled=false;
+ }
 }
 function format(key,size=FORMATS[key]){
  if(!size)return;
  state.format=key;state.size=size;
+ if(!mainOverride)mainSync=true;
  document.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.format===key)));
  $('custom').setAttribute('aria-pressed',String(key==='custom'));
  void render();
@@ -961,7 +978,7 @@ $('random').onclick=()=>{
  if($('cardSearch').value)clearSearch();
  choose(pick(other,Math.random)||cards[0]);
 };
-$('design').onclick=()=>{state.revision++;void render();};
+$('design').onclick=()=>{resetMainEditor();state.revision++;void render();};
 document.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>format(b.dataset.format));
 function customSize(){
  const w=Number($('customWidth').value),h=Number($('customHeight').value);
@@ -1011,7 +1028,11 @@ $('removePortrait').onclick=()=>{
  $('removePortrait').hidden=true;$('portraitStatus').textContent='Foto local quitada.';void render();
 };
 $('palette').append(new Option('Automática (según diseño)','-1'),...THEMES.map((t,i)=>new Option(t.name,String(i))));
-$('palette').onchange=e=>{state.palette=Number(e.target.value);void render();};
+$('palette').onchange=e=>{
+ state.palette=Number(e.target.value);
+ if(mainOverride){const {theme,...rest}=mainOverride;mainOverride=Object.keys(rest).length?rest:null;}
+ mainSync=true;void render();
+};
 $('furigana').checked=state.furigana;$('furigana').onchange=e=>{state.furigana=e.target.checked;void render();};
 $('textScale').oninput=e=>{state.scale=Number(e.target.value)||1;void render();};
 $('themeToggle').onclick=()=>{
@@ -1038,7 +1059,7 @@ function canvasPng(canvas){
  },'image/png'));
 }
 $('downloadThree').onclick=async()=>{
- if(preparingTrio||batchRunning||initializing||!state.item)return;
+ if(preparingTrio||batchRunning||batchSampleBusy||initializing||!state.item)return;
  const snapshot=clickSnapshot();
  preparingTrio=true;syncTrio();
  const button=$('downloadThree'),status=$('status');
@@ -1077,13 +1098,33 @@ function readBatch(){
  const custom=keys.includes('custom')?customSize():null;
  return {kind,rows,range,keys,custom,error:range.error||(!keys.length?'Elige al menos un tamaño.':keys.includes('custom')&&!custom?'Revisa el ancho y el alto en Más opciones. '+customError:'')};
 }
+let batchSamplePlan=null,batchSampleBusy=false;
+function batchMaterial({kind,rows,range,keys,custom}){
+ const cards=rows.slice(range.first-1,range.last).map(item=>({index:item.number,item:{...item,...getEdit(kind,item)}}));
+ const snapshot={...clickSnapshot(),kind,mainOverride:null};
+ const stamp=JSON.stringify([kind,range.first,range.last,keys,custom,snapshot.day,snapshot.palette,snapshot.scale,snapshot.furigana,cards]);
+ return {cards,snapshot,stamp};
+}
+function clearSample(note=''){
+ batchSamplePlan=null;$('batchSamples').replaceChildren();$('batchSamples').hidden=true;
+ $('batchSample').textContent='Ver muestra del lote';$('batchSampleNote').textContent=note;
+}
+function matchesSample(plan,material){
+ return plan?.stamp===material.stamp&&plan.photo===material.snapshot.localPortrait;
+}
+function checkSample(settings=readBatch()){
+ if(!batchSamplePlan||batchRunning||batchSampleBusy)return;
+ if(settings.error||!matchesSample(batchSamplePlan,batchMaterial(settings)))clearSample('Cambiaste los ajustes. Puedes ver una nueva muestra.');
+}
 function syncBatch(){
- const {rows,range,keys,error}=readBatch();
- for(const id of ['batchKind','batchStart','batchEnd','batchSizes'])$(id).disabled=initializing||batchRunning;
+ const settings=readBatch(),{rows,range,keys,error}=settings;
+ checkSample(settings);
+ for(const id of ['batchKind','batchStart','batchEnd','batchSizes'])$(id).disabled=initializing||batchRunning||batchSampleBusy;
  $('batchStart').max=$('batchEnd').max=String(rows.length);
  $('batchRange').textContent='Numeración original: 1 a '+rows.length+'. Hasta 100 tarjetas por lote.';
  $('batchCount').textContent=initializing?'Cargando catálogo…':error||range.count+' '+(range.count===1?'tarjeta':'tarjetas')+' · '+range.count*keys.length+' PNG';
- $('batchDownload').disabled=initializing||batchRunning||preparingTrio||!!error;
+ $('batchDownload').disabled=initializing||batchRunning||preparingTrio||batchSampleBusy||!!error;
+ $('batchSample').disabled=$('batchDownload').disabled;
 }
 $('batchKind').onchange=()=>{
  $('batchStart').value='1';$('batchEnd').value=String(Math.min(BATCH_LIMIT,state.catalog.cards[storedBatchKind()].length));
@@ -1095,18 +1136,56 @@ $('batchCards').addEventListener('toggle',()=>{
  if(!$('batchCards').open||initializing||batchRunning)return;
  $('batchKind').value=state.kind;$('batchKind').onchange();
 });
+const newBatchSeed=()=>String(Date.now())+'|'+String(Math.random());
+async function makeBatchFrame(material,settings,pools,seed,i,key,cache,valid){
+ const card={...material.snapshot,revision:hash(seed)+i,item:material.cards[i].item};
+ const size=key==='custom'?settings.custom:FORMATS[key],frame=frameFor(card,key,size);
+ frame.design=batchBackground(frame.design,pools,key,i);
+ frame.images=await frameImages(frame.design,card,valid,cache);frame.recordDesign=true;
+ return {card,frame,size};
+}
+$('batchSample').onclick=async ()=>{
+ const settings=readBatch();
+ if(initializing||batchRunning||batchSampleBusy||preparingTrio||settings.error)return;
+ const material=batchMaterial(settings),seed=newBatchSeed(),pools=batchPools(material.snapshot.lists,seed);
+ const key=settings.keys[0],indexes=[...new Set([0,Math.floor((material.cards.length-1)/2),material.cards.length-1])];
+ const cache=new Map(),samples=new Map(),scratch=document.createElement('canvas'),figures=document.createDocumentFragment();
+ clearSample('Preparando muestra…');batchSampleBusy=true;syncTrio();
+ try{
+  for(const i of indexes){
+   const model=await makeBatchFrame(material,settings,pools,seed,i,key,cache);
+   drawCard(scratch,model.frame);
+   const blob=await canvasPng(scratch);
+   samples.set(i,{...model,blob});
+   const figure=document.createElement('figure'),thumb=document.createElement('canvas'),caption=document.createElement('figcaption');
+   thumb.width=160;thumb.height=Math.round(160*model.size[1]/model.size[0]);
+   thumb.getContext('2d').drawImage(scratch,0,0,thumb.width,thumb.height);
+   const {index,item}=material.cards[i];caption.textContent='#'+index+' · '+item.jp;
+   thumb.setAttribute('role','img');thumb.setAttribute('aria-label',caption.textContent);
+   figure.append(thumb,caption);figures.append(figure);
+  }
+  const current=readBatch();
+  const plan={stamp:material.stamp,photo:material.snapshot.localPortrait,seed,key,samples};
+  if(current.error||!matchesSample(plan,batchMaterial(current))){clearSample('Cambiaste los ajustes. Vuelve a generar la muestra.');return;}
+  batchSamplePlan=plan;
+  $('batchSamples').replaceChildren(figures);$('batchSamples').hidden=false;
+  $('batchSample').textContent='Sortear otra muestra';
+  $('batchSampleNote').textContent='Muestra en '+(key==='custom'?settings.custom.join(' × ')+' px':key.replace('-',':'))+'. El ZIP conserva estos diseños.';
+ }catch(e){clearSample('No se pudo preparar la muestra. Vuelve a intentar.');}
+ finally{cache.clear();scratch.width=scratch.height=1;batchSampleBusy=false;syncTrio();}
+};
 $('batchCancel').onclick=()=>{batchStopped=true;$('batchCancel').disabled=true;$('batchStatus').textContent='Cancelando…';};
 $('batchForm').onsubmit=async e=>{
  e.preventDefault();
- if(initializing||preparingTrio||batchRunning)return;
- const {kind,rows,range,keys,custom,error}=readBatch();
+ if(initializing||preparingTrio||batchRunning||batchSampleBusy)return;
+ const settings=readBatch(),{kind,range,keys,error}=settings;
  const status=$('batchStatus'),progress=$('batchProgress');
  if(error){status.textContent=error;return;}
  // Freeze options and local edits so changing the preview won't affect the ZIP.
- const cards=rows.slice(range.first-1,range.last).map(item=>({index:item.number,item:{...item,...getEdit(kind,item)}}));
- const snapshot={...clickSnapshot(),kind};
- const seed=String(Date.now())+'|'+String(Math.random());
- const pools=batchPools(snapshot.lists,seed),revision=hash(seed);
+ const material=batchMaterial(settings),{cards,snapshot}=material;
+ checkSample(settings);
+ const plan=batchSamplePlan,seed=plan?.seed||newBatchSeed();
+ const pools=batchPools(snapshot.lists,seed);
  const scratch=document.createElement('canvas'),cache=new Map(),entries=[],records=[],lotCode=recipePrefix();
  const prefix='asallam-'+LABELS[kind].toLowerCase();
  const total=range.count*keys.length;
@@ -1117,15 +1196,14 @@ $('batchForm').onsubmit=async e=>{
  status.textContent='Preparando '+total+' PNG. Mantén esta pestaña abierta.';
  try{
   for(let i=0;i<cards.length&&!batchStopped;i++){
-   const {index,item}=cards[i],card={...snapshot,revision:revision+i,item};
+   const {index}=cards[i];
    for(const key of keys){
     if(batchStopped)break;
-    const size=key==='custom'?custom:FORMATS[key],frame=frameFor(card,key,size);
-    frame.design=batchBackground(frame.design,pools,key,i);
-    frame.images=await frameImages(frame.design,card,()=>!batchStopped,cache);
+    const saved=key===plan?.key?plan.samples.get(i):null;
+    const {frame,card,size}=saved||await makeBatchFrame(material,settings,pools,seed,i,key,cache,()=>!batchStopped);
     if(batchStopped)break;
-    frame.recordDesign=true;drawCard(scratch,frame);
-    const blob=await canvasPng(scratch),crc=pngCrc(new Uint8Array(await blob.arrayBuffer()));
+    if(!saved)drawCard(scratch,frame);
+    const blob=saved?.blob||await canvasPng(scratch),crc=pngCrc(new Uint8Array(await blob.arrayBuffer()));
     if(batchStopped)break;
     const dir=key==='custom'?size.join('x'):key;
     const recipe=captureRecipe(frame,card,index,key,lotCode,dir+'/'+prefix+'-'+String(index).padStart(3,'0'));
@@ -1181,21 +1259,56 @@ function editorDefaults(r){
  const bottom=d.manual?d.characters.slice(1):(top?cast.slice(1):cast).slice(0,d.bottomCount);
  return [keep(top),keep(d.guests[0][0]),keep(d.guests[0][1]),keep(d.extraCharacter),keep(d.guests[1][0]),keep(d.guests[1][1]),keep(bottom[0]),keep(bottom[1]),keep(bottom[2])];
 }
-function showEditor(r){
+const slotId=(prefix,id)=>prefix+id.slice(6);
+function populateEditor(r,prefix){
  const backgrounds=[...state.lists.backgrounds,...Object.values(state.lists.backgroundsByFormat).flat(),r.design.background];
- buildOptions($('recipeBackground'),backgrounds,'Papel del generador',r.design.background);
- const palette=$('recipePalette');palette.replaceChildren(...THEMES.map((t,i)=>new Option(t.name,String(i))));palette.value=String(r.design.theme);
- whichOriginalSlots=editorDefaults(r);
+ buildOptions($(prefix+'Background'),backgrounds,'Papel del generador',r.design.background);
+ const palette=$(prefix+'Palette');palette.replaceChildren(...THEMES.map((t,i)=>new Option(t.name,String(i))));palette.value=String(r.design.theme);
+ const slots=editorDefaults(r);
  const names=[...state.lists.characters,...r.design.characters,r.design.extraCharacter,...r.design.guests.flat()];
  const options=document.createDocumentFragment();
  for(let i=0;i<playerSlots.length;i++){
-  const [id,text]=playerSlots[i],label=document.createElement('label'),select=document.createElement('select');
+  const [name,text]=playerSlots[i],id=slotId(prefix,name),label=document.createElement('label'),select=document.createElement('select');
   label.htmlFor=id;label.textContent=text;select.id=id;
-  buildOptions(select,names,'Sin personaje',whichOriginalSlots[i]);
-  options.append(label,select);
+  buildOptions(select,names,'Sin personaje',slots[i]);options.append(label,select);
  }
- $('recipeCast').replaceChildren(options);$('recipeEditor').hidden=false;
+ $(prefix+'Cast').replaceChildren(options);
+ return slots;
 }
+function showEditor(r){whichOriginalSlots=populateEditor(r,'recipe');$('recipeEditor').hidden=false;}
+function designChanges(prefix,base,originalSlots){
+ const chosen=playerSlots.map(([id])=>$(slotId(prefix,id)).value),present=chosen.filter(Boolean);
+ if(new Set(present).size!==present.length)return {error:'No repitas el mismo personaje en dos espacios.'};
+ const [top,top1,top2,left,left1,left2,b1,b2,b3]=chosen;
+ if((!top&&(top1||top2))||(!left&&(left1||left2)))return {error:'Si quieres un acompañante, elige también un personaje principal para esa zona.'};
+ const updates={},bg=$(prefix+'Background').value||null,theme=Number($(prefix+'Palette').value);
+ if(bg!==base.background)updates.background=bg;
+ if(theme!==base.theme)updates.theme=theme;
+ if(chosen.some((x,i)=>x!==originalSlots[i]))Object.assign(updates,{manual:true,bottomCount:3,characters:[top,b1,b2,b3].map(n=>n||null),
+  extraCharacter:left||null,guests:[[top1,top2].filter(Boolean),[left1,left2].filter(Boolean)]});
+ return {updates};
+}
+function syncMainEditor(){
+ if(!mainReady)return;
+ const {frame,snapshot}=mainReady;
+ const captured=captureRecipe(frame,snapshot,1,'1-1','','');
+ mainBase=captured.design;mainSlots=populateEditor(captured,'main');mainSync=false;
+}
+$('mainEditor').addEventListener('toggle',()=>{
+ if(!$('mainEditor').open)return;
+ if(mainSync||!mainBase)syncMainEditor();
+ $('mainApply').disabled=!mainReady;
+});
+$('mainApply').onclick=()=>{
+ if(!mainBase||!mainReady)return;
+ const {updates,error}=designChanges('main',mainBase,mainSlots);
+ if(error){$('mainStatus').textContent=error;return;}
+ if(!Object.keys(updates).length){$('mainStatus').textContent='No hay cambios que aplicar.';return;}
+ mainOverride={...mainOverride,...updates};mainSync=true;
+ $('mainStatus').textContent='Diseño personalizado. Se aplica también al PNG y al ZIP de tres tamaños.';
+ void render();
+};
+$('mainReset').onclick=()=>{resetMainEditor();void render();};
 const recipeStatus=()=>$('recipeStatus'),recipeInput=()=>$('recipeCode');
 function clearReplay(){
  replayShown=replayOriginal=replayFrame=null;$('recipeCanvas').hidden=true;$('recipeDownload').hidden=true;
@@ -1255,17 +1368,9 @@ async function renderReplay(r,run,original=false){
 $('recipeApply').onclick=async ()=>{
  const r=replayOriginal;
  if(!r)return;
- const chosen=playerSlots.map(([id])=>$(id).value),present=chosen.filter(Boolean);
- if(new Set(present).size!==present.length){recipeStatus().textContent='No repitas el mismo personaje en dos espacios.';return;}
- const [top,top1,top2,left,left1,left2,b1,b2,b3]=chosen;
- if((!top&&(top1||top2))||(!left&&(left1||left2))){
-  recipeStatus().textContent='Para dejar un acompañante, elige también el personaje principal de esa zona.';return;
- }
- const manual=chosen.some((x,i)=>x!==whichOriginalSlots[i]);
- const design={...r.design,background:$('recipeBackground').value||null,theme:Number($('recipePalette').value)};
- if(manual)Object.assign(design,{manual:true,bottomCount:3,characters:[top,b1,b2,b3].map(n=>n||null),
-  extraCharacter:left||null,guests:[[top1,top2].filter(Boolean),[left1,left2].filter(Boolean)]});
- await renderReplay({...r,design},++replayRun);
+ const {updates,error}=designChanges('recipe',r.design,whichOriginalSlots);
+ if(error){recipeStatus().textContent=error;return;}
+ await renderReplay({...r,design:{...r.design,...updates}},++replayRun);
 };
 $('recipeReset').onclick=()=>{if(replayOriginal)void renderReplay(replayOriginal,++replayRun,true);};
 $('recipeVariant').onclick=async ()=>{
@@ -1313,6 +1418,7 @@ async function init(){
 }
 init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
