@@ -446,30 +446,42 @@ function rubyRows(ctx,tokens,size,weight,width){
  }
  flush();return rows;
 }
-function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds){
+function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeStyle){
  const x=104,y=Math.max(h*.16,h*.19-27),bottom=h*BODY_BOTTOM,maxW=w-2*x-84,maxH=bottom-y-62;
  const extra=item.extra;
  const example=item.example;
  const blocks=[
   {text:item.jp,size:kind==='phrase'?72:kind==='kanji'?170:126,weight:750,font:JP_FONT,color:t.ink,jp:true,ruby:furigana&&item.ruby?.some(x=>x.ruby)?item.ruby:null,gap:10},
-  {text:item.romaji,size:38,weight:560,font:LATIN_FONT,color:t.accent,gap:20},
-  {text:item.es,size:56,weight:780,font:LATIN_FONT,color:t.ink,gap:18},
+  {text:item.romaji,size:38,bump:3,weight:560,font:LATIN_FONT,color:t.accent,gap:20},
+  {text:item.es,size:56,bump:4,weight:780,font:LATIN_FONT,color:t.ink,gap:18},
   {text:extra,size:26,weight:450,font:LATIN_FONT,color:t.soft,gap:8},
   {text:example,size:25,weight:510,font:JP_FONT,color:t.soft,gap:4}
  ].filter(b=>b.text);
- let layouts,total,fit=scale;
- do{
-  total=0;
-  layouts=blocks.map(b=>{
-   const size=Math.max(10,Math.round(b.size*fit)),leading=size*(b.jp?1.26:1.13);
+ let layouts,total,fit=scale,usedFit=fit;
+ function layoutAt(fit,boost){
+  let height=0;
+  const linesByBlock=blocks.map(b=>{
+   const size=Math.max(10,Math.round((b.size+(b.bump||0)*boost)*fit)),leading=size*(b.jp?1.26:1.13);
    ctx.font=Math.round(b.weight/100)*100+' '+size+'px '+b.font;
    const rubyLines=b.ruby?rubyRows(ctx,b.ruby,size,b.weight,maxW):null,lines=rubyLines?null:wrap(ctx,b.text,maxW,b.jp);
-   total+=(rubyLines?rubyLines.reduce((n,line)=>n+leading+line.rubyHeight,0):lines.length*leading)+b.gap*fit;
+   height+=(rubyLines?rubyLines.reduce((n,line)=>n+leading+line.rubyHeight,0):lines.length*leading)+b.gap*fit;
    return {...b,size,leading,lines,rubyLines};
   });
+  return {layouts:linesByBlock,total:height};
+ }
+ do{
+  usedFit=fit;
+  ({layouts,total}=layoutAt(fit,0));
   if(total<=maxH&&layouts.every(b=>!b.rubyLines||b.rubyLines.every(line=>line.width<=maxW)))break;
   fit*=.94;
  }while(fit>.25);
+ // Never shrink the Japanese text to make room for the slightly larger Latin lines.
+ if(typeStyle===2&&total<=maxH){
+  for(const boost of [1,.5]){
+   const larger=layoutAt(usedFit,boost);
+   if(larger.total<=maxH){({layouts,total}=larger);break;}
+  }
+ }
  if(illustrated){
   // Illustrated frames already provide their own border. Feather the wash
   // instead of painting a big, visible solid box over the center.
@@ -523,7 +535,7 @@ function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds){
  }
 }
 function drawCard(canvas,card){
- const {format,item,kind,design,images,scale,furigana=true}=card;
+ const {format,item,kind,design,images,scale,furigana=true,typeStyle=1}=card;
  const [W,H]=format,w=1080,h=H*1080/W;
  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Tu navegador no pudo preparar la tarjeta.');
@@ -545,7 +557,7 @@ function drawCard(canvas,card){
  box(ctx,title.x,title.y,title.w,title.h,26,t.panel,t.doodle+'a0');
  write(ctx,'✦  '+cardLabel(kind,item),99,95,30,820,t.accent);
  const bounds=[title];
- writeBody(ctx,w,h,item,kind,t,scale,Boolean(image),furigana,bounds);
+ writeBody(ctx,w,h,item,kind,t,scale,Boolean(image),furigana,bounds,typeStyle);
  const groups=uniformCast(w,h,images,design,asset=>spriteCrop(asset,ctx),bounds);
  if(card.recordDesign)card.renderedSprites=new Set(groups.flatMap(group=>group.parts.map(part=>part.image)));
  if(!groups.some(group=>group.zone==='top'))write(ctx,'日本語',w-88,95,32,750,t.ink,JP_FONT,'right');
@@ -721,7 +733,7 @@ function parseRecipes(text){
       !Number.isInteger(a.bottomCount)||a.bottomCount<1||a.bottomCount>3||
       !Array.isArray(a.characters)||a.characters.length>4||!Array.isArray(a.guests)||a.guests.length!==2||
       a.guests.some(g=>!Array.isArray(g)||g.length>2)||!Number.isFinite(r.scale)||r.scale<.5||r.scale>1.5||
-      typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
+      (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
   [a.background,...a.characters,a.extraCharacter,...a.guests.flat(),r.portrait].forEach(recipeAsset);
   records.set(r.code,r);
  }
@@ -746,6 +758,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
  ].filter(Boolean);
  return {code,file,visible,kind:frame.kind,format:frame.format,scale:frame.scale,furigana:Boolean(frame.furigana),
   item:{jp,romaji,es,number,ruby,extra,example},
+  typeStyle:frame.typeStyle??1,
   localPortrait:Boolean(snapshot.localPortrait&&a.portrait),
   portrait:a.portrait&&!snapshot.localPortrait?snapshot.lists.portrait:null,
   design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,...(d.manual?{manual:true}:{}),background:a.backgroundName||null,
@@ -926,7 +939,7 @@ function frameFor(snapshot,format,size){
   Object.assign(design,snapshot.mainOverride);
   if(Object.hasOwn(snapshot.mainOverride,'background'))design.fallbackBackground=null;
  }
- return {format:size,item,kind,design,images:{},scale,furigana};
+ return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
  const art=name=>loadImage(name&&'data/palabras/'+name,cache);
@@ -1418,6 +1431,7 @@ async function init(){
 }
 init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
