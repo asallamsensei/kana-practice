@@ -331,6 +331,26 @@ function searchCards(cards,value){
  }
  return matches.sort((a,b)=>a.score-b.score).map(x=>x.card);
 }
+// Default line breaks for Spanish glosses only; hand-edited text and saved recipes stay literal.
+function defaultSpanishLines(text){
+ return String(text??'').split(/\r\n?|\n/u).flatMap(line=>{
+  const parts=[];
+  const push=value=>{const trimmed=value.trim();if(trimmed)parts.push(trimmed);};
+  let offset=0,start=-1,depth=0;
+  for(let i=0;i<line.length;i++){
+   const ch=line[i];
+   if(ch==='('){if(depth++===0)start=i;}
+   else if(ch===')'&&depth>0&&--depth===0){
+    let end=i+1;
+    while(/[.,;:!?…]/u.test(line[end]||''))end++;
+    push(line.slice(offset,start));push(line.slice(start,end));
+    offset=end;i=end-1;start=-1;
+   }
+  }
+  push(line.slice(offset));
+  return parts;
+ }).join('\n');
+}
 function wrap(ctx,text,width,jp=false){
  const split=jp?s=>[...s]:s=>s.split(/\s+/);
  const sep=jp?'':' ',lines=[];
@@ -769,7 +789,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
 function appendRecipes(entries,records){
  entries.push({name:'recetas-tarjetitas.txt',bytes:new TextEncoder().encode(recipeDocument(records))});
 }
-const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
+const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
@@ -872,8 +892,14 @@ function saveEdit(edit){
   else root.localStorage?.removeItem(key);
  }catch(e){}
 }
+function presentationItem(kind,item){
+ return {...item,es:defaultSpanishLines(item.es),...getEdit(kind,item)};
+}
 function displayedItem(){
- return state.item?{...state.item,...getEdit(state.kind,state.item)}:null;
+ return state.item?presentationItem(state.kind,state.item):null;
+}
+function refreshSocial(){
+ if(state.item)updateSocial({...state.item,...getEdit(state.kind,state.item)},state.kind);
 }
 function syncEditFields(){
  const item=displayedItem();
@@ -884,11 +910,11 @@ function syncEditFields(){
 }
 function applyEdit(key,value){
  const edit={...getEdit(state.kind,state.item)};
- if(value&&value!==state.item[key])edit[key]=value;
+ const baseline=key==='es'?defaultSpanishLines(state.item.es):state.item[key];
+ if(value&&value!==baseline)edit[key]=value;
  else delete edit[key];
  saveEdit(edit);
- const item=displayedItem();
- updateSocial(item,state.kind);
+ refreshSocial();
  void render();
 }
 $('cardSpanish').oninput=e=>{if(state.item)applyEdit('es',editSpanish(e.target.value));};
@@ -910,7 +936,7 @@ $('cardNumber').onblur=e=>{
 };
 $('resetCard').onclick=()=>{
  if(!state.item)return;
- saveEdit({});syncEditFields();updateSocial(displayedItem(),state.kind);void render();
+ saveEdit({});syncEditFields();refreshSocial();void render();
 };
 let mainOverride=null,mainReady=null,mainBase=null,mainSlots=[],mainSync=true;
 function resetMainEditor(){
@@ -918,7 +944,7 @@ function resetMainEditor(){
 }
 function choose(item){
  resetMainEditor();state.item=item;state.revision=0;$('selection').value=item.id;
- syncEditFields();updateSocial(displayedItem(),state.kind);void render();
+ syncEditFields();refreshSocial();void render();
 }
 const trioFormats=['1-1','3-4','9-16'];
 let preparingTrio=false,initializing=true,batchRunning=false,batchStopped=false;
@@ -1113,7 +1139,7 @@ function readBatch(){
 }
 let batchSamplePlan=null,batchSampleBusy=false;
 function batchMaterial({kind,rows,range,keys,custom}){
- const cards=rows.slice(range.first-1,range.last).map(item=>({index:item.number,item:{...item,...getEdit(kind,item)}}));
+ const cards=rows.slice(range.first-1,range.last).map(item=>({index:item.number,item:presentationItem(kind,item)}));
  const snapshot={...clickSnapshot(),kind,mainOverride:null};
  const stamp=JSON.stringify([kind,range.first,range.last,keys,custom,snapshot.day,snapshot.palette,snapshot.scale,snapshot.furigana,cards]);
  return {cards,snapshot,stamp};
@@ -1431,6 +1457,7 @@ async function init(){
 }
 init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
