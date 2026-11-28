@@ -90,7 +90,7 @@ function spriteCrop(image,ctx){
    const pad=Math.max(2,Math.ceil(Math.max(r-l+1,b-t+1)*.04));
    const x=Math.max(0,(l-pad)*width/w),y=Math.max(0,(t-pad)*height/h);
    const crop={x,y,w:Math.min(width,(r+pad+1)*width/w)-x,h:Math.min(height,(b+pad+1)*height/h)-y,
-    inkH:(b-t+1)*height/h,inkTop:t*height/h-y};
+    inkH:(b-t+1)*height/h,inkW:(r-l+1)*width/w,inkTop:t*height/h-y};
    alphaCache.set(image,crop);return crop;
   }
  }catch(e){}
@@ -99,7 +99,11 @@ function spriteCrop(image,ctx){
 // Use the same rendered height of visible ink, not the PNG's dimensions.
 // A wider or more crowded design can go down a step, but all figures go together.
 const CAST_HEIGHT=240;
-function uniformCast(w,h,images,design,cropFor,textBounds){
+function slenderBoost(crop){
+ if(!crop.inkW||!crop.inkH)return 0;
+ return Math.max(0,Math.min(.15,(.72-crop.inkW/crop.inkH)*.85));
+}
+function uniformCast(w,h,images,design,cropFor,textBounds,castStyle=1){
  const cast=(images.characters||[images.character]).filter(Boolean);
  if(!cast.length&&!images.extraCharacter)return [];
  const upper=design.manual?images.characters[0]:(cast.length>=3?cast[0]:null);
@@ -115,18 +119,19 @@ function uniformCast(w,h,images,design,cropFor,textBounds){
   for(let n=a+s;n<b;n+=s)points.push(n);
   return points;
  };
- function row(sprites,height,anchor){
+ function row(sprites,height,anchor,strength=0){
   const indexes=sprites.length===3?[1,0,2]:sprites.map((_,i)=>i);
   const parts=[];
   let cursor=0;
   for(const i of indexes){
    const image=sprites[i],crop=cropFor(image);
-   const scale=height/(crop.inkH||crop.h);
+   const visibleHeight=height*(1+slenderBoost(crop)*strength);
+   const scale=visibleHeight/(crop.inkH||crop.h);
    const width=crop.w*scale,hh=crop.h*scale;
    const previous=parts.at(-1),overlap=previous?.w?Math.min(previous.w,width)*(anchor==='bottom'?.20:.15):0;
    const offset=i===0?0:i===1?height*.035:height*.018;
    const y=offset-(crop.inkTop||0)*scale;
-   parts.push({image,crop,x:cursor-overlap,y,w:width,h:hh,anchor:i===0,visibleHeight:height});
+   parts.push({image,crop,x:cursor-overlap,y,w:width,h:hh,anchor:i===0,visibleHeight});
    cursor+=width-overlap;
   }
   const minY=Math.min(...parts.map(p=>p.y));
@@ -179,10 +184,28 @@ function uniformCast(w,h,images,design,cropFor,textBounds){
    }
   }
  }
- if(best)return best.groups;
- // A highly atypical crop should not squeeze all the normal drawings too far.
- const fallback=lower.length?spot(row(lower,150,'bottom'),'bottom',textBounds):null;
- return fallback?[fallback]:[];
+ // Establish the old layout first so no one gets smaller or disappears just to enlarge a neighbor.
+ const fallback=!best&&lower.length?spot(row(lower,150,'bottom'),'bottom',textBounds):null;
+ const groups=best?best.groups:fallback?[fallback]:[];
+ if(castStyle!==2)return groups;
+ for(let i=0;i<groups.length;i++){
+  const base=groups[i],{zone}=base;
+  if(!base.parts.some(p=>slenderBoost(p.crop)>0))continue;
+  const sprites=[...base.parts.filter(p=>p.anchor),...base.parts.filter(p=>!p.anchor)].map(p=>p.image);
+  const obstacles=[...textBounds,...groups.filter((_,j)=>i!==j)];
+  for(const strength of [1,.67,.34]){
+   const next=row(sprites,base.parts[0].visibleHeight,zone,strength);
+   const x=zone==='top'?base.x+base.w-next.w:zone==='bottom'?base.x+(base.w-next.w)/2:base.x;
+   const y=Math.min(base.y,floor-next.h);
+   const minY=zone==='top'?23:zone==='left'?132:h*ART_TOP;
+   const maxY=zone==='top'?h*.30:zone==='left'?h*.59-next.h*.5:floor-next.h;
+   const same=x>=frame&&x+next.w<=w-frame&&y>=minY&&y<=maxY&&y+next.h<=floor&&
+    (zone!=='bottom'||next.w<=w*.88)&&fits(next,x,y,obstacles);
+   const position=same?{...next,x,y,zone}:spot(next,zone,obstacles);
+   if(position){groups[i]=position;break;}
+  }
+ }
+ return groups;
 }
 function paintGroup(ctx,{x,y,parts}){
  for(const p of [...parts.filter(p=>!p.anchor),...parts.filter(p=>p.anchor)]){
@@ -555,7 +578,7 @@ function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeSty
  }
 }
 function drawCard(canvas,card){
- const {format,item,kind,design,images,scale,furigana=true,typeStyle=1}=card;
+ const {format,item,kind,design,images,scale,furigana=true,typeStyle=1,castStyle=1}=card;
  const [W,H]=format,w=1080,h=H*1080/W;
  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Tu navegador no pudo preparar la tarjeta.');
@@ -578,7 +601,7 @@ function drawCard(canvas,card){
  write(ctx,'✦  '+cardLabel(kind,item),99,95,30,820,t.accent);
  const bounds=[title];
  writeBody(ctx,w,h,item,kind,t,scale,Boolean(image),furigana,bounds,typeStyle);
- const groups=uniformCast(w,h,images,design,asset=>spriteCrop(asset,ctx),bounds);
+ const groups=uniformCast(w,h,images,design,asset=>spriteCrop(asset,ctx),bounds,castStyle);
  if(card.recordDesign)card.renderedSprites=new Set(groups.flatMap(group=>group.parts.map(part=>part.image)));
  if(!groups.some(group=>group.zone==='top'))write(ctx,'日本語',w-88,95,32,750,t.ink,JP_FONT,'right');
  const r=rng(design.seed),stageMid=h*ART_TOP+(h-ART_BOTTOM-h*ART_TOP)*.54;
@@ -753,7 +776,7 @@ function parseRecipes(text){
       !Number.isInteger(a.bottomCount)||a.bottomCount<1||a.bottomCount>3||
       !Array.isArray(a.characters)||a.characters.length>4||!Array.isArray(a.guests)||a.guests.length!==2||
       a.guests.some(g=>!Array.isArray(g)||g.length>2)||!Number.isFinite(r.scale)||r.scale<.5||r.scale>1.5||
-      (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
+      (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||(r.castStyle!==undefined&&![1,2].includes(r.castStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
   [a.background,...a.characters,a.extraCharacter,...a.guests.flat(),r.portrait].forEach(recipeAsset);
   records.set(r.code,r);
  }
@@ -778,7 +801,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
  ].filter(Boolean);
  return {code,file,visible,kind:frame.kind,format:frame.format,scale:frame.scale,furigana:Boolean(frame.furigana),
   item:{jp,romaji,es,number,ruby,extra,example},
-  typeStyle:frame.typeStyle??1,
+  typeStyle:frame.typeStyle??1,castStyle:frame.castStyle??1,
   localPortrait:Boolean(snapshot.localPortrait&&a.portrait),
   portrait:a.portrait&&!snapshot.localPortrait?snapshot.lists.portrait:null,
   design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,...(d.manual?{manual:true}:{}),background:a.backgroundName||null,
@@ -789,7 +812,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
 function appendRecipes(entries,records){
  entries.push({name:'recetas-tarjetitas.txt',bytes:new TextEncoder().encode(recipeDocument(records))});
 }
-const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
+const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,slenderBoost,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
@@ -965,7 +988,7 @@ function frameFor(snapshot,format,size){
   Object.assign(design,snapshot.mainOverride);
   if(Object.hasOwn(snapshot.mainOverride,'background'))design.fallbackBackground=null;
  }
- return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2};
+ return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:2};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
  const art=name=>loadImage(name&&'data/palabras/'+name,cache);
@@ -1457,6 +1480,7 @@ async function init(){
 }
 init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
