@@ -286,7 +286,7 @@ function makeCatalog(curated,vocab,phraseData,kanjiData){
   const jp=raw.jp.trim(),es=raw.es.trim(),romaji=str(raw.romaji);
   const id=str(raw.id)||kind+'-'+hash([jp,romaji,es].join('|')).toString(36);
   const ruby=kind==='word'?rubyTokens(jp,raw.kana):kind==='phrase'?sentenceRuby(jp,raw.segmentos):[{base:jp}];
-  result[kind].push({id,jp,es,romaji,ruby,extra:str(raw.extra),example:str(raw.ejemplo),nivel:str(raw.nivel),tags:Array.isArray(raw.tags)?raw.tags.filter(x=>typeof x==='string'):[]});
+  result[kind].push({id,jp,es,romaji,ruby,kana:str(raw.kana),extra:str(raw.extra),example:str(raw.ejemplo),nivel:str(raw.nivel),tags:Array.isArray(raw.tags)?raw.tags.filter(x=>typeof x==='string'):[]});
  }
  for(const row of Array.isArray(curated?.palabras)?curated.palabras:[])if(row)add('word',row);
  for(const row of Array.isArray(vocab)?vocab:[])if(row)add('word',{jp:row.kanji||row.kana,kana:row.kana,romaji:row.romaji,es:row.significado,nivel:'N5'});
@@ -302,6 +302,34 @@ function makeCatalog(curated,vocab,phraseData,kanjiData){
   result[kind]=result[kind].map((item,index)=>({...item,number:index+1}));
  }
  return {cards:result,kanjiMap};
+}
+// Fold Latin accents without erasing Japanese voicing marks.
+function searchText(value){
+ return str(value).normalize('NFKC').toLowerCase().normalize('NFD')
+  .replace(/(\p{Script=Latin})\p{M}+/gu,'$1').normalize('NFC').replace(/\s+/gu,' ');
+}
+const searchRomaji=value=>searchText(value).replace(/ou|oo/g,'o');
+const searchCache=new WeakMap();
+function searchCards(cards,value){
+ const query=searchText(value);
+ if(!query)return cards;
+ const kana=toHiragana(query), romaji=searchRomaji(query);
+ const canUseRomaji=/^[a-z0-9 '\u2019-]+$/u.test(query);
+ const matches=[];
+ for(const card of cards){
+  let fields=searchCache.get(card);
+  if(!fields){
+   const reading=card.kana||card.ruby?.map(t=>t.ruby||t.base).join('')||'';
+   fields={plain:[card.jp,card.romaji,card.es].map(searchText),kana:[toHiragana(searchText(card.jp)),toHiragana(searchText(reading))],romaji:searchRomaji(card.romaji)};
+   searchCache.set(card,fields);
+  }
+  const rate=(hay,needle)=>hay===needle?0:hay.startsWith(needle)?2:hay.includes(needle)?4:Infinity;
+  let score=Math.min(...fields.plain.map(hay=>rate(hay,query)));
+  if(/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(query))score=Math.min(score,...fields.kana.map(hay=>1+rate(hay,kana)));
+  if(canUseRomaji)score=Math.min(score,1+rate(fields.romaji,romaji));
+  if(Number.isFinite(score))matches.push({card,score});
+ }
+ return matches.sort((a,b)=>a.score-b.score).map(x=>x.card);
 }
 function wrap(ctx,text,width,jp=false){
  const split=jp?s=>[...s]:s=>s.split(/\s+/);
@@ -621,7 +649,7 @@ function makePngZip(entries){
  end.setUint32(12,directorySize,true);end.setUint32(16,offset,true);
  return new Blob([...parts,...directory,end.buffer],{type:'application/zip'});
 }
-const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip};
+const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,compose,uniformCast,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
@@ -644,13 +672,42 @@ function loadImage(path){
  images.set(path,p);
  return p;
 }
+let searchMatches=[];
 function setOptions(){
  const select=$('selection'), frag=document.createDocumentFragment();
- for(const item of state.catalog.cards[state.kind]){
+ const query=$('cardSearch').value, searching=!!query.trim();
+ searchMatches=searchCards(state.catalog.cards[state.kind],query);
+ const current=searchMatches.some(item=>item.id===state.item?.id);
+ if(searching&&(!current||!searchMatches.length)){
+  const placeholder=document.createElement('option');
+  placeholder.value='';placeholder.disabled=true;
+  placeholder.textContent=searchMatches.length?'Elige un resultado':'Sin resultados';
+  frag.append(placeholder);
+ }
+ for(const item of searchMatches){
   const option=document.createElement('option');option.value=item.id;option.textContent=item.jp+' · '+item.es;frag.append(option);
  }
  select.replaceChildren(frag);
+ if(current)select.value=state.item.id;
+ else if(searching)select.value='';
+ if(!initializing)select.disabled=!searchMatches.length;
+ $('clearSearch').hidden=!query;
+ $('searchCount').textContent=!searching?'':!searchMatches.length?'No hay coincidencias en esta categoría.':searchMatches.length===1?'1 coincidencia':searchMatches.length+' coincidencias';
 }
+function clearSearch(){
+ $('cardSearch').value='';
+ setOptions();
+}
+$('cardSearch').oninput=setOptions;
+$('cardSearch').onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Enter'&&e.target.value.trim()&&searchMatches.length){
+  e.preventDefault();choose(searchMatches[0]);
+ }else if(e.key==='Escape'&&e.target.value){
+  e.preventDefault();clearSearch();
+ }
+};
+$('clearSearch').onclick=()=>{clearSearch();$('cardSearch').focus();};
 const currentDaily=()=>chooseDaily(state.catalog.cards[state.kind],state.day,state.kind);
 let activeSocial={},copyRun=0;
 const socialFields={facebook:'socialFacebook',instagram:'socialInstagram',tiktok:'socialTikTok',hashtags:'socialTags'};
@@ -785,11 +842,12 @@ function format(key,size=FORMATS[key]){
  $('custom').setAttribute('aria-pressed',String(key==='custom'));
  void render();
 }
-$('kind').onchange=e=>{state.kind=e.target.value;if(!LABELS[state.kind])state.kind='word';setOptions();choose(currentDaily());};
+$('kind').onchange=e=>{state.kind=e.target.value;if(!LABELS[state.kind])state.kind='word';clearSearch();choose(currentDaily());};
 $('selection').onchange=e=>{const item=state.catalog.cards[state.kind].find(x=>x.id===e.target.value);if(item)choose(item);};
-$('today').onclick=()=>{state.day=dateKey();choose(currentDaily());};
+$('today').onclick=()=>{state.day=dateKey();clearSearch();choose(currentDaily());};
 $('random').onclick=()=>{
  const cards=state.catalog.cards[state.kind],other=cards.filter(x=>x.id!==state.item?.id);
+ if($('cardSearch').value)clearSearch();
  choose(pick(other,Math.random)||cards[0]);
 };
 $('design').onclick=()=>{state.revision++;void render();};
@@ -895,7 +953,7 @@ $('downloadThree').onclick=async()=>{
  }
 };
 async function init(){
- const controls=['kind','selection','today','random','design','cardSpanish','cardNumber','resetCard'].map($);
+ const controls=['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($);
  controls.forEach(x=>x.disabled=true);$('status').textContent='Cargando tarjetas…';
  // Draw an immediate source-verified fallback, then use the complete selection.
  setOptions();choose(currentDaily());
@@ -906,5 +964,6 @@ async function init(){
  controls.forEach(x=>x.disabled=false);initializing=false;syncTrio();
  $('status').textContent=curated||words||phrases||kanji?'':'Mostrando tarjetas básicas mientras el catálogo no está disponible.';
 }
-init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
+init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
