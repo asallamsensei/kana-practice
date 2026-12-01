@@ -60,22 +60,23 @@
   }
   function play(job) {
     const now = context.currentTime + 0.015;
+    const matchGain = job.answer ? 1 : job.board.matchGain;
     const done = job.after ? function () {
       if (playing === job) playing = null;
       settle(job, false);
       pump();
     } : null;
     if (done) playing = job;
-    if (!job.answer) tone(NOTES[job.index % NOTES.length] * Math.pow(2, Math.floor(job.index / NOTES.length)), now, 0.23, 0.23, job.complete ? null : done);
+    if (!job.answer) tone(NOTES[job.index % NOTES.length] * Math.pow(2, Math.floor(job.index / NOTES.length)), now, 0.23, 0.23 * matchGain, job.complete ? null : done);
     let duration = 0.29;
     if (job.complete || job.answer) {
       const offset = job.answer ? -0.30 : 0;
       // A separate rising flourish followed by a major chord. Chord gain: .33; the brief preceding tail keeps the total below .4.
       [523.2511,659.2551,783.9909].forEach(function (frequency, index) {
-        tone(frequency, now + offset + 0.30 + index * 0.11, 0.18, 0.18);
+        tone(frequency, now + offset + 0.30 + index * 0.11, 0.18, 0.18 * matchGain);
       });
       [523.2511,659.2551,783.9909].forEach(function (frequency, index) {
-        tone(frequency, now + offset + 0.67, 0.55, 0.11, index === 2 ? done : null);
+        tone(frequency, now + offset + 0.67, 0.55, 0.11 * matchGain, index === 2 ? done : null);
       });
       duration = 1.27 + offset;
     }
@@ -128,7 +129,7 @@
   }
   function create(options) {
     options = options || {};
-    const board = {isBusy:typeof options.isBusy === 'function' ? options.isBusy : function () { return false; },generation:0, index:0, finished:false, answered:new Set()};
+    const board = {isBusy:typeof options.isBusy === 'function' ? options.isBusy : function () { return false; },matchGain:Number.isFinite(options.matchGain) ? Math.min(1.6, Math.max(0, options.matchGain)) : 1,generation:0, index:0, finished:false, answered:new Set()};
     updateButton();
     return {
       cancel: function () { keepJobs(function (job) { return job.board !== board; }, true); if (playing?.board === board) { settle(playing, true); playing = null; } },
