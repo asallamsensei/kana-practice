@@ -71,7 +71,8 @@
     .progress-track { height:4px; background:var(--raised); border-radius:4px; margin-top:17px; overflow:hidden; }
     .progress-fill { height:100%; width:0%; background:var(--mint); border-radius:inherit; transition:width .24s ease; }
     #exerciseTop[hidden],#progressTrack[hidden] { display:none; }
-    #progressTrack.match-progress { width:min(72%,380px); height:10px; margin:0 auto 17px; border-radius:999px; background:var(--mint-bg); }
+    #progressTrack.match-progress { margin:0 0 17px; }
+    #progressTrack.match-progress .progress-fill { background:var(--mint); }
     @media (prefers-reduced-motion:reduce) { .match-progress .progress-fill { transition:none; } }
     .question-area { text-align:center; padding:25px 0 21px; }
     .question-label { color:var(--text); font-size:15px; }
