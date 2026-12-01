@@ -310,7 +310,7 @@ function counters(x={}){x=safeObject(x)?x:{};return {correct:count(x.correct),wr
 let incomingWordConsumed=false;
 let prefs={...defaults},loadedPrefs=read(PKEY,{});if(!safeObject(loadedPrefs))loadedPrefs={};if(safeObject(loadedPrefs)){for(const k of ['enEs','esEn','dictation','review','autoAudio','effects'])if(typeof loadedPrefs[k]==='boolean')prefs[k]=loadedPrefs[k];for(const [k,values]of Object.entries({activity:['quiz','write','match','explore'],scope:['seleccion','global'],audioMode:['mp3','tts'],length:[0,10,20,40],matchLength:[0,10,20,40,100],pairs:[3,4,6],rate:[0.7,0.85,1]}))if(values.includes(loadedPrefs[k]))prefs[k]=loadedPrefs[k];if(Array.isArray(loadedPrefs.selected))prefs.selected=loadedPrefs.selected.filter(x=>typeof x==='string');}if(!prefs.enEs&&!prefs.esEn&&!prefs.dictation)prefs.enEs=true;
 let progress={version:2,total:counters(),byActivity:{},byItem:{}},oldProgress=read(GKEY,null);if(oldProgress?.version===2&&safeObject(oldProgress.byItem)&&safeObject(oldProgress.byActivity)){progress.total=counters(oldProgress.total);for(const a of ['quiz','write','match'])progress.byActivity[a]=counters(oldProgress.byActivity[a]);for(const [k,v]of Object.entries(oldProgress.byItem))if(safeObject(v)&&!['__proto__','constructor','prototype'].includes(k))progress.byItem[k]={...counters(v),seen:count(v.seen),pending:v.pending===true};}
-let DATA={bloques:[]},originalData=null,items=[],ready=false,question=null,session=null,sessionFilter=null,board=[],picked=null,matchLocked=false,matchSpeaking=false,matchFinishRequested=false,exploreLimit=30,roundToken=0;
+let DATA={bloques:[]},originalData=null,items=[],ready=false,question=null,session=null,sessionFilter=null,board=[],picked=null,matchLocked=false,matchSpeaking=false,matchFinishRequested=false,matchAudioQueue=Promise.resolve(),matchToneStep=0,exploreLimit=30,roundToken=0;
 const norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[¿?¡!.,:;"“”]/g,'').replace(/\s+/g,' ').trim();
 const answerNorm=x=>norm(x).replace(/[áéíóúü]/g,c=>({á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u'})[c]);
 function forms(item,lang){return [...new Set([item[lang],item[lang].replace(/\s*\([^)]*\)/g,''),...(item['variants_'+lang]||[])].map(answerNorm).filter(Boolean))];}
@@ -329,11 +329,11 @@ function updateStats(){const s=session||counters(),c=count(s.correct),w=count(s.
 function renderBlocks(){$('blocks').replaceChildren();for(const b of DATA.bloques){const btn=document.createElement('button');btn.type='button';btn.className='chip';btn.textContent=b.nombre;btn.setAttribute('aria-pressed',String(prefs.selected.includes(b.id)));btn.onclick=()=>{prefs.selected=prefs.selected.includes(b.id)?prefs.selected.filter(x=>x!==b.id):[...prefs.selected,b.id];changed();renderBlocks();};$('blocks').append(btn);}}
 function syncControls(){for(const k of ['enEs','esEn','dictation','review','autoAudio','effects'])$(k).checked=prefs[k];for(const k of ['length','matchLength','pairs','scope','audioMode','rate'])$(k).value=String(prefs[k]);const matching=prefs.activity==='match',track=$('progressTrack');$('exerciseTop').hidden=matching;track.hidden=matching&&!prefs.matchLength;track.classList.toggle('match-progress',matching);if(!matching)track.removeAttribute('aria-valuetext');for(const k of ['length','practiceLengthLabel'])$(k).hidden=matching;for(const k of ['matchLength','matchLengthLabel'])$(k).hidden=!matching;document.querySelectorAll('[data-activity]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.activity===prefs.activity)));}
 function changed(){save(PKEY,prefs);sessionFilter=null;syncControls();restart();}
-function restart(){renderMatchProof(false);matchMusic?.cancel();stopAudio();roundToken++;question=null;picked=null;matchLocked=false;matchSpeaking=false;matchFinishRequested=false;session={...counters(),answered:0,started:Date.now(),errors:new Set(),ended:false};for(const id of ['practice','matching','exploring','summary'])$(id).hidden=true;$('loading').hidden=true;$('finish').hidden=prefs.activity==='explore';$('badge').textContent={quiz:'Quiz',write:'Escribir',match:'Emparejar',explore:'Explorar'}[prefs.activity];if(!ready)return;if(prefs.activity==='explore'){$('exploring').hidden=false;exploreLimit=30;renderExplore();}else if(!pool().length){$('loading').hidden=false;$('loading').textContent=prefs.selected.length?'No hay expresiones pendientes para esta selección. Desactiva «Solo pendientes» o elige otros bloques.':'Selecciona al menos un bloque para empezar.';}else if(prefs.activity==='match'){$('matching').hidden=false;newBoard();}else{$('practice').hidden=false;nextQuestion();}updateStats();}
+function restart(){renderMatchProof(false);matchMusic?.cancel();stopAudio();stopMatchingTones();roundToken++;matchAudioQueue=Promise.resolve();question=null;picked=null;matchLocked=false;matchSpeaking=false;matchFinishRequested=false;session={...counters(),answered:0,started:Date.now(),errors:new Set(),ended:false};for(const id of ['practice','matching','exploring','summary'])$(id).hidden=true;$('loading').hidden=true;$('finish').hidden=prefs.activity==='explore';$('badge').textContent={quiz:'Quiz',write:'Escribir',match:'Emparejar',explore:'Explorar'}[prefs.activity];if(!ready)return;if(prefs.activity==='explore'){$('exploring').hidden=false;exploreLimit=30;renderExplore();}else if(!pool().length){$('loading').hidden=false;$('loading').textContent=prefs.selected.length?'No hay expresiones pendientes para esta selección. Desactiva «Solo pendientes» o elige otros bloques.':'Selecciona al menos un bloque para empezar.';}else if(prefs.activity==='match'){$('matching').hidden=false;newBoard();}else{$('practice').hidden=false;nextQuestion();}updateStats();}
 function nextQuestion(){if(session.ended)return;if(prefs.length&&session.answered>=prefs.length){finish();return;}stopAudio();roundToken++;let available=pool();if(!available.length){finish();return;}const item=shuffle(available)[0],dirs=[];if(prefs.enEs)dirs.push('en');if(prefs.esEn)dirs.push('es');if(!dirs.length)dirs.push('en');const source=shuffle(dirs)[0],dict=prefs.dictation&&((prefs.enEs&&prefs.esEn)?Math.random()<0.5:true),target=source==='en'?'es':'en';question={item,source,target,dict,answered:false,options:[]};$('prompt').textContent=dict?'🔊':item[source];$('reveal').hidden=!dict;$('questionLabel').textContent=dict?(target==='en'?'Escucha y escribe en inglés':'Escucha el inglés y responde en español'):(target==='en'?'Del español al inglés':'Del inglés al español');$('listen').hidden=!dict&&source==='es';$('feedback').hidden=true;$('next').disabled=true;$('skip').disabled=false;$('writeForm').hidden=prefs.activity!=='write';$('options').hidden=prefs.activity!=='quiz';$('written').value='';$('written').disabled=false;$('check').disabled=false;$('written').placeholder=target==='en'?'Escribe en inglés':'Escribe la traducción completa';$('options').replaceChildren();if(prefs.activity==='quiz'){const equivalent=items.filter(w=>norm(w[dict?'en':source])===norm(item[dict?'en':source])),used=new Set(equivalent.flatMap(w=>forms(w,target))),candidates=shuffle(prefs.scope==='global'?items:selectedItems()),options=[{text:item[target],correct:true}];for(const w of candidates){if(options.length===3)break;if(norm(w[source])===norm(item[source])||forms(w,target).some(x=>used.has(x)))continue;forms(w,target).forEach(x=>used.add(x));options.push({text:w[target],correct:false});}question.options=shuffle(options);question.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option-button';b.textContent=String.fromCharCode(65+i)+' · '+o.text;b.onclick=()=>answer(o.correct,i);$('options').append(b);});}if(dict||source==='en')playAudio(item.en);updateStats();}
 function accepted(value){if(!question)return false;const {item,source,target,dict}=question;const eligible=items.filter(w=>norm(w[dict?'en':source])===norm(item[dict?'en':source]));return eligible.some(w=>forms(w,target).includes(answerNorm(value)));}
 function answer(correct,index=-1,skipped=false){if(!question||question.answered||session.ended||prefs.activity==='explore')return;question.answered=true;if(correct&&!skipped&&!question.unscored)matchMusic?.correct(question);if(!question.unscored)record(question.item,skipped?'skipped':correct?'correct':'wrong');$('feedback').textContent=(question.unscored?'Práctica sin puntuar':correct?'✓ Bien':'↗ Para repasar')+'\n'+question.item.en+'\n'+question.item.es;$('feedback').hidden=false;$('skip').disabled=true;$('next').disabled=false;$('written').disabled=true;$('check').disabled=true;[...$('options').children].forEach((b,i)=>{b.disabled=true;if(question.options[i].correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});$('listen').hidden=false;if(prefs.autoAudio)playAudio(question.item.en);}
-function finish(manual=false){if(!session||session.ended)return;if(prefs.activity==="match"&&matchSpeaking){matchFinishRequested=true;return;}if(manual || prefs.activity==='match'&&(!$("matchBoard").children.length || ![...$("matchBoard").children].every(x=>x.disabled)))matchMusic?.cancel();if(!session||session.ended)return;stopAudio();session.ended=true;for(const id of ['practice','matching','loading'])$(id).hidden=true;$('summary').hidden=false;$('summaryText').textContent=`${session.correct} aciertos · ${session.wrong} errores · ${session.skipped} omitidas · ${session.answered?Math.round(session.correct/session.answered*100):0}% · mejor racha ${session.best} · ${Math.round((Date.now()-session.started)/1000)} segundos`;renderMatchProof(prefs.activity==='match'&&prefs.matchLength>0&&session.correct>=prefs.matchLength);$('reviewSession').disabled=!session.errors.size;$('finish').hidden=true;}
+function finish(manual=false){if(!session||session.ended)return;if(prefs.activity==="match"&&matchSpeaking){matchFinishRequested=true;matchLocked=true;return;}if(manual || prefs.activity==='match'&&(!$("matchBoard").children.length || ![...$("matchBoard").children].every(x=>x.disabled)))matchMusic?.cancel();if(!session||session.ended)return;stopAudio();session.ended=true;for(const id of ['practice','matching','loading'])$(id).hidden=true;$('summary').hidden=false;$('summaryText').textContent=`${session.correct} aciertos · ${session.wrong} errores · ${session.skipped} omitidas · ${session.answered?Math.round(session.correct/session.answered*100):0}% · mejor racha ${session.best} · ${Math.round((Date.now()-session.started)/1000)} segundos`;renderMatchProof(prefs.activity==='match'&&prefs.matchLength>0&&session.correct>=prefs.matchLength);$('reviewSession').disabled=!session.errors.size;$('finish').hidden=true;}
 // A shareable local record, not a credential or a server-verified result.
 function makeMatchProof(pairs,date=new Date()){
   const {year,month,day}=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
@@ -363,16 +363,79 @@ $('copyMatchProof').onclick=async()=>{
     $('matchProofStatus').textContent=copied?'Código copiado.':selected?'Código seleccionado. Cópialo desde el campo.':'Puedes copiar el código desde el campo.';
 };
 const matchMusic = window.MatchMusic?.create({matchGain:1.45,isBusy: () => !!audioCleanup || !audio.paused && !audio.ended});
-function newBoard(){if(session.ended)return;matchMusic?.reset();stopAudio();roundToken++;picked=null;matchLocked=false;const seenEn=new Set(),seenEs=new Set(),size=prefs.matchLength?Math.min(prefs.pairs,prefs.matchLength-session.correct):prefs.pairs;board=[];if(size<1||!pool().length){finish();return;}for(const w of shuffle(pool())){if(forms(w,'en').some(x=>seenEn.has(x))||forms(w,'es').some(x=>seenEs.has(x)))continue;forms(w,'en').forEach(x=>seenEn.add(x));forms(w,'es').forEach(x=>seenEs.add(x));board.push(w);if(board.length>=size)break;}$('matchBoard').replaceChildren();$('matchMessage').textContent='';const tiles=shuffle(board.flatMap(w=>[{w,lang:'en'},{w,lang:'es'}]));for(const tile of tiles){const b=document.createElement('button');b.className='match-tile';b.textContent=tile.w[tile.lang];b.dataset.id=tile.w.id;b.dataset.lang=tile.lang;b.onclick=()=>{audioEnabled=true;pickPair(b,tile);};$('matchBoard').append(b);}}
-// A board advances only when the pronunciation has settled and the green pair
-// has been visible for at least 500 ms. Round tokens invalidate stale callbacks.
-const MATCH_MIN_MS=500;
+function newBoard(){if(session.ended)return;matchMusic?.reset();stopAudio();roundToken++;matchToneStep=0;picked=null;matchLocked=false;const seenEn=new Set(),seenEs=new Set(),size=prefs.matchLength?Math.min(prefs.pairs,prefs.matchLength-session.correct):prefs.pairs;board=[];if(size<1||!pool().length){finish();return;}for(const w of shuffle(pool())){if(forms(w,'en').some(x=>seenEn.has(x))||forms(w,'es').some(x=>seenEs.has(x)))continue;forms(w,'en').forEach(x=>seenEn.add(x));forms(w,'es').forEach(x=>seenEs.add(x));board.push(w);if(board.length>=size)break;}$('matchBoard').replaceChildren();$('matchMessage').textContent='';const tiles=shuffle(board.flatMap(w=>[{w,lang:'en'},{w,lang:'es'}]));for(const tile of tiles){const b=document.createElement('button');b.className='match-tile';b.textContent=tile.w[tile.lang];b.dataset.id=tile.w.id;b.dataset.lang=tile.lang;b.onclick=()=>{audioEnabled=true;pickPair(b,tile);};$('matchBoard').append(b);}}
+// Chimes are immediate. Only pronunciation is serial; the board waits for all of it.
+const MATCH_MIN_MS=500, MATCH_TONE_GAIN=1.45;
+const MATCH_NOTES=[261.6256,293.6648,329.6276,349.2282,391.9954,440,493.8833];
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const activeMatchTones=new Set();
+let matchToneBus;
+function stopMatchingTones(){for(const stop of [...activeMatchTones])stop();}
 function playMatchTone(complete){
-  if(!matchMusic)return Promise.resolve();
+  const index=matchToneStep++;
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C||window.MatchMusic?.isEnabled()===false)return Promise.resolve();
   return new Promise(resolve=>{
-    const safety=setTimeout(resolve,2200); // Only if the audio context does not respond.
-    matchMusic.match({complete,after:()=>{clearTimeout(safety);resolve();}});
+    const nodes=[];
+    let timer,settled=false;
+    const release=()=>{
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      activeMatchTones.delete(release);
+      for(const [o,g] of nodes){o.onended=null;try{o.stop();}catch{}o.disconnect();g.disconnect();}
+      resolve();
+    };
+    try{
+      audioContext??=new C();
+      Promise.resolve(audioContext.resume()).catch(release);
+      if(!matchToneBus&&audioContext.createDynamicsCompressor){
+        matchToneBus=audioContext.createDynamicsCompressor();
+        matchToneBus.threshold.value=-8;
+        matchToneBus.connect(audioContext.destination);
+      }
+      const now=audioContext.currentTime+0.015, destination=matchToneBus||audioContext.destination;
+      const tone=(hz,offset,duration,gain,end=false)=>{
+        const o=audioContext.createOscillator(),g=audioContext.createGain(),when=now+offset;
+        nodes.push([o,g]);
+        o.type='sine';o.frequency.setValueAtTime(hz,when);
+        g.gain.setValueAtTime(0,when);
+        g.gain.linearRampToValueAtTime(gain*MATCH_TONE_GAIN,when+.012);
+        g.gain.exponentialRampToValueAtTime(.0001,when+duration);
+        o.connect(g);g.connect(destination);
+        o.onended=end?release:()=>{o.disconnect();g.disconnect();};
+        o.start(when);o.stop(when+duration+.025);
+      };
+      activeMatchTones.add(release);
+      timer=setTimeout(release,2200);
+      tone(MATCH_NOTES[index%MATCH_NOTES.length],0,.23,.23,!complete);
+      if(complete){
+        MATCH_NOTES.filter((_,i)=>[0,2,4].includes(i)).forEach((hz,i)=>tone(hz,.30+i*.11,.18,.18));
+        MATCH_NOTES.filter((_,i)=>[0,2,4].includes(i)).forEach((hz,i)=>tone(hz,.67,.55,.11,i===2));
+      }
+    }catch{release();}
+  });
+}
+function queueMatchPronunciation(text,complete,atLimit,token){
+  const cue=playMatchTone(complete), minimum=complete||atLimit?delay(MATCH_MIN_MS):Promise.resolve();
+  matchSpeaking=true;
+  const task=matchAudioQueue.then(async()=>{
+    await cue;
+    if(token!==roundToken||session.ended)return;
+    if(prefs.autoAudio)await playMatchEnglish(text);
+    await minimum;
+  }).catch(()=>{});
+  matchAudioQueue=task;
+  task.then(()=>{
+    if(token!==roundToken||session.ended||matchAudioQueue!==task)return;
+    matchSpeaking=false;
+    if(matchFinishRequested||atLimit)finish();
+    else if(complete){
+      const moveFocus=document.activeElement?.classList.contains('match-tile')||document.activeElement===document.body;
+      newBoard();
+      if(moveFocus&&session.ended)$('repeat').focus({preventScroll:true});
+      else if(moveFocus)$('matchBoard').querySelector('button')?.focus({preventScroll:true});
+    }
   });
 }
 async function pickPair(b,tile){
@@ -385,14 +448,14 @@ async function pickPair(b,tile){
   if(prev.tile.lang===tile.lang){picked={b,tile};b.classList.add('is-selected');return;}
   const correct=prev.tile.w.id===tile.w.id, token=roundToken;
   record(prev.tile.lang==='en'?prev.tile.w:tile.w,correct?'correct':'wrong');
-  matchLocked=true;
   if(!correct){
+    matchLocked=true;
     $('matchMessage').textContent='No coinciden. Intenta otra pareja.';
     b.classList.add('is-wrong');
     prev.b.classList.add('is-wrong');
     await delay(650);
     if(token===roundToken&&!session.ended){
-      matchLocked=false;
+      if(!matchFinishRequested)matchLocked=false;
       b.classList.remove('is-wrong');
       prev.b.classList.remove('is-wrong');
     }
@@ -403,24 +466,10 @@ async function pickPair(b,tile){
   b.classList.add('is-matched');
   prev.b.classList.add('is-matched');
   const complete=[...$('matchBoard').children].every(x=>x.disabled),
-        atLimit=!!prefs.matchLength&&session.correct>=prefs.matchLength,
-        minimum=complete||atLimit?delay(MATCH_MIN_MS):Promise.resolve();
+        atLimit=!!prefs.matchLength&&session.correct>=prefs.matchLength;
+  matchLocked=complete||atLimit;
   $('matchMessage').textContent='✓ '+tile.w.en+' · '+tile.w.es+(complete?' · ¡Tablero completo!':'');
-  matchSpeaking=true;
-  await playMatchTone(complete);
-  if(token!==roundToken||session.ended)return;
-  if(prefs.autoAudio)await playMatchEnglish(tile.w.en);
-  await minimum;
-  if(token!==roundToken||session.ended)return;
-  matchSpeaking=false;
-  matchLocked=false;
-  if(matchFinishRequested||atLimit)finish();
-  else if(complete){
-    const moveFocus=document.activeElement?.classList.contains('match-tile')||document.activeElement===document.body;
-    newBoard();
-    if(moveFocus&&session.ended)$('repeat').focus({preventScroll:true});
-    else if(moveFocus)$('matchBoard').querySelector('button')?.focus({preventScroll:true});
-  }
+  queueMatchPronunciation(tile.w.en,complete,atLimit,token);
 }
 const sentenceLinkedWords=new Set(["eng_02%7Cmy%20name%20is%7Cmi%20nombre%20es", "eng_02%7CI%20am%7Cyo%20soy%2C%20yo%20estoy", "eng_02%7Cnice%20to%20meet%20you%7Cmucho%20gusto", "eng_02%7CI%20am%20from%7Csoy%20de", "eng_02%7Cstudent%7Cestudiante", "eng_02%7Cteacher%7Cprofesor", "eng_02%7CI%20live%20in%7Cvivo%20en", "eng_02%7CI%20speak%7Chablo", "eng_02%7Cenglish%7Cingl%C3%A9s", "eng_02%7Cspanish%7Cespa%C3%B1ol", "eng_02%7Cthis%20is%20my%20friend%7Ceste%20es%20mi%20amigo", "eng_02%7Cwhere%20are%20you%20from%7Cde%20d%C3%B3nde%20eres"]);
 function renderExplore(){const q=answerNorm($('search').value),list=pool().filter(w=>answerNorm(w.en+' '+w.es).includes(q));$('wordGrid').replaceChildren();$('exploreCount').textContent=list.length+' expresiones';for(const w of list.slice(0,exploreLimit)){const c=document.createElement('article');c.className='word-card';c.dataset.vocabId=w.id;const h=document.createElement('h3'),p=document.createElement('p'),label=document.createElement('p'),b=document.createElement('button');h.textContent=w.en;p.textContent=w.es;label.textContent=w.blockName+(progress.byItem[w.id]?.pending?' · pendiente':'');label.className='muted';b.textContent='🔊 Escuchar';b.className='listen-button';b.onclick=()=>playAudio(w.en);c.append(h,p,label,b);const history=document.createElement('div');history.innerHTML=window.AsallamReviews?.render('ingles',w.id)||'';c.append(history);if(sentenceLinkedWords.has(w.id)){const link=document.createElement('a');link.href='sentences.html?word='+encodeURIComponent(w.id);link.textContent='Practicar en Sentences →';link.className='plain-button';c.append(link);}$('wordGrid').append(c);}$('more').hidden=list.length<=exploreLimit;}
@@ -494,7 +543,7 @@ $('exportList').onclick=()=>{if(ready)download('asallam-english-vocab.json',DATA
 $('restoreList').onclick=()=>{if(!originalData||!confirm('¿Restaurar el vocabulario original? Tu avance se conserva.'))return;try{localStorage.removeItem(CKEY);}catch{notice('No se pudo eliminar la lista guardada.');return;}sessionFilter=null;install(originalData,true);save(PKEY,prefs);};
 $('resetReviews').onclick=()=>{if(!confirm('¿Reiniciar los repasos registrados de todas las palabras de inglés? Los pendientes se conservan. Puedes exportar tu avance primero.'))return;window.AsallamReviews?.clear('ingles');if(prefs.activity==='explore')renderExplore();notice('Repasos registrados de inglés reiniciados.');};
 let theme='dark';try{theme=localStorage.getItem('asallam_english_theme')||localStorage.getItem('asallam_ecosystem_theme')||'dark';}catch{}function applyTheme(){document.documentElement.dataset.theme=theme==='light'?'light':'dark';$('theme').setAttribute('aria-label',theme==='light'?'Activar tema oscuro':'Activar tema claro');}applyTheme();$('theme').onclick=()=>{theme=theme==='light'?'dark':'light';applyTheme();try{localStorage.setItem('asallam_english_theme',theme);}catch{}};
-document.addEventListener('pointerdown',()=>{audioEnabled=true;},{once:true});document.addEventListener('keydown',e=>{audioEnabled=true;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const tag=document.activeElement?.tagName;if(['INPUT','TEXTAREA','SELECT','BUTTON','A','SUMMARY'].includes(tag))return;const key=e.key.toLowerCase();if(key==='r'){e.preventDefault();if(question)playAudio(question.item.en);}else if(key==='enter'){e.preventDefault();if(question?.answered){matchMusic?.cancel();nextQuestion();}else if(prefs.activity==='write')$('written').focus();}else if(prefs.activity==='quiz'&&question&&!question.answered){const i='abc'.indexOf(key),n=i>=0?i:Number(key)-1;if(n>=0&&n<question.options.length){e.preventDefault();answer(question.options[n].correct,n);}}});window.addEventListener('pagehide',stopAudio);document.addEventListener('visibilitychange',()=>{if(document.hidden&&!matchSpeaking)stopAudio();});setInterval(()=>{if(session&&!session.ended)updateStats();},1000);syncControls();loadData();
+document.addEventListener('pointerdown',()=>{audioEnabled=true;},{once:true});document.addEventListener('keydown',e=>{audioEnabled=true;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const tag=document.activeElement?.tagName;if(['INPUT','TEXTAREA','SELECT','BUTTON','A','SUMMARY'].includes(tag))return;const key=e.key.toLowerCase();if(key==='r'){e.preventDefault();if(question)playAudio(question.item.en);}else if(key==='enter'){e.preventDefault();if(question?.answered){matchMusic?.cancel();nextQuestion();}else if(prefs.activity==='write')$('written').focus();}else if(prefs.activity==='quiz'&&question&&!question.answered){const i='abc'.indexOf(key),n=i>=0?i:Number(key)-1;if(n>=0&&n<question.options.length){e.preventDefault();answer(question.options[n].correct,n);}}});window.addEventListener('pagehide',()=>{stopMatchingTones();stopAudio();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&!matchSpeaking)stopAudio();});setInterval(()=>{if(session&&!session.ended)updateStats();},1000);syncControls();loadData();
 
 </script></body></html>
 
