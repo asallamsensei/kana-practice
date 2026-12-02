@@ -47,24 +47,52 @@
   const preview = $('#free-habit-preview'), status = $('#free-habit-status'), print = $('#free-habit-print');
   const now = new Date();
   const current = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  let state = {};
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (saved && typeof saved === 'object' && !Array.isArray(saved)) state = saved;
-  } catch (_) { /* La hoja funciona aunque no se pueda recuperar el estado. */ }
-  month.value = monthPattern.test(state.month || '') ? state.month : current;
-  mode.value = ['suggested','personal','blank'].includes(state.mode) ? state.mode : 'blank';
-  count.value = [1,2,4,6].includes(state.count) ? String(state.count) : mode.value === 'suggested' ? '6' : '1';
-  const texts = Array.from({length:6}, (_,i) => {
-    const value = state.texts?.[i] ?? (i === 0 ? state.name : '');
-    return typeof value === 'string' ? value.slice(0,240) : '';
-  });
+  function validateSheet(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error();
+    const out = {marks:{}};
+    if (raw.month !== undefined) { if (!monthPattern.test(raw.month)) throw Error(); out.month=raw.month; }
+    if (raw.mode !== undefined) { if (!['blank','suggested','personal'].includes(raw.mode)) throw Error(); out.mode=raw.mode; }
+    if (raw.count !== undefined) { if (![1,2,4,6].includes(raw.count)) throw Error(); out.count=raw.count; }
+    if (raw.orderVersion === 2) out.orderVersion=2;
+    if (raw.name !== undefined) { if(typeof raw.name!=='string'||raw.name.length>240)throw Error(); out.name=raw.name; }
+    if (raw.texts !== undefined) {
+      if(!Array.isArray(raw.texts)||raw.texts.length>6||raw.texts.some(x=>typeof x!=='string'||x.length>240))throw Error();
+      out.texts=raw.texts.slice();
+    }
+    if (raw.choices !== undefined) {
+      if(!Array.isArray(raw.choices)||raw.choices.length!==6||new Set(raw.choices).size!==6||!raw.choices.every(x=>Number.isInteger(x)&&x>=0&&x<=5))throw Error();
+      out.choices=raw.choices.slice();
+    }
+    if(raw.marks!=null && (typeof raw.marks!=='object'||Array.isArray(raw.marks)))throw Error();
+    for(const [key,days] of Object.entries(raw.marks||{})) {
+      const parts=JSON.parse(key), [type,month,title,slot]=Array.isArray(parts)?parts:[];
+      if(!monthPattern.test(month)||!Array.isArray(days)||days.length>217)throw Error();
+      if(!(type==='suggested'&&parts.length===2) &&
+         !(type==='personal'&&typeof title==='string'&&title.length<=240&&(parts.length===3||(parts.length===4&&Number.isInteger(slot)&&slot>=1&&slot<=5))))throw Error();
+      const [y,m]=month.split('-').map(Number), max=new Date(y,m,0).getDate();
+      if(days.some(d=>typeof d!=='string'||!(type==='suggested'?/^[0-6]:[1-9][0-9]?$/:/^0:[1-9][0-9]?$/).test(d)||Number(d.split(':')[1])>max))throw Error();
+      out.marks[key]=[...new Set(days)];
+    }
+    return out;
+  }
+  let pendingSave=false;
+  const dataStore=window.ProverbiosRespaldo.register('hoja',KEY,validateSheet,()=>({marks:{}}),
+    () => !pendingSave || save());
+  let state={marks:{}};
+  try { state=dataStore.load(); }
+  catch (_) { status.textContent='No se pudieron recuperar los datos guardados en este navegador.'; }
+  const texts=Array(6).fill('');
   const defaultOrder = [0,1,2,3,5,4];
   const choices = [...defaultOrder];
-  if (Array.isArray(state.choices) && state.choices.length === 6 &&
-      new Set(state.choices).size === 6 && state.choices.every(i => choices.includes(i)) &&
-      (state.orderVersion === 2 || !state.choices.every((value,i) => value === i))) choices.splice(0,6,...state.choices);
-  if (!state.marks || typeof state.marks !== 'object' || Array.isArray(state.marks)) state.marks = {};
+  function setControls() {
+    month.value = monthPattern.test(state.month || '') ? state.month : current;
+    mode.value = ['suggested','personal','blank'].includes(state.mode) ? state.mode : 'blank';
+    count.value = [1,2,4,6].includes(state.count) ? String(state.count) : mode.value === 'suggested' ? '6' : '1';
+    for(let i=0;i<6;i++) texts[i]=state.texts?.[i] ?? (i===0 ? state.name || '' : '');
+    const custom = Array.isArray(state.choices) && (state.orderVersion===2 || !state.choices.every((value,i)=>value===i));
+    choices.splice(0,6,...(custom ? state.choices : defaultOrder));
+  }
+  setControls();
   const suggested = () => mode.value === 'suggested';
   const blank = () => mode.value === 'blank';
   const visibleSlots = () => Array.from({length:Number(count.value)}, (_,i) => i);
@@ -84,9 +112,9 @@
   }
   function save() {
     state.month = month.value; state.mode = mode.value; state.count = Number(count.value);
-    state.texts = texts; state.choices = choices; state.orderVersion = 2;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); }
-    catch (_) { status.textContent = 'El navegador no pudo guardar los cambios. Aún puedes imprimir la hoja.'; }
+    state.texts = [...texts]; state.choices = [...choices]; state.orderVersion = 2;
+    try { dataStore.save(state); pendingSave=false; return true; }
+    catch (_) { pendingSave=true; status.textContent = 'El navegador no pudo guardar los cambios. Aún puedes imprimir la hoja.'; return false; }
   }
   function layout() {
     const [y,m] = month.value.split('-').map(Number);
@@ -105,7 +133,12 @@
     if (!monthPattern.test(month.value)) { target.replaceChildren(); return; }
     const {date,weeks} = layout();
     const include = !blank() && (!forPrint || $('#free-habit-include').checked);
-    const rows = visibleSlots().map(i => {const r = row(i); return {...r, marks:include ? getMarks(r) : new Set()};});
+    let storedMarks=state.marks;
+    if (forPrint && include && !pendingSave) try { storedMarks=dataStore.read().marks; } catch (_) {}
+    const rows = visibleSlots().map(i => {
+      const r=row(i);
+      return {...r,marks:include ? new Set(storedMarks[JSON.stringify(r.key)]||[]) : new Set()};
+    });
     const single = rows.length === 1;
     if (forPrint) target.classList.toggle('habit-dense',
       rows.length > 1 && !suggested() && rows.reduce((sum,r) => sum+r.title.length,0) > 240);
@@ -146,7 +179,10 @@
     print.disabled = !monthPattern.test(month.value);
     render(preview);
   }
-  open.addEventListener('click', () => { renderFields(); refresh(); dialog.showModal(); mode.focus(); });
+  open.addEventListener('click', () => {
+    if (!pendingSave) try { state=dataStore.load(); setControls(); } catch (_) {}
+    renderFields(); refresh(); dialog.showModal(); mode.focus();
+  });
   for (const select of [mode,count]) select.addEventListener('change', () => { renderFields(); refresh(); save(); });
   month.addEventListener('input', () => { refresh(); if (!print.disabled) save(); });
   fields.addEventListener('input', e => {

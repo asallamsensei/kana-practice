@@ -76,7 +76,8 @@
   const menu = $('#menu-dialog');
   let state = freshState(), current = 0, toastTimer, storageOK = true, saveTimer;
   let playingAudio = null, audioToken = 0, speech = null;
-  try { const saved = localStorage.getItem(STORE); if (saved) state = validateState(JSON.parse(saved)); }
+  const dataStore = window.ProverbiosRespaldo.register('libro',STORE,validateState,freshState,save);
+  try { state = dataStore.load(); }
   catch (_) { storageOK = false; }
 
   function toast(message) {
@@ -84,10 +85,11 @@
     toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 6500);
   }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify(state)); storageOK = true; }
+    try { dataStore.save(state); storageOK = true; return true; }
     catch (_) {
       storageOK = false;
       toast('El navegador no permite guardar los cambios. Mantén esta página abierta para conservarlos durante la sesión.');
+      return false;
     }
   }
   function delayedSave() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
@@ -365,6 +367,14 @@
   window.addEventListener('hashchange', () => { const id = resolvePageId(location.hash.slice(1)); if (byId.has(id)) showPage(id, false); });
   window.addEventListener('beforeprint', prepareBookPrint);
   window.addEventListener('afterprint', finishBookPrint);
+  window.addEventListener('focus', () => {
+    if (!save()) return;
+    try {
+      state = dataStore.load();
+      state.last = pages[current].id;
+      populate();
+    } catch (_) { /* Conserva la sesión si no es posible releer los datos. */ }
+  });
   window.addEventListener('pagehide', () => { save(); stopAudio(); });
   if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
   populate();

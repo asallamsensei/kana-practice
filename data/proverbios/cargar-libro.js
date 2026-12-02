@@ -46,6 +46,13 @@
     ampliar(banco);
     actualizarReferencias(banco);
     actualizarPortada(banco);
+    const guia = banco.grupos.inicio.find(p => p.id === 'guia');
+    if (guia) for (const node of recorrer(guia.contenido)) {
+      if (node.contenido?.some(t => typeof t === 'string' && t.includes('Desde «Opciones» puedes exportar una copia.'))) {
+        node.contenido = node.contenido.map(t => typeof t === 'string'
+          ? t.replace('Desde «Opciones» puedes exportar una copia.','Desde «Copia de respaldo» puedes exportar tus datos y restaurarlos en otro navegador.') : t);
+      }
+    }
     const g = banco.grupos, fichas = new Map(), paginas = new Map(), registro = (grupo, ficha) => {
       for (const p of grupo) {
         validar(/^[A-Za-z][A-Za-z0-9_-]*$/.test(p.id) && !paginas.has(p.id), 'Página inválida o duplicada.');
@@ -234,9 +241,10 @@
       document.getElementById('page-label').textContent='1 / '+ficha.total;
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
-      await ejecutar('lector.js?v=teclado-1');
+      await ejecutar('respaldo.js?v=1');
+      await ejecutar('lector.js?v=respaldo-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
-      await ejecutar('hoja-habitos.js?v=3');
+      await ejecutar('hoja-habitos.js?v=respaldo-1');
       await ejecutar('acceso.js');
       clave.disabled=false;
       formulario.querySelector('button[type="submit"]').disabled=false;
