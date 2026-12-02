@@ -306,11 +306,38 @@
   $('#open-menu').addEventListener('click', () => { menu.showModal(); $('#menu-search').focus(); });
   $('#open-habits').addEventListener('click', () => showPage(habitPageId(activeUnit())));
   $('#open-print').addEventListener('click', printBookPdf);
+  // Quita los acentos latinos sin borrar las marcas de sonorización del kana.
+  const foldSearch = s => s.normalize('NFKC').toLowerCase().normalize('NFD')
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC')
+    .replace(/[\p{P}\s]+/gu, ' ').trim();
+  const compactSearch = s => s.replace(/ /g, '');
+  const searchGroups = [...menu.querySelectorAll('[data-menu-group]')];
+  const searchUnits = new Map(DATA.map(f => [f.id, f]));
+  const lifePages = new Map(pages.filter(p => p.dataset.kind === 'life').map(p => [Number(p.dataset.unit), p]));
+  const searchIndex = [...menu.querySelectorAll('[data-search]')].map(button => {
+    const id = Number(button.querySelector('[data-seen]').dataset.seen);
+    const {title, jp, kana, romaji} = searchUnits.get(id);
+    const translations = [...lifePages.get(id).querySelectorAll('.translations .translation')];
+    return {
+      button, id,
+      fields: [String(id), String(id).padStart(2, '0'), title, jp, kana, romaji, ...translations.map(p => p.textContent)].map(foldSearch),
+      japanese: [jp, kana].map(s => compactSearch(foldSearch(s)))
+    };
+  });
   $('#menu-search').addEventListener('input', e => {
-    const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const query = fold(e.target.value.trim()); let matches = 0;
-    $$('[data-search]').forEach(b => { b.hidden = !fold(b.dataset.search).includes(query); if (!b.hidden) matches++; });
-    $$('[data-menu-group]').forEach(g => { g.hidden = ![...g.querySelectorAll('[data-search]')].some(b => !b.hidden); });
+    const query = foldSearch(e.target.value);
+    const unitQuery = /^(?:(?:unidad|proverbio)\s+)?(\d+)$/.exec(query);
+    const words = query.split(' ');
+    const compact = compactSearch(query);
+    let matches = 0;
+    for (const {button, id, fields, japanese} of searchIndex) {
+      const match = unitQuery ? id === Number(unitQuery[1]) : !query ||
+        japanese.some(s => s.includes(compact)) ||
+        words.every(word => fields.some(field => field.includes(word)));
+      button.hidden = !match;
+      if (match) matches++;
+    }
+    for (const group of searchGroups) group.hidden = !group.querySelector('[data-search]:not([hidden])');
     $('.no-results').hidden = matches > 0;
   });
   document.addEventListener('keydown', e => {
