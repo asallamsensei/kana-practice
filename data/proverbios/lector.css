@@ -1667,3 +1667,12 @@ dialog::backdrop{
   #free-habit-print-sheet.habit-dense .habit-weeks .habit-tick{width:9pt;height:9pt;font-size:8pt;line-height:7pt}
   #free-habit-print-sheet .habit-blank-line{width:66%;border-color:#555}
 }
+
+/* Compactar solo las hojas nuevas del cuaderno al imprimir, sin cambiar la letra. */
+@media print{
+  :is(#habitos21,#habitos25,#habitos29) .habit-trackers{gap:12px 20px}
+  :is(#habitos21,#habitos25,#habitos29) .habit-card{padding:8px;gap:5px}
+  :is(#habitos21,#habitos25,#habitos29) .month-row{min-height:28px}
+  :is(#habitos21,#habitos25,#habitos29) .month-print{min-height:27px}
+  :is(#habitos21,#habitos25,#habitos29) .habit-card .print-answer{min-height:50px}
+}

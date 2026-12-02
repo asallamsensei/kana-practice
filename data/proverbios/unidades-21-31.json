@@ -1,0 +1,908 @@
+[
+  {
+    "id": 21,
+    "jp": "花より団子",
+    "kana": "はなよりだんご",
+    "ruby": [
+      [
+        "花",
+        "はな"
+      ],
+      [
+        "より"
+      ],
+      [
+        "団",
+        "だん"
+      ],
+      [
+        "子",
+        "ご"
+      ]
+    ],
+    "romaji": "hana yori dango",
+    "title": "Primero lo que sirve",
+    "literal": "Antes que flores, bolitas de harina de arroz.",
+    "natural": "Mejor algo útil que algo solo bonito.",
+    "origin": "Las flores alegran la vista. Los dango se comen. El contraste pone lo práctico por delante del adorno.",
+    "life": "Si tu presupuesto es corto, elige la mochila que aguanta tus libros, no la que solo se ve mejor.",
+    "error": "No significa que lo bonito no valga. La pregunta es qué necesitas primero.",
+    "prompt": "¿Qué elegirías por utilidad en vez de por apariencia?",
+    "habits": [
+      "Antes de comprar algo, anoto para qué lo necesito.",
+      "Elijo una mejora útil antes de añadir un adorno."
+    ],
+    "source": "https://kotobank.jp/word/花より団子-603292",
+    "words": [
+      [
+        "花",
+        "はな",
+        "hana",
+        "flor"
+      ],
+      [
+        "より",
+        "より",
+        "yori",
+        "más que"
+      ],
+      [
+        "団子",
+        "だんご",
+        "dango",
+        "bolitas de harina de arroz"
+      ]
+    ],
+    "kanji": [
+      [
+        "花",
+        "flor"
+      ],
+      [
+        "団",
+        "grupo"
+      ],
+      [
+        "子",
+        "niño"
+      ]
+    ],
+    "grammar": "より marca la comparación. Aquí se sobreentiende que se prefieren los dango."
+  },
+  {
+    "id": 22,
+    "jp": "井の中の蛙大海を知らず",
+    "kana": "いのなかのかわずたいかいをしらず",
+    "ruby": [
+      [
+        "井",
+        "い"
+      ],
+      [
+        "の"
+      ],
+      [
+        "中",
+        "なか"
+      ],
+      [
+        "の"
+      ],
+      [
+        "蛙",
+        "かわず"
+      ],
+      [
+        "大",
+        "たい"
+      ],
+      [
+        "海",
+        "かい"
+      ],
+      [
+        "を"
+      ],
+      [
+        "知",
+        "し"
+      ],
+      [
+        "らず"
+      ]
+    ],
+    "romaji": "i no naka no kawazu taikai o shirazu",
+    "title": "Hay mundo fuera del pozo",
+    "literal": "La rana del pozo no conoce el gran mar.",
+    "natural": "Quien solo conoce su entorno no ve todo lo que hay fuera.",
+    "origin": "El pozo es todo lo que la rana conoce. El gran mar representa el mundo que no alcanza a imaginar.",
+    "life": "Si siempre has estudiado de la misma forma, pídele a alguien que te muestre cómo practica. Puedes aprender sin dejar lo que ya te funciona.",
+    "error": "No lo uses para llamar ignorante a otro. Tú también tienes un pozo.",
+    "prompt": "¿Qué idea tuya cambiaría si escucharas a alguien con otra experiencia?",
+    "habits": [
+      "Pregunto a alguien cómo estudia algo que me cuesta.",
+      "Busco un ejemplo que contradiga una idea que doy por cierta."
+    ],
+    "source": "https://kotobank.jp/word/井の中の蛙大海を知らず-429844",
+    "words": [
+      [
+        "井",
+        "い",
+        "i",
+        "pozo"
+      ],
+      [
+        "中",
+        "なか",
+        "naka",
+        "interior"
+      ],
+      [
+        "蛙",
+        "かわず",
+        "kawazu",
+        "rana"
+      ],
+      [
+        "大海",
+        "たいかい",
+        "taikai",
+        "gran mar"
+      ],
+      [
+        "知らず",
+        "しらず",
+        "shirazu",
+        "no conoce"
+      ]
+    ],
+    "kanji": [
+      [
+        "井",
+        "pozo"
+      ],
+      [
+        "蛙",
+        "rana"
+      ],
+      [
+        "海",
+        "mar"
+      ],
+      [
+        "知",
+        "conocer"
+      ]
+    ],
+    "grammar": "Aquí 蛙 se lee かわず. 知らず es la forma negativa clásica de 知る: «no conoce»."
+  },
+  {
+    "id": 23,
+    "jp": "馬の耳に念仏",
+    "kana": "うまのみみにねんぶつ",
+    "ruby": [
+      [
+        "馬",
+        "うま"
+      ],
+      [
+        "の"
+      ],
+      [
+        "耳",
+        "みみ"
+      ],
+      [
+        "に"
+      ],
+      [
+        "念",
+        "ねん"
+      ],
+      [
+        "仏",
+        "ぶつ"
+      ]
+    ],
+    "romaji": "uma no mimi ni nenbutsu",
+    "title": "Cuando un consejo no llega",
+    "literal": "Una invocación budista al oído de un caballo.",
+    "natural": "De poco sirve aconsejar a quien no escucha.",
+    "origin": "念仏 es la invocación del nombre del Buda. El caballo oye el sonido, pero no entiende lo que le dicen.",
+    "life": "Si ya repetiste un consejo, pregunta primero si la otra persona quiere escucharlo. Repetirlo más fuerte no lo hace más útil.",
+    "error": "Aquí se pierde lo que se dice. En 猫に小判, lo que no se aprecia es algo valioso.",
+    "prompt": "¿En qué situación te conviene escuchar antes de volver a dar un consejo?",
+    "habits": [
+      "Pregunto si la otra persona quiere un consejo antes de dárselo.",
+      "Si ya repetí algo dos veces, cambio la explicación."
+    ],
+    "source": "https://kotobank.jp/word/馬の耳に念仏-441294",
+    "words": [
+      [
+        "馬",
+        "うま",
+        "uma",
+        "caballo"
+      ],
+      [
+        "耳",
+        "みみ",
+        "mimi",
+        "oído"
+      ],
+      [
+        "に",
+        "に",
+        "ni",
+        "a, hacia"
+      ],
+      [
+        "念仏",
+        "ねんぶつ",
+        "nenbutsu",
+        "invocación budista"
+      ]
+    ],
+    "kanji": [
+      [
+        "馬",
+        "caballo"
+      ],
+      [
+        "耳",
+        "oreja"
+      ],
+      [
+        "念",
+        "pensamiento"
+      ],
+      [
+        "仏",
+        "Buda"
+      ]
+    ],
+    "grammar": "の une 馬 y 耳: «el oído del caballo». に señala a quién o a qué va dirigida la acción."
+  },
+  {
+    "id": 24,
+    "jp": "猫に小判",
+    "kana": "ねこにこばん",
+    "ruby": [
+      [
+        "猫",
+        "ねこ"
+      ],
+      [
+        "に"
+      ],
+      [
+        "小",
+        "こ"
+      ],
+      [
+        "判",
+        "ばん"
+      ]
+    ],
+    "romaji": "neko ni koban",
+    "title": "Lo valioso depende de quién lo recibe",
+    "literal": "Una moneda de oro para un gato.",
+    "natural": "Algo valioso no sirve de mucho a quien no puede apreciarlo.",
+    "origin": "El koban era una moneda japonesa de oro. Vale para las personas, pero al gato no le sirve como dinero.",
+    "life": "Antes de regalar una herramienta cara, averigua si la persona la necesita. Un regalo más sencillo puede servirle más.",
+    "error": "Aquí importa el valor de lo que das. 馬の耳に念仏 pone el énfasis en las palabras que no llegan.",
+    "prompt": "¿Qué valoras tú que a otra persona podría no interesarle?",
+    "habits": [
+      "Antes de elegir un regalo, pregunto qué le hace falta a la persona.",
+      "Si ofrezco ayuda, pregunto primero si le sirve."
+    ],
+    "source": "https://kotobank.jp/word/猫に小判-594784",
+    "words": [
+      [
+        "猫",
+        "ねこ",
+        "neko",
+        "gato"
+      ],
+      [
+        "に",
+        "に",
+        "ni",
+        "para"
+      ],
+      [
+        "小判",
+        "こばん",
+        "koban",
+        "moneda de oro"
+      ]
+    ],
+    "kanji": [
+      [
+        "猫",
+        "gato"
+      ],
+      [
+        "小",
+        "pequeño"
+      ],
+      [
+        "判",
+        "sello"
+      ]
+    ],
+    "grammar": "En 小判, 判 se lee ばん. Aprende こばん como una sola palabra."
+  },
+  {
+    "id": 25,
+    "jp": "二兎を追う者は一兎をも得ず",
+    "kana": "にとをおうものはいっとをもえず",
+    "ruby": [
+      [
+        "二",
+        "に"
+      ],
+      [
+        "兎",
+        "と"
+      ],
+      [
+        "を"
+      ],
+      [
+        "追",
+        "お"
+      ],
+      [
+        "う"
+      ],
+      [
+        "者",
+        "もの"
+      ],
+      [
+        "は"
+      ],
+      [
+        "一兎",
+        "いっと"
+      ],
+      [
+        "をも"
+      ],
+      [
+        "得",
+        "え"
+      ],
+      [
+        "ず"
+      ]
+    ],
+    "romaji": "nito o ou mono wa itto o mo ezu",
+    "title": "Elige qué vas a perseguir",
+    "literal": "Quien persigue dos conejos no consigue ni uno.",
+    "natural": "Si persigues dos metas a la vez, puedes quedarte sin ninguna.",
+    "origin": "Los dos conejos representan objetivos que tiran en direcciones distintas.",
+    "life": "Si tienes dos tareas urgentes, decide cuál necesita tu atención primero. Termina un paso concreto antes de cambiar a la otra.",
+    "error": "Concentrarte en una tarea no significa renunciar para siempre a la otra.",
+    "prompt": "¿Qué dos tareas te dividen la atención? ¿Cuál harás primero?",
+    "habits": [
+      "Antes de trabajar, escribo la tarea que haré primero.",
+      "Cierro una pestaña que no necesito para mi tarea actual."
+    ],
+    "source": "https://kotobank.jp/word/二兎を追う者は一兎をも得ず-592428",
+    "words": [
+      [
+        "二兎",
+        "にと",
+        "nito",
+        "dos conejos"
+      ],
+      [
+        "追う",
+        "おう",
+        "ou",
+        "perseguir"
+      ],
+      [
+        "者",
+        "もの",
+        "mono",
+        "persona que"
+      ],
+      [
+        "一兎",
+        "いっと",
+        "itto",
+        "un conejo"
+      ],
+      [
+        "得ず",
+        "えず",
+        "ezu",
+        "no conseguir"
+      ]
+    ],
+    "kanji": [
+      [
+        "兎",
+        "conejo"
+      ],
+      [
+        "追",
+        "perseguir"
+      ],
+      [
+        "得",
+        "obtener"
+      ]
+    ],
+    "grammar": "得ず es «no consigue». El ず final es una negación clásica. Una cosa es 二兎 (nito) y otra 一兎 (itto)."
+  },
+  {
+    "id": 26,
+    "jp": "灯台下暗し",
+    "kana": "とうだいもとくらし",
+    "ruby": [
+      [
+        "灯",
+        "とう"
+      ],
+      [
+        "台",
+        "だい"
+      ],
+      [
+        "下",
+        "もと"
+      ],
+      [
+        "暗",
+        "くら"
+      ],
+      [
+        "し"
+      ]
+    ],
+    "romaji": "tōdai moto kurashi",
+    "title": "Mira primero lo que tienes cerca",
+    "literal": "Debajo del soporte de la lámpara está oscuro.",
+    "natural": "A veces lo más cercano es lo que más cuesta ver.",
+    "origin": "Aquí 灯台 es el soporte de una lámpara, no un faro. La luz alumbra alrededor, pero justo debajo queda sombra.",
+    "life": "Antes de buscar una explicación muy complicada, revisa lo que tienes delante. Tal vez pasaste por alto un detalle por verlo todos los días.",
+    "error": "Dar por revisado algo solo porque te resulta familiar.",
+    "prompt": "¿Qué detalle cercano pasaste por alto? ¿Cómo lo comprobarías la próxima vez?",
+    "habits": [
+      "Antes de buscar lejos un objeto, reviso el último lugar donde lo usé.",
+      "Antes de enviar un archivo, compruebo que sea el correcto."
+    ],
+    "source": "https://kotobank.jp/word/灯台下暗し-580848",
+    "words": [
+      [
+        "灯台",
+        "とうだい",
+        "tōdai",
+        "soporte de la lámpara"
+      ],
+      [
+        "下",
+        "もと",
+        "moto",
+        "debajo"
+      ],
+      [
+        "暗し",
+        "くらし",
+        "kurashi",
+        "está oscuro"
+      ]
+    ],
+    "kanji": [
+      [
+        "灯",
+        "luz de lámpara"
+      ],
+      [
+        "下",
+        "debajo"
+      ],
+      [
+        "暗",
+        "oscuro"
+      ]
+    ],
+    "grammar": "Aquí 下 se lee もと. 暗し es la forma clásica de 暗い: «oscuro»."
+  },
+  {
+    "id": 27,
+    "jp": "郷に入っては郷に従え",
+    "kana": "ごうにいってはごうにしたがえ",
+    "ruby": [
+      [
+        "郷",
+        "ごう"
+      ],
+      [
+        "に"
+      ],
+      [
+        "入",
+        "い"
+      ],
+      [
+        "っては"
+      ],
+      [
+        "郷",
+        "ごう"
+      ],
+      [
+        "に"
+      ],
+      [
+        "従",
+        "したが"
+      ],
+      [
+        "え"
+      ]
+    ],
+    "romaji": "gō ni itte wa gō ni shitagae",
+    "title": "Fíjate en las costumbres del lugar",
+    "literal": "Al entrar en una región, sigue [las costumbres de] esa región.",
+    "natural": "Adonde fueres, haz lo que vieres.",
+    "origin": "郷 nombra el lugar o la comunidad. El refrán invita a adaptarte a las costumbres del sitio al que llegas.",
+    "life": "Cuando llegues a una casa o a un grupo nuevo, observa cómo hacen las cosas. Si no sabes qué se espera de ti, pregunta.",
+    "error": "Respetar una costumbre no implica aceptar cualquier cosa.",
+    "prompt": "¿Qué costumbre de un lugar nuevo te sorprendió? ¿Qué preguntarías para entenderla mejor?",
+    "habits": [
+      "Al llegar a un grupo nuevo, pregunto por una costumbre.",
+      "Antes de usar un espacio compartido, reviso una de sus reglas."
+    ],
+    "source": "https://kotobank.jp/word/郷に入っては郷に従え-3210571",
+    "words": [
+      [
+        "郷",
+        "ごう",
+        "gō",
+        "región, comunidad"
+      ],
+      [
+        "入って",
+        "いって",
+        "itte",
+        "al entrar"
+      ],
+      [
+        "従え",
+        "したがえ",
+        "shitagae",
+        "sigue"
+      ]
+    ],
+    "kanji": [
+      [
+        "郷",
+        "región"
+      ],
+      [
+        "入",
+        "entrar"
+      ],
+      [
+        "従",
+        "seguir"
+      ]
+    ],
+    "grammar": "Aquí 入って se lee いって. 従え es una orden: «sigue»."
+  },
+  {
+    "id": 28,
+    "jp": "出る杭は打たれる",
+    "kana": "でるくいはうたれる",
+    "ruby": [
+      [
+        "出",
+        "で"
+      ],
+      [
+        "る"
+      ],
+      [
+        "杭",
+        "くい"
+      ],
+      [
+        "は"
+      ],
+      [
+        "打",
+        "う"
+      ],
+      [
+        "たれる"
+      ]
+    ],
+    "romaji": "deru kui wa utareru",
+    "title": "Sobresalir puede incomodar",
+    "literal": "A la estaca que sobresale le dan golpes.",
+    "natural": "Quien sobresale puede recibir críticas o presión para encajar.",
+    "origin": "La estaca que queda por encima recibe golpes. El refrán puede aludir tanto a quien destaca como a quien otros ven como entrometido.",
+    "life": "Si alguien critica tu idea, pide un ejemplo. Así puedes distinguir entre lo que te ayuda a mejorar y lo que solo te pide encajar.",
+    "error": "No lo tomes como una orden de esconder lo que haces bien.",
+    "prompt": "¿Cuándo te criticaron por hacer algo distinto? ¿Qué parte de la crítica te sirvió?",
+    "habits": [
+      "Si recibo una crítica, pido un ejemplo concreto.",
+      "Antes de descartar una idea distinta, escribo una razón a favor."
+    ],
+    "source": "https://kotobank.jp/word/出る杭は打たれる-577183",
+    "words": [
+      [
+        "出る",
+        "でる",
+        "deru",
+        "salir, sobresalir"
+      ],
+      [
+        "杭",
+        "くい",
+        "kui",
+        "estaca"
+      ],
+      [
+        "打たれる",
+        "うたれる",
+        "utareru",
+        "recibir golpes"
+      ]
+    ],
+    "kanji": [
+      [
+        "出",
+        "salir"
+      ],
+      [
+        "杭",
+        "estaca"
+      ],
+      [
+        "打",
+        "golpear"
+      ]
+    ],
+    "grammar": "出る describe a 杭, «la estaca que sobresale». 打たれる está en pasiva: «recibe golpes»."
+  },
+  {
+    "id": 29,
+    "jp": "住めば都",
+    "kana": "すめばみやこ",
+    "ruby": [
+      [
+        "住",
+        "す"
+      ],
+      [
+        "めば"
+      ],
+      [
+        "都",
+        "みやこ"
+      ]
+    ],
+    "romaji": "sumeba miyako",
+    "title": "Haz tuyo un lugar nuevo",
+    "literal": "Si vives [allí], [es] la capital.",
+    "natural": "Cuando te acostumbras a un lugar, puede acabar sintiéndose como tu casa.",
+    "origin": "都 es la capital. El refrán le da ese valor al lugar donde vives, no te dice que te mudes a una ciudad grande.",
+    "life": "Un barrio nuevo puede parecerte incómodo. Cuando encuentras tu panadería y aprendes a moverte, empieza a sentirse tuyo.",
+    "error": "No juzgues un lugar por el primer día. Tampoco tienes que quedarte donde no estás bien.",
+    "prompt": "¿Qué lugar nuevo podrías conocer mejor esta semana? ¿Qué harías primero?",
+    "habits": [
+      "Camino cinco minutos por mi barrio.",
+      "Anoto un detalle que me gusta del lugar donde vivo."
+    ],
+    "source": "https://kotobank.jp/word/住めば都-543663",
+    "words": [
+      [
+        "住めば",
+        "すめば",
+        "sumeba",
+        "si vives allí"
+      ],
+      [
+        "ば",
+        "ば",
+        "ba",
+        "si, condición"
+      ],
+      [
+        "都",
+        "みやこ",
+        "miyako",
+        "capital"
+      ]
+    ],
+    "kanji": [
+      [
+        "住",
+        "vivir"
+      ],
+      [
+        "都",
+        "capital"
+      ]
+    ],
+    "grammar": "住めば es la forma condicional de 住む (sumu, vivir)."
+  },
+  {
+    "id": 30,
+    "jp": "百聞は一見にしかず",
+    "kana": "ひゃくぶんはいっけんにしかず",
+    "ruby": [
+      [
+        "百",
+        "ひゃく"
+      ],
+      [
+        "聞",
+        "ぶん"
+      ],
+      [
+        "は"
+      ],
+      [
+        "一",
+        "いっ"
+      ],
+      [
+        "見",
+        "けん"
+      ],
+      [
+        "にしかず"
+      ]
+    ],
+    "romaji": "hyakubun wa ikken ni shikazu",
+    "title": "Compruébalo con tus propios ojos",
+    "literal": "Oír cien veces no iguala a ver una vez.",
+    "natural": "Verlo tú mismo puede aclararte más que oír muchas explicaciones.",
+    "origin": "El contraste entre cien y uno da fuerza a la imagen. Kanjipedia recoge la expresión y la remite al Libro de Han.",
+    "life": "Puedes leer varias descripciones de un trazo. Si ves cómo se mueve el pincel, tal vez entiendas enseguida dónde empieza.",
+    "error": "No repitas lo que te contaron como si ya lo hubieras comprobado.",
+    "prompt": "¿Qué has oído varias veces y podrías comprobar hoy por tu cuenta?",
+    "habits": [
+      "Compruebo un dato antes de compartirlo.",
+      "Veo una demostración antes de hacer un ejercicio."
+    ],
+    "source": "https://www.kanjipedia.jp/kotoba/0005923500",
+    "words": [
+      [
+        "百聞",
+        "ひゃくぶん",
+        "hyakubun",
+        "oír cien veces"
+      ],
+      [
+        "一見",
+        "いっけん",
+        "ikken",
+        "ver una vez"
+      ],
+      [
+        "にしかず",
+        "にしかず",
+        "ni shikazu",
+        "no iguala a"
+      ]
+    ],
+    "kanji": [
+      [
+        "百",
+        "cien"
+      ],
+      [
+        "聞",
+        "oír"
+      ],
+      [
+        "一",
+        "uno"
+      ],
+      [
+        "見",
+        "ver"
+      ]
+    ],
+    "grammar": "〜にしかず es una forma clásica de decir «no iguala a». Fíjate en el pequeño っ de いっけん."
+  },
+  {
+    "id": 31,
+    "jp": "笑う門には福来る",
+    "kana": "わらうかどにはふくきたる",
+    "ruby": [
+      [
+        "笑",
+        "わら"
+      ],
+      [
+        "う"
+      ],
+      [
+        "門",
+        "かど"
+      ],
+      [
+        "には"
+      ],
+      [
+        "福",
+        "ふく"
+      ],
+      [
+        "来",
+        "きた"
+      ],
+      [
+        "る"
+      ]
+    ],
+    "romaji": "warau kado ni wa fuku kitaru",
+    "title": "Hazle espacio a la risa",
+    "literal": "A la puerta donde se ríe llega la buena fortuna.",
+    "natural": "La buena fortuna llega a la casa donde hay risas.",
+    "origin": "門 es la puerta y aquí representa a la casa o la familia. La imagen es la de una risa compartida, no una burla.",
+    "life": "Si todos llegan cansados, recordar juntos algo gracioso puede cambiar el ambiente. No arregla el día, pero ayuda a estar juntos.",
+    "error": "No te obliga a sonreír cuando estás mal ni a hacer reír a costa de otro.",
+    "prompt": "¿Qué momento alegre podrías compartir hoy con alguien sin forzarlo?",
+    "habits": [
+      "Cuento en casa algo gracioso que me pasó.",
+      "Comparto un recuerdo divertido con alguien."
+    ],
+    "source": "https://kotobank.jp/word/笑う門には福来る-665616",
+    "words": [
+      [
+        "笑う",
+        "わらう",
+        "warau",
+        "reír"
+      ],
+      [
+        "門",
+        "かど",
+        "kado",
+        "puerta, aquí la casa"
+      ],
+      [
+        "福",
+        "ふく",
+        "fuku",
+        "buena fortuna"
+      ],
+      [
+        "来る",
+        "きたる",
+        "kitaru",
+        "llegar"
+      ]
+    ],
+    "kanji": [
+      [
+        "笑",
+        "risa"
+      ],
+      [
+        "門",
+        "puerta"
+      ],
+      [
+        "福",
+        "fortuna"
+      ],
+      [
+        "来",
+        "venir"
+      ]
+    ],
+    "grammar": "Aquí 来る se lee きたる (kitaru), no くる (kuru)."
+  }
+]

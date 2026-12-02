@@ -25,7 +25,7 @@
   ['No fuerces a quedarse a quien ha decidido marcharse.','La idea es respetar su decisión, no perseguir por obligación a quien se va.'],
   ['Nadie reúne todas las virtudes a la vez.','Tener una gran capacidad no significa tenerlas todas; no hace falta ser perfecto.']
  ];
- const closeMeanings=[[2,3,4,5,6],[1,3,4,5,6],[1,2,4,5,6],[1,2,3,5,6],[1,2,3,4,6],[1,2,3,4,5],[8],[7],[10,13],[9,11,13],[10],[14],[9,10,14],[12,13],[20],[17],[16,18],[17,19],[18],[15]];
+ const closeMeanings=[[2,3,4,5,6],[1,3,4,5,6],[1,2,4,5,6],[1,2,3,5,6],[1,2,3,4,6],[1,2,3,4,5],[8],[7],[10,13],[9,11,13],[10],[14],[9,10,14],[12,13],[20],[17],[16,18],[17,19],[18],[15],[24],[6,30],[24],[21,23],[2,3,5,6],[22,30],[29],[9,13],[27],[22,26],[8,16,17]];
  const shuffled=list=>{
    const result=[...list];
    for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
@@ -37,7 +37,7 @@
    const literal=page?.querySelector('.translation:not(.natural)')?.textContent.trim();
    const phrase=page?.querySelector('.proverb[lang="ja"]');
    if(!natural||!literal||!phrase||!f.audio)return null;
-   const [meaning,explanation]=entries[f.id-1]||[natural,natural];
+   const [meaning,explanation]=entries[f.id-1]||[natural,page.querySelector('.origin')?.childNodes[1]?.textContent.trim()||natural];
    return {...f,meaning,explanation,literal,phrase};
  }).filter(Boolean);
  if(bank.length<3)return;

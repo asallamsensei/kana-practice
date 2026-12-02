@@ -234,7 +234,13 @@
       try {
         const r=await fetch(PATH+'libro.json',{cache:'no-cache',signal:controlador.signal});
         validar(r.ok,'No se encontró el contenido del libro.');
-        ficha=componer(await r.json());
+        const bank=await r.json();
+        const [extra]=await Promise.all([
+          fetch(PATH+'unidades-21-31.json?v=1',{signal:controlador.signal}),
+          ejecutar('ampliacion.js?v=1')
+        ]);
+        validar(extra.ok,'No se encontró la ampliación del libro.');
+        ficha=componer(root.ProverbiosAmpliacion.extend(bank,await extra.json()));
       } finally { clearTimeout(temporizador); }
       document.getElementById('book').innerHTML=ficha.html;
       document.querySelector('#menu-dialog .no-results').insertAdjacentHTML('beforebegin',ficha.menu);
@@ -242,11 +248,11 @@
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
       await ejecutar('respaldo.js?v=1');
-      await ejecutar('lector.js?v=juego-1');
+      await ejecutar('lector.js?v=31');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
       await ejecutar('hoja-habitos.js?v=respaldo-1');
       await ejecutar('acceso.js');
-      ejecutar('escucha.js?v=1').catch(error => console.error('[Escucha y adivina]',error));
+      ejecutar('escucha.js?v=31').catch(error => console.error('[Escucha y adivina]',error));
       clave.disabled=false;
       formulario.querySelector('button[type="submit"]').disabled=false;
       status.hidden=true;

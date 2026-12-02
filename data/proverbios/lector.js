@@ -223,7 +223,7 @@
     audio.addEventListener('error', fallback, { once: true });
     audio.addEventListener('playing', () => {
       if (token !== audioToken || fellBack) { audio.pause(); return; }
-      clearTimeout(timeout); note.textContent = 'Grabación MP3';
+      clearTimeout(timeout); note.textContent = p.synthetic ? 'Voz sintética japonesa · MP3' : 'Grabación MP3';
     }, { once: true });
     audio.addEventListener('ended', finish, { once: true });
     timeout = setTimeout(fallback, 5000);
