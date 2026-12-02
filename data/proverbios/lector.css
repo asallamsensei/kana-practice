@@ -1757,3 +1757,44 @@ dialog::backdrop{
   .contents .toc-item { padding-block:6px; }
   .contents .toc-columns { gap:22px; }
 }
+
+/* Tablas y viñetas de la edición ilustrada. */
+.sheet :is(.vocab-table,.editorial-table) {
+  width:min(100%,640px); margin-inline:auto; border-collapse:collapse;
+  border:1px solid #b7c2e0; color:var(--book-blue);
+}
+.sheet :is(.vocab-table,.editorial-table) :is(th,td) {
+  border:1px solid #b7c2e0; text-align:center; vertical-align:middle;
+  padding:7px 9px; overflow-wrap:break-word;
+}
+.sheet .vocab-table th { background:#eff2fb; }
+.sheet .life-guidance { table-layout:fixed; }
+.sheet .life-guidance td { width:50%; background:#f4f6fc; }
+.sheet .life-guidance h3, .sheet .life-guidance p { margin:0; }
+.sheet .life-guidance h3 { margin-bottom:4px; }
+.sheet .life-guidance p, .sheet .habit-examples-table td { font-size:14px; line-height:1.34; }
+.sheet .habit-examples-table tbody tr:nth-child(odd) { background:#f4f6fc; }
+.sheet .habits-proposed h3 { text-align:center; }
+.sheet :is(.your-turn,.grammar)::before {
+  background: center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='6' viewBox='0 0 54 6'%3E%3Cpath fill='%23a61639' d='M3 0l3 3-3 3-3-3zM15 0l3 3-3 3-3-3zM27 0l3 3-3 3-3-3zM39 0l3 3-3 3-3-3zM51 0l3 3-3 3-3-3z'/%3E%3C/svg%3E");
+  width:54px; height:6px; left:50%; transform:translateX(-50%);
+}
+.proverb-illustrated { display:grid; grid-template-columns:minmax(0,1fr) 122px; align-items:center; gap:10px; }
+.proverb-illustration { width:100%; margin:0; }
+.proverb-illustration img { display:block; width:100%; height:auto; }
+.life .proverb-illustrated .proverb-block { margin:0; padding-block:4px; }
+.life .page-content { gap:10px; }
+.life .your-turn { padding-top:15px; }
+@media screen and (max-width:490px) {
+  .proverb-illustrated { grid-template-columns:minmax(0,1fr) 86px; gap:6px; }
+  .life .proverb-illustrated .proverb { font-size:clamp(20px,6vw,29px); }
+  .sheet .life-guidance :is(tbody,tr,td) { display:block; width:100%; }
+  .sheet .life-guidance td { border:0; }
+  .sheet .life-guidance td+td { border-top:1px solid #b7c2e0; }
+  .sheet .vocab-table :is(th,td) { padding-inline:5px; }
+}
+@media print {
+  .proverb-illustrated { grid-template-columns:minmax(0,1fr) 110px; }
+  .sheet :is(.vocab-table,.editorial-table) { print-color-adjust:exact; }
+  .sheet :is(.your-turn,.grammar)::before { print-color-adjust:exact; }
+}

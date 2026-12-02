@@ -210,13 +210,44 @@
         ],'toc-columns')],'page-content')
       ]};
   }
+  const escenas = ["Un mono pierde el equilibrio en una rama.", "Un daruma rojo vuelve a ponerse de pie.", "Una chica encesta tras dos intentos fallidos.", "Tras tropezar, una chica recoge una piedra brillante.", "Una persona espera con paciencia sobre una piedra.", "Una gota cae en el hueco que ha formado en una piedra.", "Un caminante cruza un puente en vez de pisar rocas resbalosas.", "Una estudiante abre la ventana al amanecer.", "Un halcón oculta sus garras entre las plumas.", "Una chica guarda silencio junto a una flor.", "Un ojo se asoma por un extremo de un panel de papel.", "Una estudiante pone cara de amargura al tomar su medicina.", "Dos amigos se saludan con una reverencia.", "Una persona corrige su postura al mirar a otra.", "Cuatro amigos muestran personalidades y colores distintos.", "Unas manos abrigan a una persona con una bufanda.", "Un anciano observa con calma a su caballo.", "Una persona exagera el tamaño del pez que se escapó.", "Una persona despide sin perseguir a quien se marcha.", "Dos personas comparten talentos distintos.", "Una brocheta de dango junto a una flor.", "Una rana mira desde el pozo hacia el mar.", "Un caballo gira la oreja mientras alguien le habla.", "Un gato ignora una moneda de oro.", "Dos conejos escapan en direcciones opuestas.", "Una lámpara ilumina alrededor pero deja su base a oscuras.", "Una visita se quita los zapatos al entrar.", "Un mazo golpea la estaca que sobresale.", "Una persona se siente en casa junto a una vivienda sencilla.", "Una persona observa un pájaro con binoculares.", "Dos personas se ríen en la puerta de casa."];
+  function ilustrarVida(pagina) {
+    const cuerpo = conClase(pagina.contenido, 'page-content');
+    if (!cuerpo) return;
+    const lema = conClase(cuerpo.contenido, 'proverb-block');
+    const descripcion = escenas[pagina.unidad - 1];
+    if (lema && descripcion) {
+      const img = el('img', [], null, {atributos_html:
+        ` src="${PATH}ilustraciones/${pad(pagina.unidad)}.webp" width="312" height="312" alt="${atributo(descripcion)}"`
+      });
+      cuerpo.contenido = cuerpo.contenido.map(n => n === lema
+        ? el('div', [n, el('figure', [img], 'proverb-illustration')], 'proverb-illustrated') : n);
+    }
+    const consejos = conClase(cuerpo.contenido, 'life-columns');
+    if (consejos) {
+      const bloques = consejos.contenido.filter(n => n?.etiqueta === 'div');
+      if (bloques.length === 2) {
+        const tabla = el('table',[el('tbody',[el('tr',bloques.map(b => el('td',b.contenido)))])],
+          'editorial-table life-guidance');
+        cuerpo.contenido = cuerpo.contenido.map(n => n === consejos ? tabla : n);
+      }
+    }
+    const bloque = conClase(cuerpo.contenido, 'habits-proposed');
+    const lista = bloque && conClase(bloque.contenido, 'habit-examples');
+    if (lista) {
+      const filas = lista.contenido.filter(n => n?.etiqueta === 'li')
+        .map(n => el('tr',[el('td',n.contenido)]));
+      const tabla = el('table',[el('tbody',filas)],'editorial-table habit-examples-table');
+      bloque.contenido = bloque.contenido.map(n => n === lista ? tabla : n);
+    }
+  }
   function simplificarEdicion(banco) {
     const g = banco.grupos;
     const retiradas = new Set(g.inicio.filter(p => ['guide','contents'].includes(p.tipo)).map(p => p.id));
     g.inicio = [...g.inicio.filter(p => !retiradas.has(p.id)), indice(g.unidades)];
     banco.orden_paginas = banco.orden_paginas.filter(id => !retiradas.has(id));
     banco.orden_paginas.splice(banco.orden_paginas.indexOf('portada') + 1, 0, 'indice-1');
-    const omitir = new Set(['habit-destination']);
+    const omitir = new Set(['habit-destination','examples-label']);
     const ajustar = nodos => nodos.filter(n => {
       if (!n || typeof n !== 'object') return true;
       const clases = (n.atributos_html || '').match(/class="([^"]*)"/)?.[1].split(/\s+/) || [];
@@ -237,6 +268,7 @@
       p.contenido = p.contenido.filter(n => n?.etiqueta !== 'footer' &&
         !(['life','vocabulary','practice'].includes(p.tipo) && n?.etiqueta === 'header'));
       p.contenido = ajustar(p.contenido);
+      if (p.tipo === 'life') ilustrarVida(p);
       p.contenido.push(el('footer',[el('span',[{folio:true}],'page-num')],'folio'));
     }
   }
