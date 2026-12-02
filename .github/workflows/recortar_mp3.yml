@@ -7,7 +7,7 @@ on:
         description: 'Ruta de la carpeta de MP3 dentro del repositorio'
         required: true
         type: string
-        default: 'data/audios/ingles'
+        default: 'data/audios/english'
       modo:
         description: 'Simular o aplicar los recortes'
         required: true
@@ -66,6 +66,20 @@ jobs:
           resultado=${PIPESTATUS[0]}
           set -e
           find "$carpeta" -maxdepth 1 -type f -newer "$RUNNER_TEMP/inicio-recorte" \( -name 'reporte_recorte_*.csv' -o -name 'resumen_recorte_*.txt' \) -exec cp -- '{}' "$RUNNER_TEMP/informe-mp3/" \;
+          if [[ "$resultado" == 3 ]]; then
+            # Solo el código 3 significa que Python terminó el lote normalmente,
+            # conservando intactos los archivos rechazados. Los fallos fatales no se ignoran.
+            if [[ "$MODO" == aplicar ]]; then
+              if ! compgen -G "$RUNNER_TEMP/informe-mp3/reporte_recorte_*.csv" > /dev/null || ! compgen -G "$RUNNER_TEMP/informe-mp3/resumen_recorte_*.txt" > /dev/null; then
+                echo 'Falta el informe completo; no se guardaran cambios.'
+                exit 2
+              fi
+            fi
+            echo '::warning::Lote completado con MP3 rechazados por seguridad. Consulta el informe.'
+            echo '### Lote completado con advertencias' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Los archivos rechazados no se modificaron. Revisa el informe descargable.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           exit "$resultado"
 
       - name: Guardar informe descargable
