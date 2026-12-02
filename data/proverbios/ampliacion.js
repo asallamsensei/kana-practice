@@ -2,7 +2,6 @@
 (function(root){
  'use strict';
  const pad=n=>String(n).padStart(2,'0');
- const yuki=new Set([21,23,24,26,27,28,30,31]);
  const el=(tag,children=[],attrs='')=>({etiqueta:tag,contenido:children,...(attrs?{atributos_html:' '+attrs}:{})});
  const cls=(tag,c,children=[],attrs='')=>el(tag,children,'class="'+c+'"'+(attrs?' '+attrs:''));
  const links=href=>'href="'+href+'" target="_blank" rel="noopener noreferrer"';
@@ -21,7 +20,7 @@
    const id=u.id,n=pad(id),note='respuesta-'+n;
    const kana=u.ruby.map(p=>p.at(-1)).join('');
    if(kana!==u.kana||u.ruby.map(p=>p[0]).join('')!==u.jp||!/^https:\/\/(?:kotobank\.jp|www\.kanjipedia\.jp)\//.test(u.source))throw Error('Ficha nueva no válida: '+id);
-   const ficha={id,jp:u.jp,kana,romaji:u.romaji,title:u.title,speech:kana,synthetic:true,habits:u.habits,audio:'data/proverbios/'+id+(yuki.has(id)?'-yuki':'')+'.mp3'};
+   const ficha={id,jp:u.jp,kana,romaji:u.romaji,title:u.title,speech:kana,synthetic:true,habits:u.habits,audio:'data/proverbios/'+id+'-yuki.mp3'};
    const translation=(label,text,c)=>el('div',[cls('span','label',[label]),cls('p',c,[text])]);
    const life=stage(u,'life','vida','01 / 03 · Comprende',[
     cls('div','unit-title',[cls('span','unit-number',[n]),el('h2',[u.title])]),
@@ -70,7 +69,7 @@
        contenido:[head('Para seguir explorando','Referencias editoriales'),cls('div','page-content',[
          el('h2',['Fuentes · Proverbios '+range]),cls('p','references-intro',['Lecturas y significados contrastados en diccionarios japoneses.']),
          cls('ol','reference-list',group.map(u=>el('li',[cls('span','ref-jp',[pad(u.id)+' · '+u.jp],'lang="ja"'),cls('a','ref-link',[sourceName(u)],links(u.source))]))),
-         ...(i===0?[cls('p','reference-note',['Audios 21–31: voz sintética japonesa. Yuki (TTSMaker) y Open JTalk (22, 25 y 29; CC BY 3.0). ',el('a',['Créditos y licencia ↗'],links('data/proverbios/creditos-audio-yuki.txt'))])]:[])
+         ...(i===0?[cls('p','reference-note',['Audios 21–31: voz sintética japonesa Yuki 406 (TTSMaker), a 0,8×. ',el('a',['Créditos y licencia ↗'],links('data/proverbios/creditos-audio-yuki.txt'))])]:[])
        ]),folio()]});
      bank.orden_paginas.push(id);
    }
