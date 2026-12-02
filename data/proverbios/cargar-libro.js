@@ -202,7 +202,7 @@
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
       await ejecutar('lector.js');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
-      await ejecutar('hoja-habitos.js');
+      await ejecutar('hoja-habitos.js?v=1');
       await ejecutar('acceso.js');
       clave.disabled=false;
       formulario.querySelector('button[type="submit"]').disabled=false;

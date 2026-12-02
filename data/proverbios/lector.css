@@ -1540,3 +1540,105 @@ dialog::backdrop{
   }
 }
 
+
+/* Hoja de hábitos independiente: el libro conserva su propia impresión. */
+#free-habits-dialog{
+  width:min(760px, calc(100% - 20px));
+  max-height:90dvh;
+  padding:clamp(10px, 3vw, 24px)
+}
+#free-habits-dialog :is(h3,p,ul,ol){margin-block:8px}
+#free-habits-dialog .habit-sheet-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 12px;
+  margin-bottom:14px
+}
+.habit-sheet-options label{display:grid;gap:4px;min-width:0}
+.habit-sheet-options :is(input,select){
+  font:inherit;
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  color:inherit;
+  border:1px solid var(--line,#aaa);
+  border-radius:7px;
+  padding:5px;
+  background:#fff
+}
+#free-habit-label{grid-column:1/-1}
+.habit-legend{padding-inline-start:20px}
+.habit-cue{font-size:.9em}
+.habit-weeks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+}
+.habit-weeks table,.habit-personal-calendar{
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  text-align:center
+}
+.habit-weeks caption{font-weight:700;text-align:left;padding-bottom:3px}
+.habit-weeks :is(th,td),.habit-personal-calendar :is(th,td){
+  padding:2px 1px;
+  border:1px solid #bbb
+}
+.habit-weeks th:first-child{width:27%;text-align:left;padding-left:3px}
+.habit-weeks thead th,.habit-personal-calendar thead th{font-size:.75em}
+.habit-weeks tbody th{font-size:.75em;overflow-wrap:anywhere}
+.habit-weeks input,.habit-personal-calendar input{
+  accent-color:#a81421;
+  width:17px;
+  height:17px;
+  margin:4px 0;
+  vertical-align:middle;
+  cursor:pointer
+}
+.habit-personal-calendar td{height:48px;vertical-align:top}
+.habit-personal-calendar td > span:first-child{display:block;font-size:.8em}
+.habit-sheet-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+#free-habit-print{background:#981523;color:#fff}
+#free-habit-status:empty{display:none}
+#free-habit-sources{margin-top:12px}
+#free-habit-sources summary{cursor:pointer}
+#free-habit-print-sheet{display:none}
+@media screen and (max-width:620px){
+  .habit-weeks{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:390px){
+  #free-habits-dialog .habit-sheet-options{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  body.print-habit-sheet > :not(#free-habit-print-sheet){display:none!important}
+  body.print-habit-sheet #free-habit-print-sheet{
+    display:block;
+    width:8.5in;
+    padding:.52in;
+    color:#171717;
+    background:#fff;
+    font:12pt/1.35 Arial,"Noto Sans CJK JP","Noto Color Emoji",sans-serif
+  }
+  #free-habit-print-sheet h3{font-size:21pt;color:#981523;margin:0 0 8pt}
+  #free-habit-print-sheet .habit-sheet-brand{margin:0 0 6pt}
+  #free-habit-print-sheet .habit-legend{margin:0;padding-inline-start:18pt;font-size:10.5pt}
+  #free-habit-print-sheet .habit-cue{font-size:10pt;margin:8pt 0 12pt}
+  #free-habit-print-sheet .habit-weeks{gap:10pt 12pt}
+  #free-habit-print-sheet table{break-inside:avoid}
+  #free-habit-print-sheet caption{font-size:10pt}
+  #free-habit-print-sheet .habit-weeks td{height:19pt}
+  #free-habit-print-sheet .habit-tick{
+    display:inline-block;
+    width:12pt;
+    height:12pt;
+    line-height:10pt;
+    border:.7pt solid #555;
+    font:700 10pt/10pt "DejaVu Sans",sans-serif;
+    vertical-align:middle;
+    color:#68121b
+  }
+  #free-habit-print-sheet .habit-personal-name{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14pt}
+  #free-habit-print-sheet .habit-personal-calendar td{height:47pt;padding-top:3pt}
+  #free-habit-print-sheet .habit-blank-line{display:inline-block;width:75%;border-bottom:1px solid}
+}
