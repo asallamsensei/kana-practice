@@ -16,7 +16,8 @@
   const localMonth = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   const habitPageId = unit => 'habitos' + String(4 * Math.floor((Number(unit) - 1) / 4) + 1).padStart(2, '0');
   const habitIdPattern = new RegExp('^habitos(' + ids02 + ')$');
-  const resolvePageId = id => habitIdPattern.test(id) ? habitPageId(Number(id.slice(7))) : id;
+  const resolvePageId = id => /^(?:guia|indice-(?:2|extra-\d+))$/.test(id) ? 'indice-1' :
+    habitIdPattern.test(id) ? habitPageId(Number(id.slice(7))) : id;
   function monthLayout(month) {
     if (!monthPattern.test(month)) throw new Error('Mes no válido.');
     const [y, m] = month.split('-').map(Number);
@@ -283,7 +284,7 @@
   document.addEventListener('click', event => {
     const target = event.target.closest('button,a'); if (!target) return;
     if (target.dataset.close !== undefined) { target.closest('dialog').close(); return; }
-    if (target.dataset.nav) { menu.close(); showPage(target.dataset.nav); focusPage(); return; }
+    if (target.dataset.nav) { event.preventDefault(); menu.close(); showPage(target.dataset.nav); focusPage(); return; }
     if (target.matches('a[href^="#"]') && target.getAttribute('href') !== '#book') {
       const id = target.getAttribute('href').slice(1); if (byId.has(id)) { event.preventDefault(); showPage(id); focusPage(); } return;
     }

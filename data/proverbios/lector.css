@@ -1710,3 +1710,50 @@ dialog::backdrop{
   #portada h1.cover-poster-heading { width:7.32in; }
   #portada .cover-poster-image { border-radius:0; }
 }
+
+/* Tipografía y separadores de la edición de la grulla. */
+:root { --book-blue:#172760; --book-red:#a61639; --red:var(--book-red); --line:#dedfe9; }
+.sheet { --accent:var(--book-red)!important; border-color:#e3e5ef; }
+.sheet :is(h2,h3) { color:var(--book-blue); }
+.page-head, .folio { border:0; padding:0; }
+.page-head { align-items:center; }
+.page-head .stage { color:var(--book-blue); }
+.sheet .folio { justify-content:flex-end; color:var(--book-blue); }
+.sheet :is(.proverb-block,.your-turn,.grammar) { border:0; }
+.sheet :is(.your-turn,.grammar) { position:relative; padding-top:15px; }
+.sheet :is(.your-turn,.grammar)::before {
+  content:""; display:block; position:absolute; top:1px; left:2px;
+  width:6px; height:6px; background:var(--book-red); transform:rotate(45deg);
+}
+.sheet .vocab-table th { border-color:#c9cfe9; }
+.sheet .vocab-table td, .sheet .kanji-item { border-color:#eceef5; }
+.topbar { border-color:#e1e5f1; color:var(--book-blue); }
+.topbar button, .reader-nav button { color:var(--book-blue); }
+.contents .page-content { justify-content:flex-start; gap:17px; }
+.contents h2 { color:var(--book-blue); }
+.toc-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px; }
+.toc-list { min-width:0; }
+.contents .toc-item, #menu-dialog .menu-link {
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:9px; align-items:center; color:var(--book-blue); border:0;
+  padding:6px 3px 6px 14px; text-decoration:none;
+}
+.contents .toc-item::before, #menu-dialog .menu-link::before {
+  content:""; position:absolute; left:2px; top:calc(50% - 2px);
+  width:4px; height:4px; background:var(--book-red); transform:rotate(45deg);
+}
+.contents .toc-item:hover, #menu-dialog .menu-link:hover { background:#f4f5fb; color:var(--book-red); }
+.contents .toc-text strong, #menu-dialog .toc-text strong { display:block; line-height:1.18; font-size:15px; font-weight:600; }
+.contents .toc-jp, #menu-dialog .menu-link .jp { font:16px/1.2 var(--jp); color:#303e6d; }
+.contents .toc-page, #menu-dialog .toc-page { color:var(--book-red); font-variant-numeric:tabular-nums; white-space:nowrap; }
+#menu-dialog .menu-link[hidden] { display:none; }
+#menu-dialog .menu-link { padding-block:9px; }
+#menu-dialog .menu-list { margin-top:10px; }
+@media screen and (max-width:650px) {
+  .toc-columns { grid-template-columns:1fr; gap:0; }
+  .contents .toc-item { padding-block:8px; }
+}
+@media print {
+  .contents .toc-item { padding-block:6px; }
+  .contents .toc-columns { gap:22px; }
+}

@@ -24,7 +24,7 @@
         validar(numeros.has(n.numero_de_pagina), 'Referencia a página inexistente.');
         return numeros.get(n.numero_de_pagina);
       }
-      if ('folio' in n) return `${pad(pagina)} / ${numeros.size}`;
+      if ('folio' in n) return String(pagina);
       if ('campo_de_unidad' in n) {
         const campo = n.campo_de_unidad;
         validar(ficha && /^(jp|kana|romaji|title|habits\.[01])$/.test(campo), 'Referencia a ficha no válida.');
@@ -47,13 +47,7 @@
     pulirEdicion(banco);
     actualizarReferencias(banco);
     actualizarPortada(banco);
-    const guia = banco.grupos.inicio.find(p => p.id === 'guia');
-    if (guia) for (const node of recorrer(guia.contenido)) {
-      if (node.contenido?.some(t => typeof t === 'string' && t.includes('Desde «Opciones» puedes exportar una copia.'))) {
-        node.contenido = node.contenido.map(t => typeof t === 'string'
-          ? t.replace('Desde «Opciones» puedes exportar una copia.','Desde «Copia de respaldo» puedes exportar tus datos y restaurarlos en otro navegador.') : t);
-      }
-    }
+    simplificarEdicion(banco);
     const g = banco.grupos, fichas = new Map(), paginas = new Map(), registro = (grupo, ficha) => {
       for (const p of grupo) {
         validar(/^[A-Za-z][A-Za-z0-9_-]*$/.test(p.id) && !paginas.has(p.id), 'Página inválida o duplicada.');
@@ -81,13 +75,10 @@
      class="sheet ${atributo(p.clase)}" id="${atributo(id)}" data-page="${i}" data-unit="${atributo(p.unidad)}" data-units="${atributo(p.unidades)}" data-kind="${atributo(p.tipo)}" style="${atributo(p.estilo)}" aria-label="${atributo(p.etiqueta_accesible.replace('{pagina}', i))}">` +
         contenido(p.contenido, ficha, fichas, numeros, i) + '</section>';
     }).join('') + (banco.despues_de_paginas_html || '');
-    const menu = banco.menu.map(g => `<section
-     class="menu-group" data-menu-group><h3>${esc(g.encabezado)}</h3>` + g.entradas.map(e => {
-      const {unidad, pagina} = e, f = fichas.get(unidad);
-      validar(f && paginas.get(pagina)?.ficha === f, 'Destino del menú no válido.');
-      return `<button
-     class="menu-link" data-nav="${atributo(pagina)}" data-search="${atributo(`${unidad} ${f.title} ${f.jp} ${f.romaji}`)}"><span class="menu-n">${pad(unidad)}</span><span>${esc(f.title)}<span class="jp" lang="ja">${esc(f.jp)}</span></span><span class="check" data-seen="${unidad}" aria-label="Consultado"></span></button>`;
-    }).join('') + '</section>').join('');
+    const menu = '<div class="menu-list" data-menu-group>' + g.unidades.map(({ficha:f, paginas:hojas}) => {
+      const destino = hojas[0].id;
+      return `<a class="menu-link" href="#${atributo(destino)}" data-nav="${atributo(destino)}" data-search="${atributo(`${f.id} ${f.title} ${f.jp} ${f.romaji}`)}"><span class="toc-text"><strong>${esc(f.title)}</strong><span class="jp" lang="ja">${esc(f.jp)}</span></span><span class="toc-page" aria-label="Página ${numeros.get(destino)}">${numeros.get(destino)}</span><span data-seen="${f.id}" hidden></span></a>`;
+    }).join('') + '</div>';
     return {html, menu, fichas: [...fichas.values()], total: paginas.size};
   }
 
@@ -173,6 +164,9 @@
     const cuerpo = conClase(cover.contenido, 'page-content');
     if (!cuerpo) return;
     const inicio = conClase(cuerpo.contenido, 'start');
+    if (inicio) for (const n of recorrer(inicio.contenido)) {
+      if (n.atributos_html) n.atributos_html = n.atributos_html.replace('href="#guia"', 'href="#indice-1"');
+    }
     cuerpo.contenido = [
       el('h1', [el('img', [], null, {
         atributos_html: ' class="cover-poster-image" src="data/proverbios/portada-grulla.webp" width="1080" height="1440" fetchpriority="high" alt="Desapendéjate con la sabiduría de 31 proverbios japoneses. Asallam Sensei."'
@@ -196,11 +190,10 @@
   }
   const el = (etiqueta, contenido, clase, otros = {}) =>
     ({etiqueta, contenido, ...(clase ? {atributos_html: ` class="${clase}"`} : {}), ...otros});
-  function indice(nuevas, n) {
-    const enlaces = nuevas.map(u => {
+  function indice(unidades) {
+    const entradas = unidades.map(u => {
       const uid = u.ficha.id, destino = u.paginas[0].id;
       return el('a', [
-        el('span', [pad(uid)], 'toc-no'),
         el('span', [
           el('strong', [{campo_de_unidad:'title'}]),
           el('span', [{campo_de_unidad:'jp'}], null, {atributos_html:' class="toc-jp" lang="ja"'})
@@ -208,12 +201,44 @@
         el('span', [{numero_de_pagina:destino}], 'toc-page')
       ], null, {unidad_de_contexto:uid, atributos_html:` class="toc-item" href="#${atributo(destino)}"`});
     });
-    return {id:'indice-extra-'+n, tipo:'contents', clase:'contents', unidad:0, unidades:'0', estilo:'--accent:#a81421',
-      etiqueta_accesible:'Página {pagina}: Índice de unidades añadidas', previo_html:'\n', contenido:[
-        el('header',[el('span',['Índice'],'eyebrow'), el('span',['Unidades añadidas'],'stage')],'page-head'),
-        el('div',[el('h2',['Tu recorrido · Unidades añadidas']), el('div',enlaces,'toc-group')],'page-content'),
-        el('footer',[el('span',['Asallam Sensei · Desapendéjate']), el('span',[{folio:true}],'page-num')],'folio')
+    const dividir = Math.ceil(entradas.length / 2);
+    return {id:'indice-1', tipo:'contents', clase:'contents', unidad:0, unidades:'0', estilo:'--accent:#a81421',
+      etiqueta_accesible:'Página {pagina}: Índice', contenido:[
+        el('div',[el('h2',['Índice']), el('div',[
+          el('div',entradas.slice(0,dividir),'toc-list'),
+          el('div',entradas.slice(dividir),'toc-list')
+        ],'toc-columns')],'page-content')
       ]};
+  }
+  function simplificarEdicion(banco) {
+    const g = banco.grupos;
+    const retiradas = new Set(g.inicio.filter(p => ['guide','contents'].includes(p.tipo)).map(p => p.id));
+    g.inicio = [...g.inicio.filter(p => !retiradas.has(p.id)), indice(g.unidades)];
+    banco.orden_paginas = banco.orden_paginas.filter(id => !retiradas.has(id));
+    banco.orden_paginas.splice(banco.orden_paginas.indexOf('portada') + 1, 0, 'indice-1');
+    const omitir = new Set(['habit-destination']);
+    const ajustar = nodos => nodos.filter(n => {
+      if (!n || typeof n !== 'object') return true;
+      const clases = (n.atributos_html || '').match(/class="([^"]*)"/)?.[1].split(/\s+/) || [];
+      return clases.every(c => !omitir.has(c));
+    }).map(n => {
+      if (!n || typeof n !== 'object') return n;
+      if (n.contenido) n.contenido = ajustar(n.contenido);
+      if ((n.atributos_html || '').includes('class="practice-intro"')) {
+        n.contenido = ['Sigue el orden de los trazos, repasa el modelo y escribe un carácter por cuadro.'];
+      }
+      if ((n.atributos_html || '').includes('class="table-caption"') &&
+        texto(n.contenido || []).startsWith('Lectura y significado en esta frase.')) {
+        n.contenido = ['Aprende los compuestos como palabras completas.'];
+      }
+      return n;
+    });
+    for (const p of [...g.inicio, ...g.unidades.flatMap(u => u.paginas), ...g.habitos, ...g.referencias]) {
+      p.contenido = p.contenido.filter(n => n?.etiqueta !== 'footer' &&
+        !(['life','vocabulary','practice'].includes(p.tipo) && n?.etiqueta === 'header'));
+      p.contenido = ajustar(p.contenido);
+      p.contenido.push(el('footer',[el('span',[{folio:true}],'page-num')],'folio'));
+    }
   }
   const clone = obj => JSON.parse(JSON.stringify(obj));
   function ampliar(b) {
@@ -226,10 +251,6 @@
       orden.splice(i, 0, ...ids);
     };
     for (const u of nuevas) for (const p of u.paginas) if (!orden.includes(p.id)) insertar(g.habitos[0].id, p.id);
-    for (let i = 0; i < nuevas.length; i+=10) {
-      const p = indice(nuevas.slice(i, i+10), i/10+1);
-      g.inicio.push(p); insertar(unidades[0].paginas[0].id, p.id);
-    }
     const modelo = g.habitos.at(-1), modeloTarjeta = conClase(modelo.contenido,'habit-card');
     const cubiertas = new Set(g.habitos.flatMap(h => h.unidades.split(',').map(Number)));
     for (let i = 0; i < nuevas.length; i+=4) {
@@ -258,9 +279,6 @@
       });
       g.habitos.push(pagina); insertar(g.referencias[0].id,pagina.id);
     }
-    const enMenu = new Set(b.menu.flatMap(g => g.entradas.map(e=>e.unidad)));
-    const pendientes = nuevas.filter(u=>!enMenu.has(u.ficha.id)).map(u=>({unidad:u.ficha.id,pagina:u.paginas[0].id}));
-    if (pendientes.length) b.menu.push({encabezado:'Unidades añadidas',entradas:pendientes});
   }
 
   function ejecutar(nombre) {
@@ -298,7 +316,7 @@
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
       await ejecutar('respaldo.js?v=1');
-      await ejecutar('lector.js?v=31');
+      await ejecutar('lector.js?v=indice-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
       await ejecutar('hoja-habitos.js?v=respaldo-1');
       await ejecutar('acceso.js');
