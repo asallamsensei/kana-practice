@@ -20,7 +20,7 @@
    const id=u.id,n=pad(id),note='respuesta-'+n;
    const kana=u.ruby.map(p=>p.at(-1)).join('');
    if(kana!==u.kana||u.ruby.map(p=>p[0]).join('')!==u.jp||!/^https:\/\/(?:kotobank\.jp|www\.kanjipedia\.jp)\//.test(u.source))throw Error('Ficha nueva no válida: '+id);
-   const ficha={id,jp:u.jp,kana,romaji:u.romaji,title:u.title,speech:kana,synthetic:true,habits:u.habits,audio:'data/proverbios/'+id+'-yuki.mp3'};
+   const ficha={id,jp:u.jp,kana,romaji:u.romaji,title:u.title,speech:kana,synthetic:true,habits:u.habits,audio:'data/proverbios/'+id+([22,25,29].includes(id)?'-yuki-kanji':'-yuki')+'.mp3'};
    const translation=(label,text,c)=>el('div',[cls('span','label',[label]),cls('p',c,[text])]);
    const life=stage(u,'life','vida','01 / 03 · Comprende',[
     cls('div','unit-title',[cls('span','unit-number',[n]),el('h2',[u.title])]),
