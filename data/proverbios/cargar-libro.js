@@ -169,11 +169,21 @@
   }
   function actualizarPortada(banco) {
     const g = banco.grupos, cover = g.inicio.find(p => p.tipo === 'cover');
-    if (cover) for (const n of recorrer(cover.contenido)) {
-      if (n.contenido?.includes('20 expresiones conocidas.')) {
-        n.contenido = n.contenido.map(x => x === '20 expresiones conocidas.' ? g.unidades.length+' expresiones conocidas.' : x);
-      }
-    }
+    if (!cover) return;
+    const top = conClase(cover.contenido, 'cover-top');
+    const intro = conClase(cover.contenido, 'intro');
+    const logo = conClase(cover.contenido, 'cover-logo');
+    const bottom = conClase(cover.contenido, 'cover-bottom');
+    if (top) top.contenido = [
+      el('span', ['Libro digital'], 'eyebrow'),
+      el('span', [g.unidades.length + ' proverbios'], 'cover-chip')
+    ];
+    if (intro) intro.contenido = ['Una forma de mirar tus errores, aprender japonés y actuar mejor.'];
+    if (logo) logo.atributos_html = ' class="cover-logo" src="data/proverbios/logo-portada.webp" alt="Logo de Asallam Sensei"';
+    if (bottom) bottom.contenido = [
+      el('p', ['Asallam Sensei'], 'author'),
+      el('p', ['asallamsensei.com'], 'cover-meta')
+    ];
   }
   function conClase(nodos, clase) {
     const patron = new RegExp('\\bclass="[^"]*(?<![a-z0-9-])' + clase + '(?![a-z0-9-])[^"]*"');

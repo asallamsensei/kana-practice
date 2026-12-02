@@ -1676,3 +1676,109 @@ dialog::backdrop{
   :is(#habitos21,#habitos25,#habitos29) .month-print{min-height:27px}
   :is(#habitos21,#habitos25,#habitos29) .habit-card .print-answer{min-height:50px}
 }
+
+/* Portada editorial: el resto del libro conserva su diseño. */
+#portada {
+  --cover-ink:#142448;
+  --cover-red:#c51d3b;
+  background:#fffdfb;
+  color:var(--cover-ink);
+  border-color:#d6bcc6;
+  border-top:8px solid var(--cover-red);
+}
+#portada .page-content { text-align:center; }
+#portada .cover-top {
+  min-height:0;
+  gap:12px;
+  border-bottom:1px solid #dbc9d2;
+  padding-bottom:14px;
+}
+#portada .cover-top .eyebrow,#portada .cover-chip {
+  font:700 12px/1.2 system-ui,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+#portada .cover-top .eyebrow { color:var(--cover-ink); text-align:left; }
+#portada .cover-chip {
+  border-radius:4px;
+  padding:8px 12px;
+  color:#fff;
+  background:var(--cover-red);
+}
+#portada h1 {
+  color:var(--cover-ink);
+  font:700 73px/.99 var(--serif);
+  letter-spacing:-.055em;
+  margin:32px 0 12px;
+}
+#portada .subtitle {
+  color:var(--cover-ink);
+  font:700 32px/1.12 var(--serif);
+  letter-spacing:-.028em;
+  max-width:none;
+}
+#portada .intro {
+  max-width:440px;
+  margin:18px auto 26px;
+  font:500 16px/1.45 system-ui,sans-serif;
+  color:#424656;
+}
+#portada .cover-art {
+  display:grid;
+  place-items:center;
+  height:auto;
+  padding:20px;
+  margin:0;
+  background:
+    radial-gradient(ellipse at center,#374d82,#142448 74%);
+  border-bottom:5px solid var(--cover-red);
+}
+#portada .cover-logo {
+  position:static;
+  inset:auto;
+  margin:0;
+  width:min(100%,360px);
+  max-width:none;
+  max-height:none;
+  height:auto;
+  box-shadow:0 10px 32px #05143080;
+}
+#portada .cover-bottom {
+  align-items:baseline;
+  flex-wrap:wrap;
+  margin:20px 0 0;
+  padding:0;
+  border:0;
+  gap:4px 12px;
+}
+#portada .author {
+  font:700 30px/1.12 var(--serif);
+  color:var(--cover-ink);
+}
+#portada .cover-meta {
+  max-width:none;
+  color:var(--cover-ink);
+  font:600 13px/1.3 system-ui,sans-serif;
+}
+#portada .start { margin-top:18px; }
+#portada .edition {
+  color:#424656;
+  text-align:left;
+  margin:12px 0 0;
+  font-size:12px;
+}
+#portada .folio { border-color:#dbc9d2; }
+@media screen and (max-width:700px) {
+  #portada h1 {
+    font-size:clamp(31px, 10.8vw, 68px);
+    margin-top:24px;
+  }
+  #portada .subtitle { font-size:clamp(20px, 6vw, 31px); }
+  #portada .intro { margin:14px auto 19px; font-size:14px; }
+  #portada .cover-art { padding:12px; }
+  #portada .author { font-size:24px; }
+}
+@media print {
+  #portada { border:0; border-top:8px solid var(--cover-red); }
+  #portada h1 { margin-top:40px; }
+}
