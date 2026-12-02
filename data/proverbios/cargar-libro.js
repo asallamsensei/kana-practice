@@ -242,10 +242,11 @@
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
       await ejecutar('respaldo.js?v=1');
-      await ejecutar('lector.js?v=respaldo-1');
+      await ejecutar('lector.js?v=juego-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
       await ejecutar('hoja-habitos.js?v=respaldo-1');
       await ejecutar('acceso.js');
+      ejecutar('escucha.js?v=1').catch(error => console.error('[Escucha y adivina]',error));
       clave.disabled=false;
       formulario.querySelector('button[type="submit"]').disabled=false;
       status.hidden=true;

@@ -367,6 +367,7 @@
   window.addEventListener('hashchange', () => { const id = resolvePageId(location.hash.slice(1)); if (byId.has(id)) showPage(id, false); });
   window.addEventListener('beforeprint', prepareBookPrint);
   window.addEventListener('afterprint', finishBookPrint);
+  window.addEventListener('proverbios-stop-audio', stopAudio);
   window.addEventListener('focus', () => {
     if (!save()) return;
     try {
