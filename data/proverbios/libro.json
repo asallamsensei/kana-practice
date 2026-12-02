@@ -144,7 +144,7 @@
                 "contenido": [
                   {
                     "etiqueta": "img",
-                    "atributos_html": "\n     class=\"cover-logo\" src=\"data/proverbios/logo.png\" alt=\"Logo de Asallam Sensei\""
+                    "atributos_html": "\n     class=\"cover-logo\" src=\"data/proverbios/logo.png\" srcset=\"data/proverbios/logo-portada.webp\" alt=\"Logo de Asallam Sensei\""
                   }
                 ]
               },
