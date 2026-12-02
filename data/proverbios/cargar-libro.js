@@ -237,7 +237,7 @@
         const bank=await r.json();
         const [extra]=await Promise.all([
           fetch(PATH+'unidades-21-31.json?v=1',{signal:controlador.signal}),
-          ejecutar('ampliacion.js?v=1')
+          ejecutar('ampliacion.js?v=yuki-1')
         ]);
         validar(extra.ok,'No se encontró la ampliación del libro.');
         ficha=componer(root.ProverbiosAmpliacion.extend(bank,await extra.json()));
