@@ -76,7 +76,6 @@
   const menu = $('#menu-dialog');
   let state = freshState(), current = 0, toastTimer, storageOK = true, saveTimer;
   let playingAudio = null, audioToken = 0, speech = null;
-  let pdfBusy = false;
   try { const saved = localStorage.getItem(STORE); if (saved) state = validateState(JSON.parse(saved)); }
   catch (_) { storageOK = false; }
 
@@ -225,32 +224,53 @@
   }
 
   // Lectura del código · Acciones de impresión y descarga.
-  async function downloadPdf() {
-    if (pdfBusy) return;
-    pdfBusy = true;
+  const loadStrokeFont = () => document.fonts?.load('16px "BookStrokeOrders"', '猿');
+
+  async function printBookPdf() {
     const button = $('#open-print');
-    button.disabled = true; button.setAttribute('aria-busy', 'true');
-    button.textContent = 'Buscando PDF…';
-    stopAudio(); clearTimeout(saveTimer); save();
+    if (button.disabled) return;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
     try {
-      let blob = await window.BookPdf.fetchPdf();
-      let missingLogo = false;
-      if (!blob) {
-        button.textContent = 'Preparando PDF…';
-        await new Promise(resolve => setTimeout(resolve, 0));
-        const generated = await window.BookPdf.buildFallback();
-        blob = generated.blob; missingLogo = generated.missingLogo;
+      stopAudio();
+      clearTimeout(saveTimer);
+      save();
+      // Las páginas ocultas todavía no solicitan la fuente numerada.
+      if (document.fonts) {
+        try {
+          const faces = await loadStrokeFont();
+          if (!faces.length) throw new Error('Fuente no disponible');
+        } catch (_) {
+          toast('No se pudo cargar la fuente de trazos. Vuelve a intentar.');
+          return;
+        }
       }
-      window.BookPdf.download(blob);
-      toast(missingLogo
-        ? 'PDF descargado. No se pudo añadir el logo: comprueba data/proverbios/logo.png.'
-        : 'PDF preparado. Encontrarás el archivo en tus descargas.');
+      toast('En Destino, elige Guardar como PDF.');
+      document.body.classList.add('print-edition');
+      // El navegador imprime el libro actual. Conserva el texto y los trazos.
+      window.print();
     } catch (_) {
-      toast('No se pudo descargar el PDF. Vuelve a intentarlo.');
+      finishBookPrint();
+      toast('No se pudo abrir la impresión del navegador.');
     } finally {
-      pdfBusy = false; button.disabled = false;
-      button.removeAttribute('aria-busy'); button.textContent = 'Descargar PDF';
+      button.removeAttribute('aria-busy');
+      button.disabled = false;
     }
+  }
+
+  function prepareBookPrint() {
+    if (!document.body.classList.contains('print-edition')) {
+      syncPrintNotes();
+      return;
+    }
+    // El botón entrega el libro en blanco. Ctrl+P conserva la impresión personal.
+    $$('[data-print-note]').forEach(el => { el.textContent = ''; });
+  }
+
+  function finishBookPrint() {
+    if (!document.body.classList.contains('print-edition')) return;
+    document.body.classList.remove('print-edition');
+    syncPrintNotes();
   }
 
   document.addEventListener('click', event => {
@@ -285,7 +305,7 @@
   $('#next').addEventListener('click', () => { if (current < pages.length - 1) showPage(pages[current + 1].id); });
   $('#open-menu').addEventListener('click', () => { menu.showModal(); $('#menu-search').focus(); });
   $('#open-habits').addEventListener('click', () => showPage(habitPageId(activeUnit())));
-  $('#open-print').addEventListener('click', downloadPdf);
+  $('#open-print').addEventListener('click', printBookPdf);
   $('#menu-search').addEventListener('input', e => {
     const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const query = fold(e.target.value.trim()); let matches = 0;
@@ -299,10 +319,13 @@
     if (e.key === 'ArrowLeft' && current > 0) { e.preventDefault(); showPage(pages[current - 1].id); }
   });
   window.addEventListener('hashchange', () => { const id = resolvePageId(location.hash.slice(1)); if (byId.has(id)) showPage(id, false); });
-  window.addEventListener('beforeprint', syncPrintNotes);
+  window.addEventListener('beforeprint', prepareBookPrint);
+  window.addEventListener('afterprint', finishBookPrint);
   window.addEventListener('pagehide', () => { save(); stopAudio(); });
   if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
   populate();
+  // También prepara los modelos para quien use Ctrl+P desde la portada.
+  loadStrokeFont()?.catch(() => {});
   const requested = resolvePageId(location.hash.slice(1));
   showPage(byId.has(requested) ? requested : state.last, false, false);
   document.body.classList.add('enhanced');

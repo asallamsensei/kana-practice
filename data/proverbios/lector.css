@@ -1454,6 +1454,38 @@ dialog::backdrop{
     break-after:page;
     page-break-after:always
   }
+ /* Las páginas de vocabulario más densas ganan espacio sin reducir la letra. */
+ :is(#p11-japones,#p14-japones,#p17-japones) .page-head{
+    margin-bottom:10px
+  }
+ :is(#p11-japones,#p14-japones,#p17-japones) .page-content{
+    gap:9px
+  }
+ :is(#p11-japones,#p14-japones,#p17-japones) .vocab-table td{
+    padding-top:7px;
+    padding-bottom:7px
+  }
+ :is(#p11-japones,#p14-japones,#p17-japones) .kanji-grid{
+    gap:8px 24px
+  }
+ :is(#p11-japones,#p14-japones,#p17-japones) .grammar{
+    padding-top:8px
+  }
+ :is(#p11-japones,#p14-japones,#p17-japones) .folio{
+    margin-top:12px
+  }
+ .print-edition .month-print{
+    font-size:0
+  }
+ .print-edition .month-print::before{
+    content:"__________________";
+    font-size:16px
+  }
+ .print-edition .calendar-grid button{
+    font-size:0;
+    background:white;
+    border-color:var(--line)
+  }
  .sheet:last-child{
     break-after:auto;
     page-break-after:auto
