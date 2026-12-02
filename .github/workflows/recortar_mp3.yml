@@ -1,0 +1,98 @@
+name: Recortar audios MP3
+
+on:
+  workflow_dispatch:
+    inputs:
+      carpeta:
+        description: 'Ruta de la carpeta de MP3 dentro del repositorio'
+        required: true
+        type: string
+        default: 'data/audios/ingles'
+      modo:
+        description: 'Simular o aplicar los recortes'
+        required: true
+        type: choice
+        default: simular
+        options:
+          - simular
+          - aplicar
+      cantidad:
+        description: 'Cuantos MP3 analizar o recortar'
+        required: true
+        type: choice
+        default: '5'
+        options:
+          - '5'
+          - todos
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recortar-mp3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recortar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Analizar los MP3
+        shell: bash
+        env:
+          CARPETA: ${{ inputs.carpeta }}
+          MODO: ${{ inputs.modo }}
+          CANTIDAD: ${{ inputs.cantidad }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/informe-mp3"
+          carpeta=$(realpath -e -- "$CARPETA")
+          if [[ "$carpeta" != "$GITHUB_WORKSPACE/"* || ! -d "$carpeta" || "$carpeta/" == */viejos/* || "$carpeta/" == */.git/* ]]; then
+            echo 'Indica una carpeta de audios dentro del repositorio, no viejos ni .git.'
+            exit 2
+          fi
+          echo "CARPETA_MP3=$carpeta" >> "$GITHUB_ENV"
+          touch "$RUNNER_TEMP/inicio-recorte"
+          args=("$carpeta" "--$MODO")
+          if [[ "$CANTIDAD" == 5 ]]; then args+=(--limite 5); fi
+          set +e
+          python3 recortar_mp3.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/informe-mp3/registro.txt"
+          resultado=${PIPESTATUS[0]}
+          set -e
+          find "$carpeta" -maxdepth 1 -type f -newer "$RUNNER_TEMP/inicio-recorte" \( -name 'reporte_recorte_*.csv' -o -name 'resumen_recorte_*.txt' \) -exec cp -- '{}' "$RUNNER_TEMP/informe-mp3/" \;
+          exit "$resultado"
+
+      - name: Guardar informe descargable
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-recorte-mp3
+          path: ${{ runner.temp }}/informe-mp3/
+          if-no-files-found: ignore
+
+      - name: Guardar los cambios en una rama de revision
+        if: success() && inputs.modo == 'aplicar'
+        shell: bash
+        run: |
+          carpeta=${CARPETA_MP3#"$GITHUB_WORKSPACE/"}
+          git add -u -- "$carpeta"
+          if [[ -d "$carpeta/viejos" ]]; then
+            find "$carpeta/viejos" -maxdepth 1 -type f -iname '*.mp3' -print0 | xargs -0 -r git add -f --
+          fi
+          if git diff --cached --quiet; then
+            echo 'No hay cambios que guardar.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          rama="recorte-mp3-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Recortar silencios exteriores de MP3 con respaldo'
+          git push origin "HEAD:refs/heads/$rama"
+          echo "### Cambios preparados" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Revisar cambios y crear Pull Request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$GITHUB_REF_NAME...$rama?expand=1)" >> "$GITHUB_STEP_SUMMARY"
