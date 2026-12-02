@@ -44,6 +44,7 @@
   function componer(banco) {
     validar(banco?.version_esquema === 1, 'Versión de libro incompatible.');
     ampliar(banco);
+    pulirEdicion(banco);
     actualizarReferencias(banco);
     actualizarPortada(banco);
     const guia = banco.grupos.inicio.find(p => p.id === 'guia');
@@ -120,6 +121,50 @@
             ? x.replace('Refranero multilingüe, «A la tercera va la vencida»','El mínimo paremiológico español, «A la tercera va la vencida»') : x);
         }
       }
+    }
+  }
+  function pulirEdicion(banco) {
+    const acciones = new Map([
+      ['Antes de entregar algo importante, reviso un detalle que suelo pasar por alto.',
+        'Antes de entregar una tarea, reviso un detalle que suelo pasar por alto.'],
+      ['Antes de abandonar un intento, guardo el aprendizaje que pueda reutilizar.',
+        'Antes de dejar una tarea, anoto un error que no quiero repetir.'],
+      ['Si una conversación es privada, elijo un lugar adecuado para tenerla.',
+        'Antes de hablar de algo privado, compruebo si hay alguien más cerca.'],
+      ['Al ver una buena práctica en otra persona, pruebo una versión pequeña.',
+        'Si veo que a alguien le funciona una forma de estudiar, la pruebo durante cinco minutos.'],
+      ['Al agradecer una ayuda, pienso cómo puedo cuidar también a otra persona.',
+        'Cuando alguien me ayuda con una tarea, ofrezco ayudar a otra persona con un paso que ya sé hacer.'],
+      ['Después de mirar atrás, identifico una opción que sí puedo explorar ahora.',
+        'Si sigo pensando en una oportunidad perdida, escribo una alternativa que pueda buscar hoy.']
+    ]);
+    const textos = new Map([
+      ['Del proverbio al hábito · elige, adapta o crea','Prueba un cambio'],
+      ['Al final del libro tienes un espacio para escribir tu hábito y un calendario para seguirlo.',
+        'Si decides repetir una acción, anótala y marca los días en «Mis hábitos».'],
+      ['Al final tienes un calendario por proverbio, repartidos en ocho hojas. Elige, adapta o crea un hábito, escríbelo en su espacio y marca los días en que lo practiques. Cada calendario tiene su propio mes.',
+        'Prueba una de las acciones de cada proverbio. Si decides repetirla, anótala y marca los días en «Mis hábitos». Cada proverbio tiene un calendario y puedes elegir su mes.'],
+      ...acciones
+    ]);
+    const texto01 = 'Hasta los expertos se equivocan. Un error no borra lo que sabes ni es una sentencia sobre tu capacidad. Corrige una cosa concreta y sigue.';
+    for (const u of banco.grupos.unidades) {
+      u.ficha.romaji = u.ficha.romaji.trim().toLowerCase().replace(/\.$/u, '');
+      u.ficha.habits = u.ficha.habits.map(h => acciones.get(h) || h);
+    }
+    for (const page of [...banco.grupos.inicio,...banco.grupos.unidades.flatMap(u=>u.paginas)]) {
+      for (const n of recorrer(page.contenido)) if (Array.isArray(n.contenido)) {
+        n.contenido = n.contenido.map(t => typeof t !== 'string' ? t
+          : page.id === 'p01-vida' && t.startsWith('Saber mucho no te vuelve infalible.') ? texto01
+          : textos.get(t) || t);
+      }
+    }
+    const ultima = banco.grupos.referencias.at(-1);
+    const cuerpo = ultima && conClase(ultima.contenido,'page-content');
+    if (cuerpo && !cuerpo.contenido.some(n => n?.atributos_html?.includes('font-credit'))) {
+      cuerpo.contenido.push(el('p',['Trazos numerados: Kanji Stroke Order Font (versión ligera para este libro). ',
+        el('a',['Licencia de la fuente ↗'],null,{
+          atributos_html:' href="data/proverbios/fuentes/LICENCE-KanjiStrokeOrders.txt" target="_blank" rel="noopener noreferrer"'
+        })],'reference-note font-credit'));
     }
   }
   function actualizarPortada(banco) {
