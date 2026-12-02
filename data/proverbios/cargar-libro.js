@@ -170,19 +170,14 @@
   function actualizarPortada(banco) {
     const g = banco.grupos, cover = g.inicio.find(p => p.tipo === 'cover');
     if (!cover) return;
-    const top = conClase(cover.contenido, 'cover-top');
-    const intro = conClase(cover.contenido, 'intro');
-    const logo = conClase(cover.contenido, 'cover-logo');
-    const bottom = conClase(cover.contenido, 'cover-bottom');
-    if (top) top.contenido = [
-      el('span', ['Libro digital'], 'eyebrow'),
-      el('span', [g.unidades.length + ' proverbios'], 'cover-chip')
-    ];
-    if (intro) intro.contenido = ['Una forma de mirar tus errores, aprender japonés y actuar mejor.'];
-    if (logo) logo.atributos_html = ' class="cover-logo" src="data/proverbios/logo-portada.webp" alt="Logo de Asallam Sensei"';
-    if (bottom) bottom.contenido = [
-      el('p', ['Asallam Sensei'], 'author'),
-      el('p', ['asallamsensei.com'], 'cover-meta')
+    const cuerpo = conClase(cover.contenido, 'page-content');
+    if (!cuerpo) return;
+    const inicio = conClase(cuerpo.contenido, 'start');
+    cuerpo.contenido = [
+      el('h1', [el('img', [], null, {
+        atributos_html: ' class="cover-poster-image" src="data/proverbios/portada-grulla.webp" width="1080" height="1440" fetchpriority="high" alt="Desapendéjate con la sabiduría de 31 proverbios japoneses. Asallam Sensei."'
+      })], 'cover-poster-heading'),
+      ...(inicio ? [inicio] : [])
     ];
   }
   function conClase(nodos, clase) {
