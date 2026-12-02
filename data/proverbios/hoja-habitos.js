@@ -59,9 +59,11 @@
     const value = state.texts?.[i] ?? (i === 0 ? state.name : '');
     return typeof value === 'string' ? value.slice(0,240) : '';
   });
-  const choices = [0,1,2,3,4,5];
+  const defaultOrder = [0,1,2,3,5,4];
+  const choices = [...defaultOrder];
   if (Array.isArray(state.choices) && state.choices.length === 6 &&
-      new Set(state.choices).size === 6 && state.choices.every(i => choices.includes(i))) choices.splice(0,6,...state.choices);
+      new Set(state.choices).size === 6 && state.choices.every(i => choices.includes(i)) &&
+      (state.orderVersion === 2 || !state.choices.every((value,i) => value === i))) choices.splice(0,6,...state.choices);
   if (!state.marks || typeof state.marks !== 'object' || Array.isArray(state.marks)) state.marks = {};
   const suggested = () => mode.value === 'suggested';
   const blank = () => mode.value === 'blank';
@@ -82,7 +84,7 @@
   }
   function save() {
     state.month = month.value; state.mode = mode.value; state.count = Number(count.value);
-    state.texts = texts; state.choices = choices;
+    state.texts = texts; state.choices = choices; state.orderVersion = 2;
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (_) { status.textContent = 'El navegador no pudo guardar los cambios. Aún puedes imprimir la hoja.'; }
   }
@@ -135,7 +137,7 @@
   function renderFields() {
     fields.hidden = blank();
     fields.innerHTML = blank() ? '' : visibleSlots().map(i => suggested() ?
-      `<label>Hábito ${i+1} <select data-choice="${i}">${HABITOS.map((r,j) => `<option value="${j}" ${choices[i]===j?'selected':''}>${r[0]}</option>`).join('')}</select></label>` :
+      `<label>Hábito ${i+1} <select data-choice="${i}">${defaultOrder.map(j => `<option value="${j}" ${choices[i]===j?'selected':''}>${HABITOS[j][0]}</option>`).join('')}</select></label>` :
       `<label>Hábito ${i+1} <input type="text" maxlength="240" data-text="${i}" placeholder="Puedes dejarlo en blanco"></label>`).join('');
     for (const input of fields.querySelectorAll('[data-text]')) input.value = texts[Number(input.dataset.text)];
   }

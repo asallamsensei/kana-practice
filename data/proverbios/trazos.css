@@ -70,11 +70,21 @@
     gap:22px
   }
  .practice .practice-word{
-    overflow-x:auto;
-    padding-bottom:2px
+    min-width:0
   }
  .practice .practice-word>.squares{
-    min-width:calc(var(--practice-cols)*64px)
+    grid-template-columns:repeat(auto-fit,minmax(58px,1fr));
+    width:100%;
+    min-width:0;
+    gap:1px;
+    padding:1px;
+    border:0;
+    background:transparent
+  }
+ .practice .practice-word>.squares>.square{
+    border:0;
+    background-color:#fff;
+    box-shadow:0 0 0 1px #aaa
   }
  .practice .practice-kanji{
     grid-template-columns:1fr;

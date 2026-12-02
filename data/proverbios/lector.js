@@ -105,6 +105,11 @@
     $$('[data-audio]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = ' Escuchar'; });
   }
   function activeUnit() { return Number(pages[current].dataset.unit) || 1; }
+  function focusPage() {
+    const page = pages[current];
+    page.tabIndex = -1;
+    page.focus({preventScroll:true});
+  }
   // Lectura del código · Selección y navegación de páginas.
   function showPage(id, updateHash = true, scroll = true) {
     id = resolvePageId(id);
@@ -276,9 +281,9 @@
   document.addEventListener('click', event => {
     const target = event.target.closest('button,a'); if (!target) return;
     if (target.dataset.close !== undefined) { target.closest('dialog').close(); return; }
-    if (target.dataset.nav) { menu.close(); showPage(target.dataset.nav); return; }
+    if (target.dataset.nav) { menu.close(); showPage(target.dataset.nav); focusPage(); return; }
     if (target.matches('a[href^="#"]') && target.getAttribute('href') !== '#book') {
-      const id = target.getAttribute('href').slice(1); if (byId.has(id)) { event.preventDefault(); showPage(id); } return;
+      const id = target.getAttribute('href').slice(1); if (byId.has(id)) { event.preventDefault(); showPage(id); focusPage(); } return;
     }
     if (target.dataset.audio) { playProverb(Number(target.dataset.audio), target); return; }
     if (target.dataset.day) {
@@ -301,10 +306,18 @@
       state.months[el.dataset.month] = el.value; renderCalendar(el.dataset.month); delayedSave();
     }
   });
-  $('#prev').addEventListener('click', () => { if (current > 0) showPage(pages[current - 1].id); });
-  $('#next').addEventListener('click', () => { if (current < pages.length - 1) showPage(pages[current + 1].id); });
+  function turnPage(step) {
+    const next = current + step;
+    if (next < 0 || next >= pages.length) return false;
+    const keep = document.activeElement;
+    showPage(pages[next].id);
+    if ((keep !== $('#prev') && keep !== $('#next')) || keep.disabled) focusPage();
+    return true;
+  }
+  $('#prev').addEventListener('click', () => turnPage(-1));
+  $('#next').addEventListener('click', () => turnPage(1));
   $('#open-menu').addEventListener('click', () => { menu.showModal(); $('#menu-search').focus(); });
-  $('#open-habits').addEventListener('click', () => showPage(habitPageId(activeUnit())));
+  $('#open-habits').addEventListener('click', () => { showPage(habitPageId(activeUnit())); focusPage(); });
   $('#open-print').addEventListener('click', printBookPdf);
   // Quita los acentos latinos sin borrar las marcas de sonorización del kana.
   const foldSearch = s => s.normalize('NFKC').toLowerCase().normalize('NFD')
@@ -341,9 +354,13 @@
     $('.no-results').hidden = matches > 0;
   });
   document.addEventListener('keydown', e => {
-    if (menu.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,select,button,a,summary,[contenteditable]')) return;
-    if (e.key === 'ArrowRight' && current < pages.length - 1) { e.preventDefault(); showPage(pages[current + 1].id); }
-    if (e.key === 'ArrowLeft' && current > 0) { e.preventDefault(); showPage(pages[current - 1].id); }
+    if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+        document.body.classList.contains('access-locked') || document.querySelector('dialog[open]')) return;
+    const target = e.target;
+    if (target !== $('#prev') && target !== $('#next') &&
+        target.closest('input,textarea,select,button,a,summary,[contenteditable]')) return;
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (step && turnPage(step)) e.preventDefault();
   });
   window.addEventListener('hashchange', () => { const id = resolvePageId(location.hash.slice(1)); if (byId.has(id)) showPage(id, false); });
   window.addEventListener('beforeprint', prepareBookPrint);

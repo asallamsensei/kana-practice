@@ -44,6 +44,8 @@
   function componer(banco) {
     validar(banco?.version_esquema === 1, 'Versión de libro incompatible.');
     ampliar(banco);
+    actualizarReferencias(banco);
+    actualizarPortada(banco);
     const g = banco.grupos, fichas = new Map(), paginas = new Map(), registro = (grupo, ficha) => {
       for (const p of grupo) {
         validar(/^[A-Za-z][A-Za-z0-9_-]*$/.test(p.id) && !paginas.has(p.id), 'Página inválida o duplicada.');
@@ -87,6 +89,38 @@
     for (const n of nodos) if (n && typeof n === 'object') {
       yield n;
       yield* recorrer(n.contenido || []);
+    }
+  }
+  function actualizarReferencias(banco) {
+    // La biblioteca del CVC ofrece el refrán en una página estática;
+    // para la unidad 07 se usa la entrada del diccionario de Shōgakukan.
+    const cervantes = 'https://cvc.cervantes.es/lengua/refranero/Ficha.aspx?Lng=0&amp;Par=58082';
+    const biblioteca = 'https://cvc.cervantes.es/lengua/biblioteca_fraseologica/m2_sevilla/minimo_01.htm#12';
+    const kanjipedia = 'https://www.kanjipedia.jp/kotoba/0001390300';
+    const kotobank = 'https://kotobank.jp/word/急がば回れ-432744';
+    const g = banco.grupos;
+    for (const p of [...g.unidades.flatMap(u => u.paginas), ...g.referencias]) {
+      for (const n of recorrer(p.contenido)) {
+        const attrs = n.atributos_html || '';
+        if (n.etiqueta === 'a' && attrs.includes(cervantes)) {
+          n.atributos_html = attrs.replace(cervantes,biblioteca);
+          n.contenido = ['Refrán en el CVC ↗'];
+        } else if (n.etiqueta === 'a' && attrs.includes(kanjipedia)) {
+          n.atributos_html = attrs.replace(kanjipedia,kotobank);
+          n.contenido = ['Kotobank · Shōgakukan ↗'];
+        } else if (n.etiqueta === 'p' && n.contenido?.some(x => typeof x === 'string' && x.includes('Refranero multilingüe, «A la tercera va la vencida»'))) {
+          n.contenido = n.contenido.map(x => typeof x === 'string'
+            ? x.replace('Refranero multilingüe, «A la tercera va la vencida»','El mínimo paremiológico español, «A la tercera va la vencida»') : x);
+        }
+      }
+    }
+  }
+  function actualizarPortada(banco) {
+    const g = banco.grupos, cover = g.inicio.find(p => p.tipo === 'cover');
+    if (cover) for (const n of recorrer(cover.contenido)) {
+      if (n.contenido?.includes('20 expresiones conocidas.')) {
+        n.contenido = n.contenido.map(x => x === '20 expresiones conocidas.' ? g.unidades.length+' expresiones conocidas.' : x);
+      }
     }
   }
   function conClase(nodos, clase) {
@@ -200,9 +234,9 @@
       document.getElementById('page-label').textContent='1 / '+ficha.total;
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
-      await ejecutar('lector.js');
+      await ejecutar('lector.js?v=teclado-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
-      await ejecutar('hoja-habitos.js?v=2');
+      await ejecutar('hoja-habitos.js?v=3');
       await ejecutar('acceso.js');
       clave.disabled=false;
       formulario.querySelector('button[type="submit"]').disabled=false;
