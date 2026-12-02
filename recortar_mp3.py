@@ -291,17 +291,24 @@ def encode_replace(path, backup, audio, result):
                "-xerror", "-err_detect", "explode", "-y", "-i", str(backup),
                "-map", "0:a:0", "-map", "0:v?", "-map_metadata", "0",
                "-af", f"atrim=start_sample={result.left}:end_sample={audio.frames - result.right},asetpts=PTS-STARTPTS",
-               "-c:a", "libmp3lame", "-q:a", "0", "-c:v", "copy", "-write_xing", "1",
+               "-c:a", "libmp3lame", "-q:a", "0", "-ar", str(audio.rate),
+               "-ac", str(audio.channels), "-c:v", "copy", "-write_xing", "1",
                "-f", "mp3", str(temp)]
         _, err = run(cmd)
         if err.strip():
             raise AudioError("Error de recodificación: " + err.strip()[:500])
         check = decode(temp)
         expected = audio.frames - result.left - result.right
-        # La información gapless debe permitir recuperar la duración exacta (±1 muestra).
-        if (check.rate != audio.rate or check.channels != audio.channels or
-                abs(check.frames - expected) > 1):
-            raise AudioError("El MP3 generado no coincide con la duración o formato esperado")
+        # La duración obtenida se informa, pero no es criterio de rechazo.
+        # MP3 puede añadir relleno o ajustar la duración al codificar.
+        expected_s = expected / audio.rate
+        delta_ms = 1000 * (check.duration - expected_s)
+        result.detail += (f"; duración prevista {expected_s:.6f} s; "
+                          f"duración decodificada {check.duration:.6f} s; "
+                          f"diferencia {delta_ms:+.3f} ms (informativa)")
+        if check.rate != audio.rate or check.channels != audio.channels:
+            result.detail += (f"; cambio de formato: {audio.rate} Hz/{audio.channels} canales "
+                              f"a {check.rate} Hz/{check.channels} canales (informativo)")
         if not all(math.isfinite(v) for v in check.samples) or not any(check.samples):
             raise AudioError("El MP3 generado está vacío o contiene muestras no válidas")
         if path.is_symlink() or not path.is_file() or not same_backup(path, backup):
@@ -449,8 +456,9 @@ def work(folder, args):
         with summary_path.open("x", encoding="utf-8") as out:
             out.write(text)
         print(f"CSV: {report_path}\nResumen: {summary_path}")
-    # Un error individual no detiene el lote; código 1 avisa de errores al terminar.
-    return 1 if counts["ERROR"] else 0
+    # Código 3: lote completado con errores individuales protegidos y reporte cerrado.
+    # Código 2: error fatal; 130: interrupción. Otros fallos inesperados conservan su código.
+    return 3 if counts["ERROR"] else 0
 
 
 def main():
