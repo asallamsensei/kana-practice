@@ -400,7 +400,7 @@
     g.inicio = [...g.inicio.filter(p => !retiradas.has(p.id)), indice(g.unidades)];
     banco.orden_paginas = banco.orden_paginas.filter(id => !retiradas.has(id));
     banco.orden_paginas.splice(banco.orden_paginas.indexOf('portada') + 1, 0, 'indice-1');
-    const omitir = new Set(['habit-destination','examples-label','table-caption']);
+    const omitir = new Set(['habit-destination','examples-label','table-caption','practice-intro']);
     const ajustar = nodos => nodos.filter(n => {
       if (!n || typeof n !== 'object') return true;
       const clases = (n.atributos_html || '').match(/class="([^"]*)"/)?.[1].split(/\s+/) || [];
@@ -410,9 +410,6 @@
       if (!n || typeof n !== 'object') return n;
       if (n.contenido) n.contenido = ajustar(n.contenido);
       if ((n.atributos_html || '').includes('class="audio-note"')) n.contenido = [];
-      if ((n.atributos_html || '').includes('class="practice-intro"')) {
-        n.contenido = ['Sigue el orden de los trazos, repasa el modelo y escribe un carácter por cuadro.'];
-      }
       return n;
     });
     for (const p of [...g.inicio, ...g.unidades.flatMap(u => u.paginas), ...g.habitos, ...g.referencias]) {
@@ -421,6 +418,24 @@
       p.contenido = ajustar(p.contenido);
       if (p.tipo === 'life') ilustrarVida(p);
       if (p.tipo === 'vocabulary') tabularKanji(p);
+      if (p.tipo === 'practice') {
+        for (const [clase, titulo] of [
+          ['practice-words-section','Palabras'],
+          ['practice-kanji-section','Kanji'],
+          ['practice-extra','Repaso extra']
+        ]) {
+          const seccion = conClase(p.contenido, clase);
+          if (!seccion) continue;
+          const encabezado = conClase([seccion], 'practice-heading');
+          encabezado.contenido = [el('span', [titulo])];
+        }
+        const kanji = conClase(p.contenido, 'practice-kanji');
+        for (const n of recorrer(kanji.contenido)) {
+          if (/class="squares(?:[\s"])/.test(n.atributos_html || '')) n.contenido = n.contenido.slice(0, 3);
+        }
+        p.estilo = p.estilo.replace(/--kanji-cols:\d+/, '--kanji-cols:3');
+      }
+
       if (p.tipo === 'cover' || p.tipo === 'contents') continue;
       p.contenido.push(el('footer',[el('span',[{folio:true}],'page-num')],'folio'));
     }

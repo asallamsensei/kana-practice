@@ -51,12 +51,6 @@
   font-synthesis:none;
   font-size:64px
 }
-.practice .practice-kanji .practice-glyph{
-  font-size:36px
-}
-.practice .practice-kanji .square.model .practice-glyph{
-  font-size:48px
-}
 @supports(font-size:1cqw){
  .practice .square .practice-glyph{
     font-size:72cqw
@@ -122,4 +116,39 @@
     border-left:.6pt solid #a1a4ae;
   }
   .practice .square .practice-glyph { position:relative; z-index:1; }
+}
+
+/* Las tres secciones comparten una medida de casilla por página. */
+.practice .page-content{
+  container-type:inline-size;
+  --practice-cell:calc((100cqw - 1px) / var(--practice-cols))
+}
+.practice .squares{
+  grid-template-columns:repeat(var(--practice-cols),var(--practice-cell))
+}
+.practice .practice-kanji{
+  grid-template-columns:repeat(2,calc(var(--kanji-cols) * var(--practice-cell) + 1px))
+}
+.practice .practice-kanji .squares{
+  grid-template-columns:repeat(var(--kanji-cols),var(--practice-cell))
+}
+@media screen and (max-width:560px){
+  .practice .page-content{
+    --practice-cell:min(68px,calc((100cqw - 1px) / 4))
+  }
+  .practice .practice-word>.squares,.practice .extra-squares>.squares{
+    grid-template-columns:repeat(auto-fill,var(--practice-cell));
+    gap:0;
+    padding:0;
+    border:0
+  }
+  .practice .practice-kanji .squares{border:0}
+  .practice .squares>.square{
+    border:0;
+    box-shadow:inset 0 0 0 .5px #aaa
+  }
+  .practice .practice-word>.squares>.square{box-shadow:inset 0 0 0 .5px #aaa}
+  .practice .practice-kanji{
+    grid-template-columns:calc(var(--kanji-cols) * var(--practice-cell) + 1px)
+  }
 }
