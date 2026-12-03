@@ -501,7 +501,7 @@
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
       await ejecutar('respaldo.js?v=1');
-      await ejecutar('lector.js?v=folios-1');
+      await ejecutar('lector.js?v=audio-limpio-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
       await ejecutar('hoja-habitos.js?v=respaldo-1');
       await ejecutar('acceso.js');

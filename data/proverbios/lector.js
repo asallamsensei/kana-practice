@@ -106,6 +106,7 @@
     if (playingAudio) { playingAudio.pause(); playingAudio = null; }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     speech = null;
+    $$('.audio-note').forEach(note => { if (note.textContent) note.textContent = ''; });
     $$('[data-audio]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = ' Escuchar'; });
   }
   function activeUnit() { return Number(pages[current].dataset.unit) || 1; }
@@ -201,7 +202,6 @@
     const token = audioToken, p = DATA[id - 1];
     const note = $(`#audio-note-${id}`);
     button.setAttribute('aria-pressed', 'true'); button.lastChild.textContent = ' Detener';
-    note.textContent = 'Preparando audio…';
     let fellBack = false, timeout;
     const finish = () => {
       if (token !== audioToken) return;
@@ -220,13 +220,13 @@
       speech = new SpeechSynthesisUtterance(p.speech); speech.lang = 'ja-JP'; speech.voice = voice;
       speech.onend = finish;
       speech.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted' && token === audioToken) note.textContent = 'No se pudo iniciar la voz. Pulsa Escuchar para reintentar.'; finish(); };
-      note.textContent = 'Voz sintética japonesa'; window.speechSynthesis.speak(speech);
+      window.speechSynthesis.speak(speech);
     };
     const audio = new Audio(p.audio); playingAudio = audio;
     audio.addEventListener('error', fallback, { once: true });
     audio.addEventListener('playing', () => {
       if (token !== audioToken || fellBack) { audio.pause(); return; }
-      clearTimeout(timeout); note.textContent = p.synthetic ? 'Voz sintética japonesa · MP3' : 'Grabación MP3';
+      clearTimeout(timeout);
     }, { once: true });
     audio.addEventListener('ended', finish, { once: true });
     timeout = setTimeout(fallback, 5000);
