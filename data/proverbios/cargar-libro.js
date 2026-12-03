@@ -241,6 +241,74 @@
       bloque.contenido = bloque.contenido.map(n => n === lista ? tabla : n);
     }
   }
+  const especiales = new Map([
+    [2, '八'], [6, '垂'], [11, '子'], [15, '十'], [21, '子'],
+    [22, '蛙'], [24, '判'], [26, '下'], [27, '入'], [31, '門来']
+  ]);
+  const glosasClaras = new Map([
+    ['Qué significa aquí','Significado'],
+    ['caída; de 転ぶ','caída (viene de 転ぶ, «caer»)'],
+    ['levantada; de 起きる','levantada (viene de 起きる, «levantarse»)'],
+    ['verdad, cumplimiento; aquí','verdad, cumplimiento'],
+    ['sin obtener nada; aquí','sin obtener nada'],
+    ['si tienes prisa; forma antigua','si tienes prisa (forma antigua)'],
+    ['da un rodeo; imperativo','da un rodeo (orden)'],
+    ['tres mon; poco dinero','tres mon (poco dinero)'],
+    ['beneficio; aquí','beneficio'],
+    ['haber, tener; aquí','haber, tener'],
+    ['halcón; ave de cetrería','halcón'],
+    ['garra; también uña','garra (también «uña»)'],
+    ['no decir; forma tradicional','no decir (forma tradicional)'],
+    ['hay; forma tradicional','hay (forma tradicional)'],
+    ['amargo; forma clásica','amargo (forma clásica)'],
+    ['cercano, íntimo; forma clásica','cercano, íntimo (forma clásica)'],
+    ['persona; otros, aquí','otras personas'],
+    ['mira y…; de 見る','mira y… (viene de 見る, «ver»)'],
+    ['corrige; imperativo','corrige (orden)'],
+    ['diez colores; en esta expresión','diez colores'],
+    ['otra persona; aquí','otra persona'],
+    ['no es; expresión clásica','no es (forma clásica)'],
+    ['vida o mundo humano; aquí','vida o mundo humano'],
+    ['dejaste escapar; pasado','dejaste escapar'],
+    ['no perseguir; forma clásica','no perseguir (forma clásica)'],
+    ['cielo; figuradamente, destino','cielo (en sentido figurado, el destino)'],
+    ['dos cosas; dones, aquí','dos cosas (dones)'],
+    ['no dar; forma clásica','no dar (forma clásica)'],
+    ['puerta, aquí la casa','puerta (representa a la casa o la familia)'],
+    ['elemento de 障子','parte de 障子 (puerta corrediza)'],
+    ['persona; contador de personas','persona (contador)']
+  ]);
+  function aclararFrase(t) {
+    if (glosasClaras.has(t)) return glosasClaras.get(t);
+    return t
+      .replace(/ *Aprende (?:los compuestos como palabras completas|la expresión completa como una unidad)\./gu, '')
+      .replace(/ *El orden es siete caídas y ocho levantadas\./gu, '')
+      .replace(/ *Memoriza la frase; no hace falta dominar estas formas todavía\./gu, '')
+      .replace(/ *No necesitas deducirlo: aprende 十人十色 como conjunto\./gu, '')
+      .replace(/ +Aquí explicamos la imagen[^.]*\./gu, '')
+      .replace(/porque supones que «de aquí no sale»/gu, 'porque supones que nadie más se enterará')
+      .replace(/; aquí (se relaciona)/gu, '. En el proverbio $1')
+      .replace(/Aquí el foco específico es /gu, 'El proverbio japonés propone ')
+      .replace(/\bAquí ([a-záéíóúñ])/gu, (_,c) => c.toUpperCase())
+      .replace(/\bAquí +/gu, '')
+      .replace(/ +aquí\b/gu, '');
+  }
+  function limpiarFicha(tarjeta, unidad) {
+    const [grafia, detalle] = tarjeta.contenido;
+    const kanji = texto(grafia.contenido);
+    const lectura = conClase(detalle.contenido, 'reading');
+    const especial = especiales.get(unidad)?.includes(kanji);
+    // La segunda lectura de 十 en 十色 es la inusual; じゅう se conserva sin aviso.
+    if (especial && lectura) {
+      if (unidad === 15) lectura.contenido = ['じゅう · と'];
+      lectura.contenido.push(el('span', [' (lectura especial)'], 'lectura-especial', {
+        atributos_html:' class="lectura-especial" lang="es"'
+      }));
+    }
+    // Quitar aclaraciones repetidas del tipo «Aquí, en…» y glosas de otros contextos.
+    detalle.contenido = detalle.contenido.filter(n => n?.etiqueta !== 'small');
+    return [grafia, detalle];
+  }
   function tabularKanji(pagina) {
     const seccion = conClase(pagina.contenido, 'vocab-kanji');
     const cuadricula = seccion && conClase(seccion.contenido, 'kanji-grid');
@@ -250,7 +318,7 @@
     for (let i = 0; i < tarjetas.length; i += 2) {
       const par = tarjetas.slice(i, i + 2);
       filas.push(el('tr', par.map(tarjeta => el('td', [
-        el('div', tarjeta.contenido, 'kanji-entry')
+        el('div', limpiarFicha(tarjeta, pagina.unidad), 'kanji-entry')
       ], null, par.length === 1 ? {atributos_html:' colspan="2"'} : {}))));
     }
     const tabla = el('table', [el('tbody', filas)], null, {
@@ -264,20 +332,17 @@
     g.inicio = [...g.inicio.filter(p => !retiradas.has(p.id)), indice(g.unidades)];
     banco.orden_paginas = banco.orden_paginas.filter(id => !retiradas.has(id));
     banco.orden_paginas.splice(banco.orden_paginas.indexOf('portada') + 1, 0, 'indice-1');
-    const omitir = new Set(['habit-destination','examples-label']);
+    const omitir = new Set(['habit-destination','examples-label','table-caption']);
     const ajustar = nodos => nodos.filter(n => {
       if (!n || typeof n !== 'object') return true;
       const clases = (n.atributos_html || '').match(/class="([^"]*)"/)?.[1].split(/\s+/) || [];
       return clases.every(c => !omitir.has(c));
     }).map(n => {
+      if (typeof n === 'string') return aclararFrase(n);
       if (!n || typeof n !== 'object') return n;
       if (n.contenido) n.contenido = ajustar(n.contenido);
       if ((n.atributos_html || '').includes('class="practice-intro"')) {
         n.contenido = ['Sigue el orden de los trazos, repasa el modelo y escribe un carácter por cuadro.'];
-      }
-      if ((n.atributos_html || '').includes('class="table-caption"') &&
-        texto(n.contenido || []).startsWith('Lectura y significado en esta frase.')) {
-        n.contenido = ['Aprende los compuestos como palabras completas.'];
       }
       return n;
     });

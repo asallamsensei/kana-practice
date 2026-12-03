@@ -1835,3 +1835,71 @@ dialog::backdrop{
   .sheet .kanji-table { margin-top:6px; }
   .sheet .kanji-table td { padding:5px 7px; }
 }
+
+/* Lectura más clara: pequeño aumento de tipo, sin ampliar el papel ni los controles. */
+.sheet { font-size:16.5px; }
+.sheet .unit-title h2 { font-size:30px; }
+.sheet .unit-number { font-size:37px; }
+.sheet .folio { font-size:12.5px; }
+.sheet .translations .label { font-size:13.5px; }
+.sheet .translation { font-size:16.5px; }
+.sheet .translation.natural { font-size:21.5px; }
+.sheet :is(.origin,.comparison,.your-turn label,.grammar,.practice-intro,.source-line) { font-size:15.5px; }
+.sheet :is(.origin b,.literal-note,.habits-proposed h3,.grammar h3,.practice-heading,.mini-label) { font-size:14.5px; }
+.sheet .life-guidance p,.sheet .habit-examples-table td { font-size:14.5px; }
+.sheet :is(.habit-romaji,.habit-spanish,.toc-page) { font-size:15.5px; }
+.sheet .toc-text strong { font-size:15.5px; }
+.sheet .toc-jp { font-size:16.5px; }
+.sheet .mini-proverb { font-size:24.5px; }
+.sheet .vocab-table { font-size:16.5px; }
+.sheet .vocab-table th { font-size:14.5px; }
+.sheet .vocab-table .jp { font-size:23.5px; }
+.sheet .vocab-table .kana { font-size:18.5px; }
+.sheet .vocab-table .romaji { font-size:15.5px; }
+.sheet .kanji-table { border-width:1px; }
+.sheet .kanji-table .kanji-big { font-size:37px; }
+.sheet .kanji-table .reading { font-size:17.5px; }
+.sheet .kanji-table .meaning { font-size:15.5px; }
+.sheet .lectura-especial { font:12.5px/1.2 var(--sans); white-space:nowrap; }
+
+/* Proverbio y viñeta son un grupo indivisible, centrado y de ancho ajustado al contenido. */
+.life .proverb-illustrated {
+  --vignette:154px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+}
+.life .proverb-illustrated .proverb-block { flex:0 1 auto; min-width:0; text-align:center; }
+.life .proverb-illustrated .proverb { font-size:36.5px; }
+.life .proverb-illustrated .proverb.long { font-size:32.5px; }
+.life .proverb-illustrated rt { font-size:14.5px; }
+.life .proverb-illustrated .romaji { font-size:16.5px; margin-inline:auto; overflow-wrap:anywhere; }
+.life .proverb-illustrated .reading-tools { justify-content:center; }
+.life .proverb-illustration { flex:0 0 var(--vignette); width:var(--vignette); }
+@media screen and (max-width:650px) {
+  .life .proverb-illustrated { --vignette:120px; }
+  .life .proverb-illustrated :is(.proverb,.proverb.long) { font-size:clamp(22px,5.9vw,33px); }
+}
+@media screen and (max-width:490px) {
+  .life .proverb-illustrated { --vignette:clamp(100px,25vw,120px); gap:5px; }
+  .life .proverb-illustrated :is(.proverb,.proverb.long) { font-size:clamp(20.5px,6.08vw,29.5px); }
+  .life .proverb-illustrated .romaji { font-size:15.5px; }
+  .sheet .unit-title h2 { font-size:28px; }
+}
+@media print {
+  .life .proverb-illustrated { --vignette:135px; }
+  .life .page-content { gap:8px; }
+  .sheet .vocab-table :is(th,td) { padding-block:6px; }
+  .sheet .kanji-table td { padding-block:4px; }
+}
+/* Exterior carmín de un píxel, incluso con los bordes colapsados. */
+.sheet .kanji-table tr:first-child td { border-top-color:var(--book-red); }
+.sheet .kanji-table tr:last-child td { border-bottom-color:var(--book-red); }
+.sheet .kanji-table td:first-child { border-left-color:var(--book-red); }
+.sheet .kanji-table td:last-child { border-right-color:var(--book-red); }
+.sheet h2 { font-size:30.5px; }
+.sheet h3 { font-size:14.5px; }
+.sheet :is(.references-intro,.reference-list .ref-link) { font-size:15.5px; }
+.sheet .reference-note { font-size:14.5px; }
+.sheet .habit-card .habit-proverb { font-size:20.5px; }
