@@ -278,8 +278,71 @@
     ['elemento de 障子','parte de 障子 (puerta corrediza)'],
     ['persona; contador de personas','persona (contador)']
   ]);
+  const ajustesDeContexto = [
+  [
+    "En japonés no se marca aquí singular o plural.",
+    "猿 puede referirse a uno o a varios monos."
+  ],
+  [
+    "転び y 起き son formas que aquí nombran acciones.",
+    "転び y 起き nombran las acciones de caer y levantarse."
+  ],
+  [
+    "pero aquí apunta a lo verdadero o a lo que finalmente se cumple",
+    "pero en el refrán alude a lo verdadero o a lo que finalmente se cumple"
+  ],
+  [
+    "aquí usamos la grafía 徳.",
+    "esta edición usa 徳."
+  ],
+  [
+    "La flor representa aquí lo hermoso o preferible.",
+    "La flor representa lo hermoso o preferible."
+  ],
+  [
+    "言わぬ equivale aquí a 言わない",
+    "言わぬ equivale a 言わない"
+  ],
+  [
+    "苦し se lee aquí にがし",
+    "En este proverbio, 苦し se lee にがし"
+  ],
+  [
+    "親しき es la forma clásica que aquí corresponde a 親しい.",
+    "親しき es la forma clásica de 親しい."
+  ],
+  [
+    "が tiene aquí valor posesivo",
+    "が expresa posesión"
+  ],
+  [
+    "la otra persona aquí no tiene por qué ser un enemigo",
+    "el proverbio japonés habla de una persona que se marcha, sea enemiga o no"
+  ],
+  [
+    "追わず corresponde aquí a 追わない",
+    "追わず corresponde a 追わない"
+  ],
+  [
+    "与えず corresponde aquí a 与えない",
+    "与えず corresponde a 与えない"
+  ],
+  [
+    "門 es la puerta y aquí representa a la casa o la familia.",
+    "門 significa «puerta» y representa a la casa o la familia."
+  ],
+  [
+    "障子 se aprende como palabra completa: no significa «niño de barrera».",
+    "障子 es un panel corredizo tradicional."
+  ],
+  [
+    "En 小判, 判 se lee ばん. Aprende こばん como una sola palabra.",
+    "En 小判, 判 se lee ばん."
+  ]
+];
   function aclararFrase(t) {
     if (glosasClaras.has(t)) return glosasClaras.get(t);
+    for (const [original, claro] of ajustesDeContexto) t = t.replace(original,claro);
     return t
       .replace(/ *Aprende (?:los compuestos como palabras completas|la expresión completa como una unidad)\./gu, '')
       .replace(/ *El orden es siete caídas y ocho levantadas\./gu, '')
@@ -291,7 +354,7 @@
       .replace(/Aquí el foco específico es /gu, 'El proverbio japonés propone ')
       .replace(/\bAquí ([a-záéíóúñ])/gu, (_,c) => c.toUpperCase())
       .replace(/\bAquí +/gu, '')
-      .replace(/ +aquí\b/gu, '');
+      .replace(/ +aquí(?![\p{L}\p{M}])/gu, '');
   }
   function limpiarFicha(tarjeta, unidad) {
     const [grafia, detalle] = tarjeta.contenido;
