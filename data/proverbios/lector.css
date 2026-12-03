@@ -1,3 +1,32 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("fuentes/Fraunces-Italic-titulos.woff") format("woff");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Asallam Lectura";
+  src: url("fuentes/AsallamLectura.woff") format("woff");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Asallam Lectura";
+  src: url("fuentes/AsallamLectura-Italic.woff") format("woff");
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("fuentes/Fraunces-titulos.woff") format("woff");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 /* Lectura del código · Estilos generales: tipografía, lector, páginas, impresión y accesibilidad. */
 :root{
@@ -8,8 +37,8 @@
   --red:#a81421;
   --accent:var(--red);
   --jp:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;
-  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --serif:Georgia,"Times New Roman",serif}
+  --sans:"Asallam Lectura",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,serif}
 *{
   box-sizing:border-box
 }
@@ -66,7 +95,7 @@ h1,h2,h3,h4{
   margin:0
 }
 h2{
-  font:normal 30px/1.16 var(--serif);
+  font:550 30px/1.16 var(--serif);
   letter-spacing:-.4px
 }
 h3{
@@ -1636,7 +1665,7 @@ dialog::backdrop{
     padding:.42in .5in;
     color:#171717;
     background:#fff;
-    font:12pt/1.35 Arial,"Noto Sans CJK JP","Noto Color Emoji",sans-serif
+    font:12pt/1.35 "Asallam Lectura","Noto Sans CJK JP","Noto Color Emoji",sans-serif
   }
   #free-habit-print-sheet h3{font-size:21pt;color:#981523;margin:0 0 8pt}
   #free-habit-print-sheet .habit-sheet-brand{margin:0 0 6pt}

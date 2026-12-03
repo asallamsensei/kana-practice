@@ -73,6 +73,7 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const pages = $$('.sheet');
+  const folios = pages.filter(page => page.dataset.folio).length;
   const byId = new Map(pages.map((p, i) => [p.id, i]));
   const menu = $('#menu-dialog');
   let state = freshState(), current = 0, toastTimer, storageOK = true, saveTimer;
@@ -123,7 +124,8 @@
     const unit = Number(pages[current].dataset.unit);
     if (unit && !state.seen.includes(unit) && pages[current].dataset.kind === 'life') state.seen.push(unit);
     $$('[data-seen]').forEach(s => { s.textContent = state.seen.includes(Number(s.dataset.seen)) ? '✓' : ''; });
-    $('#page-label').textContent = `${current + 1} / ${pages.length}`;
+    const folio = pages[current].dataset.folio;
+    $('#page-label').textContent = folio ? `${folio} / ${folios}` : '';
     const kinds = {cover:'Portada',guide:'Cómo usar el libro',contents:'Índice',life:'Comprende',vocabulary:'Descubre el japonés',practice:'Practica', 'habit-page':'Cuaderno de hábitos',references:'Fuentes y notas'};
     const units = pages[current].dataset.units.split(',');
     const range = pages[current].dataset.kind === 'habit-page' ? `${units[0].padStart(2, '0')}–${units[units.length - 1].padStart(2, '0')}` : String(unit).padStart(2, '0');
@@ -255,6 +257,7 @@
       }
       toast('En Destino, elige Guardar como PDF.');
       document.body.classList.add('print-edition');
+      if (document.fonts) await document.fonts.ready;
       // El navegador imprime el libro actual. Conserva el texto y los trazos.
       window.print();
     } catch (_) {

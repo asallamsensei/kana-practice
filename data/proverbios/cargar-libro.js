@@ -66,13 +66,18 @@
       fichas.set(f.id, f); registro(u.paginas, f);
     });
     registro(g.habitos); registro(g.referencias);
-    const numeros = new Map(banco.orden_paginas.map((id, i) => [id, i+1]));
+    const orden = banco.orden_paginas;
+    const primeraNumerada = orden.indexOf(g.unidades[0].paginas[0].id);
+    validar(primeraNumerada >= 0, 'No se encontró la primera página numerada.');
+    const numeros = new Map(orden.map((id, i) => [id, i >= primeraNumerada ? i - primeraNumerada + 1 : '']));
     validar(numeros.size === paginas.size && banco.orden_paginas.length === paginas.size, 'Orden de páginas no válido.');
     const html = banco.orden_paginas.map(id => {
       validar(paginas.has(id), 'Página no encontrada: ' + id);
       const {p, ficha} = paginas.get(id), i = numeros.get(id);
+      const fisica = orden.indexOf(id) + 1;
+      const etiqueta = i ? p.etiqueta_accesible.replace('{pagina}', i) : (p.tipo === 'cover' ? 'Portada' : 'Índice');
       return (p.previo_html || '') + `<section
-     class="sheet ${atributo(p.clase)}" id="${atributo(id)}" data-page="${i}" data-unit="${atributo(p.unidad)}" data-units="${atributo(p.unidades)}" data-kind="${atributo(p.tipo)}" style="${atributo(p.estilo)}" aria-label="${atributo(p.etiqueta_accesible.replace('{pagina}', i))}">` +
+     class="sheet ${atributo(p.clase)}" id="${atributo(id)}" data-page="${fisica}" data-folio="${i}" data-unit="${atributo(p.unidad)}" data-units="${atributo(p.unidades)}" data-kind="${atributo(p.tipo)}" style="${atributo(p.estilo)}" aria-label="${atributo(etiqueta)}">` +
         contenido(p.contenido, ficha, fichas, numeros, i) + '</section>';
     }).join('') + (banco.despues_de_paginas_html || '');
     const menu = '<div class="menu-list" data-menu-group>' + g.unidades.map(({ficha:f, paginas:hojas}) => {
@@ -404,6 +409,7 @@
       if (typeof n === 'string') return aclararFrase(n);
       if (!n || typeof n !== 'object') return n;
       if (n.contenido) n.contenido = ajustar(n.contenido);
+      if ((n.atributos_html || '').includes('class="audio-note"')) n.contenido = [];
       if ((n.atributos_html || '').includes('class="practice-intro"')) {
         n.contenido = ['Sigue el orden de los trazos, repasa el modelo y escribe un carácter por cuadro.'];
       }
@@ -415,6 +421,7 @@
       p.contenido = ajustar(p.contenido);
       if (p.tipo === 'life') ilustrarVida(p);
       if (p.tipo === 'vocabulary') tabularKanji(p);
+      if (p.tipo === 'cover' || p.tipo === 'contents') continue;
       p.contenido.push(el('footer',[el('span',[{folio:true}],'page-num')],'folio'));
     }
   }
@@ -490,11 +497,11 @@
       } finally { clearTimeout(temporizador); }
       document.getElementById('book').innerHTML=ficha.html;
       document.querySelector('#menu-dialog .no-results').insertAdjacentHTML('beforebegin',ficha.menu);
-      document.getElementById('page-label').textContent='1 / '+ficha.total;
+      document.getElementById('page-label').textContent='';
       root.ProverbiosFichas=ficha.fichas;
       validar(root.BookPdf, 'No se pudo iniciar el módulo PDF.');
       await ejecutar('respaldo.js?v=1');
-      await ejecutar('lector.js?v=indice-1');
+      await ejecutar('lector.js?v=folios-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
       await ejecutar('hoja-habitos.js?v=respaldo-1');
       await ejecutar('acceso.js');
