@@ -1946,7 +1946,6 @@ dialog::backdrop{
   gap:13px;
 }
 .life .proverb-illustrated .proverb { font-size:39px; }
-.life .proverb-illustrated .proverb.long { font-size:35px; }
 .life .proverb-illustrated rt { font-size:16px; }
 .life .proverb-illustrated .romaji { font-size:18px; }
 .sheet .translations .label { font-size:15px; }
@@ -2007,11 +2006,8 @@ dialog::backdrop{
 .sheet .kanji-table .kanji-entry { flex-direction:column; gap:2px; }
 .sheet .kanji-table td { padding-block:8px; }
 .sheet .kanji-table .kanji-big { line-height:1; font-size:48px; }
-.sheet.vocabulary:not(:has(.kanji-table tr:nth-child(2))) .kanji-table .kanji-big { font-size:64px; }
-.sheet.vocabulary:not(:has(.kanji-table tr:nth-child(2))) .vocab-table .jp { font-size:30px; }
 @media print {
   .sheet.vocabulary:has(.kanji-table tr:nth-child(3)) .kanji-entry { flex-direction:row; gap:10px; }
-  .sheet.vocabulary:has(.kanji-table tr:nth-child(3)) .kanji-table .kanji-big { font-size:44px; }
   .sheet.vocabulary:has(.kanji-table tr:nth-child(3)) .vocab-table td { padding-block:8px; }
   .practice .folio { margin-top:8px; }
   .sheet.practice .page-content { gap:8px; }
@@ -2019,30 +2015,17 @@ dialog::backdrop{
 }
 @media print {
   .life:not(:has(.comparison)) .proverb-illustrated { --vignette:244px; }
-  .life:not(:has(.comparison)) :is(.origin,.your-turn label) { font-size:19px; }
-  .life:not(:has(.comparison)) .life-guidance p { font-size:18px; }
   .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(5))) .vocab-table td { padding-block:14px; }
   .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(4))) .vocab-table td { padding-block:19px; }
-  .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(5))) .vocab-table .jp { font-size:32px; }
   .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(5))) .kanji-table:not(:has(tr:nth-child(2))) :is(tbody,tr,td) { display:block; }
   .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(5))) .kanji-table:not(:has(tr:nth-child(2))) td+td { border-top:0; }
   .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(5))) .kanji-table:not(:has(tr:nth-child(2))) .kanji-entry {
     flex-direction:row;
     gap:16px;
   }
-  .sheet.vocabulary:not(:has(.vocab-table tr:nth-child(5))) .kanji-table:not(:has(tr:nth-child(2))) .kanji-big { font-size:70px; }
 }
 @media print {
-  /* En las lecciones breves hay espacio para leer los ejemplos a mayor tamaño. */
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .vocab-table { font-size:23px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .vocab-table .jp { font-size:37px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .vocab-table .kana { font-size:23px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .vocab-table .romaji { font-size:19px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .vocab-table td { padding-block:23px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .kanji-table .kanji-big { font-size:76px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .kanji-table td { padding-block:12px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .kanji-table .meaning { font-size:21px; }
-  .sheet.vocabulary:not(:has(.vocab-table tbody tr:nth-child(3))) .grammar { font-size:20px; }
+
 }
 @media print {
   .life .print-answer {
@@ -2057,4 +2040,23 @@ dialog::backdrop{
     border-top:1px solid #bd858f;
     pointer-events:none;
   }
+}
+
+/* La misma jerarquía en cada unidad, sin cambios por cantidad de contenido. */
+.life .proverb-illustrated :is(.proverb,.proverb.long) { font-size:39px; }
+.life .translations {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  column-gap:24px;
+}
+.life .translations > * { min-width:0; text-align:center; }
+.life .translations :is(.label,.translation) { text-align:center; text-wrap:balance; }
+@media screen and (max-width:650px) {
+  .life .proverb-illustrated :is(.proverb,.proverb.long) { font-size:clamp(24px,5.9vw,37px); }
+  .life .translations { column-gap:10px; }
+  .sheet .translations .label { font-size:13px; }
+  .sheet .translations .translation { font-size:17px; }
+}
+@media screen and (max-width:490px) {
+  .life .proverb-illustrated :is(.proverb,.proverb.long) { font-size:clamp(26px,7vw,34px); }
 }

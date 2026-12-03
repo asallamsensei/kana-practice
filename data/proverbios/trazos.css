@@ -9,83 +9,74 @@
   font-style:normal;
   font-display:swap
 }
-.practice .page-content{
-  gap:10px
+/* Misma unidad de cuadrícula y mismo tamaño de modelo en todas las hojas. */
+.sheet.practice .page-content {
+  container-type:inline-size;
+  justify-content:flex-start;
+  gap:9px;
+  --casilla:min(88px,calc((100cqw - 26px) / 8));
 }
-.practice .practice-heading{
-  margin-bottom:6px
-}
-.practice .practice-word{
-  margin-bottom:5.333px
-}
-.practice .practice-word:last-child{
-  margin-bottom:0
-}
-.practice .squares{
+.practice .practice-heading { margin:0 0 6px; }
+.practice .practice-word { margin:0 0 5px; }
+.practice .practice-word:last-child { margin:0; }
+.practice .squares {
   display:grid;
-  grid-template-columns:repeat(var(--practice-cols),minmax(0,1fr))
+  grid-template-columns:repeat(8,var(--casilla));
+  width:max-content;
+  max-width:100%;
+  min-width:0;
 }
-.practice .square{
+.practice .square {
   width:100%;
-  container-type:inline-size
+  height:var(--casilla);
+  container-type:inline-size;
 }
-.practice .practice-kanji{
-  gap:6.667px 24px
+.practice .practice-kanji {
+  grid-template-columns:repeat(2,calc(4 * var(--casilla) + 1px));
+  gap:6px 23px;
 }
-.practice .practice-kanji .squares{
-  grid-template-columns:repeat(var(--kanji-cols),minmax(0,1fr))
+.practice .practice-kanji .squares { grid-template-columns:repeat(4,var(--casilla)); }
+.practice .practice-kanji-wide { grid-column:1 / -1; }
+.practice .practice-kanji-wide .squares { grid-template-columns:repeat(8,var(--casilla)); }
+.practice .practice-kanji > :not(.practice-kanji-wide) .square:nth-child(n+5) { display:none; }
+.practice .practice-kanji .mini-label { line-height:1.25; margin-bottom:3px; }
+.practice .square .practice-glyph {
+  font:400 min(64px,82cqw)/1 var(--jp);
 }
-.practice .practice-kanji .mini-label{
-  line-height:1.333333;
-  margin-bottom:4px
-}
-.practice .practice-glyph{
-  font-family:var(--jp);
-  font-weight:400;
-  font-size:44px;
-  line-height:1
-}
-.practice .square.model .practice-glyph{
+.practice .square.model .practice-glyph {
   font-family:"BookStrokeOrders",var(--jp);
-  font-weight:400;
   font-synthesis:none;
-  font-size:64px
 }
-@supports(font-size:1cqw){
- .practice .square .practice-glyph{
-    font-size:72cqw
-  }
- .practice .square.model .practice-glyph{
-    font-size:98cqw
-  }
+@media print {
+  .sheet.practice .page-content { --casilla:88px; }
+  .practice .square .practice-glyph { font-size:48pt; }
 }
-@media screen and (max-width:560px){
- .practice .page-content{
-    gap:22px
+@media screen and (max-width:560px) {
+  .sheet.practice .page-content {
+    --columnas:4;
+    --casilla:calc((100cqw - 1px) / var(--columnas));
+    gap:15px;
   }
- .practice .practice-word{
-    min-width:0
-  }
- .practice .practice-word>.squares{
-    grid-template-columns:repeat(auto-fit,minmax(58px,1fr));
+  .practice .practice-kanji { grid-template-columns:1fr; }
+  .practice .practice-kanji .squares,.practice .practice-word>.squares,.practice .extra-squares>.squares {
     width:100%;
-    min-width:0;
-    gap:1px;
-    padding:1px;
+    grid-template-columns:repeat(var(--columnas),var(--casilla));
     border:0;
-    background:transparent
   }
- .practice .practice-word>.squares>.square{
+  .practice .squares>.square {
     border:0;
-    background-color:#fff;
-    box-shadow:0 0 0 1px #aaa
+    box-shadow:inset 0 0 0 .5px #aaa;
   }
- .practice .practice-kanji{
-    grid-template-columns:1fr;
-    gap:12px
-  }
+  .practice .practice-kanji .squares>.square:nth-child(n+5) { display:none; }
 }
-
+@media screen and (min-width:411px) and (max-width:560px) {
+  .sheet.practice .page-content { --columnas:5; }
+  #book .practice .practice-kanji .squares>.square:nth-child(5) { display:grid; }
+}
+@media screen and (min-width:490px) and (max-width:560px) {
+  .sheet.practice .page-content { --columnas:6; }
+  #book .practice .practice-kanji .squares>.square:nth-child(6) { display:grid; }
+}
 /* En PDF, las guías son bordes, no fondos que el navegador puede omitir. */
 @media print {
   .practice .squares {
@@ -118,37 +109,3 @@
   .practice .square .practice-glyph { position:relative; z-index:1; }
 }
 
-/* Las tres secciones comparten una medida de casilla por página. */
-.practice .page-content{
-  container-type:inline-size;
-  --practice-cell:calc((100cqw - 1px) / var(--practice-cols))
-}
-.practice .squares{
-  grid-template-columns:repeat(var(--practice-cols),var(--practice-cell))
-}
-.practice .practice-kanji{
-  grid-template-columns:repeat(2,calc(var(--kanji-cols) * var(--practice-cell) + 1px))
-}
-.practice .practice-kanji .squares{
-  grid-template-columns:repeat(var(--kanji-cols),var(--practice-cell))
-}
-@media screen and (max-width:560px){
-  .practice .page-content{
-    --practice-cell:min(68px,calc((100cqw - 1px) / 4))
-  }
-  .practice .practice-word>.squares,.practice .extra-squares>.squares{
-    grid-template-columns:repeat(auto-fill,var(--practice-cell));
-    gap:0;
-    padding:0;
-    border:0
-  }
-  .practice .practice-kanji .squares{border:0}
-  .practice .squares>.square{
-    border:0;
-    box-shadow:inset 0 0 0 .5px #aaa
-  }
-  .practice .practice-word>.squares>.square{box-shadow:inset 0 0 0 .5px #aaa}
-  .practice .practice-kanji{
-    grid-template-columns:calc(var(--kanji-cols) * var(--practice-cell) + 1px)
-  }
-}

@@ -416,7 +416,11 @@
       p.contenido = p.contenido.filter(n => n?.etiqueta !== 'footer' &&
         !(['life','vocabulary','practice'].includes(p.tipo) && n?.etiqueta === 'header'));
       p.contenido = ajustar(p.contenido);
-      if (p.tipo === 'life') ilustrarVida(p);
+      if (p.tipo === 'life') {
+        ilustrarVida(p);
+        const numero = conClase(p.contenido, 'unit-number');
+        if (numero) numero.contenido = [String(p.unidad)];
+      }
       if (p.tipo === 'vocabulary') tabularKanji(p);
       if (p.tipo === 'practice') {
         for (const [clase, titulo] of [
@@ -429,11 +433,43 @@
           const encabezado = conClase([seccion], 'practice-heading');
           encabezado.contenido = [el('span', [titulo])];
         }
+        const filas = nodos => [...recorrer(nodos)].filter(n => /class="squares(?:[\s"])/.test(n.atributos_html || ''));
+        const ancho = (fila, n) => {
+          const modelos = fila.contenido.filter(c => c?.contenido?.length);
+          validar(modelos.length <= n, 'No caben los modelos de escritura en su fila.');
+          fila.contenido = [...modelos, ...Array.from({length:n-modelos.length}, () =>
+            el('span', [], 'square', {atributos_html:' class="square" aria-hidden="true"'}))];
+        };
+        const palabras = conClase(p.contenido, 'practice-words-section');
+        const dePalabras = filas(palabras.contenido);
+        dePalabras.forEach(fila => ancho(fila, 8));
         const kanji = conClase(p.contenido, 'practice-kanji');
-        for (const n of recorrer(kanji.contenido)) {
-          if (/class="squares(?:[\s"])/.test(n.atributos_html || '')) n.contenido = n.contenido.slice(0, 3);
+        const grupos = kanji.contenido.filter(n => n?.etiqueta);
+        // Primero se dedica una línea completa a cada kanji. Solo se empareja
+        // lo necesario en las páginas densas. Papel carta y casilla fija.
+        const disponible = 975 - 115 - dePalabras.length * 94;
+        const maxRenglones = Math.floor(disponible / 119);
+        const parejas = Math.max(0, Math.min(Math.floor(grupos.length / 2), grupos.length - maxRenglones));
+        const completas = grupos.length - parejas * 2;
+        grupos.forEach((grupo, i) => {
+          if (i < completas) {
+            const attrs = grupo.atributos_html || '';
+            grupo.atributos_html = /class="/.test(attrs)
+              ? attrs.replace('class="','class="practice-kanji-wide ') : attrs + ' class="practice-kanji-wide"';
+          }
+          filas(grupo.contenido).forEach(fila => ancho(fila, 8));
+        });
+        const repaso = conClase(p.contenido, 'extra-squares');
+        const caben = Math.max(0, Math.min(2, Math.floor((disponible - (grupos.length - parejas) * 119 - 31) / 89)));
+        if (repaso && caben === 0) {
+          const cuerpo = conClase(p.contenido, 'page-content');
+          const extra = conClase(cuerpo.contenido, 'practice-extra');
+          cuerpo.contenido = cuerpo.contenido.filter(n => n !== extra);
+        } else if (repaso) {
+          repaso.contenido = filas(repaso.contenido).slice(0, caben);
+          repaso.contenido.forEach(fila => ancho(fila, 8));
         }
-        p.estilo = p.estilo.replace(/--kanji-cols:\d+/, '--kanji-cols:3');
+        p.estilo = p.estilo.replace(/;--(?:practice|kanji)-cols:\d+/g, '');
       }
 
       if (p.tipo === 'cover' || p.tipo === 'contents') continue;
