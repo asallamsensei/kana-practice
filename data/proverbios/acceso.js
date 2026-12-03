@@ -9,7 +9,8 @@
     ['calvo', { nombre: 'Freddy' }],
     ['maestro', { nombre: 'Esteban' }],
     ['paternidad', { nombre: 'Anderson' }],
-    ['mar', { nombre: 'Liz', genero: 'femenino' }]
+    ['mar', { nombre: 'Liz', genero: 'femenino' }],
+    ['billar', { nombre: 'José' }]
   ]);
   const form = document.getElementById('student-access-form');
   const password = document.getElementById('student-password');
