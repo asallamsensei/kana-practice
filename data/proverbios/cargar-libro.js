@@ -241,6 +241,23 @@
       bloque.contenido = bloque.contenido.map(n => n === lista ? tabla : n);
     }
   }
+  function tabularKanji(pagina) {
+    const seccion = conClase(pagina.contenido, 'vocab-kanji');
+    const cuadricula = seccion && conClase(seccion.contenido, 'kanji-grid');
+    const tarjetas = (cuadricula?.contenido || []).filter(n => n?.etiqueta === 'div');
+    if (!tarjetas.length) return;
+    const filas = [];
+    for (let i = 0; i < tarjetas.length; i += 2) {
+      const par = tarjetas.slice(i, i + 2);
+      filas.push(el('tr', par.map(tarjeta => el('td', [
+        el('div', tarjeta.contenido, 'kanji-entry')
+      ], null, par.length === 1 ? {atributos_html:' colspan="2"'} : {}))));
+    }
+    const tabla = el('table', [el('tbody', filas)], null, {
+      atributos_html:' class="kanji-table" aria-label="Kanji: lecturas y significados"'
+    });
+    seccion.contenido = seccion.contenido.map(n => n === cuadricula ? tabla : n);
+  }
   function simplificarEdicion(banco) {
     const g = banco.grupos;
     const retiradas = new Set(g.inicio.filter(p => ['guide','contents'].includes(p.tipo)).map(p => p.id));
@@ -269,6 +286,7 @@
         !(['life','vocabulary','practice'].includes(p.tipo) && n?.etiqueta === 'header'));
       p.contenido = ajustar(p.contenido);
       if (p.tipo === 'life') ilustrarVida(p);
+      if (p.tipo === 'vocabulary') tabularKanji(p);
       p.contenido.push(el('footer',[el('span',[{folio:true}],'page-num')],'folio'));
     }
   }

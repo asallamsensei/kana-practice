@@ -91,3 +91,35 @@
     gap:12px
   }
 }
+
+/* En PDF, las guías son bordes, no fondos que el navegador puede omitir. */
+@media print {
+  .practice .squares {
+    border-top:.75pt solid #747680;
+    border-left:.75pt solid #747680;
+  }
+  .practice .squares .square {
+    border-right:.75pt solid #747680;
+    border-bottom:.75pt solid #747680;
+    background:none;
+  }
+  .practice .square::before,
+  .practice .square::after {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+  }
+  .practice .square::before {
+    top:50%;
+    left:0;
+    right:0;
+    border-top:.6pt solid #a1a4ae;
+  }
+  .practice .square::after {
+    left:50%;
+    top:0;
+    bottom:0;
+    border-left:.6pt solid #a1a4ae;
+  }
+  .practice .square .practice-glyph { position:relative; z-index:1; }
+}

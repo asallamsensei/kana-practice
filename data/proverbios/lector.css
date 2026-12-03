@@ -1798,3 +1798,40 @@ dialog::backdrop{
   .sheet :is(.vocab-table,.editorial-table) { print-color-adjust:exact; }
   .sheet :is(.your-turn,.grammar)::before { print-color-adjust:exact; }
 }
+
+/* Tabla de kanji del libro: una ficha por celda, con todas las lecturas y notas originales. */
+.vocab-kanji > :is(h3,.table-caption) { text-align:center; }
+.sheet .kanji-table {
+  width:min(100%,640px);
+  margin:9px auto 0;
+  border:2px solid var(--book-red);
+  border-collapse:collapse;
+  table-layout:fixed;
+  color:var(--book-blue);
+}
+.sheet .kanji-table td {
+  border:1px solid #cc8c9c;
+  text-align:center;
+  vertical-align:middle;
+  padding:6px 8px;
+  overflow-wrap:anywhere;
+}
+.sheet .kanji-table .kanji-entry {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.sheet .kanji-table td[colspan="2"] .kanji-entry { max-width:300px; margin-inline:auto; }
+.sheet .kanji-table .kanji-big { font-size:36px; width:auto; min-width:1.2em; margin:0; }
+.sheet .kanji-table .reading { display:block; color:var(--book-red); font:17px/1.2 var(--jp); }
+.sheet .kanji-table .meaning { margin:2px 0 0; font-size:15px; line-height:1.24; }
+.sheet .kanji-table small { display:block; margin-top:2px; font-size:13px; line-height:1.23; }
+@media screen and (max-width:490px) {
+  .sheet .kanji-table td { padding:7px 4px; }
+  .sheet .kanji-table .kanji-entry { flex-direction:column; gap:2px; }
+}
+@media print {
+  .sheet .kanji-table { margin-top:6px; }
+  .sheet .kanji-table td { padding:5px 7px; }
+}
