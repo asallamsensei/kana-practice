@@ -7,12 +7,12 @@
     ['Fruta', 'Comer una fruta entera.', 0],
     ['Cepillado', 'Cepillarte los dientes', 2],
     ['Descanso', 'Dejar el celular 30 minutos antes de dormir.', 3],
-    ['Hilo dental', 'Usar hilo dental', 2]
+    ['Hilo dental', 'Usar hilo dental antes de cepillarte los dientes.', 2]
   ];
   const FUENTES = [
     ['NHS · Guía de alimentación e hidratación', 'https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/'],
     ['CDC · Actividad física en adultos', 'https://www.cdc.gov/physical-activity-basics/adding-adults/'],
-    ['American Dental Association · Cuidado dental en casa', 'https://www.ada.org/resources/ada-library/oral-health-topics/home-care'],
+    ['NHS · Cepillado e hilo dental', 'https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/'],
     ['CDC · Hábitos de sueño', 'https://www.cdc.gov/sleep/about/'],
     ['Lally y colaboradores · Formación de hábitos', 'https://doi.org/10.1002/ejsp.674']
   ];
@@ -143,11 +143,19 @@
     if (forPrint) target.classList.toggle('habit-dense',
       rows.length > 1 && !suggested() && rows.reduce((sum,r) => sum+r.title.length,0) > 240);
     const dates = dateFormat.format(date);
-    const heading = forPrint ? '<p class="habit-sheet-brand">Asallam Sensei</p>' : '';
-    const title = suggested() ? 'Hábitos sugeridos' : 'Mi hoja de hábitos';
+    const isSuggested = suggested();
+    const title = isSuggested ? 'Hábitos sugeridos' : 'Mi hoja de hábitos';
+    const printTitle = isSuggested ? title : 'Hoja de hábitos';
+    const brand = '<p class="habit-print-brand">Asallam Sensei</p>';
+    const motif = '<span class="habit-print-diamonds" aria-hidden="true"><i></i><i></i></span>';
+    const heading = forPrint ? `<header class="habit-print-header ${isSuggested ? 'is-suggested' : ''}">
+      ${isSuggested ? '' : brand}<h3>${printTitle}</h3>
+      ${isSuggested ? '<p class="habit-print-brand">por Asallam Sensei</p>' : ''}
+      <p class="habit-print-date">${motif}<span>${dates}</span>${motif}</p>
+    </header>` : `<h3>${title} · ${dates}</h3>`;
     const labels = `<ul class="habit-legend" data-count="${rows.length}">${rows.map((r,i) => `<li><strong>${r.short}:</strong> <bdi data-title="${i}"></bdi>${r.ref === undefined ? '' : ` <sup>[${r.ref+1}]</sup>`}</li>`).join('')}</ul>`;
     const footer = `<footer class="habit-sheet-footer">
-      <p><strong>Consejo:</strong> Une cada hábito a algo que ya haces. Por ejemplo: «Después de desayunar, tomo un vaso de agua». [5]</p>
+      <p><strong>Consejo:</strong> Une cada hábito a algo que ya haces. Por ejemplo: «Cuando agarro el cepillo por la noche, primero uso hilo dental». [5]</p>
       <p><strong>Referencias:</strong> ${FUENTES.map(([title,url],i) => `<a href="${url}" target="_blank" rel="noopener noreferrer">[${i+1}] ${title}</a>`).join(' · ')}</p>
     </footer>`;
     const calendar = single ? `
@@ -159,7 +167,7 @@
         <caption>Semana ${index+1}</caption><thead><tr><th scope="col">Hábito</th>${days.map((day,i)=>`<th scope="col">${dias[i]}${day ? `<br>${day}` : ''}</th>`).join('')}</tr></thead>
         <tbody>${rows.map((r,slot) => `<tr><th scope="row">${r.short}</th>${days.map(day=>`<td>${day ? mark(r,slot,day,forPrint) : ''}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>`).join('')}</div>`;
-    target.innerHTML = `${heading}<h3>${title} · ${dates}</h3>${labels}
+    target.innerHTML = `${heading}${labels}
       <p class="habit-sheet-instruction">Marca solo los hábitos que hiciste cada día.</p>${calendar}${footer}`;
     for (const el of target.querySelectorAll('[data-title]')) {
       const title = rows[Number(el.dataset.title)].title;

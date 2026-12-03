@@ -1667,8 +1667,27 @@ dialog::backdrop{
     background:#fff;
     font:12pt/1.35 "Asallam Lectura","Noto Sans CJK JP","Noto Color Emoji",sans-serif
   }
-  #free-habit-print-sheet h3{font-size:21pt;color:#981523;margin:0 0 8pt}
-  #free-habit-print-sheet .habit-sheet-brand{margin:0 0 6pt}
+  #free-habit-print-sheet .habit-print-header{
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    text-align:center;height:54.5pt;
+  }
+  #free-habit-print-sheet .habit-print-header h3{
+    margin:0;color:#981523;font:730 24pt/1.04 var(--serif);letter-spacing:-.025em;
+  }
+  #free-habit-print-sheet .habit-print-brand{
+    margin:0 0 1.5pt;color:#223b61;font:720 9.5pt/1.08 var(--sans);letter-spacing:.06em;
+  }
+  #free-habit-print-sheet .is-suggested .habit-print-brand{margin:2pt 0 0;letter-spacing:.035em}
+  #free-habit-print-sheet .habit-print-date{
+    display:flex;align-items:center;justify-content:center;gap:8pt;
+    margin:3pt 0 0;color:#223b61;font:650 8.5pt/1.08 var(--sans);letter-spacing:.04em;
+  }
+  #free-habit-print-sheet .habit-print-diamonds{display:inline-flex;align-items:center;gap:4pt}
+  #free-habit-print-sheet .habit-print-diamonds i{
+    display:block;width:3pt;height:3pt;border:1px solid #981523;transform:rotate(45deg);
+  }
+  #free-habit-print-sheet .habit-print-diamonds:first-child i:first-child,
+  #free-habit-print-sheet .habit-print-diamonds:last-child i:last-child{border-color:#223b61}
   #free-habit-print-sheet .habit-legend{margin:0;font-size:10pt;line-height:1.22}
   #free-habit-print-sheet .habit-sheet-instruction{font-size:10pt;margin:5pt 0 8pt}
   #free-habit-print-sheet .habit-sheet-footer{margin-top:9pt;padding-top:4pt;font-size:8.5pt;line-height:1.3;break-inside:avoid}
