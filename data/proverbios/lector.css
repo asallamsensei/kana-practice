@@ -2060,3 +2060,103 @@ dialog::backdrop{
 @media screen and (max-width:490px) {
   .life .proverb-illustrated :is(.proverb,.proverb.long) { font-size:clamp(26px,7vw,34px); }
 }
+
+/* Espacio útil de lectura y escritura, sin cambiar la escala tipográfica. */
+.sheet .thoughts-label{
+  margin:4px 0 0;
+  color:var(--book-blue);
+  font-size:15px
+}
+.life .answer{
+  min-height:90px;
+  line-height:30px;
+  background:repeating-linear-gradient(transparent 0 29px,#bd858f 29px 30px)
+}
+.sheet .kanji-blocks{
+  width:min(100%,640px);
+  margin:6px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 10px;
+}
+.sheet .kanji-block{
+  border:1px solid #cc8c9c;
+  padding:7px 8px;
+  color:var(--book-blue);
+  text-align:center;
+  min-width:0
+}
+.sheet .kanji-block .kanji-entry{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:100%;
+  overflow-wrap:anywhere;
+}
+.sheet .kanji-block .kanji-big{
+  font-size:48px;
+  line-height:1;
+  width:auto;
+  min-width:1.2em;
+  margin:0;
+}
+.sheet .kanji-block .reading{display:block;color:var(--book-red);font:19px/1.2 var(--jp)}
+.sheet .kanji-block .meaning{margin:2px 0 0;font-size:17px;line-height:1.24}
+.sheet .kanji-block .lectura-especial{white-space:normal}
+.sheet.vocabulary .page-content>.source-line{margin-top:auto;padding-top:3px}
+.habit-page .habit-proverb-heading{margin-bottom:0}
+.habit-page .habit-trackers{height:auto;min-height:0}
+.habit-page .calendar{display:flex;flex:1;flex-direction:column}
+.habit-page .calendar-grid{flex:1;grid-auto-rows:minmax(32px,1fr)}
+.habit-page .calendar-grid>*{height:auto;min-height:0}
+@media screen and (max-width:490px){
+  .sheet .kanji-block .kanji-entry{flex-direction:column;gap:3px}
+  .sheet .kanji-block{padding-inline:5px}
+}
+@media print{
+  .life .page-content{gap:10px}
+  .life:has(.comparison) .proverb-illustrated{--vignette:174px}
+  .life .print-answer{box-sizing:border-box;min-height:90px;line-height:30px;margin-top:0}
+  .life .print-answer::before{top:29px}
+  .life .print-answer::after{
+    content:"";position:absolute;inset:59px 0 auto;border-top:1px solid #bd858f;pointer-events:none
+  }
+  .sheet.vocabulary:has(.kanji-blocks>.kanji-block:nth-child(5)) .vocab-table td{padding-block:8px}
+  .sheet .kanji-blocks{margin-top:4px;gap:6px 9px}
+  .sheet .kanji-block{padding-block:4px}
+  .habit-page .calendar-grid{grid-auto-rows:minmax(25px,1fr)}
+}
+
+/* Una hoja de referencias, agrupada por diccionario sin repetir su nombre. */
+.sheet.references .page-content { justify-content:flex-start; gap:10px; }
+.references .fuentes-columnas {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  gap:25px;
+}
+.references .fuentes-columna { display:grid; gap:11px; }
+.references .fuentes-grupo h3 { margin:0 0 4px; }
+.references .fuentes-entradas { list-style:none; padding:0; margin:0; }
+.references .fuente-entrada {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:0 6px;
+  color:var(--book-blue);
+  font-size:15.5px;
+  line-height:1.4;
+  text-decoration:none;
+}
+.references .fuente-entrada [lang="ja"] { font-family:var(--jp); }
+.references .fuente-entrada:hover [lang="ja"] { text-decoration:underline; }
+.references .fuente-numero { color:var(--book-red); min-width:2ch; font-variant-numeric:tabular-nums; }
+.references .fuente-variante { font-size:12px; }
+.references .fuentes-kanji { margin:3px 0 0; font-size:13.5px; line-height:1.35; }
+.references .fuentes-kanji [lang="ja"] { font-family:var(--jp); }
+.references .fuentes-notas :is(.reference-note,.colophon) { font-size:13.5px; line-height:1.25; margin:5px 0 0; }
+.references .fuentes-notas a { color:var(--book-blue); }
+@media screen and (max-width:620px) {
+  .references .fuentes-columnas { grid-template-columns:minmax(0,1fr); gap:15px; }
+}

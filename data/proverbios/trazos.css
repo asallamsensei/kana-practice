@@ -109,3 +109,22 @@
   .practice .square .practice-glyph { position:relative; z-index:1; }
 }
 
+
+/* No se ofrece una fracción de la palabra como ejercicio de copia. */
+.practice .practice-word > .squares {
+  grid-template-columns:repeat(var(--fila-casillas),var(--casilla));
+  margin-inline:auto;
+}
+.practice .practice-word > .squares + .squares{border-top:0}
+@media screen and (max-width:560px){
+  .practice .practice-word > .squares {
+    grid-template-columns:repeat(var(--palabra-cols-4),var(--casilla));
+    width:max-content;
+  }
+}
+@media screen and (min-width:411px) and (max-width:560px){
+  .practice .practice-word > .squares {grid-template-columns:repeat(var(--palabra-cols-5),var(--casilla))}
+}
+@media screen and (min-width:490px) and (max-width:560px){
+  .practice .practice-word > .squares {grid-template-columns:repeat(var(--palabra-cols-6),var(--casilla))}
+}

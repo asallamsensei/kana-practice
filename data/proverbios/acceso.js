@@ -7,7 +7,6 @@
   // Usa genero: 'femenino' para mostrar "Bienvenida".
   const students = new Map([
     ['calvo', { nombre: 'Freddy' }],
-    ['helado', { nombre: 'Gina', genero: 'femenino' }],
     ['maestro', { nombre: 'Esteban' }],
     ['paternidad', { nombre: 'Anderson' }],
     ['mar', { nombre: 'Liz', genero: 'femenino' }]

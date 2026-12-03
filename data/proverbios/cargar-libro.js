@@ -47,6 +47,7 @@
     pulirEdicion(banco);
     actualizarReferencias(banco);
     actualizarPortada(banco);
+    compactarReferencias(banco);
     simplificarEdicion(banco);
     const g = banco.grupos, fichas = new Map(), paginas = new Map(), registro = (grupo, ficha) => {
       for (const p of grupo) {
@@ -382,18 +383,95 @@
     const cuadricula = seccion && conClase(seccion.contenido, 'kanji-grid');
     const tarjetas = (cuadricula?.contenido || []).filter(n => n?.etiqueta === 'div');
     if (!tarjetas.length) return;
-    const filas = [];
-    for (let i = 0; i < tarjetas.length; i += 2) {
-      const par = tarjetas.slice(i, i + 2);
-      filas.push(el('tr', par.map(tarjeta => el('td', [
-        el('div', limpiarFicha(tarjeta, pagina.unidad), 'kanji-entry')
-      ], null, par.length === 1 ? {atributos_html:' colspan="2"'} : {}))));
-    }
-    const tabla = el('table', [el('tbody', filas)], null, {
-      atributos_html:' class="kanji-table" aria-label="Kanji: lecturas y significados"'
+    const bloques = tarjetas.map(tarjeta => el('div', [
+      el('div', limpiarFicha(tarjeta, pagina.unidad), 'kanji-entry')
+    ], 'kanji-block'));
+    const contenedor = el('div', bloques, 'kanji-blocks', {
+      atributos_html:' class="kanji-blocks" role="list" aria-label="Kanji: lecturas y significados"'
     });
-    seccion.contenido = seccion.contenido.map(n => n === cuadricula ? tabla : n);
+    bloques.forEach(b => b.atributos_html = ' class="kanji-block" role="listitem"');
+    seccion.contenido = seccion.contenido.map(n => n === cuadricula ? contenedor : n);
   }
+  function ampliarRespuesta(pagina) {
+    const bloque = conClase(pagina.contenido, 'your-turn');
+    const campo = bloque && conClase(bloque.contenido, 'answer');
+    if (!campo) return;
+    const id = 'pensamientos-' + pagina.unidad;
+    campo.atributos_html = campo.atributos_html.replace(/rows="\d+"/, 'rows="3"') +
+      ' aria-describedby="' + id + '"';
+    const guia = el('p', ['Espacio para tus pensamientos:'], 'thoughts-label', {
+      atributos_html:' class="thoughts-label" id="' + id + '"'
+    });
+    bloque.contenido.splice(bloque.contenido.indexOf(campo), 0, guia);
+  }
+
+  function compactarReferencias(banco) {
+    const g = banco.grupos;
+    if (g.referencias.length < 2) return;
+    const cuerpos = g.referencias.map(p => conClase(p.contenido, 'page-content'));
+    const notas = cuerpos.flatMap(c => c.contenido).filter(n =>
+      /class="reference-note(?:[\s"])/.test(n?.atributos_html || ''));
+    const colofon = cuerpos.map(c => conClase(c.contenido, 'colophon')).find(Boolean);
+    const grupos = new Map();
+    for (const cuerpo of cuerpos) {
+      const lista = conClase(cuerpo.contenido, 'reference-list');
+      for (const fila of lista.contenido) {
+        const enlace = conClase([fila], 'ref-link');
+        const nombre = conClase([fila], 'ref-jp');
+        if (!enlace || !nombre) continue;
+        const titulo = texto(nombre.contenido);
+        const m = titulo.match(/^(\d+)\s*·\s*(.+)$/u);
+        validar(m, 'No se pudo identificar el proverbio de una referencia.');
+        const [numero, jp] = [Number(m[1]), m[2]];
+        const rotulo = texto(enlace.contenido).replace(/\s*↗\s*$/, '');
+        const fuente = rotulo.startsWith('Kanjipedia') ? 'Kanjipedia'
+          : rotulo.includes('Shōgakukan') ? 'Kotobank · Shōgakukan'
+          : rotulo;
+        if (!grupos.has(fuente)) grupos.set(fuente, {fuente, entradas:[], caracteres:new Set()});
+        const grupo = grupos.get(fuente);
+        const unidad = g.unidades.find(u => u.ficha.id === numero);
+        const vocabulario = unidad?.paginas.find(p => p.tipo === 'vocabulary');
+        for (const nodo of recorrer(vocabulario?.contenido || [])) {
+          if (!/class="kanji-big(?:[\s"])/.test(nodo.atributos_html || '')) continue;
+          for (const caracter of texto(nodo.contenido).match(/\p{Script=Han}/gu) || []) grupo.caracteres.add(caracter);
+        }
+        const variante = rotulo.startsWith('Kanjipedia · ') ? rotulo.slice('Kanjipedia · '.length) : '';
+        grupo.entradas.push(el('li', [{...enlace,
+          atributos_html:enlace.atributos_html.replace('class="ref-link"', 'class="fuente-entrada"'),
+          contenido:[
+            el('span', [String(numero)], 'fuente-numero'),
+            el('span', [jp], null, {atributos_html:' lang="ja"'}),
+            ...(variante ? [el('small', [variante], 'fuente-variante')] : [])
+          ]
+        }]));
+      }
+    }
+    const bloques = [...grupos.values()].map(({fuente, entradas, caracteres}) => ({
+      fuente, bloque:el('section', [
+        el('h3', [fuente]),
+        el('ul', entradas, 'fuentes-entradas'),
+        ...(caracteres.size ? [el('p', ['Kanji: ', el('span',
+          [[...caracteres].join('、')], null, {atributos_html:' lang="ja"'})], 'fuentes-kanji')] : [])
+      ], 'fuentes-grupo')
+    }));
+    const [principal] = g.referencias;
+    principal.etiqueta_accesible = 'Página {pagina}: Fuentes y créditos';
+    cuerpos[0].contenido = [
+      el('h2', ['Fuentes y créditos']),
+      el('p', ['Lecturas y significados por diccionario. Cada proverbio enlaza a su entrada.'], 'references-intro'),
+      el('div', [
+        el('div', bloques.filter(b => b.fuente.startsWith('Kotobank')).map(b => b.bloque), 'fuentes-columna'),
+        el('div', [
+          ...bloques.filter(b => !b.fuente.startsWith('Kotobank')).map(b => b.bloque),
+          el('section', [el('h3', ['Notas y créditos']), ...notas, ...(colofon ? [colofon] : [])], 'fuentes-grupo fuentes-notas')
+        ], 'fuentes-columna')
+      ], 'fuentes-columnas')
+    ];
+    const retiradas = new Set(g.referencias.slice(1).map(p => p.id));
+    g.referencias = [principal];
+    banco.orden_paginas = banco.orden_paginas.filter(id => !retiradas.has(id));
+  }
+
   function simplificarEdicion(banco) {
     const g = banco.grupos;
     const retiradas = new Set(g.inicio.filter(p => ['guide','contents'].includes(p.tipo)).map(p => p.id));
@@ -418,6 +496,7 @@
       p.contenido = ajustar(p.contenido);
       if (p.tipo === 'life') {
         ilustrarVida(p);
+        ampliarRespuesta(p);
         const numero = conClase(p.contenido, 'unit-number');
         if (numero) numero.contenido = [String(p.unidad)];
       }
@@ -441,13 +520,24 @@
             el('span', [], 'square', {atributos_html:' class="square" aria-hidden="true"'}))];
         };
         const palabras = conClase(p.contenido, 'practice-words-section');
-        const dePalabras = filas(palabras.contenido);
-        dePalabras.forEach(fila => ancho(fila, 8));
+        const palabrasConFila = [...recorrer(palabras.contenido)]
+          .filter(n => /class="practice-word"/.test(n.atributos_html || ''))
+          .map(n => {
+            const fila = filas(n.contenido)[0];
+            const letras = fila.contenido.filter(c => /class="square model"/.test(c.atributos_html || '')).length;
+            validar(letras > 0 && letras <= 4, 'Longitud de la palabra de escritura inválida.');
+            const total = 8 - 8 % letras;
+            ancho(fila, total);
+            const cols = n => n - n % letras;
+            n.atributos_html += ' style="--fila-casillas:' + total + ';--palabra-cols-4:' + cols(4) +
+              ';--palabra-cols-5:' + cols(5) + ';--palabra-cols-6:' + cols(6) + '"';
+            return {n, fila, letras, total};
+          });
         const kanji = conClase(p.contenido, 'practice-kanji');
         const grupos = kanji.contenido.filter(n => n?.etiqueta);
         // Primero se dedica una línea completa a cada kanji. Solo se empareja
         // lo necesario en las páginas densas. Papel carta y casilla fija.
-        const disponible = 975 - 115 - dePalabras.length * 94;
+        const disponible = 975 - 115 - palabrasConFila.length * 94;
         const maxRenglones = Math.floor(disponible / 119);
         const parejas = Math.max(0, Math.min(Math.floor(grupos.length / 2), grupos.length - maxRenglones));
         const completas = grupos.length - parejas * 2;
@@ -460,7 +550,17 @@
           filas(grupo.contenido).forEach(fila => ancho(fila, 8));
         });
         const repaso = conClase(p.contenido, 'extra-squares');
-        const caben = Math.max(0, Math.min(2, Math.floor((disponible - (grupos.length - parejas) * 119 - 31) / 89)));
+        let libre = disponible - (grupos.length - parejas) * 119;
+        const original = repaso ? filas(repaso.contenido).length : 0;
+        const minimoRepaso = original ? 31 + Math.min(2, original) * 89 : 0;
+        for (const {n, fila, letras, total} of [...palabrasConFila].sort((a,b) => b.letras - a.letras)) {
+          if (letras < 2 || libre < minimoRepaso + 92) continue;
+          const segunda = {...fila, contenido:[]};
+          ancho(segunda, total);
+          n.contenido.splice(n.contenido.indexOf(fila) + 1, 0, segunda);
+          libre -= 92;
+        }
+        const caben = Math.max(0, Math.min(2, Math.floor((libre - 31) / 89)));
         if (repaso && caben === 0) {
           const cuerpo = conClase(p.contenido, 'page-content');
           const extra = conClase(cuerpo.contenido, 'practice-extra');
@@ -555,7 +655,7 @@
       await ejecutar('lector.js?v=audio-limpio-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
       await ejecutar('hoja-habitos.js?v=respaldo-1');
-      await ejecutar('acceso.js');
+      await ejecutar('acceso.js?v=lista-dic-3');
       ejecutar('escucha.js?v=31').catch(error => console.error('[Escucha y adivina]',error));
       clave.disabled=false;
       formulario.querySelector('button[type="submit"]').disabled=false;
