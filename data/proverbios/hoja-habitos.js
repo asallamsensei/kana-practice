@@ -155,7 +155,7 @@
     </header>` : `<h3>${title} · ${dates}</h3>`;
     const labels = `<ul class="habit-legend" data-count="${rows.length}">${rows.map((r,i) => `<li><strong>${r.short}:</strong> <bdi data-title="${i}"></bdi>${r.ref === undefined ? '' : ` <sup>[${r.ref+1}]</sup>`}</li>`).join('')}</ul>`;
     const footer = `<footer class="habit-sheet-footer">
-      <p><strong>Consejo:</strong> Une cada hábito a algo que ya haces. Por ejemplo: «Al cerrar el computador al final de mi jornada, camino cinco minutos». [5]</p>
+      <p><strong>Consejo:</strong> Une cada hábito a algo que ya haces. Por ejemplo: «Cuando termino de trabajar en el computador, camino cinco minutos». [5]</p>
       <p><strong>Referencias:</strong> ${FUENTES.map(([title,url],i) => `<a href="${url}" target="_blank" rel="noopener noreferrer">[${i+1}] ${title}</a>`).join(' · ')}</p>
     </footer>`;
     const calendar = single ? `
