@@ -2192,3 +2192,9 @@ dialog::backdrop{
 @media screen and (max-width:620px) {
   .references .fuentes-columnas { grid-template-columns:minmax(0,1fr); gap:15px; }
 }
+
+/* Dato editorial discreto, solo debajo del índice. */
+.sheet.contents .edition-note{margin:16px 0 0;color:#223b61;font:600 14px/1.25 var(--sans);text-align:left}
+@media print{
+  .sheet.contents .edition-note{margin-top:12pt;font-size:10.5pt}
+}
