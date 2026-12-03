@@ -654,7 +654,7 @@
       await ejecutar('respaldo.js?v=1');
       await ejecutar('lector.js?v=audio-limpio-1');
       validar(document.body.classList.contains('enhanced'), 'No se pudo iniciar el lector.');
-      await ejecutar('hoja-habitos.js?v=cabecera-habitos-1');
+      await ejecutar('hoja-habitos.js?v=cabecera-habitos-2');
       await ejecutar('acceso.js?v=lista-dic-3');
       ejecutar('escucha.js?v=31').catch(error => console.error('[Escucha y adivina]',error));
       clave.disabled=false;
