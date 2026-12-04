@@ -104,6 +104,7 @@ function releaseMedia(job){
  if(state.audio===a)state.audio=null;
 }
 function releaseSpeech(job,cancel=false){
+ job.voiceCleanup?.();
  if(!job?.utterance)return;
  const u=job.utterance;job.utterance=null;
  u.onstart=u.onend=u.onerror=null;
@@ -129,21 +130,44 @@ function cancelTransient(){
 }
 function audioPath(item){if(isVitalKanji(item))return null;if(item.audioType==='tts'||item.source==='easy_japanese')return null;if(item.audio)return item.audio;if(!item.romaji)return null;const aliases={'Japan reeru pasu':'japan reeru pasu','eigo ga hanasemasu ka?':'eigo ga hanasemasu ka'};return 'data/audios/turista/'+encodeURIComponent(aliases[item.romaji]||item.romaji)+'.mp3';}
 function finishAudio(job,cancel=false){if(activeAudio!==job)return;activeAudio=null;settleAudio(job,cancel);drainAudio();}
-function speechText(item){if(isExtra&&item.wordType==='partícula'&&['は','へ','を'].includes(item.jp))return {'は':'わ','へ':'え','を':'お'}[item.jp];return item.jp.replace(/[～〜]/g,'').trim();}
+const kanaSpeech=/^[ぁ-ゖァ-ヺー々・。、！？!?\s]+$/u;
+function speechText(item){
+ if(!isExtra)return item.jp.replace(/[～〜]/g,'').trim();
+ if(item.wordType==='partícula'&&['は','へ','を'].includes(item.jp))return {'は':'わ','へ':'え','を':'お'}[item.jp];
+ const reading=item.readingKana?.trim();
+ if(reading&&kanaSpeech.test(reading))return reading;
+ const kana=item.jp.replace(/[～〜]/g,'').trim();
+ return kanaSpeech.test(kana)?kana:'';
+}
 function speakFallback(item,job){
  if(activeAudio!==job)return;
  const synth=window.speechSynthesis;
  if(!synth||!window.SpeechSynthesisUtterance){notice('La voz japonesa no está disponible en este dispositivo. Puedes consultar el romaji.');finishAudio(job);return;}
- const voice=(synth.getVoices?.()||[]).find(v=>/^ja(?:-|$)/i.test(v.lang));
- if(!voice){notice('No se encontró una voz japonesa en este dispositivo. Puedes consultar el romaji.');finishAudio(job);return;}
- try{
-  const u=new window.SpeechSynthesisUtterance(speechText(item));job.utterance=u;
-  u.lang='ja-JP';u.voice=voice;u.rate=.85;
-  u.onstart=()=>{if(activeAudio!==job)return;clearTimeout(job.timer);job.timer=setTimeout(()=>finishAudio(job,true),30000);markJob(job,true);};
-  u.onend=()=>finishAudio(job);
-  u.onerror=()=>{if(activeAudio!==job)return;notice('No se pudo reproducir la voz japonesa. Toca Escuchar para intentarlo de nuevo.');finishAudio(job);};
-  job.timer=setTimeout(()=>finishAudio(job,true),4500);synth.speak(u);
- }catch{if(activeAudio===job){notice('No se pudo iniciar la pronunciación japonesa.');finishAudio(job,true);}}
+ const text=speechText(item);
+ if(!text){notice('No se pudo cargar la lectura de esta ficha. Recarga la página o consulta el romaji.');finishAudio(job);return;}
+ const pickVoice=()=>{
+  const list=synth.getVoices?.()||[];
+  return list.find(v=>/^ja[-_]JP$/i.test(v.lang))||list.find(v=>/^ja(?:[-_]|$)/i.test(v.lang));
+ };
+ const start=voice=>{
+  if(activeAudio!==job)return;
+  job.voiceCleanup?.();
+  if(!voice){notice('No se encontró una voz japonesa en este dispositivo. Puedes consultar el romaji.');finishAudio(job);return;}
+  try{
+   const u=new window.SpeechSynthesisUtterance(text);job.utterance=u;
+   u.lang='ja-JP';u.voice=voice;u.rate=.85;
+   u.onstart=()=>{if(activeAudio!==job)return;clearTimeout(job.timer);job.timer=setTimeout(()=>finishAudio(job,true),30000);markJob(job,true);};
+   u.onend=()=>finishAudio(job);
+   u.onerror=()=>{if(activeAudio!==job)return;notice('No se pudo reproducir la voz japonesa. Toca Escuchar para intentarlo de nuevo.');finishAudio(job);};
+   job.timer=setTimeout(()=>finishAudio(job,true),4500);synth.speak(u);
+  }catch{if(activeAudio===job){notice('No se pudo iniciar la pronunciación japonesa.');finishAudio(job,true);}}
+ };
+ const voice=pickVoice();
+ if(voice){start(voice);return;}
+ const onVoicesChanged=()=>{const next=pickVoice();if(next)start(next);};
+ const wait=setTimeout(()=>start(pickVoice()),1000);
+ job.voiceCleanup=()=>{clearTimeout(wait);synth.removeEventListener?.('voiceschanged',onVoicesChanged);job.voiceCleanup=null;};
+ synth.addEventListener?.('voiceschanged',onVoicesChanged);
 }
 function drainAudio(){
  if(activeAudio)return;
@@ -270,7 +294,7 @@ function renderExplore(){if(state.prefs.activity!=='explore'||!state.ready)retur
 function setActivity(activity){if(!['quiz','match','explore'].includes(activity)||activity===state.prefs.activity)return;state.reviewRun=null;state.prefs.activity=activity;savePrefs();startSession();}
 function setMode(mode){if(!['jp_es','es_jp','mix'].includes(mode)||mode===state.prefs.mode)return;state.prefs.mode=mode;savePrefs();startSession();}
 function resetProgress(){if(!window.confirm('¿Borrar el progreso de '+APP_NAME+' en este navegador? No afecta a las otras herramientas. Puedes exportarlo primero desde Progreso.'))return;state.reviewRun=null;saveProgress(()=>{},{reset:true,after:()=>{window.AsallamReviews?.clear(APP);notice('Progreso de '+APP_NAME+' restablecido.');}});startSession();}
-async function load(){const token=++state.loadToken;$('retry-load').hidden=true;$('load-text').textContent='Preparando '+APP_NAME+'…';try{const response=await fetch(isExtra?'data/vocabulario_extra.json':'data/turista.json?v=matices-20261204b');if(!response.ok)throw Error('No se pudo descargar el vocabulario.');const raw=await response.json(),data=isExtra?catalog.normalizeEasy(raw):normalizeData(raw);if(token!==state.loadToken)return;state.items=data.items;state.blockInfo=isExtra?data.blocks:data.blocks.map(id=>({id,label:id,group:'fundamentos'}));state.blocks=state.blockInfo.map(b=>b.id);state.groups=[{id:isExtra?'conversacion':'fundamentos',label:APP_NAME,blocks:state.blocks.slice()}];window.AsallamReviews?.registerCatalog(APP,[...new Set(state.items.map(i=>i.id))]);const hadOtherBlocks=state.prefs.selected.some(x=>!state.blocks.includes(x));state.prefs.selected=state.prefs.selected.filter(x=>state.blocks.includes(x));if(!state.prefsHadVersion||(!isExtra&&hadOtherBlocks&&!state.prefs.selected.length)){state.prefs.selected=state.prefs.selected.length?state.prefs.selected:state.blocks.slice();state.prefs.catalogVersion=1;state.prefsHadVersion=true;}state.prefs.groups=[state.groups[0].id];buildBlocks();updateScope();savePrefs();guided.checkCatalog(state.items.map(i=>i.id));state.ready=true;$('load-status').hidden=true;$('practice').hidden=false;startSession();guided.lock();}catch(e){if(token!==state.loadToken)return;$('load-text').textContent='No se pudo cargar el vocabulario. Comprueba tu conexión y vuelve a intentarlo. Tu historial se conserva.';$('retry-load').hidden=false;}}
+async function load(){const token=++state.loadToken;const extraReadings=isExtra?fetch('data/vocabulario-extra-lecturas.json?v=lecturas-20261204').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);$('retry-load').hidden=true;$('load-text').textContent='Preparando '+APP_NAME+'…';try{const response=await fetch(isExtra?'data/vocabulario_extra.json':'data/turista.json?v=lecturas-20261204');if(!response.ok)throw Error('No se pudo descargar el vocabulario.');const raw=await response.json(),data=isExtra?catalog.normalizeEasy(raw):normalizeData(raw),readings=await extraReadings;if(token!==state.loadToken)return;state.items=isExtra&&readings?data.items.map(item=>{const value=readings[item.id.slice('easy_japanese:'.length)+'|'+item.romaji];return typeof value==='string'&&kanaSpeech.test(value)?{...item,readingKana:value}:item;}):data.items;state.blockInfo=isExtra?data.blocks:data.blocks.map(id=>({id,label:id,group:'fundamentos'}));state.blocks=state.blockInfo.map(b=>b.id);state.groups=[{id:isExtra?'conversacion':'fundamentos',label:APP_NAME,blocks:state.blocks.slice()}];window.AsallamReviews?.registerCatalog(APP,[...new Set(state.items.map(i=>i.id))]);const hadOtherBlocks=state.prefs.selected.some(x=>!state.blocks.includes(x));state.prefs.selected=state.prefs.selected.filter(x=>state.blocks.includes(x));if(!state.prefsHadVersion||(!isExtra&&hadOtherBlocks&&!state.prefs.selected.length)){state.prefs.selected=state.prefs.selected.length?state.prefs.selected:state.blocks.slice();state.prefs.catalogVersion=1;state.prefsHadVersion=true;}state.prefs.groups=[state.groups[0].id];buildBlocks();updateScope();savePrefs();guided.checkCatalog(state.items.map(i=>i.id));state.ready=true;$('load-status').hidden=true;$('practice').hidden=false;startSession();guided.lock();}catch(e){if(token!==state.loadToken)return;$('load-text').textContent='No se pudo cargar el vocabulario. Comprueba tu conexión y vuelve a intentarlo. Tu historial se conserva.';$('retry-load').hidden=false;}}
 function bind(){$('explore-search').addEventListener('input',e=>{state.exploreQuery=e.target.value;stopAudio();renderExplore();});document.querySelectorAll('[data-activity]').forEach(b=>b.addEventListener('click',()=>setActivity(b.dataset.activity)));document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$('all-blocks').addEventListener('click',()=>{state.reviewRun=null;state.prefs.selected=state.blocks.slice();state.prefs.groups=state.groups.map(g=>g.id);updateScope();savePrefs();startSession();});$('no-blocks').addEventListener('click',()=>{state.prefs.selected=[];changeSelection();});$('session-length').addEventListener('change',e=>{const n=Number(e.target.value);if(![0,10,20,40].includes(n))return;state.prefs.length=n;savePrefs();startSession();});$('board-length').addEventListener('change',e=>{const n=Number(e.target.value);if(![0,5,10,20].includes(n))return;state.prefs.boards=n;savePrefs();startSession();});for(const [id,key] of [['auto-audio','autoAudio'],['show-romaji','romaji'],['sound-effects','effects']])$(id).addEventListener('change',e=>{state.prefs[key]=e.target.checked;savePrefs();if(key==='romaji'&&state.quiz?.answered)reveal();});$('theme-toggle').addEventListener('click',()=>{state.prefs.theme=state.prefs.theme==='dark'?'light':'dark';applyTheme();savePrefs();});$('listen').addEventListener('click',()=>playItem(state.quiz?.item));$('skip').addEventListener('click',()=>answer(null));$('next').addEventListener('click',next);$('match-next').addEventListener('click',buildBoard);$('restart').addEventListener('click',leaveErrorReview);$('review-errors')?.addEventListener('click',()=>state.reviewRun?leaveErrorReview():startErrorReview());$('summary-review-errors')?.addEventListener('click',startErrorReview);$('end-session').addEventListener('click',()=>{cancelTransient();finishSession();});$('match-finish').addEventListener('click',()=>{cancelTransient();finishSession();});$('reset-progress').addEventListener('click',resetProgress);$('dismiss-notice').addEventListener('click',()=>notice(''));$('retry-load').addEventListener('click',load);document.addEventListener('keydown',e=>{if(!state.ready||state.finished||state.prefs.activity!=='quiz'||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const tag=e.target?.tagName?.toLowerCase();if(['input','select','textarea','button','summary','a'].includes(tag)||e.target?.isContentEditable)return;const k=e.key.toLowerCase(),index='abc'.indexOf(k)>=0?'abc'.indexOf(k):['1','2','3'].includes(k)?Number(k)-1:-1;if(index>=0){e.preventDefault();answer(index);}else if(k==='enter'){e.preventDefault();state.quiz?.answered?next():answer(null);}});window.addEventListener('pagehide',cancelTransient);window.addEventListener('storage',e=>{
  if(e.storageArea&&e.storageArea!==localStorage)return;
  const cleared=e.key===null,progressChanged=cleared||e.key===KEYS.progress,historyChanged=cleared||e.key==='asallam_reviews_v1_'+APP||(isExtra&&e.key==='asallam_reviews_v1_turista');
