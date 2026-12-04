@@ -209,13 +209,13 @@
     { "japones": "キャリーケース", "romaji": "kyarii keesu", "espanol": "maleta con ruedas" },
   
     { "japones": "切符", "romaji": "kippu", "espanol": "boleto (transporte)" },
-    { "japones": "チケット", "romaji": "chiketto", "espanol": "entrada, tiquete (evento)" },
+    { "japones": "チケット", "romaji": "chiketto", "espanol": "boleto (término general, tomado del inglés: de concierto, de avión, etc.)", "espanol_id_anterior": "entrada, tiquete (evento)" },
   
     { "japones": "航空券", "romaji": "koukuuken", "espanol": "boleto de avión" },
     { "japones": "窓側の席", "romaji": "mado gawa no seki", "espanol": "asiento del lado de la ventana" },
     { "japones": "窓側の席をお願いします。", "romaji": "mado gawa no seki o onegaishimasu", "espanol": "Un asiento del lado de la ventana, por favor." },
   
-    { "japones": "入場券", "romaji": "nyuujouken", "espanol": "entrada (a lugares turísticos)" },
+    { "japones": "入場券", "romaji": "nyuujouken", "espanol": "boleto (específico para entrar a un recinto, como un museo)", "espanol_id_anterior": "entrada (a lugares turísticos)" },
     { "japones": "特急券", "romaji": "tokkyuuken", "espanol": "boleto adicional (tren exprés)" },
     { "japones": "乗車券", "romaji": "joushaken", "espanol": "boleto regular de tren" },
   

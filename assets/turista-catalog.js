@@ -12,7 +12,7 @@ function normalizeData(data){
  for(const [block,rows]of Object.entries(data)){
   if(!Array.isArray(rows)||bad(block))continue;const before=items.length;
   for(const r of rows){if(!r||typeof r!=='object')continue;const jp=text(r.japones),es=text(r.espanol),romaji=text(r.romaji),reading=text(r.lecturas_kanji||r.lectura_kanji||r.lectura_kanjis);if(!jp||!es)continue;
-   items.push({id:JSON.stringify([block,jp,es]),block,blockLabel:block,group:'fundamentos',source:'fundamentos',jp,es,natural:'',romaji,reading:romaji||reading,isKanji:/kanji/i.test(block),audioType:'mp3',audio:legacyAudio(romaji)});
+   items.push({id:JSON.stringify([block,jp,text(r.espanol_id_anterior)||es]),block,blockLabel:block,group:'fundamentos',source:'fundamentos',jp,es,natural:'',romaji,reading:romaji||reading,isKanji:/kanji/i.test(block),audioType:'mp3',audio:legacyAudio(romaji)});
   }if(items.length>before)blocks.push(block);
  }if(!items.length)throw Error('La lista no contiene palabras.');return {items,rows:items,blocks};
 }
