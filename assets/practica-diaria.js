@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const MODE_PARAMS=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams(),REVIEW_MODE=MODE_PARAMS.getAll('modo').length===1&&MODE_PARAMS.get('modo')==='errores',INVALID_MODE=MODE_PARAMS.has('modo')&&!REVIEW_MODE;
 const PREF_KEY='asallam_daily_n5_prefs_v1',DEFAULTS={version:1,activity:'quiz',length:10,autoAudio:true,rate:.85};
-const APPS={kana:'Kana',jlpt:'Vocabulario JLPT',kanji:'Kanji',oraciones:'Oraciones',turista:'Turista',vocabulario_extra:'Vocabulario extra',anime:'Canciones y series'},HREFS={kana:'kana.html',jlpt:'jlpt.html',kanji:'kanji.html',oraciones:'oraciones.html',turista:'turista.html',vocabulario_extra:'vocabulario-extra.html',anime:'vocabulario_series_y_anime.html'};
+const APPS={kana:'Kana',jlpt:'Vocabulario JLPT',kanji:'Kanji',oraciones:'Oraciones',turista:'Turista',anime:'Canciones y series'},HREFS={kana:'kana.html',jlpt:'jlpt.html',kanji:'kanji.html',oraciones:'oraciones.html',turista:'turista.html',anime:'vocabulario_series_y_anime.html'};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v),text=v=>typeof v==='string'&&v.length>0&&v.length<=3000,safe=v=>text(v)&&!['__proto__','constructor','prototype'].includes(v);
 function normalize(v){return String(v).normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).trim().toLowerCase().replace(/\s+/g,' ').replace(/[。.!?！？]+$/,'');}
 function validatePrefs(p){if(!object(p)||p.version!==1||Object.keys(p).some(k=>!Object.hasOwn(DEFAULTS,k))||!['quiz','write','match','explore'].includes(p.activity)||![10,20].includes(p.length)||typeof p.autoAudio!=='boolean'||![.7,.85,1].includes(p.rate))throw Error('Opciones incompatibles.');return {...p};}
