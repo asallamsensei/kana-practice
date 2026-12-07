@@ -885,6 +885,21 @@
         "portugues": "fênix",
         "espanol": "fénix",
         "extra": "Ejemplo de pronunciación. Kit Brasil · Comidas y bebidas."
+      },
+      {
+        "portugues": "Jaiminho",
+        "espanol": "Jaimito",
+        "extra": "Personaje de El Chavo del 8. Ejemplo de pronunciación de nh. Kit Brasil · Pilar 1.",
+        "audio": "jaiminho.mp3"
+      },
+      {
+        "portugues": "Chiquinha",
+        "espanol": "La Chilindrina",
+        "extra": "Personaje de El Chavo del 8. Ejemplo de pronunciación de nh. Kit Brasil · Pilar 1.",
+        "audio": "chiquinha.mp3",
+        "variantes_es": [
+          "Chilindrina"
+        ]
       }
     ]
   },
