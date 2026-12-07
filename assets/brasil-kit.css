@@ -9,3 +9,28 @@ body{background:white;font-size:10.3pt;line-height:1.43;print-color-adjust:exact
 }
 .read{min-width:0}.block{overflow-wrap:anywhere}
 @media (max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep both flags and the complete illustration visible at every width. */
+.hero-grid img{height:auto;aspect-ratio:1;object-fit:contain;max-height:none;border-radius:1rem}
+@media(max-width:490px){.hero-grid img{width:min(100%,24rem);margin-inline:auto}}
+@media print{.print-cover img{width:122mm;height:122mm;max-width:100%;object-fit:contain;border-radius:5mm}}
+.audio-error{display:block;margin:.3rem 0;font-size:.82em;font-weight:500;color:var(--rust)}
+@media(pointer:coarse){.listen{min-height:44px}}
+@media print{
+ #cap-04 .table-scroll,#cap-08 .table-scroll,#cap-11 .table-scroll{margin-block:.32rem}
+ #cap-04 td,#cap-04 th,#cap-08 td,#cap-08 th,#cap-11 td,#cap-11 th{padding-block:.22rem}
+ #cap-04 .block:last-child,#cap-08 .block:last-child,#cap-11 .block:last-child{break-inside:avoid}
+}
+@media print{
+ #cap-04,#cap-11{font-size:10pt;line-height:1.33}
+ #cap-04 table,#cap-11 table{font-size:9.3pt}
+ #cap-04 .art,#cap-11 .art{max-height:55mm}
+ #cap-04 .table-scroll,#cap-11 .table-scroll{margin-block:.27rem}
+ #cap-04 th,#cap-04 td,#cap-11 th,#cap-11 td{padding-block:.18rem}
+}
+@media print{
+ #cap-05{font-size:10pt;line-height:1.3}
+ #cap-05 .table-scroll{margin-block:.24rem}
+ #cap-05 td,#cap-05 th{padding-block:.15rem}
+ #cap-05 h3{margin-block:.6rem .25rem}
+}
