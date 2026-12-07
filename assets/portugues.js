@@ -1,7 +1,7 @@
 /* Portugués: original catalog, fresh per-entry reviews. Exploring/listening never records. */
 (function(root){'use strict';
 const SETTINGS_KEY='asallam_portugues_settings_v1';
-const BLOCK_LABELS={saludos:'Saludos',cotidiano:'Vida cotidiana',comida:'Comidas y bebidas',transporte:'Transporte y direcciones',social:'Vida social',aeroporto:'Aeropuerto',hospedagem:'Hospedaje',compras:'Compras y dinero',emergencias:'Emergencias',numeros:'Números y cantidades',cores:'Colores',tempo:'Tiempo y horarios',praia:'Playa'};
+const BLOCK_LABELS={saludos:'Saludos',cotidiano:'Vida cotidiana',comida:'Comidas y bebidas',transporte:'Transporte y direcciones',social:'Vida social',aeroporto:'Aeropuerto',hospedagem:'Hospedaje',compras:'Compras y dinero',emergencias:'Emergencias',numeros:'Números y cantidades',cores:'Colores',tempo:'Tiempo y horarios',praia:'Playa',gramatica:'Gramática cotidiana'};
 const BLOCKS=Object.keys(BLOCK_LABELS);
 const MODES=['pt_es','es_pt','audio_es','audio_pt'];
 const defaults={direction:'mixed',length:40,matchLength:39,autoAudio:true,rate:1,theme:'dark',blocks:BLOCKS.slice()};
@@ -36,14 +36,15 @@ function safeAudioFile(value){const file=typeof value==='string'?value.trim():''
 function audioFiles(item){
  const text=typeof item==='string'?item:item?.pt;
  const slug=searchText(text||'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- return [...new Set([slug&&slug+'.mp3',safeAudioFile(item?.audio)].filter(Boolean))];
+ const specific=safeAudioFile(item?.audio);
+ return specific?[specific]:slug?[slug+'.mp3']:[];
 }
 const core={normalize,choices,settingsValid,searchText,SETTINGS_KEY,defaults,MODES,BLOCKS,audioMode,answerField,purposeFor,sameMeaningDomain,safeAudioFile,audioFiles};
 if(typeof module!=='undefined'&&module.exports)module.exports=core;
 if(!root.document)return;
 const $=id=>document.getElementById(id), ledger=root.AsallamReviews;
 let settings={...defaults},settingsBroken=false;
-try{const raw=localStorage.getItem(SETTINGS_KEY);if(raw!==null){const v=JSON.parse(raw);if(!settingsValid(v))throw Error('Ajustes incompatibles.');settings={...defaults,...v};if(settings.direction==='dictado')settings.direction='audio_pt';}else if(localStorage.getItem('asallam_ecosystem_theme')==='light')settings.theme='light';}catch{settingsBroken=true;}
+try{const raw=localStorage.getItem(SETTINGS_KEY);if(raw!==null){const v=JSON.parse(raw);if(!settingsValid(v))throw Error('Ajustes incompatibles.');settings={...defaults,...v};if(Array.isArray(v.blocks)&&v.blocks.length===BLOCKS.length-1&&BLOCKS.filter(b=>b!=='gramatica').every(b=>v.blocks.includes(b)))settings.blocks=BLOCKS.slice();if(settings.direction==='dictado')settings.direction='audio_pt';}else if(localStorage.getItem('asallam_ecosystem_theme')==='light')settings.theme='light';}catch{settingsBroken=true;}
 let catalog=[],current=null,activity='quiz',loaded=false,answered=false,session={correct:0,wrong:0,skipped:0,errors:new Set()},reviewPending=null,reviewSize=0,pageSize=24,noticeTimer,summaryOpen=false,quizScopeDirty=false;
 const selectedItems=()=>catalog.filter(x=>settings.blocks.includes(x.block));
 const matcher=root.AsallamLanguageMatching?.create({host:$('matching'),ledger,audioBusy:audioBusy,app:'portugues',items:selectedItems,reviewErrors:true,waitForCorrectAudio:true,waitForCue,sessionLength:()=>settings.matchLength,mixedTiles:true,concise:true,onAudioStop:stopAudio,onCorrectAudio:(item,options)=>playAudio(item,{...options,automatic:true}),labels:x=>[x.pt,x.es],langs:['pt-BR','es'],sideNames:['Portugués','Español'],conflicts:sameMeaningDomain,changed:()=>{if(loaded)updateStats();}});
@@ -372,6 +373,6 @@ document.addEventListener('keydown',e=>{
 });
 root.addEventListener('pagehide',()=>{quizMusic?.cancel();stopAudio();});
 root.addEventListener('storage',e=>{if(e.key==='asallam_reviews_v1_portugues'||e.key===null){updateStats();if(activity==='explore'&&loaded)explore();}});
-async function load(){loaded=false;$('loading').hidden=false;$('loading').textContent='Cargando vocabulario…';$('retry').hidden=true;showPanels();try{if(!ledger)throw Error('No se pudo cargar el registro de repasos. Recarga la página.');const response=await fetch('data/brasil.json?v=brasil-afinado-20261120');if(!response.ok)throw Error('No se pudo descargar el vocabulario.');catalog=normalize(await response.json());ledger.registerCatalog('portugues',catalog.map(x=>x.id));loaded=true;renderBlocks();$('loading').hidden=true;$('catalogIntro').textContent=catalog.length+' palabras y expresiones de Brasil · '+BLOCKS.length+' bloques';nextQuestion();if(activity==='explore')explore();if(activity==='match')matcher?.activate();if(settingsBroken)notice('No se pudieron leer los ajustes guardados. Se usan valores predeterminados sin sobrescribirlos.');}catch(error){$('loading').textContent=error.message||'No se pudo cargar el vocabulario.';$('retry').hidden=false;$('poolCount').textContent='Catálogo no disponible';showPanels();}}
+async function load(){loaded=false;$('loading').hidden=false;$('loading').textContent='Cargando vocabulario…';$('retry').hidden=true;showPanels();try{if(!ledger)throw Error('No se pudo cargar el registro de repasos. Recarga la página.');const response=await fetch('data/brasil.json?v=kit-brasil-vocabulario-20261207');if(!response.ok)throw Error('No se pudo descargar el vocabulario.');catalog=normalize(await response.json());ledger.registerCatalog('portugues',catalog.map(x=>x.id));loaded=true;renderBlocks();$('loading').hidden=true;$('catalogIntro').textContent=catalog.length+' palabras y expresiones de Brasil · '+BLOCKS.length+' bloques';nextQuestion();if(activity==='explore')explore();if(activity==='match')matcher?.activate();if(settingsBroken)notice('No se pudieron leer los ajustes guardados. Se usan valores predeterminados sin sobrescribirlos.');}catch(error){$('loading').textContent=error.message||'No se pudo cargar el vocabulario.';$('retry').hidden=false;$('poolCount').textContent='Catálogo no disponible';showPanels();}}
 $('retry').onclick=load;load();
 })(typeof window!=='undefined'?window:globalThis);

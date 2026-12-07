@@ -2,10 +2,10 @@
 (function(root){'use strict';
 const clean=s=>String(s).normalize('NFC').toLocaleLowerCase('pt-BR').replace(/[.,?!¡¿;:…“”"()[\]{}]/g,'').trim().replace(/\s+/g,' ');
 const withoutMarks=s=>s.normalize('NFD').replace(/\p{M}/gu,'');
-function grade(input,answers){
+function grade(input,answers,strictMarks=false){
  const value=clean(input);
  if(answers.some(x=>clean(x)===value))return 'correct';
- if(answers.some(x=>withoutMarks(clean(x))===withoutMarks(value)))return 'accent';
+ if(answers.some(x=>withoutMarks(clean(x))===withoutMarks(value)))return strictMarks?'wrong':'accent';
  return 'wrong';
 }
 function acceptedAnswers(item,catalog,dictation=false){
@@ -61,7 +61,8 @@ function create({host,items,settings,ledger,changed,notice}){
   if(!skipped&&!input.value.trim())return;
   if(!skipped&&dictation&&!heard){notice('Escucha el audio completo antes de responder.');return;}
   const validAnswers=acceptedAnswers(current,catalog,dictation);
-  const match=skipped?'skipped':grade(input.value,validAnswers);
+  const strictMarks=/(?:^|\s)(?:tem|têm|avó|avô|faca|faça|pôr)(?=$|[\s.,!?;:])/i.test(current.pt);
+  const match=skipped?'skipped':grade(input.value,validAnswers,strictMarks);
   const outcome=match==='accent'?'correct':match;
   count[outcome]++;settled=true;
   if(outcome==='wrong')faults.set(current.id,current);
