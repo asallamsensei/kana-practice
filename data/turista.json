@@ -54,8 +54,9 @@
     { "japones": "ではまた", "romaji": "dewa mata", "espanol": "hasta luego" },
     
     { "japones": "バイバイ", "romaji": "baibai", "espanol": "bay, bay" },
-    { "japones": "お大事に", "romaji": "odaiji ni", "espanol": "que te mejores (despedida)" }
-    
+    { "japones": "お大事に", "romaji": "odaiji ni", "espanol": "que te mejores (despedida)" },
+    {"japones":"どうぞ","romaji":"douzo","espanol":"adelante (al invitar a pasar)","lectura_kana":"どうぞ"},
+    {"japones":"お待たせしました","romaji":"omatase shimashita","espanol":"perdón por la espera","lectura_kana":"おまたせしました"}
   ],
   "¡Corre al Konbini!": [
     { "japones": "歯ブラシ", "romaji": "haburashi", "espanol": "cepillo de dientes" },
@@ -190,7 +191,9 @@
     { "japones": "博物館", "romaji": "hakubutsukan", "espanol": "museo" },
     
     { "japones": "広場", "romaji": "hiroba", "espanol": "plaza" },
-    { "japones": "港", "romaji": "minato", "espanol": "puerto" }
+    { "japones": "港", "romaji": "minato", "espanol": "puerto" },
+    {"japones":"フロント","romaji":"furonto","espanol":"recepción del hotel","lectura_kana":"フロント"},
+    {"japones":"デパ地下","romaji":"depachika","espanol":"zona de comida del sótano de un gran almacén","lectura_kana":"デパちか"}
   ],
   "Vocabulario Clave para el Viaje": [
     { "japones": "トイレ", "romaji": "toire", "espanol": "baño" },
@@ -251,7 +254,15 @@
     { "japones": "有料", "romaji": "yuuryou", "espanol": "de pago" },
     
     { "japones": "禁煙", "romaji": "kin'en", "espanol": "prohibido fumar" },
-    { "japones": "喫煙所", "romaji": "kitsuenjo", "espanol": "zona para fumar" }
+    { "japones": "喫煙所", "romaji": "kitsuenjo", "espanol": "zona para fumar" },
+    {"japones":"財布","romaji":"saifu","espanol":"billetera","lectura_kana":"さいふ"},
+    {"japones":"地震","romaji":"jishin","espanol":"terremoto","lectura_kana":"じしん"},
+    {"japones":"まっすぐ","romaji":"massugu","espanol":"derecho (sin girar)","lectura_kana":"まっすぐ"},
+    {"japones":"すぐ近く","romaji":"sugu chikaku","espanol":"muy cerca","lectura_kana":"すぐちかく"},
+    {"japones":"～番線","romaji":"bansen","espanol":"vía número… (en los trenes)","lectura_kana":"ばんせん"},
+    {"japones":"遅れる","romaji":"okureru","espanol":"retrasarse","lectura_kana":"おくれる"},
+    {"japones":"落とす","romaji":"otosu","espanol":"dejar caer (también extraviar algo)","lectura_kana":"おとす"},
+    {"japones":"何時","romaji":"nanji","espanol":"qué hora","lectura_kana":"なんじ"}
   ],
   "Kanjis Vitales para el Turista": [
     { "japones": "口", "lecturas_kanji": "kuchi", "espanol": "boca" },
@@ -433,7 +444,13 @@
     { "japones": "オムライスをお願いします。", "romaji": "omuraisu o onegaishimasu", "espanol": "Omuraisu, por favor." },
     { "japones": "お好み焼きをひとつください。", "romaji": "okonomiyaki o hitotsu kudasai", "espanol": "Un okonomiyaki, por favor." },
     { "japones": "駅弁はどこで買えますか？", "romaji": "ekiben wa doko de kaemasu ka", "espanol": "¿Dónde puedo comprar un ekiben?" },
-    { "japones": "たい焼きをください。", "romaji": "taiyaki o kudasai", "espanol": "Deme un taiyaki, por favor." }
+    { "japones": "たい焼きをください。", "romaji": "taiyaki o kudasai", "espanol": "Deme un taiyaki, por favor." },
+    {"japones":"海鮮丼","romaji":"kaisendon","espanol":"tazón de arroz con pescado y mariscos","lectura_kana":"かいせんどん"},
+    {"japones":"漬物","romaji":"tsukemono","espanol":"encurtidos japoneses","lectura_kana":"つけもの"},
+    {"japones":"おすすめ","romaji":"osusume","espanol":"recomendación (por ejemplo, del menú)","lectura_kana":"おすすめ"},
+    {"japones":"～抜き","romaji":"nuki","espanol":"sin… (al pedir que omitan un ingrediente)","lectura_kana":"ぬき"},
+    {"japones":"食べられません","romaji":"taberaremasen","espanol":"no puedo comer (forma cortés)","lectura_kana":"たべられません"},
+    {"japones":"ご注文","romaji":"gochuumon","espanol":"su pedido (dicho con cortesía al cliente)","lectura_kana":"ごちゅうもん"}
   ],
   "Expresiones de Gratitud": [
     
@@ -497,7 +514,13 @@
     { "japones": "無理です", "romaji": "muri desu", "espanol": "es imposible, no puedo hacerlo" },
     { "japones": "もう無理です", "romaji": "mou muri desu", "espanol": "ya no puedo más" },
     { "japones": "その言葉がわかりません", "romaji": "sono kotoba ga wakarimasen", "espanol": "no entiendo esa palabra" },
-    { "japones": "自信がありません", "romaji": "jishin ga arimasen", "espanol": "no tengo confianza, no estoy seguro" }
+    { "japones": "自信がありません", "romaji": "jishin ga arimasen", "espanol": "no tengo confianza, no estoy seguro" },
+    {"japones":"どのくらい","romaji":"dono kurai","espanol":"cuánto (tiempo o distancia)","lectura_kana":"どのくらい"},
+    {"japones":"助けて","romaji":"tasukete","espanol":"¡Ayuda! (petición urgente)","lectura_kana":"たすけて"},
+    {"japones":"落ち着いて","romaji":"ochitsuite","espanol":"mantén la calma","lectura_kana":"おちついて"},
+    {"japones":"大丈夫","romaji":"daijoubu","espanol":"está bien (no hay problema)","lectura_kana":"だいじょうぶ"},
+    {"japones":"少々","romaji":"shoushou","espanol":"un momento (forma cortés)","lectura_kana":"しょうしょう"},
+    {"japones":"どうやって","romaji":"dou yatte","espanol":"cómo (pregunta por el modo de hacerlo)","lectura_kana":"どうやって"}
   ],
 
   "De Compras": [
@@ -526,7 +549,10 @@
     { "japones": "別の色はありますか。", "romaji": "betsu no iro wa arimasu ka", "espanol": "¿Tiene otro color?" },
     { "japones": "見てもいいですか。", "romaji": "mite mo ii desu ka", "espanol": "¿Lo puedo ver?" },
     { "japones": "試着できますか。", "romaji": "shichaku dekimasu ka", "espanol": "¿Me lo puedo probar?" },
-    { "japones": "ありがとうございます。", "romaji": "arigatou gozaimasu", "espanol": "Muchas gracias." }
+    { "japones": "ありがとうございます。", "romaji": "arigatou gozaimasu", "espanol": "Muchas gracias." },
+    {"japones":"セール","romaji":"seeru","espanol":"rebajas","lectura_kana":"セール"},
+    {"japones":"高すぎます","romaji":"takasugimasu","espanol":"es demasiado caro","lectura_kana":"たかすぎます"},
+    {"japones":"手袋","romaji":"tebukuro","espanol":"guantes","lectura_kana":"てぶくろ"}
   ]
   
 }
