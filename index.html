@@ -75,6 +75,7 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 .language-picker svg{width:19px;height:13px;stroke:none;border-radius:2px;outline:1px solid var(--line)}
 .language-note{color:var(--muted);font-size:12px;margin:0 0 12px;text-align:center}
 @media(max-width:760px){.language-row{margin-top:8px}.language-picker a{min-height:42px}.language-row+.home{margin-top:18px}.path-japanese::after{right:-10px}}
+@media(max-width:370px){.language-picker a{padding-inline:8px;gap:5px}}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 </head>
@@ -89,6 +90,7 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 <div class="language-row"><nav class="language-picker" aria-label="Idioma de la portada">
 <a href="./" data-home-lang="es" hreflang="es" lang="es" aria-current="page"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path fill="#ffcd00" d="M0 0h24v8H0z"/><path fill="#003087" d="M0 8h24v4H0z"/><path fill="#c8102e" d="M0 12h24v4H0z"/></svg>Español</a>
 <a href="?lang=en" data-home-lang="en" hreflang="en" lang="en"><svg viewBox="0 0 30 20" aria-hidden="true" focusable="false" style="overflow:hidden"><path fill="#012169" d="M0 0h30v20H0z"/><path d="M0 0l30 20M30 0L0 20" style="stroke:white;stroke-width:4;stroke-linecap:butt"/><path d="M0 0l15 10m0 0L30 0M15 10L0 20m15-10 15 10" style="stroke:#c8102e;stroke-width:1.4;stroke-linecap:butt"/><path d="M15 0v20M0 10h30" style="stroke:white;stroke-width:6;stroke-linecap:butt"/><path d="M15 0v20M0 10h30" style="stroke:#c8102e;stroke-width:3.4;stroke-linecap:butt"/></svg>English</a>
+<a href="?lang=ja" data-home-lang="ja" hreflang="ja" lang="ja"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v16H0z"/><circle fill="#bc002d" cx="12" cy="8" r="4.8"/></svg>日本語</a>
 </nav></div>
 <main class="home" id="main">
 <div class="intro"><img class="mobile-character mobile-rei" data-decor="assets/chibi-blue-girl-v2.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" fetchpriority="low"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p></div>
@@ -118,7 +120,9 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 (()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme');
 // Only the home page is bilingual. Keep all learning tool URLs unchanged.
 const pageURL=new URL(location.href);
-const english=pageURL.searchParams.get('lang')==='en';
+const requestedLanguage=pageURL.searchParams.get('lang');
+const currentLanguage=['en','ja'].includes(requestedLanguage)?requestedLanguage:'es';
+const english=currentLanguage==='en',japanese=currentLanguage==='ja';
 const $=selector=>document.querySelector(selector);
 const directText=(selector,value)=>{
   const el=$(selector);
@@ -127,9 +131,9 @@ const directText=(selector,value)=>{
 };
 document.querySelectorAll('[data-home-lang]').forEach(link=>{
   const language=link.dataset.homeLang, target=new URL(pageURL.href);
-  if(language==='en')target.searchParams.set('lang','en');else target.searchParams.delete('lang');
+  if(language==='es')target.searchParams.delete('lang');else target.searchParams.set('lang',language);
   link.href=target.pathname+target.search+target.hash;
-  if(language===(english?'en':'es'))link.setAttribute('aria-current','page');
+  if(language===currentLanguage)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
 });
 if(english){
@@ -182,7 +186,58 @@ if(english){
   }
   $('.brand').href='index.html?lang=en';
 }
-function paint(){const light=root.dataset.theme==='light',label=english?(light?'Switch to dark theme':'Switch to light theme'):(light?'Cambiar a tema oscuro':'Cambiar a tema claro');theme.setAttribute('aria-label',label);theme.title=label;theme.setAttribute('aria-pressed',String(light));document.querySelector('meta[name="theme-color"]').content=light?'#f6f2fb':'#090b19'}paint();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';paint();try{localStorage.setItem('asallam_ecosystem_theme',root.dataset.theme)}catch(e){}});
+if(japanese){
+  root.lang='ja';
+  document.title='Asallam Sensei | 語学学習・個別指導';
+  $('meta[name="description"]').content='Asallam Senseiと日本語や英語を学びましょう。無料の練習ツール、学習教材、個別指導をご案内します。';
+  for(const [selector,label] of [
+    ['.brand','Asallam Sensei ホーム'],['.top-actions','サイト設定'],
+    ['.language-picker','トップページの言語'],['.profile-card','お問い合わせ'],
+    ['.socials','SNS'],['.paths','学習メニュー']
+  ])$(selector).setAttribute('aria-label',label);
+  document.querySelectorAll('[data-close]').forEach(button=>button.setAttribute('aria-label','閉じる'));
+  for(const [selector,value] of [
+    ['.skip','本文へ移動'],['.donate','寄付する'],['.powered','GPTを活用'],
+    ['.quote','「練習すればするほど、身につく。」'],['.section-label','学びたい分野を選ぶ'],
+    ['.path[href="#kit"] .path-title','日本語入門キット'],
+    ['.path[href="#kit"] .path-subtitle','ライブ配信中にメッセージを送ると割引になります 😏'],
+    ['.path-japanese .path-title','日本語'],['.path[href="herramientas-ingles.html"] .path-title','英語'],
+    ['.path[href="#asesorias"] .path-title','学習・論文サポート'],
+    ['.path[href="#asesorias"] .path-subtitle','論文・APAスタイル・大学の科目'],
+    ['.path-chinese .path-title','中国語'],['.path-korean .path-title','韓国語'],
+    ['.path-portuguese .path-title','ポルトガル語'],['footer a','名誉の殿堂 🏆'],
+    ['#ingles-title','歌で学ぶ英語'],
+    ['#ingles > p','好きな曲を聴いて、まねして、英語を話す練習をしましょう。無料ツールも使えます。コースについてはお気軽にお問い合わせください。'],
+    ['#ingles .dialog-link:nth-child(1)','英単語を練習する '],
+    ['#ingles .dialog-link:nth-child(3)','コースについて問い合わせる '],
+    ['#asesorias-title','学習・論文サポート'],
+    ['#asesorias > p','論文の執筆、APAスタイル、課題や試験の準備をサポートします。取り組んでいる内容を教えてください。'],
+    ['#asesorias summary','対応科目'],
+    ['#asesorias details p','統計学、微積分、物理、化学、会計、英語、微分方程式、代数学、静力学。'],
+    ['#asesorias .dialog-link','個別指導について問い合わせる '],
+    ['#kit-title','日本語入門キット'],
+    ['#kit > p:not(.price):not(.fine)','ひらがな・カタカナ・漢字・JLPT N5の語彙を学ぶためのPDF教材です。'],
+    ['#kit .fine','ライブ配信中にメッセージを送ると割引になります。詳しくはお問い合わせください。'],
+    ['#kit .dialog-link:nth-child(1)','キットについて問い合わせる '],
+    ['#kit .dialog-link:nth-child(2)','日本語を無料で練習する ']
+  ])directText(selector,value);
+  document.querySelectorAll('.paths a:not([data-panel]) .path-subtitle').forEach(el=>el.textContent='学習・復習ツール');
+  $('.contact-note').textContent='TikTokやWhatsAppでうまく連絡できない場合は、連絡先を保存してメッセージを送ってください。';
+  $('.language-note').textContent='学習ツールの画面はスペイン語です。';
+  $('.language-note').hidden=false;
+  for(const [id,body] of [
+    ['ingles','こんにちは。歌で学ぶ英語コースについて詳しく教えていただけますか。'],
+    ['asesorias','こんにちは。個別指導について詳しく教えていただけますか。'],
+    ['kit','こんにちは。日本語入門キットについて詳しく教えていただけますか。']
+  ]){
+    const link=$('#'+id+' .dialog-link[href^="https://wa.me/"]');
+    const target=new URL(link.href);
+    target.searchParams.set('text',body);
+    link.href=target.href;
+  }
+  $('.brand').href='index.html?lang=ja';
+}
+function paint(){const light=root.dataset.theme==='light',label=japanese?(light?'ダークモードに切り替える':'ライトモードに切り替える'):english?(light?'Switch to dark theme':'Switch to light theme'):(light?'Cambiar a tema oscuro':'Cambiar a tema claro');theme.setAttribute('aria-label',label);theme.title=label;theme.setAttribute('aria-pressed',String(light));document.querySelector('meta[name="theme-color"]').content=light?'#f6f2fb':'#090b19'}paint();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';paint();try{localStorage.setItem('asallam_ecosystem_theme',root.dataset.theme)}catch(e){}});
 function loadDecor(){if(navigator.connection?.saveData)return;document.querySelectorAll('[data-decor]').forEach(img=>{img.src=img.dataset.decor})}window.addEventListener('load',()=>{if('requestIdleCallback'in window)requestIdleCallback(loadDecor,{timeout:2200});else setTimeout(loadDecor,900)},{once:true});
 const panels=Array.from(document.querySelectorAll('dialog')),links=Array.from(document.querySelectorAll('[data-panel]'));let opener=null,syncing=false;
 function shut(panel){if(!panel.open)return;if(typeof panel.close==='function')panel.close();else panel.removeAttribute('open')}
