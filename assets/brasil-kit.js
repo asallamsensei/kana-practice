@@ -5,7 +5,8 @@ const pillars=qa('.book-pillar');
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
 const synth=window.speechSynthesis;
 synth?.getVoices();
-let playing=null,utterance=null,errorButton=null,errorNote=null;
+const saludosMp3=new Map(Object.entries({"olá!":"ola.mp3","oi!":"oi.mp3","bom dia!":"bom-dia.mp3","boa tarde!":"boa-tarde.mp3","boa noite!":"boa-noite.mp3","beleza?":"beleza.mp3","tudo bem?":"tudo-bem.mp3","tudo bom?":"tudo-bom.mp3","como vai?":"como-vai.mp3","tudo certo?":"tudo-certo.mp3","tudo bem! e você?":"tudo-bem-e-voce.mp3","tudo ótimo!":"tudo-otimo.mp3","mais ou menos.":"mais-ou-menos.mp3","tudo certo!":"tudo-certo-resposta.mp3","vou levando":"vou-levando.mp3","empurrando com a barriga!":"empurrando-com-a-barriga.mp3","tchau!":"tchau.mp3","até logo!":"ate-logo.mp3","até mais!":"ate-mais.mp3","adeus!":"adeus.mp3","falou!":"falou.mp3","até amanhã!":"ate-amanha.mp3","a gente se vê!":"a-gente-se-ve.mp3","boa sorte!":"boa-sorte.mp3"}));
+let playing=null,utterance=null,recording=null,errorButton=null,errorNote=null;
 for(const c of chapters)c.querySelector('.section-title').tabIndex=-1;
 index.querySelector('h2').tabIndex=-1;
 const sourceText=el=>{
@@ -42,7 +43,9 @@ function clearAudioError(){
  errorNote?.remove();errorNote=null;errorButton=null;
 }
 function stop(){
- const old=playing;playing=null;utterance=null;synth?.cancel();clearAudioError();
+ const old=playing;playing=null;utterance=null;
+ if(recording){const a=recording;recording=null;a.onended=null;a.onerror=null;a.pause();}
+ synth?.cancel();clearAudioError();
  if(old){old.textContent='Escuchar';old.setAttribute('aria-label',old.dataset.label);old.setAttribute('aria-pressed','false')}
 }
 function announceError(button,message){
@@ -79,17 +82,38 @@ document.addEventListener('click',e=>{
  if(l&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(l.getAttribute('href'));return}
  const b=e.target.closest('.listen');if(!b)return;
  if(playing===b){stop();return}stop();
+ if(b.closest('#cap-02')){
+  const file=saludosMp3.get(b.dataset.phrase.toLowerCase().trim());
+  if(file){
+   const a=new Audio(new URL('data/portugues/'+encodeURIComponent(file),document.baseURI));
+   recording=a;markPlaying(b);
+   const fallback=()=>{
+    if(recording!==a)return;
+    stop();speakPortuguese(b);
+   };
+   a.onended=()=>{if(recording===a)stop()};
+   a.onerror=fallback;
+   try{a.play().catch(fallback)}catch(_){fallback()}
+   return;
+  }
+ }
+ speakPortuguese(b);
+});
+function markPlaying(b){
+ playing=b;b.dataset.label=b.getAttribute('aria-label');b.textContent='Detener';
+ b.setAttribute('aria-label','Detener '+b.dataset.phrase);b.setAttribute('aria-pressed','true');
+}
+function speakPortuguese(b){
  const voice=synth?.getVoices().find(v=>v.lang.toLowerCase().replace('_','-')==='pt-br');
  if(!voice){announceError(b,'Este navegador no tiene una voz de portugués de Brasil.');return}
  try{
   const u=new SpeechSynthesisUtterance(b.dataset.phrase);u.lang='pt-BR';u.rate=.9;u.voice=voice;
-  utterance=u;playing=b;b.dataset.label=b.getAttribute('aria-label');b.textContent='Detener';
-  b.setAttribute('aria-label','Detener '+b.dataset.phrase);b.setAttribute('aria-pressed','true');
+  utterance=u;markPlaying(b);
   u.onend=()=>{if(utterance===u)stop()};
   u.onerror=()=>{if(utterance===u){stop();announceError(b,'No se pudo reproducir la voz del navegador.')}};
   synth.speak(u);
  }catch(_){stop();announceError(b,'No se pudo reproducir la voz del navegador.')}
-});
+}
 all.addEventListener('click',()=>{
  history.replaceState(null,'',location.pathname+location.search);
  go('');find.focus({preventScroll:true});
