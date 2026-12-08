@@ -1,11 +1,12 @@
 'use strict';
 const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 const chapters=qa('.chapter'),toc=qa('.index a'),find=q('#find'),stat=q('#status'),all=q('#all'),index=q('#indice');
+const pillars=qa('.book-pillar');
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
 const synth=window.speechSynthesis;
 synth?.getVoices();
 let playing=null,utterance=null,errorButton=null,errorNote=null;
-for(const c of chapters)c.querySelector('h2').tabIndex=-1;
+for(const c of chapters)c.querySelector('.section-title').tabIndex=-1;
 index.querySelector('h2').tabIndex=-1;
 const sourceText=el=>{
  const c=el.cloneNode(true);
@@ -15,7 +16,7 @@ const sourceText=el=>{
  return normalize(cells.length?cells.map(v=>v.textContent).join(' '):c.textContent);
 };
 const searchable=chapters.map(c=>({
- c,title:sourceText(c.querySelector('h2')),
+ c,title:sourceText(c.querySelector('.section-title')),
  blocks:[...c.querySelectorAll('.block')].map(b=>{
   const body=b.querySelector('tbody');
   if(!body)return {b,text:sourceText(b)};
@@ -51,16 +52,18 @@ function announceError(button,message){
  errorButton=button;button.setAttribute('aria-describedby',errorNote.id);
 }
 function render(id){
- const selected=chapters.some(c=>c.id===id)?id:'';stop();
+ const selected=[...chapters,...pillars].some(c=>c.id===id)?id:'';stop();
  for(const c of chapters){
-  c.hidden=!!selected&&c.id!==selected;
+  c.hidden=!!selected&&c.id!==selected&&c.closest('.book-pillar').id!==selected;
   c.querySelectorAll('.block,tbody tr').forEach(x=>x.hidden=false);
  }
+ syncPillars();
  toc.forEach(x=>x.getAttribute('href')==='#'+selected?x.setAttribute('aria-current','location'):x.removeAttribute('aria-current'));
  all.hidden=!selected;
 }
+function syncPillars(){for(const p of pillars)p.hidden=!p.querySelector('.chapter:not([hidden])');}
 function focusSection(el,scroll=true){
- const heading=el?.querySelector('h2');if(!heading)return;
+ const heading=el?.querySelector('h2,.section-title');if(!heading)return;
  heading.focus({preventScroll:true});if(scroll)el.scrollIntoView();
 }
 function go(id,move=false){
@@ -72,7 +75,7 @@ function navigate(hash){
  go(hash.slice(1),true);
 }
 document.addEventListener('click',e=>{
- const l=e.target.closest('a[href^="#cap-"],a[href="#indice"]');
+ const l=e.target.closest('a[href^="#cap-"],a[href^="#pilar-"],a[href="#apendice"],a[href="#indice"]');
  if(l&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(l.getAttribute('href'));return}
  const b=e.target.closest('.listen');if(!b)return;
  if(playing===b){stop();return}stop();
@@ -93,14 +96,15 @@ all.addEventListener('click',()=>{
 });
 window.addEventListener('popstate',()=>go(location.hash.slice(1),!!location.hash));
 render(location.hash.slice(1));
-if(location.hash.match(/^#cap-\d+$/))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if(location.hash.match(/^#(?:cap-\d+|pilar-[1-4]|apendice)$/))document.getElementById(location.hash.slice(1))?.scrollIntoView();
 find.addEventListener('input',()=>{
  const value=normalize(find.value);render(value?'':location.hash.slice(1));
  if(!value){stat.textContent='';return}
  let total=0;
  for(const {c,title,blocks} of searchable){
   let n=0;
-  const matchTitle=title.includes(value);
+  const pillarTitle=normalize(c.closest('.book-pillar').querySelector('.pillar-heading').textContent);
+  const matchTitle=title.includes(value)||pillarTitle.includes(value);
   for(const {b,text,header,groups} of blocks){
    if(groups){
     let found=0;const showAll=matchTitle||header.includes(value);
@@ -110,5 +114,6 @@ find.addEventListener('input',()=>{
   }
   c.hidden=!n;total+=n;
  }
+ syncPillars();
  stat.textContent=total?total+(total===1?' resultado en el libro.':' resultados en el libro.'):'No encontré coincidencias.';
 });
