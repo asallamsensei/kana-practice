@@ -101,7 +101,7 @@ body{background:white;font-size:10.3pt;line-height:1.43;print-color-adjust:exact
 }
 
 /* Word hierarchy: four pillars, with the grammar review as an appendix. */
-.index .pillar-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.index .pillar-toc{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;list-style:none;padding:0;margin:0}
 .index .pillar-toc>li{display:block;break-inside:avoid;padding:.8rem 1rem;border:1px solid #d8e7e1;border-radius:12px}
 .index .pillar-index-link{display:block;padding:0 0 .45rem;color:#173c31;font-weight:700}
 .index .pillar-index-link b{width:auto;display:block;padding:0;margin:0 0 .15rem;color:#a8372b;text-transform:uppercase;letter-spacing:.07em;font-size:.8em}
