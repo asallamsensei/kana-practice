@@ -66,6 +66,15 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 .path.path-korean{--card-accent:var(--pink);--card-tint:#e67eaf30}
 .path.path-portuguese{--card-accent:#8abaff;--card-tint:#619bed30;grid-column:1/-1}
 :root[data-theme="light"] .path.path-portuguese{--card-accent:#3067ad}
+/* Home language controls. The unqualified URL always opens in Spanish. */
+.language-row{display:flex;justify-content:flex-end;margin-top:9px}
+.language-picker{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.language-picker a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:700;color:var(--muted)}
+.language-picker a:hover{background:#b59aef18;color:var(--text)}
+.language-picker a[aria-current="page"]{background:#b59aef22;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.language-picker svg{width:19px;height:13px;stroke:none;border-radius:2px;outline:1px solid var(--line)}
+.language-note{color:var(--muted);font-size:12px;margin:0 0 12px;text-align:center}
+@media(max-width:760px){.language-row{margin-top:8px}.language-picker a{min-height:42px}.language-row+.home{margin-top:18px}.path-japanese::after{right:-10px}}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 </head>
@@ -77,6 +86,10 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 <a class="brand" href="index.html" aria-label="Asallam Sensei, inicio"><span class="brand-mark" lang="ja" aria-hidden="true">あ</span><span class="brand-name">ASALLAM SENSEI</span></a>
 <nav class="top-actions" aria-label="Opciones del sitio"><a class="donate asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a><button class="theme-button" id="theme" type="button" aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8.1 14.2a6 6 0 1 1 7.8 0C15 15 15 16 15 16H9s0-1-.9-1.8Z"/><path d="M12 1V0M4.5 4.5 3 3M1 10H0m19.5-5.5L21 3m2 7h1"/></svg></button></nav>
 </header>
+<div class="language-row"><nav class="language-picker" aria-label="Idioma de la portada">
+<a href="./" data-home-lang="es" hreflang="es" lang="es" aria-current="page"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path fill="#ffcd00" d="M0 0h24v8H0z"/><path fill="#003087" d="M0 8h24v4H0z"/><path fill="#c8102e" d="M0 12h24v4H0z"/></svg>Español</a>
+<a href="?lang=en" data-home-lang="en" hreflang="en" lang="en"><svg viewBox="0 0 30 20" aria-hidden="true" focusable="false" style="overflow:hidden"><path fill="#012169" d="M0 0h30v20H0z"/><path d="M0 0l30 20M30 0L0 20" style="stroke:white;stroke-width:4;stroke-linecap:butt"/><path d="M0 0l15 10m0 0L30 0M15 10L0 20m15-10 15 10" style="stroke:#c8102e;stroke-width:1.4;stroke-linecap:butt"/><path d="M15 0v20M0 10h30" style="stroke:white;stroke-width:6;stroke-linecap:butt"/><path d="M15 0v20M0 10h30" style="stroke:#c8102e;stroke-width:3.4;stroke-linecap:butt"/></svg>English</a>
+</nav></div>
 <main class="home" id="main">
 <div class="intro"><img class="mobile-character mobile-rei" data-decor="assets/chibi-blue-girl-v2.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" fetchpriority="low"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p></div>
 <section class="profile-card honor-card" aria-label="Mi tarjeta de presentación">
@@ -93,6 +106,7 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 <a class="path honor-card path-korean" href="coreano.html"><span class="path-symbol" lang="ko" aria-hidden="true">한</span><span><span class="path-title">Coreano</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-portuguese" href="portugues.html"><span class="path-symbol" lang="pt" aria-hidden="true">ã</span><span><span class="path-title">Portugués</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 </nav>
+<p class="language-note" hidden>The learning tools open in Spanish.</p>
 </main>
 <footer><span>© Asallam Sensei</span><span class="footer-dot" aria-hidden="true">☆</span><a href="salon-honor.html">Salón de Honor 🏆</a></footer>
 <noscript><section class="noscript-info"><p>Accesos de inglés: <a href="ingles.html">Vocabulario</a> · <a href="englishmemory.html">Memory</a>.</p><p>Para asesorías o el kit, <a href="https://wa.me/573217876009">escríbeme por WhatsApp</a>.</p></section></noscript>
@@ -101,7 +115,74 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 <dialog id="asesorias" aria-labelledby="asesorias-title"><div class="dialog-head"><h2 id="asesorias-title">Asesorías académicas</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Acompañamiento en tesis y normas APA, y apoyo para preparar talleres y parciales. Cuéntame el tema y lo revisamos juntos.</p><details><summary>Materias en las que puedo orientarte</summary><p>Estadística, cálculo, física, química, contabilidad, inglés, ecuaciones diferenciales, álgebra y estática.</p></details><div class="dialog-links"><a class="dialog-link" href="https://wa.me/573217876009?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20acad%C3%A9mica." target="_blank" rel="noopener noreferrer">Consultar asesoría <span aria-hidden="true">↗</span></a></div></dialog>
 <dialog id="kit" aria-labelledby="kit-title"><div class="dialog-head"><h2 id="kit-title">Kit de iniciación al japonés</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Tus materiales iniciales en PDF: hiragana, katakana, kanji y vocabulario N5.</p><p class="price">US$5</p><p class="fine">Si me escribes durante un vivo, tienes descuento. Consúltame las condiciones.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/573217876009?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20kit%20de%20iniciaci%C3%B3n%20al%20japon%C3%A9s." target="_blank" rel="noopener noreferrer">Consultar por el kit <span aria-hidden="true">↗</span></a><a class="dialog-link" href="japones.html">Ir a la práctica gratuita <span aria-hidden="true">→</span></a></div></dialog>
 <script>
-(()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme');function paint(){const light=root.dataset.theme==='light',label=light?'Cambiar a tema oscuro':'Cambiar a tema claro';theme.setAttribute('aria-label',label);theme.title=label;theme.setAttribute('aria-pressed',String(light));document.querySelector('meta[name="theme-color"]').content=light?'#f6f2fb':'#090b19'}paint();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';paint();try{localStorage.setItem('asallam_ecosystem_theme',root.dataset.theme)}catch(e){}});
+(()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme');
+// Only the home page is bilingual. Keep all learning tool URLs unchanged.
+const pageURL=new URL(location.href);
+const english=pageURL.searchParams.get('lang')==='en';
+const $=selector=>document.querySelector(selector);
+const directText=(selector,value)=>{
+  const el=$(selector);
+  const node=Array.from(el.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+  if(node)node.textContent=value;
+};
+document.querySelectorAll('[data-home-lang]').forEach(link=>{
+  const language=link.dataset.homeLang, target=new URL(pageURL.href);
+  if(language==='en')target.searchParams.set('lang','en');else target.searchParams.delete('lang');
+  link.href=target.pathname+target.search+target.hash;
+  if(language===(english?'en':'es'))link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+});
+if(english){
+  root.lang='en';
+  document.title='Asallam Sensei | Language learning and tutoring';
+  $('meta[name="description"]').content='Learn Japanese and English with Asallam Sensei. Free practice tools, study materials, and academic tutoring.';
+  for(const [selector,label] of [
+    ['.brand','Asallam Sensei, home'],['.top-actions','Site options'],
+    ['.language-picker','Homepage language'],['.profile-card','Contact information'],
+    ['.socials','Social media'],['.paths','Learning areas']
+  ])$(selector).setAttribute('aria-label',label);
+  document.querySelectorAll('[data-close]').forEach(button=>button.setAttribute('aria-label','Close'));
+  for(const [selector,value] of [
+    ['.skip','Skip to content'],['.donate','Donate'],['.powered','Powered by GPT'],
+    ['.quote','“The more you practice, the more you learn.”'],['.section-label','Choose what to learn'],
+    ['.path[href="#kit"] .path-title','Japanese Starter Kit'],
+    ['.path[href="#kit"] .path-subtitle','Message me during a livestream for a discount 😏'],
+    ['.path-japanese .path-title','Japanese'],['.path[href="herramientas-ingles.html"] .path-title','English'],
+    ['.path[href="#asesorias"] .path-title','Academic Tutoring'],
+    ['.path[href="#asesorias"] .path-subtitle','THESIS SUPPORT · APA STYLE · UNIVERSITY SUBJECTS'],
+    ['.path-chinese .path-title','Chinese'],['.path-korean .path-title','Korean'],
+    ['.path-portuguese .path-title','Portuguese'],['footer a','Hall of Fame 🏆'],
+    ['#ingles-title','English Through Songs'],
+    ['#ingles > p','Listen, imitate, and speak with songs you love. Try these free tools or ask me about the course.'],
+    ['#ingles .dialog-link:nth-child(1)','Practice vocabulary '],
+    ['#ingles .dialog-link:nth-child(3)','Ask about the course '],
+    ['#asesorias-title','Academic Tutoring'],
+    ['#asesorias > p','Get help with your thesis, APA style, assignments, or exam prep. Tell me what you’re working on and we’ll take a look together.'],
+    ['#asesorias summary','Subjects I can help with'],
+    ['#asesorias details p','Statistics, calculus, physics, chemistry, accounting, English, differential equations, algebra, and statics.'],
+    ['#asesorias .dialog-link','Ask about tutoring '],
+    ['#kit-title','Japanese Starter Kit'],
+    ['#kit > p:not(.price):not(.fine)','Beginner PDFs for hiragana, katakana, kanji, and JLPT N5 vocabulary.'],
+    ['#kit .fine','Message me during a livestream for a discount. Ask me for details.'],
+    ['#kit .dialog-link:nth-child(1)','Ask about the kit '],
+    ['#kit .dialog-link:nth-child(2)','Open free Japanese practice ']
+  ])directText(selector,value);
+  document.querySelectorAll('.paths a:not([data-panel]) .path-subtitle').forEach(el=>el.textContent='Tools for learning and review');
+  $('.contact-note').replaceChildren(document.createTextNode('If TikTok or WhatsApp is giving you trouble,'),document.createElement('br'),document.createTextNode('save my contact and send me a message.'));
+  $('.language-note').hidden=false;
+  for(const [id,body] of [
+    ['ingles','Hi, I’d like to know more about the English Through Songs course.'],
+    ['asesorias','Hi, I’d like more information about academic tutoring.'],
+    ['kit','Hi, I’d like to know more about the Japanese Starter Kit.']
+  ]){
+    const link=$('#'+id+' .dialog-link[href^="https://wa.me/"]');
+    const target=new URL(link.href);
+    target.searchParams.set('text',body);
+    link.href=target.href;
+  }
+  $('.brand').href='index.html?lang=en';
+}
+function paint(){const light=root.dataset.theme==='light',label=english?(light?'Switch to dark theme':'Switch to light theme'):(light?'Cambiar a tema oscuro':'Cambiar a tema claro');theme.setAttribute('aria-label',label);theme.title=label;theme.setAttribute('aria-pressed',String(light));document.querySelector('meta[name="theme-color"]').content=light?'#f6f2fb':'#090b19'}paint();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';paint();try{localStorage.setItem('asallam_ecosystem_theme',root.dataset.theme)}catch(e){}});
 function loadDecor(){if(navigator.connection?.saveData)return;document.querySelectorAll('[data-decor]').forEach(img=>{img.src=img.dataset.decor})}window.addEventListener('load',()=>{if('requestIdleCallback'in window)requestIdleCallback(loadDecor,{timeout:2200});else setTimeout(loadDecor,900)},{once:true});
 const panels=Array.from(document.querySelectorAll('dialog')),links=Array.from(document.querySelectorAll('[data-panel]'));let opener=null,syncing=false;
 function shut(panel){if(!panel.open)return;if(typeof panel.close==='function')panel.close();else panel.removeAttribute('open')}
