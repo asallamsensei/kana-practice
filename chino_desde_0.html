@@ -655,8 +655,9 @@ function sintetizarChino(texto){
 function buildExactAudioSrc(pinyin){
   const key = String(pinyin || "").trim();
   if(!key) return "";
-  // nombre EXACTO al pinyin del JSON (solo encode para espacios/acentos)
-  return AUDIO_BASE + encodeURIComponent(key) + ".mp3";
+  // Preserva el pinyin visible y respeta los nombres ya grabados.
+  const filename = key === "Hànzì" ? "hànzì" : key;
+  return AUDIO_BASE + encodeURIComponent(filename) + ".mp3";
 }
 
 function detenerAudio(){
