@@ -18,17 +18,23 @@ function sameMeaningDomain(a,b){
  return a===b||Boolean(a.confusionGroup&&a.confusionGroup===b.confusionGroup)||
   ['pt','es'].some(field=>{const keys=new Set(variants(a,field).map(choiceKey));return variants(b,field).some(value=>keys.has(choiceKey(value)));});
 }
-function choices(item,direction,catalog,random=Math.random){
- // Keep one scored answer. Never present a curated equivalent or a near
- // paraphrase as a distractor, even when the display translations differ.
- const answer=answerField(direction),samples=new Map(),size=s=>s.trim().split(/\s+/).length;
- for(const x of shuffle(catalog,random)){
-  const text=x[answer],k=choiceKey(text);
-  if(sameMeaningDomain(item,x))continue;
-  const score=Math.min(8,Math.abs(size(text)-size(item[answer])))+(x.block===item.block?0:4);
-  if(!samples.has(k)||score<samples.get(k).score)samples.set(k,{text,score});
+function choices(item,direction,preferred,random=Math.random,fallback=[]){
+ // Keep one scored answer, even with very few items in the selected blocks.
+ const answer=answerField(direction),size=s=>s.trim().split(/\s+/).length;
+ const distractors=[],blocked=new Set([choiceKey(item[answer])]);
+ function addFrom(pool){
+  const ranked=shuffle(pool,random).filter(x=>!sameMeaningDomain(item,x)).map(x=>({
+   text:x[answer],score:Math.min(8,Math.abs(size(x[answer])-size(item[answer])))+(x.block===item.block?0:4)
+  })).sort((a,b)=>a.score-b.score);
+  for(const {text} of ranked){
+   const key=choiceKey(text);
+   if(!key||blocked.has(key))continue;
+   blocked.add(key);distractors.push(text);
+   if(distractors.length===3)break;
+  }
  }
- const distractors=[...samples.values()].sort((a,b)=>a.score-b.score).slice(0,2).map(x=>x.text);
+ addFrom(preferred);
+ if(distractors.length<3)addFrom(fallback);
  return shuffle([item[answer],...distractors],random);
 }
 const searchText=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/\s+/g,' ').trim();
@@ -254,7 +260,7 @@ function nextQuestion(changeDirection=false){
 }
 function renderQuestion(item,direction,{fallback=false}={}){
  let choicePool=selectedItems();if(!choicePool.includes(item))choicePool=[item,...choicePool];
- current={item,direction,heard:false,options:choices(item,direction,choicePool)};
+ current={item,direction,heard:false,options:choices(item,direction,choicePool,Math.random,catalog)};
  answered=false;summaryOpen=false;
  $('prompt').textContent=audioMode(direction)?'Escucha y elige':direction==='pt_es'?item.pt:item.es;
  $('prompt').lang=direction==='pt_es'?'pt-BR':'es';$('prompt').classList.toggle('pt',direction==='pt_es');
@@ -263,7 +269,7 @@ function renderQuestion(item,direction,{fallback=false}={}){
  $('options').replaceChildren();
  current.options.forEach((text,i)=>{
   const b=document.createElement('button');b.className='option-button';b.lang=answerField(direction)==='pt'?'pt-BR':'es';
-  const key=document.createElement('span');key.className='option-letter';key.textContent='ABC'[i];const label=document.createElement('span');label.textContent=text;b.append(key,label);
+  const key=document.createElement('span');key.className='option-letter';key.textContent='ABCD'[i];const label=document.createElement('span');label.textContent=text;b.append(key,label);
   const question=current;b.onclick=()=>{if(current===question)respond(text);};$('options').append(b);
  });
  showPanels();$('badge').textContent=(reviewPending?'Repaso · ':'')+purpose()+(direction==='dictado'?' · Dictado':'');
@@ -366,7 +372,7 @@ $('resetReviews').onclick=()=>{
 };
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target?.isContentEditable||/INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target?.tagName||'')||activity!=='quiz'||summaryOpen||!loaded||!current)return;
- const key=e.key.toLowerCase(),index='abc'.indexOf(key);
+ const key=e.key.toLowerCase(),index=/^[abcd]$/.test(key)?'abcd'.indexOf(key):-1;
  if((index>=0&&key.length===1)||/^[1-3]$/.test(key)){const i=index>=0?index:Number(key)-1;if(!answered&&current.options[i]!==undefined){e.preventDefault();respond(current.options[i]);}}
  else if(key==='enter'&&answered){e.preventDefault();advanceQuiz();}
  else if(key==='r'&&(answered||current.direction!=='es_pt')){e.preventDefault();playQuestion();}
