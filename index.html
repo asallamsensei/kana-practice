@@ -67,14 +67,23 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 .path.path-portuguese{--card-accent:#8abaff;--card-tint:#619bed30;grid-column:1/-1}
 :root[data-theme="light"] .path.path-portuguese{--card-accent:#3067ad}
 /* Home language controls. The unqualified URL always opens in Spanish. */
-.language-row{display:flex;justify-content:flex-end;margin-top:9px}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px}
+.language-row{display:flex;justify-content:center}
+@media(max-width:760px){
+.topbar{height:auto;position:relative;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:65px auto;row-gap:8px;border-bottom:0}
+.topbar::after{content:"";position:absolute;top:64px;left:0;right:0;border-bottom:1px solid var(--line);pointer-events:none}
+.topbar .brand{grid-area:1/1}
+.topbar .top-actions{grid-area:1/2}
+.language-row{grid-area:2/1/3/-1}
+.topbar+.home{margin-top:18px}
+}
 .language-picker{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
 .language-picker a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:700;color:var(--muted)}
 .language-picker a:hover{background:#b59aef18;color:var(--text)}
 .language-picker a[aria-current="page"]{background:#b59aef22;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
 .language-picker svg{width:19px;height:13px;stroke:none;border-radius:2px;outline:1px solid var(--line)}
 .language-note{color:var(--muted);font-size:12px;margin:0 0 12px;text-align:center}
-@media(max-width:760px){.language-row{margin-top:8px}.language-picker a{min-height:42px}.language-row+.home{margin-top:18px}.path-japanese::after{right:-10px}}
+@media(max-width:760px){.language-picker a{min-height:42px}.path-japanese::after{right:-10px}}
 @media(max-width:370px){.language-picker a{padding-inline:8px;gap:5px}}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
@@ -85,13 +94,13 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 <div class="shell">
 <header class="topbar">
 <a class="brand" href="index.html" aria-label="Asallam Sensei, inicio"><span class="brand-mark" lang="ja" aria-hidden="true">あ</span><span class="brand-name">ASALLAM SENSEI</span></a>
-<nav class="top-actions" aria-label="Opciones del sitio"><a class="donate asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a><button class="theme-button" id="theme" type="button" aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8.1 14.2a6 6 0 1 1 7.8 0C15 15 15 16 15 16H9s0-1-.9-1.8Z"/><path d="M12 1V0M4.5 4.5 3 3M1 10H0m19.5-5.5L21 3m2 7h1"/></svg></button></nav>
-</header>
 <div class="language-row"><nav class="language-picker" aria-label="Idioma de la portada">
 <a href="./" data-home-lang="es" hreflang="es" lang="es" aria-current="page"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path fill="#ffcd00" d="M0 0h24v8H0z"/><path fill="#003087" d="M0 8h24v4H0z"/><path fill="#c8102e" d="M0 12h24v4H0z"/></svg>Español</a>
 <a href="?lang=en" data-home-lang="en" hreflang="en" lang="en"><svg viewBox="0 0 30 20" aria-hidden="true" focusable="false" style="overflow:hidden"><path fill="#012169" d="M0 0h30v20H0z"/><path d="M0 0l30 20M30 0L0 20" style="stroke:white;stroke-width:4;stroke-linecap:butt"/><path d="M0 0l15 10m0 0L30 0M15 10L0 20m15-10 15 10" style="stroke:#c8102e;stroke-width:1.4;stroke-linecap:butt"/><path d="M15 0v20M0 10h30" style="stroke:white;stroke-width:6;stroke-linecap:butt"/><path d="M15 0v20M0 10h30" style="stroke:#c8102e;stroke-width:3.4;stroke-linecap:butt"/></svg>English</a>
 <a href="?lang=ja" data-home-lang="ja" hreflang="ja" lang="ja"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h24v16H0z"/><circle fill="#bc002d" cx="12" cy="8" r="4.8"/></svg>日本語</a>
 </nav></div>
+<nav class="top-actions" aria-label="Opciones del sitio"><a class="donate asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a><button class="theme-button" id="theme" type="button" aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8.1 14.2a6 6 0 1 1 7.8 0C15 15 15 16 15 16H9s0-1-.9-1.8Z"/><path d="M12 1V0M4.5 4.5 3 3M1 10H0m19.5-5.5L21 3m2 7h1"/></svg></button></nav>
+</header>
 <main class="home" id="main">
 <div class="intro"><img class="mobile-character mobile-rei" data-decor="assets/chibi-blue-girl-v2.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" fetchpriority="low"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p></div>
 <section class="profile-card honor-card" aria-label="Mi tarjeta de presentación">
