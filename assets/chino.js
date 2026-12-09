@@ -34,35 +34,66 @@ applyTheme();for(const id of ['direction','length','rate'])$(id).value=String(se
 $('theme').onclick=()=>{settings.theme=settings.theme==='dark'?'light':'dark';applyTheme();saveSettings();};
 for(const id of ['direction','length','rate'])$(id).onchange=()=>{settings[id]=id==='direction'?$(id).value:Number($(id).value);saveSettings();updateStats();};
 $('autoAudio').onchange=()=>{settings.autoAudio=$('autoAudio').checked;if(!settings.autoAudio)discardPendingAutoAudio();saveSettings();};
-// All clips are recorded. A failed MP3 never triggers device speech.
+// MP3 stays the default each time the app opens. Device voice is opt-in,
+ // is offered only for recognizable Mandarin voices, and never follows a failed MP3.
+const synth=root.speechSynthesis, source=$('audioSource'), sourceGroup=$('audioSourceGroup');
 let speaking=false,audioQueue=[],stopPlayback=null;
+function mandarinVoice(){
+ if(!synth||!root.SpeechSynthesisUtterance)return null;
+ const candidates=(synth.getVoices?.()||[]).filter(v=>{
+  const tag=String(v.lang).toLowerCase().replace(/_/g,'-');
+  if(/(?:^|-)(?:yue|hk|mo)(?:-|$)/.test(tag)||/cantonese|廣東話|广东话|粵語|粤语/i.test(v.name||''))return false;
+  return /^(?:cmn|zh-cmn)(?:-|$)|^zh(?:-(?:hans|hant))?-(?:cn|sg|tw)(?:-|$)|^zh-hans(?:-|$)/.test(tag)||(/^zh(?:-|$)/.test(tag)&&/mandarin|普通話|普通话|國語|国语|華語|华语/i.test(v.name||''));
+ });
+ return candidates.find(v=>/^zh[-_]CN$/i.test(v.lang))||candidates[0]||null;
+}
+function resetAudio(){audioQueue=[];stopPlayback?.();}
+function syncVoice(){
+ const available=Boolean(mandarinVoice());
+ if(!available&&source.value==='device'){source.value='mp3';resetAudio();}
+ sourceGroup.hidden=!available;
+}
+source.value='mp3';
+source.addEventListener('change',()=>{resetAudio();syncVoice();});
+synth?.addEventListener?.('voiceschanged',syncVoice);
+syncVoice();
 function pumpAudio(){
  if(speaking||!audioQueue.length)return;
- const request=audioQueue.shift(),player=new root.Audio();
+ const request=audioQueue.shift(),device=request.mode==='device';
+ const voice=device?mandarinVoice():null;
+ if(device&&!voice){syncVoice();if(!request.automatic)notice('Ya no hay una voz de mandarín disponible. Pulsa Escuchar para usar el MP3.');pumpAudio();return;}
  speaking=true;
- let ended=false;
+ let ended=false,stop=()=>{};
  const timeout=root.setTimeout(()=>finish('failed'),12000);
  function finish(result){
-  if(ended)return;ended=true;root.clearTimeout(timeout);
-  player.onended=null;player.onerror=null;
-  if(result!=='ok'){player.pause();player.removeAttribute('src');}
+  if(ended)return;ended=true;root.clearTimeout(timeout);stop(result);
   speaking=false;stopPlayback=null;
-  if(result==='failed'||(result==='blocked'&&!request.automatic))notice('No se pudo reproducir este MP3. Puedes seguir practicando.');
+  if(result==='failed'||(result==='blocked'&&!request.automatic))notice(device?'No se pudo reproducir la voz del dispositivo. Puedes seleccionar Grabaciones (MP3).':'No se pudo reproducir este MP3. Puedes seguir practicando.');
   pumpAudio();
  }
  stopPlayback=()=>finish('cancelled');
+ if(device){
+  const utterance=new root.SpeechSynthesisUtterance(request.hanzi);
+  utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=request.rate;
+  utterance.onend=()=>finish('ok');utterance.onerror=()=>finish('failed');
+  stop=result=>{utterance.onend=null;utterance.onerror=null;if(result==='cancelled'||result==='failed')synth.cancel();};
+  try{synth.speak(utterance);}catch{finish('failed');}
+  return;
+ }
+ const player=new root.Audio();
+ stop=result=>{player.onended=null;player.onerror=null;if(result!=='ok'){player.pause();player.removeAttribute('src');}};
  player.onended=()=>finish('ok');player.onerror=()=>finish('failed');
  player.src=request.url;player.playbackRate=request.rate;
- try{player.play()?.catch(err=>finish(err?.name==='NotAllowedError'?'blocked':'failed'));}
- catch{finish('failed');}
+ try{player.play()?.catch(err=>finish(err?.name==='NotAllowedError'?'blocked':'failed'));}catch{finish('failed');}
 }
 function discardPendingAutoAudio(){audioQueue=audioQueue.filter(request=>!request.automatic);}
 function speak(item,automatic=false){
- if(!root.Audio){notice('Este navegador no puede reproducir el MP3.');return;}
+ const mode=source.value==='device'?'device':'mp3';
+ if(mode==='mp3'&&!root.Audio){notice('Este navegador no puede reproducir el MP3.');return;}
  if(audioQueue.length>=8){if(!automatic)notice('Espera a que termine la cola de audio.');return;}
- audioQueue.push({url:audioPath(item.pinyin),rate:settings.rate,automatic});pumpAudio();
+ audioQueue.push({mode,hanzi:item.hanzi,url:audioPath(item.pinyin),rate:settings.rate,automatic});pumpAudio();
 }
-root.addEventListener('pagehide',()=>{audioQueue=[];stopPlayback?.();});
+root.addEventListener('pagehide',resetAudio);
 function answerText(){return current.direction==='zh_es'?current.item.es:current.item.hanzi;}
 function purpose(){return current.direction==='zh_es'?'Chino → español':'Español → chino';}
 function sessionTotal(){return session.correct+session.wrong+session.skipped;}
