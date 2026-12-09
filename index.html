@@ -85,6 +85,8 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 .language-note{color:var(--muted);font-size:12px;margin:0 0 12px;text-align:center}
 @media(max-width:760px){.language-picker a{min-height:42px}.path-japanese::after{right:-10px}}
 @media(max-width:370px){.language-picker a{padding-inline:8px;gap:5px}}
+.path.path-exams{grid-column:1/-1;--card-accent:var(--violet);--card-tint:#a58bf030;min-height:0}.path-exams .exam-copy{margin-top:5px;max-width:52ch}
+@media(min-width:521px){.path.path-exams{flex-direction:row;align-items:center;gap:16px}}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 </head>
@@ -113,6 +115,7 @@ dialog{width:min(520px,calc(100% - 30px));max-height:85svh;overflow:auto;border:
 <a class="path honor-card path-japanese" href="japones.html"><span class="path-symbol" lang="ja" aria-hidden="true">あ</span><span><span class="path-title">Japonés</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span><img class="mobile-character mobile-nezuko" aria-hidden="true" data-decor="data/pictures/chibi-nezuko.png" alt="" width="1254" height="1254" decoding="async" fetchpriority="low"></a>
 <a class="path honor-card" href="herramientas-ingles.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg></span><span><span class="path-title">Inglés</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card" href="#asesorias" data-panel="asesorias"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span><span><span class="path-title">Asesorías Académicas</span><span class="path-subtitle">TESIS · APA · materias universitarias</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
+<a class="path honor-card path-exams" href="https://cerebrosfritos.com/preparacion-examenes.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12l2 2 5-5m-7 9h8"/></svg></span><span><span class="path-title">Preparación para exámenes</span><span class="path-subtitle">Concursos de mérito · ICFES · UNAL · UNAM · JLPT y más</span><span class="path-subtitle exam-copy">Practica con simulacros y respuestas explicadas. Repasa por tema o haz un simulacro completo para saber qué reforzar.</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-chinese" href="chino-herramientas.html"><span class="path-symbol" lang="zh" aria-hidden="true">中</span><span><span class="path-title">Chino</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-korean" href="coreano.html"><span class="path-symbol" lang="ko" aria-hidden="true">한</span><span><span class="path-title">Coreano</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-portuguese" href="portugues.html"><span class="path-symbol" lang="pt" aria-hidden="true">ã</span><span><span class="path-title">Portugués</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
@@ -180,7 +183,11 @@ if(english){
     ['#kit .dialog-link:nth-child(1)','Ask about the kit '],
     ['#kit .dialog-link:nth-child(2)','Open free Japanese practice ']
   ])directText(selector,value);
-  document.querySelectorAll('.paths a:not([data-panel]) .path-subtitle').forEach(el=>el.textContent='Tools for learning and review');
+  document.querySelectorAll('.paths a:not([data-panel]):not(.path-exams) .path-subtitle').forEach(el=>el.textContent='Tools for learning and review');
+  $('.path-exams').href='https://cerebrosfritos.com/preparacion-examenes.html?lang=en';
+  $('.path-exams .path-title').textContent="Exam preparation";
+  $('.path-exams .path-subtitle:not(.exam-copy)').textContent="Civil service exams · ICFES · UNAL · UNAM · JLPT and more";
+  $('.path-exams .exam-copy').textContent="Practice with mock exams and explained answers. Review by topic or take a full mock exam to see what to work on.";
   $('.contact-note').replaceChildren(document.createTextNode('If TikTok or WhatsApp is giving you trouble,'),document.createElement('br'),document.createTextNode('save my contact and send me a message.'));
   $('.language-note').hidden=false;
   for(const [id,body] of [
@@ -230,7 +237,11 @@ if(japanese){
     ['#kit .dialog-link:nth-child(1)','キットについて問い合わせる '],
     ['#kit .dialog-link:nth-child(2)','日本語を無料で練習する ']
   ])directText(selector,value);
-  document.querySelectorAll('.paths a:not([data-panel]) .path-subtitle').forEach(el=>el.textContent='学習・復習ツール');
+  document.querySelectorAll('.paths a:not([data-panel]):not(.path-exams) .path-subtitle').forEach(el=>el.textContent='学習・復習ツール');
+  $('.path-exams').href='https://cerebrosfritos.com/preparacion-examenes.html?lang=ja';
+  $('.path-exams .path-title').textContent="試験対策";
+  $('.path-exams .path-subtitle:not(.exam-copy)').textContent="公務員採用試験・ICFES・UNAL・UNAM・JLPT など";
+  $('.path-exams .exam-copy').textContent="解説付きの模擬試験で練習できます。分野別に復習したり、模擬試験を通して苦手なところを確認したりできます。";
   $('.contact-note').replaceChildren(document.createTextNode('TikTokやWhatsAppでうまく連絡できない場合は、'),document.createElement('br'),document.createTextNode('連絡先を保存してメッセージを送ってください。'));
   $('.language-note').textContent='学習ツールの画面はスペイン語です。';
   $('.language-note').hidden=false;
