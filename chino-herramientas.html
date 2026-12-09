@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Empieza a aprender chino con Asallam Sensei o practica vocabulario y canciones en mandarín.">
+<title>Chino con Asallam Sensei</title>
+<script>try{if(localStorage.getItem('asallam_ecosystem_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
+<link rel="stylesheet" href="assets/brand-footer.css?v=20261101">
+<style>
+:root{color-scheme:dark;--bg:#090b19;--end:#17152f;--text:#f8f5ff;--muted:#c1bbd9;--surface:#17172b;--line:#a391ce55;--gold:#f3d492;--violet:#c7b5ff;--pink:#f3a6cf}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f2fb;--end:#eee6f7;--text:#30243f;--muted:#60516e;--surface:#fffaff;--line:#785b9048;--gold:#835c19;--violet:#62409d;--pink:#903a6b}
+*{box-sizing:border-box}body{min-height:100svh;margin:0;background:radial-gradient(ellipse at 18% 3%,#9870e520,transparent 45%),linear-gradient(155deg,var(--bg),var(--end));color:var(--text);font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+.shell{width:min(calc(100% - 32px),1040px);margin:auto}.skip{position:absolute;left:16px;top:-100px;z-index:2;background:var(--surface);padding:10px}.skip:focus{top:8px}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:10px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750;letter-spacing:1px}.mark,.theme{display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:11px;width:42px;height:42px;background:var(--surface);color:var(--violet)}.mark{font-size:24px}.topnav{display:flex;gap:8px;align-items:center}.topnav svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{width:min(100%,700px);margin:34px auto 0}h1{font-size:clamp(28px,5vw,39px);letter-spacing:-.8px;line-height:1.2;margin:0}header.intro{text-align:center;margin-bottom:24px}.intro p{margin:8px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{--accent:var(--violet);display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;min-height:112px;padding:18px;border:1px solid var(--accent);border-radius:15px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 11%,transparent),transparent 65%),var(--surface);box-shadow:0 13px 28px #00000020}.card:hover{box-shadow:0 12px 26px #00000035;background-color:color-mix(in srgb,var(--surface) 93%,var(--accent))}.start{grid-column:1/-1;--accent:var(--gold)}.start .symbol{font-size:20px}.songs{--accent:var(--pink)}.symbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-size:26px}.title{display:block;color:var(--accent);font-size:18px;font-weight:720}.detail{display:block;color:var(--muted);font-size:14px;margin-top:3px}.arrow{color:var(--accent)}footer{margin:36px auto 24px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:580px){.cards{grid-template-columns:1fr}.card{min-height:92px}main{margin-top:24px}}@media(max-width:390px){.brand-name{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="Asallam Sensei, inicio"><span class="mark" lang="zh" aria-hidden="true">中</span><span class="brand-name">ASALLAM SENSEI</span></a>
+<nav class="topnav" aria-label="Opciones del sitio">
+<a class="asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a>
+<button class="theme" type="button" id="theme" aria-label="Cambiar tema">☀</button>
+</nav></header>
+<main id="main">
+<header class="intro"><h1>Chino con Asallam Sensei</h1><p>Empieza desde cero o elige qué quieres practicar.</p></header>
+<nav class="cards" aria-label="Herramientas de chino">
+<a class="card start" href="chino_desde_0.html"><span class="symbol" lang="zh" aria-hidden="true">你好</span><span><span class="title">Chino desde cero</span><span class="detail">Empieza por la primera lección.</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="card" href="chino.html"><span class="symbol" lang="zh" aria-hidden="true">字</span><span><span class="title">Vocabulario y práctica</span><span class="detail">Hanzi, pinyin y significado. Quiz, Emparejar y Explorar.</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="card songs" href="canciones-chino.html"><span class="symbol" aria-hidden="true">♫</span><span><span class="title">Canciones en chino</span><span class="detail">Practica vocabulario con canciones.</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+</nav>
+</main>
+<footer class="asallam-footer"><span>© Asallam Sensei</span><span class="footer-star" aria-hidden="true">☆</span><a href="salon-honor.html">Salón de Honor 🏆</a></footer>
+</div>
+<script>
+(()=>{const root=document.documentElement,btn=document.getElementById('theme');function paint(){const light=root.dataset.theme==='light',label=light?'Cambiar a tema oscuro':'Cambiar a tema claro';btn.textContent=light?'☾':'☀';btn.setAttribute('aria-label',label);btn.title=label}
+btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('asallam_ecosystem_theme',root.dataset.theme)}catch(e){}paint()});paint()})();
+</script>
+</body></html>
