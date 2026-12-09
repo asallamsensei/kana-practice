@@ -231,7 +231,7 @@ if(japanese){
     ['#kit .dialog-link:nth-child(2)','日本語を無料で練習する ']
   ])directText(selector,value);
   document.querySelectorAll('.paths a:not([data-panel]) .path-subtitle').forEach(el=>el.textContent='学習・復習ツール');
-  $('.contact-note').textContent='TikTokやWhatsAppでうまく連絡できない場合は、連絡先を保存してメッセージを送ってください。';
+  $('.contact-note').replaceChildren(document.createTextNode('TikTokやWhatsAppでうまく連絡できない場合は、'),document.createElement('br'),document.createTextNode('連絡先を保存してメッセージを送ってください。'));
   $('.language-note').textContent='学習ツールの画面はスペイン語です。';
   $('.language-note').hidden=false;
   for(const [id,body] of [
