@@ -143,7 +143,8 @@
     .lifetime-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:14px; color:var(--text); margin:8px 0; }
     .lifetime-row strong { color:var(--text); font-weight:650; }
     .review-count { display:inline-block; color:var(--text); font-weight:650; }
-    .match-intro { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:24px 0 19px; }
+    #exercise-header.is-matching .progress-track { margin-top:0; }
+    #match-view { margin-top:18px; }
     .match-board { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
     .match-tile { min-height:106px; border:1px solid var(--border); border-radius:13px; color:var(--text); background:var(--raised); position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:12px 6px; }
     .match-tile .tile-content { font-size:30px; line-height:1.5; }
@@ -227,7 +228,6 @@
       .match-tile { min-height:91px; }
       .match-tile .tile-content { font-size:25px; }
       .match-tile[data-kind="kana"] .tile-content { font-size:33px; }
-      .match-intro { margin-top:21px; }
       .support-section { padding:20px; margin-top:22px; }
       .support-copy { gap:12px; }
       .support-symbol { display:none; }
@@ -301,7 +301,7 @@
         </div>
         <section class="exercise-card" aria-label="Zona de práctica">
           <div id="exercise-header">
-            <div class="exercise-top"><span id="exercise-badge" class="badge">Hiragana</span><span id="round-count" class="round-count">Pregunta 1 de 20</span></div>
+            <div id="exercise-top" class="exercise-top"><span id="exercise-badge" class="badge">Hiragana</span><span id="round-count" class="round-count">Pregunta 1 de 20</span></div>
             <div id="session-progress" class="progress-track" role="progressbar" aria-label="Progreso de la sesión" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
           </div>
           <div id="quiz-view">
@@ -325,8 +325,8 @@
             </div>
           </div>
           <div id="match-view" hidden>
-            <div class="match-intro"><div><h2>Une las parejas</h2><p id="match-instructions" class="sr-only">Une cada kana con su romaji.</p></div></div>
-            <div id="match-board" class="match-board" role="group" aria-label="Tarjetas para emparejar"></div>
+            <p id="match-instructions" class="sr-only">Une cada kana con su romaji.</p>
+            <div id="match-board" class="match-board" role="group" aria-label="Tarjetas para emparejar" aria-describedby="match-instructions"></div>
             <p id="match-message" class="match-message" role="status" aria-live="polite"></p>
             <div class="match-actions"><button id="match-finish" class="button ghost" type="button">Terminar sesión</button><span id="board-counter" class="round-count">Tablero 1</span></div>
           </div>
@@ -925,6 +925,8 @@
       $(key + "-view").hidden = view !== key;
     });
     $("exercise-header").hidden = view === "explore" || view === "empty";
+    $("exercise-header").classList.toggle("is-matching", view === "match");
+    $("exercise-top").hidden = view === "match";
     $("session-stats").hidden = state.prefs.activity === "explore";
     $("session-caption").hidden = state.prefs.activity === "explore";
     $("end-session").hidden = view !== "quiz";
