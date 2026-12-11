@@ -448,6 +448,28 @@
 
     [hidden]{display:none!important}
     body{padding-top:0}
+    .match-card[lang="ja"]{font-size:clamp(22px,3vw,32px);line-height:1.55}
+    .match-card[lang="ja"] rt{font-size:.40em;line-height:1.04;letter-spacing:0}
+    .match-content{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .settings{min-width:0;padding:22px 20px}
+    .settings h2{font-size:17px;margin:0 0 20px}
+    .settings .section+.section{margin-top:18px;padding-top:17px}
+    .settings .section-title,.settings .field-label{display:block;color:var(--text);font-size:14px;font-weight:650;margin:0 0 7px;text-transform:none;letter-spacing:0}
+    .settings select{width:100%;min-height:41px;padding:8px 9px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px}
+    .settings option{background:var(--bg);color:var(--text)}
+    .settings .setting-fields,.settings .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .settings .setting-fields[hidden]{display:none}
+    .settings .two .btn{font-size:13px;padding:8px 4px;min-height:42px;line-height:1.35;border-radius:9px}
+    .settings .story-strip{display:grid;overflow:visible;gap:8px;padding:0;margin:8px 0 10px}
+    .settings .story-strip button{width:100%;text-align:left;white-space:normal}
+    .settings .story-info{gap:6px;margin:0}
+    .settings .check-row,.settings .toggle-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 0;min-height:35px;font-size:14px}
+    .settings summary{font-size:15px;font-weight:650;cursor:pointer}
+    .settings details .field-label,.settings details .danger{margin-top:12px}
+    .settings .note{margin:10px 0 0}
+    #allStories{width:100%;border-radius:9px;min-height:41px}
+    #allStories[aria-pressed=true]{border-color:var(--violet);background:rgba(139,92,246,.25);box-shadow:inset 0 0 0 1px var(--violet)}
+    @media(max-width:620px){.settings{padding:20px 16px}}
     .topbar{width:min(1180px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding:18px 0;border-bottom:1px solid var(--line);text-align:left}
     .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
     .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(139,92,246,.25);font-size:27px}
@@ -498,6 +520,7 @@
 
 <div class="study-progress" id="studyProgress">
 
+  <div class="study-progress-info"><span id="sessionCount"></span></div>
   <div class="study-progress-track">
     <div id="studyProgressBar"></div>
   </div>
@@ -596,11 +619,11 @@
         
       </section>
 
-      <aside class="card side">
+      <aside class="card side settings"><h2>A tu ritmo</h2>
 
         <!-- Sección de cuentos -->
         <div class="section">
-          <div class="section-title">Cuentos</div>
+          <div class="section-title">Cuentos</div><button type="button" class="btn" id="allStories" aria-pressed="false">Todos</button>
       
           <nav
             class="story-strip"
@@ -618,7 +641,7 @@
         <div class="section" id="quizOptions">
           <div class="section-title">Modo de estudio</div>
       
-          <div class="stack" id="modeButtons">
+          <div class="stack two" id="modeButtons">
             <button class="btn pill mode-btn" data-mode="jp_es">
               日本語 → Español
             </button>
@@ -639,9 +662,16 @@
 
         </div>
 
-        <div class="section" id="quizAudio">
-          <div class="section-title">Audio y lectura</div>
-          <label class="toggle-row">
+<div class="section" id="sessionOptions">
+  <div id="matchSettings" class="setting-fields"><div><label for="matchLength" class="field-label">Parejas por sesión</label><select id="matchLength"><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="60">60</option><option value="100">100</option><option value="0">Sin límite</option></select></div><div><label for="boardPairs" class="field-label">Parejas por tablero</label><select id="boardPairs"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option></select></div></div>
+  <div id="quizSettings" hidden><label for="quizLength" class="field-label">Preguntas por sesión</label><select id="quizLength"><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="60">60</option><option value="100">100</option><option value="0">Sin límite</option></select></div>
+  <div id="writeSettings" hidden><label for="writeLength" class="field-label">Respuestas por sesión</label><select id="writeLength"><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="60">60</option><option value="100">100</option><option value="0">Sin límite</option></select></div>
+  <p class="note" id="quizKeys">Atajos: A/B/C responden · Enter avanza · espacio reproduce audio.</p>
+</div>
+<details class="section"><summary>Audio y lectura</summary>
+  <label for="audioSource" class="field-label">Pronunciación</label><select id="audioSource"><option value="mp3">MP3 → sintetizador si falta</option><option value="tts">Solo sintetizador</option></select>
+  <label class="check-row">Audio tras responder<input type="checkbox" id="autoAudio"></label>
+  <label class="toggle-row">
             <span>Furigana</span>
       
             <input
@@ -651,22 +681,8 @@
       
             <span class="toggle-slider" aria-hidden="true"></span>
           </label>
-          <div class="stack two">
-            <button class="btn pill audio-btn active" id="audioMp3" type="button">🎙️ MP3</button>
-            <button class="btn pill audio-btn" id="audioTts" type="button">🗣️ Sintetizador</button>
-          </div>
-          
-        </div>
-
-
-
-        <div class="section" id="sessionOptions">
-          <div class="section-title">Sesión</div>
-          <div class="stack">
-            <button class="btn danger" id="resetBtn" type="button">Reiniciar estadísticas</button>
-          </div>
-          <div class="note" id="quizKeys">Atajos: A/B/C responden · Enter avanza · espacio reproduce audio.</div>
-        </div>
+</details>
+<details class="section"><summary>Datos y progreso</summary><button class="btn danger" id="resetBtn" type="button">Reiniciar estadísticas</button></details>
       </aside>
     </div>
 
@@ -687,6 +703,7 @@
     const STORAGE_KEY = "asallam_cuentos_vocab_stats_v1";
 const state = {
   storyId:STORY_CATALOG[0].id,
+  previousStoryId:STORY_CATALOG[0].id,
   storyRequest:0,
   activityEpoch:0,
   writeLastId:null,
@@ -716,7 +733,7 @@ const state = {
   study:{
     correct:0,
     wrong:0,
-    target:25
+    target:40
   },
 
   match:{
@@ -739,6 +756,24 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
       return a;
     };
     const pick = list => list[Math.floor(Math.random()*list.length)];
+    const prefKey="asallam_cuentos_preferences_v1", lengths=[10,20,40,60,100,0];
+    const prefs={quizLength:40,writeLength:40,matchLength:40,boardPairs:4,autoAudio:true,furigana:true,mode:"mix"};
+    try {
+      const saved=JSON.parse(localStorage.getItem(prefKey)||"{}");
+      for(const [key,allowed] of Object.entries({quizLength:lengths,writeLength:lengths,matchLength:lengths,boardPairs:[2,3,4,6],autoAudio:[true,false],furigana:[true,false],mode:["mix","jp_es","es_jp","dictation"]})){
+        if(allowed.includes(saved?.[key]))prefs[key]=saved[key];
+      }
+    } catch {}
+    function savePrefs(){try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
+    function nextQuizItem(){
+      if(!state.quizQueue.length){
+        state.quizQueue=shuffle(state.pool);
+        if(state.quizQueue.length>1&&state.quizQueue[0].id===state.lastId)state.quizQueue.push(state.quizQueue.shift());
+      }
+      const item=state.quizQueue.shift();
+      state.lastId=item.id;
+      return item;
+    }
 
     function renderFurigana(item){
       const segments=Array.isArray(item.furigana)&&item.furigana.length?item.furigana:[{text:item.japanese,reading:item.reading}];
@@ -779,15 +814,18 @@ function studyTotal() {
 
 function progressTotal() {
   return state.activity === "match"
-    ? state.match.rounds
+    ? state.study.correct
     : studyTotal();
 }
     
+function sessionDone(){return state.study.target>0&&progressTotal()>=state.study.target;}
 function updateStudyProgress() {
   const total = progressTotal();
+  const unit=state.activity==="match"?"parejas":state.activity==="write"?"respuestas":"preguntas";
+  $("sessionCount").textContent=`${total} / ${state.study.target} ${unit}`;
   const percentage = Math.min(
     100,
-    Math.round((total / state.study.target) * 100)
+    state.study.target>0?Math.round((total / state.study.target) * 100):0
   );
 
   $("studyProgressBar").style.width =
@@ -822,9 +860,11 @@ function startNewStudy() {
   state.study = {
     correct:0,
     wrong:0,
-    target:state.activity === "match" ? 25 : 100
+    target:state.activity==="match"?prefs.matchLength:state.activity==="write"?prefs.writeLength:prefs.quizLength
   };
 
+  state.quizQueue=[];
+  stopAudio();
   state.match.first = null;
   state.match.locked = false;
   state.match.matched = 0;
@@ -866,7 +906,7 @@ function startNewStudy() {
       try{speechSynthesis.cancel()}catch{}
     }
     function audioUrl(item){
-      const base=String(state.data?.audio?.basePath||"");
+      const base=String(item.audioBase??state.data?.audio?.basePath??"");
       return new URL(base+encodeURIComponent(item.audio),document.baseURI).href;
     }
     function playCurrent(){ if(state.current) playItem(state.current); }
@@ -880,14 +920,16 @@ function startNewStudy() {
     }
 
     function buildStoryButtons(){
+      $("allStories").setAttribute("aria-pressed",String(state.storyId==="all"));
       $("storyStrip").innerHTML=STORY_CATALOG.map(s=>
-        `<button class="btn pill story-btn${s.id===state.storyId?" active":""}" data-story="${escapeHtml(s.id)}">${escapeHtml(s.shortTitle)}</button>`
+        `<button class="btn pill story-btn${s.id===state.storyId?" active":""}" data-story="${escapeHtml(s.id)}" aria-pressed="${s.id===state.storyId}" lang="ja">${escapeHtml(s.shortTitle)}</button>`
       ).join("");
       document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>loadStory(b.dataset.story));
     }
 
     async function loadStory(id){
-      const entry=STORY_CATALOG.find(s=>s.id===id); if(!entry)return;
+      const all=id==="all";const entry=STORY_CATALOG.find(s=>s.id===id); if(!all&&!entry)return;
+      if(!all)state.previousStoryId=id;
       const request=++state.storyRequest;
       state.activityEpoch++;pairMusic?.cancel();
       stopAudio();state.storyId=id;state.data=null;state.current=null;state.answered=false;state.pool=[];state.all=[];state.lastId=null;state.writeLastId=null;
@@ -895,16 +937,21 @@ function startNewStudy() {
       $("storyBadge").textContent="Cargando…";$("poolBadge").textContent="0 palabras";
       $("app").classList.add("loading"); buildStoryButtons();
       try{
-        const response=await fetch(entry.file,{cache:"no-store"});
-        if(!response.ok)throw new Error(`HTTP ${response.status}`);
-        const data=await response.json();
+        const requested=all?STORY_CATALOG:[entry];
+        const stories=await Promise.all(requested.map(async story=>{
+          const response=await fetch(story.file,{cache:"no-store"});
+          if(!response.ok)throw new Error(`HTTP ${response.status}`);
+          const data=await response.json();
+          const words=Array.isArray(data.vocabulary)?data.vocabulary.filter(validItem):[];
+          if(words.length<3)throw new Error("No hay suficientes entradas válidas.");
+          return {data,words:words.map(word=>({...word,id:all?`${story.id}::${word.id}`:word.id,audioBase:data.audio?.basePath||""}))};
+        }));
         if(request!==state.storyRequest)return;
-        if(!Array.isArray(data.vocabulary)||data.vocabulary.length<3)throw new Error("El JSON necesita al menos 3 palabras.");
-        state.all=data.vocabulary.filter(validItem);
-        if(state.all.length<3)throw new Error("No hay suficientes entradas válidas.");
-        state.data=data;
-        $("storyBadge").textContent=data.story?.title?.spanish || entry.shortTitle;
-        document.title=`${data.story?.title?.spanish || entry.shortTitle} · Asallam Sensei`;
+        state.all=stories.flatMap(story=>story.words);
+        state.data=all?null:stories[0].data;
+        const title=all?"Todos los cuentos":state.data.story?.title?.spanish||entry.shortTitle;
+        $("storyBadge").textContent=title;
+        document.title=`${title} · Asallam Sensei`;
         updatePool();loadStats();startNewStudy();
       }catch(error){
         if(request!==state.storyRequest)return;
@@ -921,11 +968,12 @@ function startNewStudy() {
     }
 
     function setMode(mode){
-      state.mode=mode; document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
-      loadStats(); nextQuestion();
+      state.mode=mode;prefs.mode=mode;savePrefs();
+      document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===mode);b.setAttribute("aria-pressed",String(b.dataset.mode===mode))});
+      loadStats();startNewStudy();
     }
     function setAudioMode(mode){
-      state.audioMode=mode; $("audioMp3").classList.toggle("active",mode==="mp3"); $("audioTts").classList.toggle("active",mode==="tts");
+      state.audioMode=mode; $("audioSource").value=mode;
       localStorage.setItem("asallam_audio_mode",mode); if(state.activity==="quiz" || state.activity==="match" || state.activity==="write"&&state.answered)playCurrent();
     }
     function chooseRoundMode(){ return state.mode==="mix"?pick(["jp_es","es_jp","dictation"]):state.mode }
@@ -942,6 +990,9 @@ function setActivity(activity) {
   $("quizOptions").hidden=activity!=="quiz";
   $("quizKeys").hidden=activity!=="quiz";
   $("sessionOptions").hidden=activity==="explore";
+  $("quizSettings").hidden=activity!=="quiz";
+  $("matchSettings").hidden=activity!=="match";
+  $("writeSettings").hidden=activity!=="write";
   loadStats();startNewStudy();
 }
 
@@ -953,7 +1004,7 @@ function showCurrentActivity(){
   $("writeGame").hidden=activity!=="write";
   $("exploreGame").hidden=activity!=="explore";
   $("inlineStats").hidden=!["quiz","write"].includes(activity);
-  $("studyProgress").hidden=activity==="explore";
+  $("studyProgress").hidden=activity==="explore"||state.study.target===0;
   if(!ready)return;
   if(activity==="match")renderMatchRound();
   if(activity==="quiz")nextQuestion();
@@ -998,8 +1049,8 @@ function gradeWritten(skip=false){
   $("writeFeedback").innerHTML=`${ok?"¡Correcto! ✓":skip?"Saltado":"Incorrecto ✕"}<span class="detail"><span lang="ja">${renderFurigana(state.current)}</span> ★ ${escapeHtml(state.current.romaji||state.current.reading)}</span>`;
   $("writeFeedback").classList.toggle("furigana-off",!$("furiganaToggle").checked);
   $("written").disabled=true;$("checkWritten").disabled=true;$("skipWritten").hidden=true;
-  $("listenWritten").hidden=false;$("nextWritten").hidden=false;$("nextWritten").textContent=progressTotal()>=state.study.target?"Ver resultados 🏆":"Siguiente →";
-  $("nextWritten").focus();playCurrent();
+  $("listenWritten").hidden=false;$("nextWritten").hidden=false;$("nextWritten").textContent=sessionDone()?"Ver resultados 🏆":"Siguiente →";
+  $("nextWritten").focus();if(prefs.autoAudio)playCurrent();
 }
 
 function normalizeSearch(value){
@@ -1028,9 +1079,17 @@ function renderMatchRound(keepCompletion = false) {
   state.match.locked = false;
   state.match.matched = 0;
 
-  const words = shuffle(state.pool).slice(0, 4);
+  const remaining=state.study.target>0?state.study.target-state.study.correct:Infinity;
+  const goal=Math.min(prefs.boardPairs,remaining),words=[],jp=new Set(),es=new Set();
+  const clean=text=>text.normalize("NFKC").trim().toLowerCase().replace(/[.。!?！？]/g,"");
+  for(const item of shuffle(state.pool)){
+    if(words.length>=goal)break;
+    const j=clean(item.japanese),s=clean(item.spanish);
+    if(jp.has(j)||es.has(s))continue;
+    jp.add(j);es.add(s);words.push(item);
+  }
 
-  words.forEach(item => {
+  words.filter(item=>item.audio&&state.audioMode!=="tts").forEach(item => {
     const audio = new Audio(audioUrl(item));
     audio.preload = "auto";
     audio.load();
@@ -1060,9 +1119,10 @@ function renderMatchRound(keepCompletion = false) {
       return `
         <button
           class="match-card"
+          lang="${card.type==="jp"?"ja":"es"}"
           data-match-index="${index}"
           type="button">
-          ${content}
+          <span class="match-content">${content}</span>
         </button>
       `;
     }).join("");
@@ -1151,16 +1211,13 @@ function selectMatch(index, button) {
     const complete = state.match.matched === state.match.cards.length / 2;
     pairMusic?.match({ complete });
 
+    updateStudyProgress();
     if (complete) {
       state.match.rounds++;
-      updateStudyProgress();
 
       setTimeout(() => {
         if(epoch!==state.activityEpoch)return;
-        if (
-          progressTotal() >=
-          state.study.target
-        ) {
+        if (sessionDone()) {
           showStudyResults();
         } else {
           renderMatchRound(true);
@@ -1203,8 +1260,7 @@ function selectMatch(index, button) {
     function nextQuestion(){
       if(!state.pool.length)return;
       stopAudio(); state.answered=false; state.roundMode=chooseRoundMode();
-      const candidates=state.pool.filter(x=>x.id!==state.lastId);
-      state.current=pick(candidates.length?candidates:state.pool); state.lastId=state.current.id;
+      state.current=nextQuizItem();
       const correct=answerText(state.current,state.roundMode);
       const distractors=shuffle(state.pool).filter(x=>x.id!==state.current.id).map(x=>answerText(x,state.roundMode)).filter((x,i,a)=>x!==correct&&a.indexOf(x)===i).slice(0,2);
       if(distractors.length<2)return;
@@ -1283,18 +1339,18 @@ updateStudyProgress();
       $("feedback").classList.toggle("furigana-off",!$("furiganaToggle").checked);
       $("nextBtn").textContent="Siguiente →";
       
-if (progressTotal() >= state.study.target) {
+if (sessionDone()) {
   $("nextBtn").textContent = "Ver resultados 🏆";
 }
       
-      playCurrent();
+      if(prefs.autoAudio)playCurrent();
     }
 
 function skipOrNext() {
   if(state.activity!=="quiz"||!state.current)return;
   // Segundo clic: avanzar a la siguiente pregunta
   if (state.answered) {
-    if (progressTotal() >= state.study.target) {
+    if (sessionDone()) {
       showStudyResults();
     } else {
       nextQuestion();
@@ -1345,13 +1401,13 @@ function skipOrNext() {
   );
 
   // Cambiar el botón para el segundo clic
-  if (progressTotal() >= state.study.target) {
+  if (sessionDone()) {
     $("nextBtn").textContent = "Ver resultados 🏆";
   } else {
     $("nextBtn").textContent = "Siguiente →";
   }
 
-  playCurrent();
+  if(prefs.autoAudio)playCurrent();
 }
 
     
@@ -1390,13 +1446,21 @@ function resetStats() {
     $("writeForm").onsubmit=event=>{event.preventDefault();gradeWritten()};
     $("skipWritten").onclick=()=>gradeWritten(true);
     $("listenWritten").onclick=playCurrent;
-    $("nextWritten").onclick=()=>{if(progressTotal()>=state.study.target){showStudyResults();$("newStudyBtn").focus()}else{nextWrittenQuestion();$("written").focus()}};
+    $("nextWritten").onclick=()=>{if(sessionDone()){showStudyResults();$("newStudyBtn").focus()}else{nextWrittenQuestion();$("written").focus()}};
     $("exploreSearch").oninput=renderExplore;
     $("resetBtn").onclick=resetStats;
     $("newStudyBtn").onclick = startNewStudy;
-    $("audioMp3").onclick=()=>setAudioMode("mp3"); $("audioTts").onclick=()=>setAudioMode("tts");
+    $("allStories").onclick=()=>loadStory(state.storyId==="all"?state.previousStoryId:"all");
+    $("audioSource").onchange=e=>setAudioMode(e.target.value);
+    for(const key of ["quizLength","writeLength","matchLength","boardPairs"]){
+      $(key).value=String(prefs[key]);
+      $(key).onchange=()=>{prefs[key]=Number($(key).value);savePrefs();startNewStudy();};
+    }
+    $("autoAudio").checked=prefs.autoAudio;
+    $("autoAudio").onchange=()=>{prefs.autoAudio=$("autoAudio").checked;savePrefs();};
 
 $("furiganaToggle").onchange = () => {
+  prefs.furigana=$("furiganaToggle").checked;savePrefs();
   const hidden =
     !$("furiganaToggle").checked;
 
@@ -1472,7 +1536,11 @@ document.addEventListener(
     paintTheme();
     $("theme").onclick=()=>{theme=theme==="light"?"dark":"light";paintTheme();try{localStorage.setItem(themeKey,theme)}catch{}};
     state.audioMode=localStorage.getItem("asallam_audio_mode")==="tts"?"tts":"mp3";
-    $("audioMp3").classList.toggle("active",state.audioMode==="mp3"); $("audioTts").classList.toggle("active",state.audioMode==="tts");
+    $("audioSource").value=state.audioMode;
+    $("furiganaToggle").checked=prefs.furigana;
+    $("furiganaToggle").onchange();
+    state.mode=prefs.mode;
+    document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===state.mode);b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode))});
 
     setActivity(state.activity);
     loadStory(state.storyId);
