@@ -63,7 +63,7 @@
           "text": "あるところ"
         }
       ],
-      "romaji": "aru_tokoro",
+      "romaji": "aru tokoro",
       "spanish": "cierto lugar",
       "partOfSpeech": "expresión",
       "audio": "aru_tokoro.mp3"
@@ -124,7 +124,7 @@
         }
       ],
       "romaji": "ki",
-      "spanish": "árbol; madera",
+      "spanish": "árbol, madera",
       "partOfSpeech": "sustantivo",
       "audio": "ki.mp3"
     },
@@ -159,7 +159,7 @@
           "reading": "ひ"
         }
       ],
-      "romaji": "aru_hi",
+      "romaji": "aru hi",
       "spanish": "un día",
       "partOfSpeech": "expresión",
       "audio": "aru_hi.mp3"
@@ -226,7 +226,7 @@
         }
       ],
       "romaji": "naka",
-      "spanish": "interior; dentro",
+      "spanish": "interior, dentro",
       "partOfSpeech": "sustantivo",
       "audio": "naka.mp3"
     },
@@ -243,7 +243,7 @@
           "text": "さま"
         }
       ],
-      "romaji": "megami_sama",
+      "romaji": "megami sama",
       "spanish": "diosa",
       "partOfSpeech": "sustantivo",
       "audio": "megami_sama.mp3"
@@ -261,8 +261,8 @@
           "text": "てくる"
         }
       ],
-      "romaji": "dete_kuru",
-      "spanish": "salir; aparecer",
+      "romaji": "dete kuru",
+      "spanish": "salir, aparecer",
       "partOfSpeech": "verbo",
       "audio": "dete_kuru.mp3"
     },
@@ -280,7 +280,7 @@
         }
       ],
       "romaji": "kiku",
-      "spanish": "preguntar; escuchar",
+      "spanish": "preguntar, escuchar",
       "partOfSpeech": "verbo",
       "audio": "kiku.mp3"
     },
@@ -293,8 +293,8 @@
           "text": "どうしたのですか"
         }
       ],
-      "romaji": "dou_shita_no_desu_ka",
-      "spanish": "¿qué ocurrió?; ¿qué pasa?",
+      "romaji": "dou shita no desu ka",
+      "spanish": "¿qué ocurrió?, ¿qué pasa?",
       "partOfSpeech": "expresión",
       "audio": "dou_shita_no_desu_ka.mp3"
     },
@@ -326,7 +326,7 @@
         }
       ],
       "romaji": "anata",
-      "spanish": "tú; usted",
+      "spanish": "tú, usted",
       "partOfSpeech": "pronombre",
       "audio": "anata.mp3"
     },
@@ -417,7 +417,7 @@
         }
       ],
       "romaji": "furui",
-      "spanish": "viejo; antiguo",
+      "spanish": "viejo, antiguo",
       "partOfSpeech": "adjetivo-i",
       "audio": "furui.mp3"
     },
@@ -444,8 +444,8 @@
           "text": "それです"
         }
       ],
-      "romaji": "sore_desu",
-      "spanish": "es ese; esa es",
+      "romaji": "sore desu",
+      "spanish": "es esa (el hacha), es ese",
       "partOfSpeech": "expresión",
       "audio": "sore_desu.mp3"
     },
@@ -460,7 +460,7 @@
         }
       ],
       "romaji": "hontou",
-      "spanish": "verdad; verdadero",
+      "spanish": "verdad, verdadero",
       "partOfSpeech": "sustantivo/adjetivo-na",
       "audio": "hontou.mp3"
     },
@@ -475,7 +475,7 @@
         }
       ],
       "romaji": "shoujiki",
-      "spanish": "honesto; sinceridad",
+      "spanish": "honesto, sinceridad",
       "partOfSpeech": "sustantivo/adjetivo-na",
       "audio": "shoujiki.mp3"
     },
@@ -489,7 +489,7 @@
         }
       ],
       "romaji": "dakara",
-      "spanish": "por eso; así que",
+      "spanish": "por eso, así que",
       "partOfSpeech": "conjunción",
       "audio": "dakara.mp3"
     },
@@ -545,7 +545,7 @@
           "text": "ありがとうございます"
         }
       ],
-      "romaji": "arigatou_gozaimasu",
+      "romaji": "arigatou gozaimasu",
       "spanish": "muchas gracias",
       "partOfSpeech": "expresión",
       "audio": "arigatou_gozaimasu.mp3"
@@ -579,7 +579,7 @@
         }
       ],
       "romaji": "kaeru",
-      "spanish": "volver; regresar",
+      "spanish": "volver, regresar",
       "partOfSpeech": "verbo",
       "audio": "kaeru.mp3"
     },
@@ -594,7 +594,7 @@
         }
       ],
       "romaji": "tonari",
-      "spanish": "al lado; vecino",
+      "spanish": "al lado, vecino",
       "partOfSpeech": "sustantivo",
       "audio": "tonari.mp3"
     },
@@ -609,7 +609,7 @@
         }
       ],
       "romaji": "hanashi",
-      "spanish": "historia; relato",
+      "spanish": "historia, relato",
       "partOfSpeech": "sustantivo",
       "audio": "hanashi.mp3"
     },
@@ -645,7 +645,7 @@
         }
       ],
       "romaji": "nageru",
-      "spanish": "lanzar; arrojar",
+      "spanish": "lanzar, arrojar",
       "partOfSpeech": "verbo",
       "audio": "nageru.mp3"
     },
@@ -676,7 +676,7 @@
           "text": "じゃありません"
         }
       ],
-      "romaji": "ja_arimasen",
+      "romaji": "ja arimasen",
       "spanish": "no es",
       "partOfSpeech": "expresión gramatical",
       "audio": "ja_arimasen.mp3"
@@ -709,7 +709,7 @@
         }
       ],
       "romaji": "mou",
-      "spanish": "ya; más",
+      "spanish": "ya, otro más (delante de una cantidad)",
       "partOfSpeech": "adverbio",
       "audio": "mou.mp3"
     },
@@ -723,7 +723,7 @@
         }
       ],
       "romaji": "soshite",
-      "spanish": "y entonces; además",
+      "spanish": "y entonces, además",
       "partOfSpeech": "conjunción",
       "audio": "soshite.mp3"
     }

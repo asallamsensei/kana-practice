@@ -64,7 +64,7 @@
         }
       ],
       "romaji": "hanashi",
-      "spanish": "historia; relato",
+      "spanish": "historia, relato",
       "partOfSpeech": "sustantivo",
       "audio": "hanashi.mp3"
     },
@@ -79,7 +79,7 @@
         }
       ],
       "romaji": "echigo",
-      "spanish": "Echigo (antiguo nombre de la actual prefectura de Niigata)",
+      "spanish": "Echigo (antigua provincia en lo que hoy es Niigata, sin incluir Sado)",
       "partOfSpeech": "nombre propio",
       "audio": "echigo.mp3"
     },
@@ -97,7 +97,7 @@
           "reading": "けん"
         }
       ],
-      "romaji": "niigata_ken",
+      "romaji": "niigata ken",
       "spanish": "prefectura de Niigata",
       "partOfSpeech": "nombre propio",
       "audio": "niigata_ken.mp3"
@@ -113,7 +113,7 @@
         }
       ],
       "romaji": "mura",
-      "spanish": "pueblo; aldea",
+      "spanish": "pueblo, aldea",
       "partOfSpeech": "sustantivo",
       "audio": "mura.mp3"
     },
@@ -146,7 +146,7 @@
         }
       ],
       "romaji": "sumu",
-      "spanish": "vivir; residir",
+      "spanish": "vivir, residir",
       "partOfSpeech": "verbo",
       "audio": "sumu.mp3"
     },
@@ -167,7 +167,7 @@
         }
       ],
       "romaji": "otousan",
-      "spanish": "padre; papá",
+      "spanish": "padre, papá",
       "partOfSpeech": "sustantivo",
       "audio": "otousan.mp3"
     },
@@ -185,7 +185,7 @@
         }
       ],
       "romaji": "kurasu",
-      "spanish": "vivir; llevar la vida",
+      "spanish": "vivir, llevar la vida",
       "partOfSpeech": "verbo",
       "audio": "kurasu.mp3"
     },
@@ -202,7 +202,7 @@
           "reading": "ひ"
         }
       ],
-      "romaji": "aru_hi",
+      "romaji": "aru hi",
       "spanish": "un día",
       "partOfSpeech": "expresión",
       "audio": "aru_hi.mp3"
@@ -218,7 +218,7 @@
         }
       ],
       "romaji": "byouki",
-      "spanish": "enfermedad; estar enfermo",
+      "spanish": "enfermedad (病気になる: enfermarse)",
       "partOfSpeech": "sustantivo",
       "audio": "byouki.mp3"
     },
@@ -233,7 +233,7 @@
         }
       ],
       "romaji": "isshoukenmei",
-      "spanish": "con todas las fuerzas; con mucho empeño",
+      "spanish": "con todas las fuerzas, con mucho empeño",
       "partOfSpeech": "adverbio/adjetivo-na",
       "audio": "isshoukenmei.mp3"
     },
@@ -250,8 +250,8 @@
           "text": "をする"
         }
       ],
-      "romaji": "sewa_o_suru",
-      "spanish": "cuidar; atender",
+      "romaji": "sewa o suru",
+      "spanish": "cuidar, atender",
       "partOfSpeech": "expresión verbal",
       "audio": "sewa_o_suru.mp3"
     },
@@ -339,7 +339,7 @@
         }
       ],
       "romaji": "tabemono",
-      "spanish": "comida; alimento",
+      "spanish": "comida, alimento",
       "partOfSpeech": "sustantivo",
       "audio": "tabemono.mp3"
     },
@@ -357,7 +357,7 @@
         }
       ],
       "romaji": "motsu",
-      "spanish": "llevar; sostener; tener",
+      "spanish": "llevar, sostener, tener",
       "partOfSpeech": "verbo",
       "audio": "motsu.mp3"
     },
@@ -410,7 +410,7 @@
           "text": "する"
         }
       ],
-      "romaji": "kekkon_suru",
+      "romaji": "kekkon suru",
       "spanish": "casarse",
       "partOfSpeech": "verbo",
       "audio": "kekkon_suru.mp3"
@@ -429,7 +429,7 @@
           "reading": "ねんかん"
         }
       ],
-      "romaji": "juuhachi_nenkan",
+      "romaji": "juuhachi nenkan",
       "spanish": "durante dieciocho años",
       "partOfSpeech": "expresión temporal",
       "audio": "juuhachi_nenkan.mp3"
@@ -447,8 +447,8 @@
           "text": "も"
         }
       ],
-      "romaji": "ichinichi_mo",
-      "spanish": "ni un solo día",
+      "romaji": "ichinichi mo",
+      "spanish": "ni un solo día (con verbo negativo)",
       "partOfSpeech": "expresión",
       "audio": "ichinichi_mo.mp3"
     },
@@ -466,7 +466,7 @@
         }
       ],
       "romaji": "yasumu",
-      "spanish": "descansar; faltar; tomarse un día libre",
+      "spanish": "descansar, faltar, tomarse un día libre",
       "partOfSpeech": "verbo",
       "audio": "yasumu.mp3"
     },
@@ -481,7 +481,7 @@
         }
       ],
       "romaji": "hontou",
-      "spanish": "verdad; realmente",
+      "spanish": "verdad, realmente",
       "partOfSpeech": "sustantivo/adverbio",
       "audio": "hontou.mp3"
     },
@@ -495,7 +495,7 @@
         }
       ],
       "romaji": "rippa",
-      "spanish": "admirable; ejemplar; magnífico",
+      "spanish": "admirable, ejemplar, magnífico",
       "partOfSpeech": "adjetivo-na",
       "audio": "rippa.mp3"
     },
@@ -510,7 +510,7 @@
         }
       ],
       "romaji": "tonosama",
-      "spanish": "señor feudal; señor",
+      "spanish": "señor feudal, señor",
       "partOfSpeech": "sustantivo",
       "audio": "tonosama.mp3"
     },
@@ -546,7 +546,7 @@
         }
       ],
       "romaji": "yobu",
-      "spanish": "llamar; mandar llamar",
+      "spanish": "llamar, mandar llamar",
       "partOfSpeech": "verbo",
       "audio": "yobu.mp3"
     },
@@ -575,7 +575,7 @@
         }
       ],
       "romaji": "dake",
-      "spanish": "solamente; nada más",
+      "spanish": "solamente, nada más",
       "partOfSpeech": "partícula",
       "audio": "dake.mp3"
     },
@@ -592,7 +592,7 @@
           "text": "も"
         }
       ],
-      "romaji": "nani_mo",
+      "romaji": "nani mo",
       "spanish": "nada (con verbo negativo)",
       "partOfSpeech": "pronombre/expresión",
       "audio": "nani_mo.mp3"
@@ -607,7 +607,7 @@
         }
       ],
       "romaji": "hoshii",
-      "spanish": "querer; desear (algo)",
+      "spanish": "querer, desear (algo)",
       "partOfSpeech": "adjetivo-i",
       "audio": "hoshii.mp3"
     },
@@ -628,7 +628,7 @@
         }
       ],
       "romaji": "onegai",
-      "spanish": "petición; favor",
+      "spanish": "petición, favor",
       "partOfSpeech": "sustantivo",
       "audio": "onegai.mp3"
     },
@@ -646,7 +646,7 @@
         }
       ],
       "romaji": "au",
-      "spanish": "encontrarse con; ver a alguien",
+      "spanish": "encontrarse con, ver a alguien",
       "partOfSpeech": "verbo",
       "audio": "au.mp3"
     },
@@ -664,7 +664,7 @@
         }
       ],
       "romaji": "komaru",
-      "spanish": "estar en apuros; no saber qué hacer",
+      "spanish": "estar en apuros, no saber qué hacer",
       "partOfSpeech": "verbo",
       "audio": "komaru.mp3"
     },
@@ -685,8 +685,8 @@
           "reading": "こえ"
         }
       ],
-      "romaji": "chiisana_koe",
-      "spanish": "voz baja; voz suave",
+      "romaji": "chiisana koe",
+      "spanish": "voz baja, voz suave",
       "partOfSpeech": "expresión",
       "audio": "chiisana_koe.mp3"
     },
@@ -701,7 +701,7 @@
         }
       ],
       "romaji": "kerai",
-      "spanish": "sirviente; vasallo",
+      "spanish": "sirviente, vasallo",
       "partOfSpeech": "sustantivo",
       "audio": "kerai.mp3"
     },
@@ -779,7 +779,7 @@
         }
       ],
       "romaji": "naka",
-      "spanish": "interior; dentro",
+      "spanish": "interior, dentro",
       "partOfSpeech": "sustantivo",
       "audio": "naka.mp3"
     },
@@ -797,7 +797,7 @@
         }
       ],
       "romaji": "miru",
-      "spanish": "ver; mirar",
+      "spanish": "ver, mirar",
       "partOfSpeech": "verbo",
       "audio": "miru.mp3"
     },
@@ -812,7 +812,7 @@
         }
       ],
       "romaji": "jibun",
-      "spanish": "uno mismo; sí mismo",
+      "spanish": "uno mismo, sí mismo",
       "partOfSpeech": "pronombre/sustantivo",
       "audio": "jibun.mp3"
     },
@@ -827,7 +827,7 @@
         }
       ],
       "romaji": "kao",
-      "spanish": "cara; rostro",
+      "spanish": "cara, rostro",
       "partOfSpeech": "sustantivo",
       "audio": "kao.mp3"
     },
@@ -841,7 +841,7 @@
         }
       ],
       "romaji": "ureshii",
-      "spanish": "feliz; contento",
+      "spanish": "feliz, contento",
       "partOfSpeech": "adjetivo-i",
       "audio": "ureshii.mp3"
     },
@@ -892,7 +892,7 @@
         }
       ],
       "romaji": "taisetsu",
-      "spanish": "importante; valioso; preciado",
+      "spanish": "importante, valioso, preciado",
       "partOfSpeech": "adjetivo-na",
       "audio": "taisetsu.mp3"
     },
@@ -910,7 +910,7 @@
         }
       ],
       "romaji": "miseru",
-      "spanish": "mostrar; enseñar",
+      "spanish": "mostrar, enseñar",
       "partOfSpeech": "verbo",
       "audio": "miseru.mp3"
     },
@@ -942,7 +942,7 @@
         }
       ],
       "romaji": "yorokobu",
-      "spanish": "alegrarse; estar contento",
+      "spanish": "alegrarse, estar contento",
       "partOfSpeech": "verbo",
       "audio": "yorokobu.mp3"
     },
@@ -975,7 +975,7 @@
         }
       ],
       "romaji": "kaeru",
-      "spanish": "volver; regresar",
+      "spanish": "volver, regresar",
       "partOfSpeech": "verbo",
       "audio": "kaeru.mp3"
     },
@@ -990,7 +990,7 @@
         }
       ],
       "romaji": "naya",
-      "spanish": "cobertizo; granero; almacén",
+      "spanish": "cobertizo, granero, almacén",
       "partOfSpeech": "sustantivo",
       "audio": "naya.mp3"
     },
@@ -1038,7 +1038,7 @@
         }
       ],
       "romaji": "okusan",
-      "spanish": "esposa; señora",
+      "spanish": "esposa, señora",
       "partOfSpeech": "sustantivo",
       "audio": "okusan.mp3"
     },
@@ -1055,7 +1055,7 @@
           "text": "する"
         }
       ],
-      "romaji": "shinpai_suru",
+      "romaji": "shinpai suru",
       "spanish": "preocuparse",
       "partOfSpeech": "verbo",
       "audio": "shinpai_suru.mp3"
@@ -1071,7 +1071,7 @@
         }
       ],
       "romaji": "hatake",
-      "spanish": "campo de cultivo; huerto",
+      "spanish": "campo de cultivo, huerto",
       "partOfSpeech": "sustantivo",
       "audio": "hatake.mp3"
     },
@@ -1086,7 +1086,7 @@
         }
       ],
       "romaji": "ato",
-      "spanish": "después; después de; detrás",
+      "spanish": "después, después de, detrás",
       "partOfSpeech": "sustantivo",
       "audio": "ato.mp3"
     },
@@ -1150,8 +1150,8 @@
           "text": "びっくりする"
         }
       ],
-      "romaji": "bikkuri_suru",
-      "spanish": "sorprenderse; asustarse",
+      "romaji": "bikkuri suru",
+      "spanish": "sorprenderse, asustarse",
       "partOfSpeech": "verbo",
       "audio": "bikkuri_suru.mp3"
     },
@@ -1182,7 +1182,7 @@
           "text": "おなかがすく"
         }
       ],
-      "romaji": "onaka_ga_suku",
+      "romaji": "onaka ga suku",
       "spanish": "tener hambre",
       "partOfSpeech": "expresión verbal",
       "audio": "onaka_ga_suku.mp3"
@@ -1197,7 +1197,7 @@
         }
       ],
       "romaji": "gohan",
-      "spanish": "comida; arroz cocido",
+      "spanish": "comida, arroz cocido",
       "partOfSpeech": "sustantivo",
       "audio": "gohan.mp3"
     },
@@ -1211,7 +1211,7 @@
         }
       ],
       "romaji": "mada",
-      "spanish": "todavía; aún",
+      "spanish": "todavía, aún",
       "partOfSpeech": "adverbio",
       "audio": "mada.mp3"
     },
@@ -1229,7 +1229,7 @@
         }
       ],
       "romaji": "tataku",
-      "spanish": "golpear; pegar",
+      "spanish": "golpear, pegar",
       "partOfSpeech": "verbo",
       "audio": "tataku.mp3"
     },
@@ -1247,7 +1247,7 @@
         }
       ],
       "romaji": "itai",
-      "spanish": "doler; doloroso",
+      "spanish": "doler, doloroso",
       "partOfSpeech": "adjetivo-i",
       "audio": "itai.mp3"
     },
@@ -1261,7 +1261,7 @@
         }
       ],
       "romaji": "baka",
-      "spanish": "tonto; idiota",
+      "spanish": "tonto, idiota",
       "partOfSpeech": "sustantivo/adjetivo-na",
       "audio": "baka.mp3"
     },
@@ -1276,7 +1276,7 @@
         }
       ],
       "romaji": "tonari",
-      "spanish": "al lado; vecino",
+      "spanish": "al lado, vecino",
       "partOfSpeech": "sustantivo",
       "audio": "tonari.mp3"
     },
@@ -1308,7 +1308,7 @@
           "text": "さん"
         }
       ],
-      "romaji": "ama_san",
+      "romaji": "ama san",
       "spanish": "monja budista",
       "partOfSpeech": "sustantivo",
       "audio": "ama_san.mp3"
@@ -1375,7 +1375,7 @@
         }
       ],
       "romaji": "kenka",
-      "spanish": "pelea; discusión",
+      "spanish": "pelea, discusión",
       "partOfSpeech": "sustantivo",
       "audio": "kenka.mp3"
     },
@@ -1393,7 +1393,7 @@
         }
       ],
       "romaji": "owaru",
-      "spanish": "terminar; acabarse",
+      "spanish": "terminar, acabarse",
       "partOfSpeech": "verbo",
       "audio": "owaru.mp3"
     }
