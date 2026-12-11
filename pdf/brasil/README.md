@@ -15,6 +15,14 @@ Esta guía aplica a **Tu Kit de Supervivencia en Brasil**, no al resto del sitio
 | `#cap-03` · Frases básicas | **Pilar 1 · Bloque 2**, no «Lección 3» ni «Capítulo 3» |
 | `#cap-04` · Números | **Pilar 1 · Bloque 3** |
 
+## PDFs aprobados que sirven de referencia
+
+Antes de maquetar otro bloque o regenerar un PDF, **abre estas tres versiones ya creadas** y úsalas como soporte visual y editorial. No sustituyen a `brasil.html` como fuente del contenido ni se editan para corregir el texto.
+
+1. [Pilar 1: El portugués · Origen y sonidos](cap-01.pdf). Referencia de la introducción y sus tablas de pronunciación. El ejemplar aprobado que incluye portada contiene el mismo bloque; el botón de la web descarga la sección sin portada. Conserva el diseño aprobado de la portada para la edición que la incluya.
+2. [Pilar 1 · Bloque 1: Saludos y despedidas](cap-02.pdf). Referencia principal de tipografía, colores, cuadros y notas.
+3. [Pilar 1 · Bloque 2: Frases básicas](cap-03.pdf). Referencia de cómo aplicar el mismo estilo cuando las frases son más largas o requieren una fila de ancho completo.
+
 ## Molde de impresión de los bloques del Pilar 1
 
 Referencia visual: [Bloque 1 · Saludos y despedidas](cap-02.pdf). Ejemplo aplicado a otro tipo de contenido: [Bloque 2 · Frases básicas](cap-03.pdf). No uses una portada, paleta ni familia tipográfica nueva para cada bloque.
