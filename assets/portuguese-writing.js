@@ -24,13 +24,13 @@ function create({host,items,settings,ledger,changed,notice}){
  const $=id=>host.querySelector('#'+id), audio=()=>root.AsallamPortugueseAudio;
  const mode=$('writeMode'), work=$('writeWork'), result=$('writeResult'), prompt=$('writePrompt'), form=$('writeForm'), input=$('writeInput'), feedback=$('writeFeedback'), listen=$('writeListen'), check=$('writeCheck'), next=$('writeNext'), skip=$('writeSkip'), finish=$('writeFinish'), review=$('writeReview'), summary=$('writeSummary');
  const audioStatus=$('writeAudioStatus');
- let earnedCue=null,fallback=false,active=false,queue=[],catalog=[],faults=new Map(),count={correct:0,wrong:0,skipped:0},current=null,finished=false,index=0,batch=0,revision=0,isReview=false,settled=false,heard=false,dictation=false;
- function getState(){return {done:count.correct+count.wrong+count.skipped,total:batch,review:isReview,finished};}
+ let earnedCue=null,fallback=false,active=false,queue=[],catalog=[],faults=new Map(),count={correct:0,wrong:0,skipped:0,streak:0},sessionId=0,current=null,finished=false,index=0,batch=0,revision=0,isReview=false,settled=false,heard=false,dictation=false;
+ function getState(){return {done:count.correct+count.wrong+count.skipped,total:batch,review:isReview,finished,sessionId,...count};}
  function reset(redo=null){
   revision++;if(active)audio()?.stop();isReview=Array.isArray(redo);catalog=items();queue=shuffled(isReview?redo:catalog);index=0;
   batch=isReview?queue.length:settings().length?Math.min(queue.length,settings().length):0;
   if(batch)queue=queue.slice(0,batch);
-  finished=false;faults.clear();count={correct:0,wrong:0,skipped:0};current=null;
+  finished=false;sessionId++;faults.clear();count={correct:0,wrong:0,skipped:0,streak:0};current=null;
   if(active)advance();else changed();
  }
  function displayPrompt(){
@@ -67,7 +67,7 @@ function create({host,items,settings,ledger,changed,notice}){
   const strictMarks=/(?:^|\s)(?:tem|têm|avó|avô|faca|faça|pôr)(?=$|[\s.,!?;:])/i.test(current.pt);
   const match=skipped?'skipped':grade(input.value,validAnswers,strictMarks);
   const outcome=match==='accent'?'correct':match;
-  count[outcome]++;settled=true;
+  count[outcome]++;count.streak=outcome==='correct'?count.streak+1:0;settled=true;
   if(outcome==='wrong')faults.set(current.id,current);
   ledger.record('portugues',current.id,dictation?'Escribir · Dictado':'Escribir · Español → portugués',outcome);
   input.disabled=true;skip.disabled=true;check.hidden=true;next.hidden=false;listen.disabled=false;listen.hidden=false;

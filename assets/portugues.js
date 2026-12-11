@@ -51,7 +51,7 @@ if(!root.document)return;
 const $=id=>document.getElementById(id), ledger=root.AsallamReviews;
 let settings={...defaults},settingsBroken=false;
 try{const raw=localStorage.getItem(SETTINGS_KEY);if(raw!==null){const v=JSON.parse(raw);if(!settingsValid(v))throw Error('Ajustes incompatibles.');settings={...defaults,...v};if(Array.isArray(v.blocks)&&v.blocks.length===BLOCKS.length-1&&BLOCKS.filter(b=>b!=='gramatica').every(b=>v.blocks.includes(b)))settings.blocks=BLOCKS.slice();if(settings.direction==='dictado')settings.direction='audio_pt';}else if(localStorage.getItem('asallam_ecosystem_theme')==='light')settings.theme='light';}catch{settingsBroken=true;}
-let catalog=[],current=null,activity='quiz',loaded=false,answered=false,session={correct:0,wrong:0,skipped:0,errors:new Set()},reviewPending=null,reviewSize=0,pageSize=24,noticeTimer,summaryOpen=false,quizScopeDirty=false;
+let catalog=[],current=null,activity='quiz',loaded=false,answered=false,session={correct:0,wrong:0,skipped:0,streak:0,errors:new Set()},reviewPending=null,reviewSize=0,pageSize=24,noticeTimer,summaryOpen=false,quizScopeDirty=false;
 const selectedItems=()=>catalog.filter(x=>settings.blocks.includes(x.block));
 const matcher=root.AsallamLanguageMatching?.create({host:$('matching'),ledger,audioBusy:audioBusy,app:'portugues',items:selectedItems,reviewErrors:true,waitForCorrectAudio:true,waitForCue,sessionLength:()=>settings.matchLength,mixedTiles:true,concise:true,onAudioStop:stopAudio,onCorrectAudio:(item,options)=>playAudio(item,{...options,automatic:true}),labels:x=>[x.pt,x.es],langs:['pt-BR','es'],sideNames:['Portugués','Español'],conflicts:sameMeaningDomain,changed:()=>{if(loaded)updateStats();}});
 const quizMusic=root.MatchMusic?.create({isBusy:audioBusy});
@@ -171,6 +171,42 @@ function answerText(){return current.item[answerField(current.direction)];}
 function purpose(){return purposeFor(current.direction);}
 function sessionTotal(){return session.correct+session.wrong+session.skipped;}
 function targetSize(){return reviewPending?reviewSize:settings.length;}
+// Independent clocks follow each session and pause when that activity is not visible.
+const clocks={quiz:{key:null,ms:0,at:null},write:{key:null,ms:0,at:null},match:{key:null,ms:0,at:null}};
+function sessionSnapshot(){
+ if(activity==='quiz')return {...session,key:session,finished:summaryOpen};
+ if(activity==='write'){const s=writing?.getState();return s?{...s,key:s.sessionId}:null;}
+ if(activity==='match'){const s=matcher?.getState();return s?{skipped:0,...s,key:s.sessionId}:null;}
+ return null;
+}
+function sessionClock(snapshot=sessionSnapshot()){
+ const now=performance.now();
+ for(const [mode,clock] of Object.entries(clocks)){
+  if(clock.at!==null)clock.ms+=now-clock.at;
+  clock.at=null;
+  if(mode!==activity||!loaded||!snapshot)continue;
+  if(clock.key!==snapshot.key){clock.key=snapshot.key;clock.ms=0;}
+  if(!document.hidden&&!snapshot.finished)clock.at=now;
+ }
+ if(!snapshot||!clocks[activity])return;
+ const seconds=Math.floor(clocks[activity].ms/1000);
+ $('sessionElapsed').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function paintSessionStats(){
+ const s=sessionSnapshot();
+ $('sessionStatsPanel').hidden=!loaded||!s;
+ if(s){
+  const total=s.correct+s.wrong+s.skipped;
+  $('sessionCorrect').textContent=s.correct;
+  $('sessionWrong').textContent=s.wrong;
+  $('sessionAccuracy').textContent=total?Math.round(100*s.correct/total)+'%':'—';
+  $('sessionStreak').textContent=s.streak;
+  $('sessionSkipped').textContent='Esta sesión · '+s.skipped+' sin responder';
+ }
+ sessionClock(s);
+}
+document.addEventListener('visibilitychange',()=>sessionClock());
+root.setInterval(()=>sessionClock(),250);
 function updateStats(){
  let text='';try{const s=ledger.summary('portugues');text=`${s.seen} / ${s.total??catalog.length} entradas practicadas · ${s.reviews} repasos · ${s.correct} aciertos · ${s.wrong} errores · ${s.skipped} sin responder`;}
  catch{text='Historial no disponible. Tus datos guardados no se han modificado.';}
@@ -179,6 +215,7 @@ function updateStats(){
  const done=m?m.correct:w?w.done:sessionTotal(),target=m?m.length:w?w.total:targetSize(),pct=target?Math.min(100,done/target*100):0;
  $('roundCount').textContent=activity==='explore'?'':`${done}${target?' / '+target:''} ${m?'parejas':'respuestas'}`;
  $('bar').style.width=pct+'%';$('progressTrack').setAttribute('aria-valuenow',String(pct));$('progressTrack').hidden=activity==='explore'||!target;
+ paintSessionStats();
 }
 function showPanels(){
  const quizOptions=$('quizOptions'),lengthOptions=$('lengthOptions'),matchOptions=$('matchOptions'),longSession=$('lengthUnlimited');
@@ -232,6 +269,7 @@ function respond(choice){
  const outcome=choice===null?'skipped':choice===answerText()?'correct':'wrong';
  const question=current;
  session[outcome]++;
+ session.streak=outcome==='correct'?session.streak+1:0;
  if(outcome==='wrong')session.errors.add(question.item.id);
  reviewPending?.delete(question.item.id);
  ledger.record('portugues',question.item.id,purpose(),outcome);
@@ -269,7 +307,7 @@ function finishSession(){
 }
 function startSession(ids=null){
  quizMusic?.reset();stopAudio();
- session={correct:0,wrong:0,skipped:0,errors:new Set()};
+ session={correct:0,wrong:0,skipped:0,streak:0,errors:new Set()};
  reviewPending=ids?new Set(ids):null;reviewSize=reviewPending?.size||0;summaryOpen=false;activity='quiz';nextQuestion();
 }
 function explore(){const q=searchText($('search').value);const found=catalog.filter(x=>settings.blocks.includes(x.block)&&searchText([x.pt,x.extra,x.es].join(' ')).includes(q));$('exploreCount').textContent=`${found.length} de ${catalog.length} entradas · abrir y escuchar no registra repasos`;$('wordGrid').replaceChildren();if(!found.length){const p=document.createElement('p');p.className='empty-state';p.textContent='No se encontraron entradas. Prueba con portugués o español.';$('wordGrid').append(p);}for(const item of found.slice(0,pageSize)){const card=document.createElement('article');card.className='word-card explore-card';const title=document.createElement('h3');title.className='';title.lang='pt-BR';title.textContent=item.pt;const pin=document.createElement('p');pin.lang='pt-BR';pin.textContent=item.extra;const es=document.createElement('p');es.textContent=item.es;const button=document.createElement('button');button.className='listen-button';button.textContent='🔊 Escuchar';button.setAttribute('aria-label','Escuchar '+item.pt);button.onclick=()=>{playAudio(item,{valid:()=>activity==='explore'}).then(ok=>{if(!ok&&activity==='explore')notice('No se pudo reproducir el MP3. Comprueba la conexión y vuelve a intentarlo.');});};const history=document.createElement('div');history.innerHTML=ledger.render('portugues',item.id);card.append(title,...(item.extra?[pin]:[]),es,button,history);$('wordGrid').append(card);}$('more').hidden=found.length<=pageSize;}
