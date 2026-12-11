@@ -444,18 +444,58 @@
   }
 }
   
+
+    [hidden]{display:none!important}
+    body{padding-top:0}
+    .topbar{width:min(1180px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding:18px 0;border-bottom:1px solid var(--line);text-align:left}
+    .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+    .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(139,92,246,.25);font-size:27px}
+    .brand-name,.brand-sub{display:block}.brand-name{font-size:13px;font-weight:800;letter-spacing:.09em}.brand-sub{font-size:12px;color:var(--muted)}
+    .topnav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.topnav>*{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border:1px solid transparent;border-radius:10px;color:inherit;background:none;text-decoration:none;cursor:pointer;font-size:14px;font-weight:650}.topnav>*:hover{background:var(--card2)}.topnav .donate-nav,#theme{border-color:var(--line)}
+    .skip-link{position:fixed;top:-60px;left:12px;z-index:10;padding:8px 12px;color:var(--text);background:var(--bg)}.skip-link:focus{top:12px}
+    .hero{padding:22px 0 18px}.hero p{color:var(--muted);margin:3px 0 0}
+    .activity-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:15px}
+    .activity-tab{background:none;color:var(--text);border:1px solid transparent;border-radius:10px;padding:7px 2px;min-height:44px;font-weight:700;font-size:clamp(12px,3.65vw,16px);cursor:pointer;white-space:nowrap}.activity-tab:hover{background:var(--card2)}.activity-tab[aria-pressed="true"]{background:rgba(139,92,246,.21);border-color:rgba(139,92,246,.55)}
+    .topbar :focus-visible,.activity-tab:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+    .practice-hint{color:var(--muted);font-size:14px;margin:9px 0}.write-row,.write-actions{display:flex;gap:8px;flex-wrap:wrap}.write-row input{flex:1 1 170px}.write-actions{justify-content:center}
+    #writeGame,#exploreGame{padding-top:14px}
+    #writeGame label,.explore-label{display:block;margin-bottom:6px;font-weight:700;font-size:15px}
+    #written,#exploreSearch{min-width:0;max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit}
+    #exploreSearch{width:100%}.explore-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
+    .explore-item{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+    .explore-item div{min-width:0;overflow-wrap:anywhere}.explore-jp{display:block;line-height:1.6;font-size:clamp(19px,3vw,26px)}.explore-meta{display:block;color:var(--muted);font-size:13px}.explore-item .btn{padding:6px 9px;min-height:42px}.write-actions .btn{flex:0 1 auto}
+    #quizAudio .two{grid-template-columns:repeat(2,minmax(0,1fr))}#quizAudio .audio-btn{white-space:normal;padding-inline:4px}#inlineStats{margin-top:14px}
+    :root[data-theme="light"]{color-scheme:light;--bg:#f3f2ef;--card:#fff;--card2:#efedf6;--text:#20192f;--muted:#504860;--line:#dcd8e6;--violet:#6748af;--shadow:0 20px 48px #322d4310}
+    :root[data-theme="light"] body{background:var(--bg)}:root[data-theme="light"] :is(.card,.quiz,.match-game){background:var(--card)}:root[data-theme="light"] :is(.btn,.answer,.match-card,.stat,.badge){color:var(--text);background-color:var(--card2)}
+    :root[data-theme="light"] :is(.audio-btn.active,.feedback.ok){color:#176044}:root[data-theme="light"] :is(.danger,.feedback.no){color:#a52841}
+    @media(max-width:620px){body{padding-top:0}.topbar{padding:12px 0}.hero{padding:15px 0}.activity-tabs{gap:3px;margin-bottom:10px}.explore-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#app">Ir a la práctica</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Asallam Sensei, inicio"><span class="brand-mark" lang="ja" aria-hidden="true">あ</span><span><span class="brand-name">ASALLAM SENSEI</span><span class="brand-sub">Cuentos japoneses</span></span></a>
+    <nav class="topnav" aria-label="Navegación">
+      <a href="index.html">Inicio</a><a href="japones.html">Japonés</a>
+      <a class="donate-nav asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer">♡ Donar</a>
+      <button id="theme" type="button" aria-label="Activar tema claro" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
   <main class="app" id="app">
-    <header>
-      <h1>物語で日本語 ☆ Asallam Sensei</h1>
-    </header>
+    <div class="hero"><h1>Cuentos japoneses</h1><p lang="ja">物語で日本語</p></div>
+    <div class="activity-tabs" role="group" aria-label="Actividad">
+      <button class="activity-tab" data-activity="quiz" type="button" aria-pressed="false">Quiz</button>
+      <button class="activity-tab" data-activity="write" type="button" aria-pressed="false">Escribir</button>
+      <button class="activity-tab" data-activity="match" type="button" aria-pressed="true">Emparejar</button>
+      <button class="activity-tab" data-activity="explore" type="button" aria-pressed="false">Explorar</button>
+    </div>
+    <p class="errorbox" id="loadError" role="status" hidden></p>
 
     <div class="layout">
-      <section class="card main" aria-live="polite">
+      <section class="card main" id="exercisePanel" aria-label="Práctica">
 
-<div class="study-progress">
+<div class="study-progress" id="studyProgress">
 
   <div class="study-progress-track">
     <div id="studyProgressBar"></div>
@@ -472,7 +512,25 @@
             <button class="btn primary" id="nextBtn" type="button">Siguiente →</button>
           </div>
 
-<div class="inline-stats" aria-label="Estadísticas">
+        </div>
+
+        <div id="writeGame" hidden>
+          <p class="practice-hint">Escribe en japonés. Puedes usar kanji, kana o rōmaji.</p>
+          <div class="question es" id="writePrompt"></div>
+          <form id="writeForm">
+            <label for="written">Tu respuesta</label>
+            <div class="write-row"><input id="written" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary" type="submit" id="checkWritten">Comprobar</button></div>
+          </form>
+          <p class="feedback" id="writeFeedback" role="status"></p>
+          <div class="write-actions"><button class="btn" id="skipWritten" type="button">No lo sé</button><button class="btn" id="listenWritten" type="button" hidden>🔊 Escuchar</button><button class="btn primary" id="nextWritten" type="button" hidden>Siguiente →</button></div>
+        </div>
+        <div id="exploreGame" hidden>
+          <label class="explore-label" for="exploreSearch">Buscar en este cuento</label>
+          <input id="exploreSearch" type="search" placeholder="Japonés, rōmaji o español" autocomplete="off">
+          <p class="practice-hint" id="exploreCount" role="status"></p>
+          <ul class="explore-grid" id="exploreList"></ul>
+        </div>
+        <div class="inline-stats" id="inlineStats" aria-label="Estadísticas">
   <div class="stats-grid">
     <div class="stat">
       <strong id="correctStat">0</strong>
@@ -502,8 +560,6 @@
 
 
 </div>
-          
-        </div>
 
 <div class="match-game" id="matchGame" hidden>
   <div class="match-board" id="matchBoard"></div>
@@ -533,7 +589,7 @@
   </div>
 
   <button class="btn primary" id="newStudyBtn" type="button">
-    ¡Hacer otras 100!
+    Nueva ronda
   </button>
 </div>
         
@@ -541,20 +597,6 @@
 
       <aside class="card side">
 
-        <div class="section">
-          <div class="section-title">Actividad</div>
-        
-          <div class="stack two" id="activityButtons">
-            <button class="btn pill activity-btn" data-activity="quiz" type="button">
-              Quiz
-            </button>
-            <button class="btn pill activity-btn active" data-activity="match" type="button">
-              Emparejar
-            </button>
-          </div>
-        </div>
-
-        
         <!-- Sección de cuentos -->
         <div class="section">
           <div class="section-title">Cuentos</div>
@@ -593,6 +635,11 @@
             </button>
           </div>
       
+
+        </div>
+
+        <div class="section" id="quizAudio">
+          <div class="section-title">Audio y lectura</div>
           <label class="toggle-row">
             <span>Furigana</span>
       
@@ -603,10 +650,6 @@
       
             <span class="toggle-slider" aria-hidden="true"></span>
           </label>
-        </div>
-
-        <div class="section" id="quizAudio">
-          <div class="section-title">Audio</div>
           <div class="stack two">
             <button class="btn pill audio-btn active" id="audioMp3" type="button">🎙️ MP3</button>
             <button class="btn pill audio-btn" id="audioTts" type="button">🗣️ Sintetizador</button>
@@ -616,12 +659,12 @@
 
 
 
-        <div class="section">
+        <div class="section" id="sessionOptions">
           <div class="section-title">Sesión</div>
           <div class="stack">
             <button class="btn danger" id="resetBtn" type="button">Reiniciar estadísticas</button>
           </div>
-          <div class="note">Atajos: A/B/C responden · Enter avanza · espacio reproduce audio.</div>
+          <div class="note" id="quizKeys">Atajos: A/B/C responden · Enter avanza · espacio reproduce audio.</div>
         </div>
       </aside>
     </div>
@@ -643,6 +686,9 @@
     const STORAGE_KEY = "asallam_cuentos_vocab_stats_v1";
 const state = {
   storyId:STORY_CATALOG[0].id,
+  storyRequest:0,
+  activityEpoch:0,
+  writeLastId:null,
   data:null,
   all:[],
   pool:[],
@@ -705,6 +751,7 @@ function statsKey() {
     return `${state.storyId}__match`;
   }
 
+  if (state.activity === "write") return `${state.storyId}__write`;
   return `${state.storyId}__quiz__${state.mode}`;
 }
     
@@ -764,10 +811,13 @@ function showStudyResults() {
 
   $("quiz").hidden = true;
   $("matchGame").hidden = true;
+  $("writeGame").hidden = true;
+  $("inlineStats").hidden = true;
   $("studyResults").hidden = false;
 }
 
 function startNewStudy() {
+  state.activityEpoch++;
   state.study = {
     correct:0,
     wrong:0,
@@ -811,17 +861,19 @@ function startNewStudy() {
     }
     function stopAudio(){
       try{state.audio?.pause();if(state.audio)state.audio.currentTime=0}catch{}
+      state.audio=null;
       try{speechSynthesis.cancel()}catch{}
     }
     function audioUrl(item){
       const base=String(state.data?.audio?.basePath||"");
       return new URL(base+encodeURIComponent(item.audio),document.baseURI).href;
     }
-    function playCurrent(){
-      if(!state.current)return; stopAudio();
-      if(state.audioMode==="tts"){speak(state.current.japanese);return}
-      const audio=new Audio(audioUrl(state.current)); state.audio=audio;
-      let fellBack=false; const fallback=()=>{if(fellBack)return;fellBack=true;speak(state.current.japanese)};
+    function playCurrent(){ if(state.current) playItem(state.current); }
+    function playItem(item){
+      stopAudio();
+      if(state.audioMode==="tts" || !item.audio){speak(item.japanese);return}
+      const audio=new Audio(audioUrl(item)); state.audio=audio;
+      let fellBack=false; const fallback=()=>{if(fellBack||state.audio!==audio)return;fellBack=true;speak(item.japanese)};
       audio.addEventListener("error",fallback,{once:true});
       const p=audio.play(); if(p?.catch)p.catch(fallback);
     }
@@ -835,33 +887,31 @@ function startNewStudy() {
 
     async function loadStory(id){
       const entry=STORY_CATALOG.find(s=>s.id===id); if(!entry)return;
-      stopAudio(); state.storyId=id; state.data=null; state.current=null; state.answered=false;
+      const request=++state.storyRequest;
+      state.activityEpoch++;pairMusic?.cancel();
+      stopAudio();state.storyId=id;state.data=null;state.current=null;state.answered=false;state.pool=[];state.all=[];state.lastId=null;state.writeLastId=null;
+      $("exploreSearch").value="";$("loadError").hidden=true;$("exercisePanel").hidden=true;
+      $("storyBadge").textContent="Cargando…";$("poolBadge").textContent="0 palabras";
       $("app").classList.add("loading"); buildStoryButtons();
-      $("question").textContent="読み込み中…"; $("answers").innerHTML=""; $("feedback").textContent="";
       try{
         const response=await fetch(entry.file,{cache:"no-store"});
         if(!response.ok)throw new Error(`HTTP ${response.status}`);
         const data=await response.json();
+        if(request!==state.storyRequest)return;
         if(!Array.isArray(data.vocabulary)||data.vocabulary.length<3)throw new Error("El JSON necesita al menos 3 palabras.");
-
-        state.data = data;
-        state.all = data.vocabulary.filter(validItem);
-        
+        state.all=data.vocabulary.filter(validItem);
         if(state.all.length<3)throw new Error("No hay suficientes entradas válidas.");
-        
-        $("storyBadge").textContent =
-          data.story?.title?.spanish || entry.shortTitle;
-        
-        document.title =
-          `${data.story?.title?.spanish || entry.shortTitle} · Asallam Sensei`;
-        
-        updatePool();
-        loadStats();
-        showCurrentActivity();
+        state.data=data;
+        $("storyBadge").textContent=data.story?.title?.spanish || entry.shortTitle;
+        document.title=`${data.story?.title?.spanish || entry.shortTitle} · Asallam Sensei`;
+        updatePool();loadStats();startNewStudy();
       }catch(error){
-        $("quiz").innerHTML=`<div class="errorbox"><strong>No pude cargar el cuento.</strong><br>${escapeHtml(error.message)}<br><br>Abre estos archivos desde un servidor web y conserva el HTML junto al JSON.</div>`;
-      }finally{$("app").classList.remove("loading")}
+        if(request!==state.storyRequest)return;
+        $("loadError").textContent=`No pude cargar el cuento. ${error.message} Selecciónalo otra vez para reintentar.`;
+        $("loadError").hidden=false;
+      }finally{if(request===state.storyRequest)$("app").classList.remove("loading")}
     }
+
     function validItem(x){ return x&&x.id&&x.japanese&&x.spanish&&x.reading }
 
     function updatePool(){
@@ -875,60 +925,98 @@ function startNewStudy() {
     }
     function setAudioMode(mode){
       state.audioMode=mode; $("audioMp3").classList.toggle("active",mode==="mp3"); $("audioTts").classList.toggle("active",mode==="tts");
-      localStorage.setItem("asallam_audio_mode",mode); playCurrent();
+      localStorage.setItem("asallam_audio_mode",mode); if(state.activity==="quiz" || state.activity==="match" || state.activity==="write"&&state.answered)playCurrent();
     }
     function chooseRoundMode(){ return state.mode==="mix"?pick(["jp_es","es_jp","dictation"]):state.mode }
     function answerText(item,mode){ return mode==="es_jp"?item.japanese:item.spanish }
 
 function setActivity(activity) {
-  pairMusic?.cancel();
-  if (!["quiz", "match"].includes(activity)) return;
-
-  state.activity = activity;
-
-  document
-    .querySelectorAll("[data-activity]")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.activity === activity
-      );
-    });
-
-  $("quizOptions").hidden = activity === "match";
-  $("quizAudio").hidden = activity === "match";
-  $("studyResults").hidden = true;
-
-  state.study = {
-    correct:0,
-    wrong:0,
-    target:activity === "match" ? 34 : 100
-  };
-
-  state.match = {
-    cards:[],
-    first:null,
-    locked:false,
-    matched:0,
-    rounds:0
-  };
-
-  loadStats();
-  updateStudyProgress();
-  showCurrentActivity();
+  if (!["quiz","write","match","explore"].includes(activity)) return;
+  pairMusic?.cancel();stopAudio();
+  state.activity=activity;state.current=null;
+  document.querySelectorAll("[data-activity]").forEach(button => {
+    const selected=button.dataset.activity===activity;
+    button.setAttribute("aria-pressed",String(selected));
+  });
+  $("quizOptions").hidden=activity!=="quiz";
+  $("quizKeys").hidden=activity!=="quiz";
+  $("sessionOptions").hidden=activity==="explore";
+  loadStats();startNewStudy();
 }
 
-function showCurrentActivity() {
-  const matching = state.activity === "match";
+function showCurrentActivity(){
+  const activity=state.activity,ready=Boolean(state.pool.length);
+  $("exercisePanel").hidden=!ready;
+  $("quiz").hidden=activity!=="quiz";
+  $("matchGame").hidden=activity!=="match";
+  $("writeGame").hidden=activity!=="write";
+  $("exploreGame").hidden=activity!=="explore";
+  $("inlineStats").hidden=!["quiz","write"].includes(activity);
+  $("studyProgress").hidden=activity==="explore";
+  if(!ready)return;
+  if(activity==="match")renderMatchRound();
+  if(activity==="quiz")nextQuestion();
+  if(activity==="write")nextWrittenQuestion();
+  if(activity==="explore")renderExplore();
+}
 
-  $("quiz").hidden = matching;
-  $("matchGame").hidden = !matching;
+function normalizeWritten(value){
+  return String(value??"").normalize("NFKC").toLowerCase()
+    .replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))
+    .normalize("NFD").replace(/([a-z])\p{M}+/gu,"$1").normalize("NFC")
+    .replace(/[\s\p{P}]/gu,"");
+}
+function writtenCandidates(item){
+  return [item.japanese,item.reading,item.romaji].map(normalizeWritten).filter(Boolean);
+}
+function nextWrittenQuestion(){
+  if(state.activity!=="write"||!state.pool.length)return;
+  stopAudio();state.answered=false;
+  const candidates=state.pool.filter(item=>item.id!==state.writeLastId);
+  state.current=pick(candidates.length?candidates:state.pool);
+  state.writeLastId=state.current.id;
+  $("writePrompt").textContent=state.current.spanish;
+  $("written").value="";$("written").disabled=false;$("checkWritten").disabled=false;
+  $("skipWritten").hidden=false;$("listenWritten").hidden=true;$("nextWritten").hidden=true;
+  $("writeFeedback").className="feedback";$("writeFeedback").textContent="";
+}
+function gradeWritten(skip=false){
+  if(state.activity!=="write"||state.answered||!state.current)return;
+  const value=normalizeWritten($("written").value),current=state.current;
+  if(!skip&&!value){$("writeFeedback").textContent="Escribe una respuesta primero.";$("written").focus();return}
+  const normalizeMeaning=v=>String(v??"").trim().replace(/\s+/g," ").toLowerCase();
+  const equivalents=state.pool.filter(item=>normalizeMeaning(item.spanish)===normalizeMeaning(current.spanish));
+  const matched=skip?null:equivalents.find(item=>writtenCandidates(item).includes(value));
+  const ok=Boolean(matched);
+  if(matched)state.current=matched;
+  state.answered=true;
+  if(ok){state.stats.correct++;state.stats.streak++;state.stats.best=Math.max(state.stats.streak,state.stats.best);state.study.correct++}
+  else{state.stats.wrong++;state.stats.streak=0;state.study.wrong++}
+  saveStats();updateStudyProgress();beep(ok?"ok":"no");
+  $("writeFeedback").className=`feedback ${ok?"ok":"no"}`;
+  $("writeFeedback").innerHTML=`${ok?"¡Correcto! ✓":skip?"Saltado":"Incorrecto ✕"}<span class="detail"><span lang="ja">${renderFurigana(state.current)}</span> ★ ${escapeHtml(state.current.romaji||state.current.reading)}</span>`;
+  $("writeFeedback").classList.toggle("furigana-off",!$("furiganaToggle").checked);
+  $("written").disabled=true;$("checkWritten").disabled=true;$("skipWritten").hidden=true;
+  $("listenWritten").hidden=false;$("nextWritten").hidden=false;$("nextWritten").textContent=progressTotal()>=state.study.target?"Ver resultados 🏆":"Siguiente →";
+  $("nextWritten").focus();playCurrent();
+}
 
-  if (matching) {
-    renderMatchRound();
-  } else {
-    nextQuestion();
-  }
+function normalizeSearch(value){
+  return String(value??"").normalize("NFKC").toLowerCase()
+    .replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))
+    .normalize("NFD").replace(/([a-z])\p{M}+/gu,"$1").normalize("NFC");
+}
+function renderExplore(){
+  const terms=normalizeSearch($("exploreSearch").value).trim().split(/\s+/).filter(Boolean);
+  const words=state.pool.filter(item=>{
+    const hay=normalizeSearch([item.japanese,item.reading,item.romaji,item.spanish].join(" "));
+    return terms.every(term=>hay.includes(term));
+  });
+  const box=$("exploreList");
+  box.classList.toggle("furigana-off",!$("furiganaToggle").checked);
+  $("exploreCount").textContent=words.length?`${words.length} de ${state.pool.length} palabras`:"No hay palabras que coincidan.";
+  box.innerHTML=words.map((item,i)=>`<li class="explore-item"><div><span class="explore-jp" lang="ja">${renderFurigana(item)}</span><span class="explore-meta">${escapeHtml(item.romaji||item.reading)}</span><span>${escapeHtml(item.spanish)}</span></div><button class="btn" type="button" data-listen="${i}" aria-label="Escuchar: ${escapeHtml(item.japanese)}">🔊</button></li>`).join("");
+  box.querySelectorAll("[data-listen]").forEach(button=>button.onclick=()=>playItem(words[+button.dataset.listen]));
 }
 
 function renderMatchRound(keepCompletion = false) {
@@ -999,6 +1087,7 @@ function renderMatchRound(keepCompletion = false) {
 
 function selectMatch(index, button) {
   if (state.activity !== "match" || !$("matchBoard").contains(button)) return;
+  const epoch=state.activityEpoch;
   if (
     state.match.locked ||
     button.disabled
@@ -1065,6 +1154,7 @@ function selectMatch(index, button) {
       updateStudyProgress();
 
       setTimeout(() => {
+        if(epoch!==state.activityEpoch)return;
         if (
           progressTotal() >=
           state.study.target
@@ -1092,6 +1182,7 @@ function selectMatch(index, button) {
   beep("no");
 
   setTimeout(() => {
+    if(epoch!==state.activityEpoch)return;
     first.button.classList.remove(
       "selected",
       "wrong"
@@ -1118,7 +1209,7 @@ function selectMatch(index, button) {
       state.choices=shuffle([correct,...distractors]); state.correctIndex=state.choices.indexOf(correct);
       renderQuestion(); renderAnswers();
       $("feedback").className="feedback"; $("feedback").textContent=""; $("nextBtn").textContent="Siguiente →";
-      if(state.roundMode==="dictation")setTimeout(playCurrent,180);
+      if(state.roundMode==="dictation"){const item=state.current,epoch=state.activityEpoch;setTimeout(()=>{if(epoch===state.activityEpoch&&state.current===item)playCurrent()},180)}
     }
 
     function renderQuestion(){
@@ -1198,6 +1289,7 @@ if (progressTotal() >= state.study.target) {
     }
 
 function skipOrNext() {
+  if(state.activity!=="quiz"||!state.current)return;
   // Segundo clic: avanzar a la siguiente pregunta
   if (state.answered) {
     if (progressTotal() >= state.study.target) {
@@ -1280,11 +1372,7 @@ function resetStats() {
 
   paintStats();
 
-  if (state.activity === "match") {
-    renderMatchRound();
-  } else {
-    nextQuestion();
-  }
+  startNewStudy();
 }
 
     document
@@ -1297,6 +1385,11 @@ function resetStats() {
     
     document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
     $("speaker").onclick=playCurrent; $("nextBtn").onclick=skipOrNext;
+    $("writeForm").onsubmit=event=>{event.preventDefault();gradeWritten()};
+    $("skipWritten").onclick=()=>gradeWritten(true);
+    $("listenWritten").onclick=playCurrent;
+    $("nextWritten").onclick=()=>{if(progressTotal()>=state.study.target){showStudyResults();$("newStudyBtn").focus()}else{nextWrittenQuestion();$("written").focus()}};
+    $("exploreSearch").oninput=renderExplore;
     $("resetBtn").onclick=resetStats;
     $("newStudyBtn").onclick = startNewStudy;
     $("audioMp3").onclick=()=>setAudioMode("mp3"); $("audioTts").onclick=()=>setAudioMode("tts");
@@ -1324,6 +1417,8 @@ $("furiganaToggle").onchange = () => {
     "furigana-off",
     hidden
   );
+  $("writeFeedback").classList.toggle("furigana-off",hidden);
+  $("exploreList").classList.toggle("furigana-off",hidden);
 };
     
 document.addEventListener(
@@ -1364,11 +1459,21 @@ document.addEventListener(
   }
 );
 
+    const themeKey="asallam_cuentos_theme";
+    let theme="dark";
+    try{theme=localStorage.getItem(themeKey)||localStorage.getItem("asallam_ecosystem_theme")||"dark"}catch{}
+    function paintTheme(){
+      document.documentElement.dataset.theme=theme==="light"?"light":"dark";
+      $("theme").textContent=theme==="light"?"☾":"☀";
+      $("theme").setAttribute("aria-label",theme==="light"?"Activar tema oscuro":"Activar tema claro");
+    }
+    paintTheme();
+    $("theme").onclick=()=>{theme=theme==="light"?"dark":"light";paintTheme();try{localStorage.setItem(themeKey,theme)}catch{}};
     state.audioMode=localStorage.getItem("asallam_audio_mode")==="tts"?"tts":"mp3";
     $("audioMp3").classList.toggle("active",state.audioMode==="mp3"); $("audioTts").classList.toggle("active",state.audioMode==="tts");
 
-    updateStudyProgress();
-    buildStoryButtons(); loadStory(state.storyId);
+    setActivity(state.activity);
+    loadStory(state.storyId);
   </script>
 </body>
 </html>
