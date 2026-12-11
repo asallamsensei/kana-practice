@@ -174,7 +174,7 @@ dialog ul,.dialog-link,summary{font-size:15px}
 <a class="path honor-card path-exams" href="https://cerebrosfritos.com/preparacion-examenes.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12l2 2 5-5m-7 9h8"/></svg></span><span><span class="path-title">Preparación para exámenes</span><span class="path-subtitle">Concursos de mérito · ICFES · UNAL · UNAM · JLPT y más</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-tutoring" href="#asesorias" data-panel="asesorias"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span><span><span class="path-title">Asesorías Académicas</span><span class="path-subtitle">TESIS · APA · materias universitarias</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 </nav>
-<p class="language-note" hidden>The learning tools open in Spanish.</p>
+<p class="language-note" hidden>Some learning activities open in Spanish.</p>
 </main>
 <footer><span>© Asallam Sensei</span><span class="footer-dot" aria-hidden="true">☆</span><a href="salon-honor.html">Salón de Honor 🏆</a></footer>
 <noscript><section class="noscript-info"><p>Accesos de inglés: <a href="ingles.html">Vocabulario</a> · <a href="englishmemory.html">Memory</a>.</p><p>Para asesorías o el kit, <a href="https://wa.me/asallamsensei">escríbeme por WhatsApp</a>.</p></section></noscript>
@@ -295,7 +295,7 @@ if(japanese){
   $('.path-exams .path-title').textContent="試験対策";
   $('.path-exams .path-subtitle').textContent="公務員採用試験・ICFES・UNAL・UNAM・JLPT など";
   $('.contact-note').replaceChildren(document.createTextNode('TikTokやWhatsAppでうまく連絡できない場合は、'),document.createElement('br'),document.createTextNode('連絡先を保存してメッセージを送ってください。'));
-  $('.language-note').textContent='学習ツールの画面はスペイン語です。';
+  $('.language-note').textContent='一部の学習ツールはスペイン語で表示されます。';
   $('.language-note').hidden=false;
   for(const [id,body] of [
     ['ingles','こんにちは。歌で学ぶ英語コースについて詳しく教えていただけますか。'],
@@ -318,5 +318,9 @@ function syncHash(){if(syncing)return;syncing=true;const id=location.hash.slice(
 links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();opener=a;if(location.hash===a.hash)syncHash();else location.hash=a.hash}));panels.forEach(p=>{p.querySelector('[data-close]').addEventListener('click',()=>closePanel(p));p.addEventListener('cancel',e=>{e.preventDefault();closePanel(p)});p.addEventListener('click',e=>{if(e.target===p){const r=p.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel(p)}})});window.addEventListener('hashchange',syncHash);syncHash();
 })();
 </script>
-</body></html>
+<script>(()=>{const lang=document.documentElement.lang;
+            if(!['en','ja'].includes(lang))return;
+            for(const a of document.querySelectorAll('a[href="japones.html"],a[href="herramientas-ingles.html"],a[href="chino-herramientas.html"]')){
+              const url=new URL(a.href);url.searchParams.set('lang',lang);a.href=url.href;
+            }})();</script></body></html>
 
