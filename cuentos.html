@@ -450,7 +450,6 @@
   <main class="app" id="app">
     <header>
       <h1>物語で日本語 ☆ Asallam Sensei</h1>
-      <div id="studentName" class="student-name">☆ Estudiante ☆</div>
     </header>
 
     <div class="layout">
@@ -633,19 +632,6 @@
 <script>
     "use strict";
 
-const CLAVES_ESTUDIANTES = {
-  "dogtora": "Laura",
-  "profe": "Sensei",
-  "paopao": "Paola",
-  "perseverancia": "Eduardo",
-  "gratis": "Juan",
-  "euskera": "Dori",
-  "maestre": "Esteban",
-  "conejo": "Patita",
-  "beauty": "Aura",
-  // Añade más así:
-  // "clave": "Nombre del estudiante"
-};
     
     // Añade aquí una línea por cada nuevo cuento. El resto se crea automáticamente.
     const STORY_CATALOG = [
@@ -698,34 +684,6 @@ const state = {
 const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio && !state.audio.paused && !state.audio.ended) });
     const $ = id => document.getElementById(id);
 
-function autenticarEstudiante() {
-  while (true) {
-    let clave = prompt("Ingresa tu clave de estudiante:");
-
-    if (clave === null) {
-      alert("Necesitas una clave para entrar.");
-      continue;
-    }
-
-    clave = clave.trim().toLowerCase();
-
-    if (CLAVES_ESTUDIANTES[clave]) {
-      const nombre = CLAVES_ESTUDIANTES[clave];
-
-      $("studentName").textContent =
-        `☆ Estudiante: ${nombre} ☆`;
-
-      sessionStorage.setItem(
-        "estudiante_cuentos",
-        nombre
-      );
-
-      return;
-    }
-
-    alert("Clave incorrecta");
-  }
-}
     
     const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const shuffle = list => {
@@ -1409,15 +1367,6 @@ document.addEventListener(
     state.audioMode=localStorage.getItem("asallam_audio_mode")==="tts"?"tts":"mp3";
     $("audioMp3").classList.toggle("active",state.audioMode==="mp3"); $("audioTts").classList.toggle("active",state.audioMode==="tts");
 
-const estudianteGuardado =
-  sessionStorage.getItem("estudiante_cuentos");
-
-if (estudianteGuardado) {
-  $("studentName").textContent =
-    `☆ Estudiante: ${estudianteGuardado} ☆`;
-} else {
-  autenticarEstudiante();
-}
     updateStudyProgress();
     buildStoryButtons(); loadStory(state.storyId);
   </script>
