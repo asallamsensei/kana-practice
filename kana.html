@@ -262,7 +262,96 @@
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 <link rel="stylesheet" href="assets/brand-footer.css?v=20261101">
-</head>
+<style>.site-lang{display:inline-flex;gap:.18rem;align-items:center;justify-content:center;flex:none;margin-inline:.45rem}.site-lang a{display:inline-flex;align-items:center;gap:.2rem;min-height:2.15rem;padding:0 .35rem;border-radius:.55rem;border:1px solid transparent;color:inherit;text-decoration:none;font:600 .75rem system-ui}.site-lang a[aria-current="true"]{border-color:currentColor}.site-lang a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.site-lang small{font-size:.7rem}.topbar>.site-lang{margin-inline:auto}.topbar{flex-wrap:wrap}.site-lang-head{display:flex;gap:.4rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.site-lang-head>.site-lang{color:#eee4ff}@media(max-width:720px){.topbar>.site-lang{width:100%;order:8}.site-lang-head{justify-content:center}}</style><script>const localeUI=(()=>{
+  const current=new URL(location.href), requested=current.searchParams.get('lang');
+  const lang=['en','ja'].includes(requested)?requested:'es';
+  const dict={"Selector de idioma": ["Language selector", "表示言語"], "Aciertos": ["Correct", "正解数"], "Precisión": ["Accuracy", "正答率"], "Mejor racha": ["Best streak", "最多連続正解数"], "Siguiente": ["Next", "次へ"], "No": ["No", "いいえ"], "♫ Música: activada": ["♫ Music: on", "♫ 音楽：オン"], "♫ Música: silenciada": ["♫ Music: muted", "♫ 音楽：オフ"], "Kana: Hiragana & Katakana": ["Kana: hiragana and katakana", "ひらがな・カタカナ"], "Saltar a la práctica": ["Skip to practice", "練習へスキップ"], "Asallam Sensei, ir al inicio": ["Asallam Sensei home", "Asallam Senseiのトップページ"], "Japonés, paso a paso": ["Japanese, step by step", "一歩ずつ学ぶ日本語"], "Navegación principal": ["Main navigation", "メインナビゲーション"], "Inicio": ["Home", "ホーム"], "Japonés": ["Japanese", "日本語"], "Progreso": ["Progress", "学習記録"], "Donar": ["Donate", "寄付する"], "Cambiar a tema claro": ["Switch to light theme", "ライトモードに切り替える"], "Activa JavaScript para practicar con el entrenador de kana.": ["Enable JavaScript to practice kana.", "かなを練習するにはJavaScriptを有効にしてください。"], "Cerrar aviso": ["Dismiss notice", "お知らせを閉じる"], "Actividad": ["Activity", "練習モード"], "Quiz": ["Quiz", "クイズ"], "Escribir": ["Type the reading", "読みを入力"], "Emparejar": ["Match", "ペア合わせ"], "Explorar": ["Browse", "一覧"], "Zona de práctica": ["Practice area", "練習エリア"], "Progreso de la sesión": ["Session progress", "セッションの進み具合"], "Elige la lectura": ["Choose the reading", "読み方を選びましょう"], "Elige una respuesta": ["Choose an answer", "答えを選ぶ"], "Escuchar": ["Listen", "聞く"], "Escuchar de nuevo": ["Listen again", "もう一度聞く"], "Escribe la lectura en romaji": ["Type the reading in romaji", "読み方をローマ字で入力"], "Comprobar": ["Check", "答え合わせ"], "No lo sé": ["I don’t know", "わからない"], "Siguiente →": ["Next →", "次へ →"], "Une cada kana con su romaji.": ["Match each kana to its romaji reading.", "かなとローマ字の読み方を組み合わせましょう。"], "Terminar sesión": ["End session", "練習を終了"], "Tarjetas para emparejar": ["Matching cards", "ペア合わせカード"], "Colección de kana": ["Kana collection", "かな一覧"], "Toca para escuchar.": ["Tap to listen.", "タップすると音が聞けます。"], "Consulta": ["Lookup", "検索"], "Buscar kana o romaji": ["Search by kana or romaji", "かな・ローマ字で検索"], "Busca «きょ», «kyo», «shi»…": ["Search for “きょ”, “kyo”, “shi”…", "「きょ」「kyo」「shi」などで検索…"], "Punto dorado: pendiente de repaso.": ["A gold dot marks items due for review.", "金色の点は復習が必要な項目です。"], "Sesión completada.": ["Session complete.", "練習完了。"], "Errores": ["Incorrect", "不正解数"], "Repasar mis fallos": ["Review my mistakes", "間違いを復習"], "Seguir practicando": ["Keep practicing", "練習を続ける"], "Todo al día.": ["All caught up.", "復習する項目はありません。"], "No tienes lecturas pendientes de repaso en esta selección.": ["There are no readings to review in this selection.", "この範囲に復習が必要な読み方はありません。"], "Practicar toda la selección": ["Practice the whole selection", "選択した範囲をすべて練習"], "Estadísticas de esta sesión": ["Session statistics", "この練習の記録"], "Racha": ["Streak", "連続正解"], "A tu ritmo": ["At your own pace", "自分のペースで"], "Ajustes de la práctica": ["Practice settings", "練習設定"], "Escritura que quieres practicar": ["Script to practice", "練習する文字"], "Hiragana": ["Hiragana", "ひらがな"], "Katakana": ["Katakana", "カタカナ"], "Hiragana + katakana": ["Hiragana + katakana", "ひらがな＋カタカナ"], "Ambos": ["Both", "両方"], "Tipo de pregunta": ["Question type", "出題形式"], "Kana → romaji": ["Kana → romaji", "かな → ローマ字"], "Romaji → kana": ["Romaji → kana", "ローマ字 → かな"], "Dictado": ["Listening", "聞き取り"], "Mixto": ["Mixed", "ミックス"], "Preguntas por sesión": ["Questions per session", "1回の問題数"], "Parejas por sesión": ["Pairs per session", "1回のペア数"], "10 · Un repaso rápido": ["10 · Quick review", "10問・短い復習"], "20 · A tu ritmo": ["20 · At your pace", "20問・標準"], "40 · Un poco más": ["40 · A little more", "40問・たっぷり"], "Sin límite": ["Unlimited", "無制限"], "Parejas por tablero": ["Pairs per board", "1面のペア数"], "Repasar fallos": ["Review mistakes", "間違いを復習"], "Más opciones": ["More options", "詳細設定"], "Sonido y pronunciación": ["Sound and pronunciation", "音と発音"], "Efectos al responder": ["Answer sound effects", "解答時の効果音"], "Audio tras responder": ["Play audio after answering", "解答後に音声を再生"], "Mi progreso": ["My progress", "学習記録"], "Respuestas correctas": ["Correct answers", "正解数"], "Respuestas incorrectas": ["Incorrect answers", "不正解数"], "Kana practicados": ["Kana practiced", "練習したかな"], "Tu progreso se guarda en este navegador.": ["Your progress is saved in this browser.", "学習記録はこのブラウザーに保存されます。"], "Borrar mi progreso": ["Erase my progress", "学習記録を削除"], "Descargar lista": ["Download list", "リストをダウンロード"], "Pequeñas pistas": ["Quick tips", "ヒント"], "Reconoce el kana y elige su lectura.": ["Look at the kana and choose its reading.", "かなを見て、読み方を選びましょう。"], "Cada tablero usa lecturas diferentes para que las parejas sean claras.": ["Readings are unique on each board to avoid ambiguous matches.", "ペアが一つに決まるよう、同じ面には同じ読みを出しません。"], "o": ["or", "または"], "para responder ·": ["to answer ·", "で解答・"], "para continuar ·": ["to continue ·", "で次へ・"], "para escuchar": ["to listen", "で音声再生"], "para comprobar y continuar": ["to check and continue", "で答え合わせして次へ"], "Escribe el romaji de la tabla. Se aceptan algunas variantes, como «si» para «shi» y «hu» para «fu».": ["Type the romaji shown in the table. Some variants are accepted, such as “si” for “shi” and “hu” for “fu”.", "表にあるローマ字で入力してください。「shi」の代わりに「si」、「fu」の代わりに「hu」など、一部の別表記も使えます。"], "se muestran como «wo»; también aceptamos «o», su lectura habitual. En dictado evitamos opciones que puedan sonar igual y aceptamos «o» o «wo» para ese grupo de sonidos.": ["are shown as “wo”; we also accept “o”, the usual pronunciation. In listening exercises we avoid options that sound alike and accept either “o” or “wo” for this sound.", "の表記は「wo」ですが、通常の発音に沿った「o」でも正解になります。聞き取りでは紛らわしい選択肢を避け、この音は「o」「wo」のどちらでも正解です。"], "¿Te está ayudando a aprender?": ["Is this helping you learn?", "学習に役立ちましたか？"], "Tu apoyo ayuda a seguir creando recursos gratuitos de japonés.": ["Your support helps us keep making free Japanese learning resources.", "ご支援は、無料の日本語教材を作り続ける力になります。"], "Apoyar por PayPal": ["Support via PayPal", "PayPalで支援する"], "Apoyar a Asallam Sensei por PayPal, abre en otra pestaña": ["Support Asallam Sensei via PayPal, opens a new tab", "PayPalでAsallam Senseiを支援（新しいタブで開きます）"], "Salón de Honor 🏆": ["Hall of Honor 🏆", "名誉の殿堂 🏆"], "¿Borrar tu progreso?": ["Erase your progress?", "学習記録を削除しますか？"], "Se borrarán las estadísticas y los fallos guardados de este entrenador. Tu lista de kana y tus ajustes se conservarán.": ["This will erase this tool’s statistics and saved mistakes. Your kana list and settings will be kept.", "このツールの統計と間違いの記録が削除されます。かなリストと設定は残ります。"], "Conservar": ["Keep progress", "記録を残す"], "Borrar progreso": ["Erase progress", "記録を削除"], "El guardado no está disponible. Puedes practicar durante esta sesión.": ["Saving is unavailable. You can practice during this session.", "保存できませんが、このセッションでは練習できます。"], "En Escribir, la respuesta se introduce en romaji.": ["In typing mode, enter your answer in romaji.", "入力モードではローマ字で答えてください。"], "Escribe la lectura del kana en romaji.": ["Type the kana reading in romaji.", "かなの読み方をローマ字で入力しましょう。"], "Lee el romaji y encuentra el kana de la escritura indicada.": ["Read the romaji and select the kana in the indicated script.", "ローマ字を読み、指定された文字種のかなを選びましょう。"], "Escucha y escribe la lectura en romaji.": ["Listen and type the reading in romaji.", "音を聞いて、読み方をローマ字で入力しましょう。"], "Escucha y elige el kana de la escritura indicada.": ["Listen and select the kana in the indicated script.", "音を聞いて、指定された文字種のかなを選びましょう。"], "Alterna los tipos de pregunta seleccionados.": ["Alternate between the selected question types.", "選んだ出題形式を組み合わせます。"], "No hay kana en esta selección.": ["No kana in this selection.", "選択した範囲にかながありません。"], "No tienes lecturas pendientes de repaso aquí. Puedes seguir practicando con toda la selección.": ["Nothing is due for review here. You can keep practicing the whole selection.", "この範囲に復習が必要な項目はありません。範囲全体の練習は続けられます。"], "Escucha y responde": ["Listen and answer", "聞いて答えましょう"], "Elige el kana": ["Choose the kana", "かなを選びましょう"], "Escribe la lectura": ["Type the reading", "読み方を入力しましょう"], "Pulsa Escuchar si el audio no empieza. También puedes usar «No lo sé» para revelar la respuesta.": ["If the audio doesn’t start, press Listen. Use “I don’t know” to reveal the answer.", "音が出ない場合は「聞く」を押してください。「わからない」を押すと答えが表示されます。"], "Respuesta revelada.": ["Answer revealed.", "正解を表示しました。"], "¡Correcto!": ["Correct!", "正解！"], "Vamos a repasarlo.": ["Let’s review this one.", "あとで復習しましょう。"], "Casi. Mira la lectura.": ["Not quite. Check the reading.", "惜しい！読み方を確認しましょう。"], "Sin audio: esta pregunta no afecta a tu precisión ni al repaso.": ["No audio: this question will not count toward accuracy or review.", "音が再生されなかったため、この問題は正答率と復習に含まれません。"], "Ver resultado →": ["View results →", "結果を見る →"], "Escribe una respuesta o pulsa «No lo sé».": ["Type an answer or select “I don’t know”.", "答えを入力するか「わからない」を押してください。"], "Ahora busca su romaji.": ["Now find its romaji reading.", "対応するローマ字を探しましょう。"], "Ahora busca su kana.": ["Now find its kana.", "対応するかなを探しましょう。"], "Estas dos no forman pareja. Inténtalo otra vez.": ["These two cards do not match. Try again.", "ペアではありません。もう一度選びましょう。"], "Repasos registrados: no disponible": ["Review history unavailable", "復習記録を表示できません"], "No hay resultados. Prueba con otro kana o romaji.": ["No results. Try another kana or romaji.", "該当なし。別のかなやローマ字で検索してください。"], "Actividad de la ruta completada.": ["Study path activity complete.", "学習ルートの課題が完了しました。"], "Actividad sin completar; puedes continuar desde el mapa.": ["Activity unfinished. You can continue from the map.", "課題は未完了です。マップから再開できます。"], "Repaso completado.": ["Review complete.", "復習完了。"], "Buen trabajo por hoy.": ["Good work today.", "おつかれさまでした。"], "Este navegador no pudo descargar la lista.": ["This browser could not download the list.", "このブラウザーではリストをダウンロードできませんでした。"], "Tu progreso se ha reiniciado. La lista y los ajustes se conservaron.": ["Progress reset. Your list and settings were kept.", "学習記録をリセットしました。リストと設定は残っています。"], "¿Borrar solo el progreso de este entrenador de kana?": ["Erase progress in this kana tool only?", "このかな練習ツールの学習記録だけを削除しますか？"], "El guardado no está disponible en este navegador. Puedes practicar durante esta sesión.": ["This browser cannot save progress. You can still practice during this session.", "このブラウザーでは記録を保存できませんが、このセッションでは練習できます。"], "Puedes seguir practicando, pero este navegador no permite guardar los cambios de esta sesión.": ["You can keep practicing, but this browser cannot save changes in this session.", "練習は続けられますが、このブラウザーでは今回の変更を保存できません。"], "Hiragana y Katakana · Asallam Sensei": ["Hiragana and Katakana · Asallam Sensei", "ひらがな・カタカナ · Asallam Sensei"], "Practica hiragana y katakana con quiz, escritura, dictado y parejas. Un entrenador de japonés de Asallam Sensei.": ["Practice hiragana and katakana with quizzes, typing, listening and matching. A Japanese practice tool by Asallam Sensei.", "クイズ・入力・聞き取り・ペア合わせで、ひらがなとカタカナを練習できます。制作：Asallam Sensei。"], "Cambiar tema": ["Change theme", "表示テーマを切り替える"], "En la tabla: wo. Su lectura habitual es o; aceptamos ambas al escribir.": ["The table uses “wo”. The usual reading is “o”; both are accepted when typing.", "表では「wo」と書きます。通常の読みは「o」で、入力ではどちらも正解です。"], "じ・ぢ y ジ・ヂ comparten la lectura ji en esta lista.": ["In this list, じ・ぢ and ジ・ヂ share the reading “ji”.", "この一覧では、じ・ぢとジ・ヂの読みはどちらも「ji」です。"], "ず・づ y ズ・ヅ comparten la lectura zu en esta lista.": ["In this list, ず・づ and ズ・ヅ share the reading “zu”.", "この一覧では、ず・づとズ・ヅの読みはどちらも「zu」です。"], "Fíjate en el kana pequeño: la combinación se practica como una sola lectura.": ["Notice the small kana: practice the whole combination as one reading.", "小さいかなに注目し、組み合わせを一つの読みとして練習しましょう。"], "La pronunciación usa los MP3 del catálogo.": ["Pronunciation uses the catalogue’s MP3 recordings.", "発音には収録済みのMP3音声を使います。"], "El navegador no puede reproducir los MP3 del dictado.": ["Your browser can’t play the dictation MP3 files.", "お使いのブラウザーではディクテーションのMP3音声を再生できません。"], "No se pudo reproducir el MP3. Puedes volver a intentarlo.": ["Couldn’t play the MP3. You can try again.", "MP3を再生できませんでした。もう一度お試しください。"], "No se pudo cargar el MP3. Esta pregunta pasó a modo visual.": ["Couldn’t load the MP3. This question switched to visual mode.", "MP3を読み込めなかったため、この問題は文字表示に切り替わりました。"]};
+  const col=lang==='en'?0:1;
+  const pair=(en,ja)=>col?ja:en;
+  const patterns=[
+    [/^Racha • (\d+ \/ \d+)$/,m=>pair('Streak • '+m[1],'連続正解 '+m[1])],
+    [/^Nivel (\d+) • (.+)$/,m=>pair('Level '+m[1]+' • '+m[2],'レベル '+m[1]+' • '+m[2])],
+    [/^Vidas: (.+)$/,m=>pair('Lives: '+m[1],'残機：'+m[1])],
+    [/^(\d+) pts$/,m=>pair(m[1]+' pts',m[1]+'点')],
+    [/^Estudiante: (.+)$/,m=>pair('Student: '+m[1],'受講者：'+m[1])],
+    [/^(\d+) notas? activas?$/,m=>pair(m[1]+(m[1]==='1'?' active note':' active notes'),'練習中の音：'+m[1]+'音')],
+    [/^Escúchala varias veces\. Debes completar al menos\s+(\d+) escuchas\.$/,m=>pair('Listen at least '+m[1]+' times.','少なくとも'+m[1]+'回聞きましょう。')],
+    [/^✔ Correcto: (?:era )?(.+)$/,m=>pair('✔ Correct: '+m[1],'✔ 正解：'+m[1])],
+    [/^✘ Era (.+)$/,m=>pair('✘ The answer was '+m[1],'✘ 正解は'+m[1]+'でした')],
+    [/^Pregunta (\d+) de (\d+)$/,m=>pair(`Question ${m[1]} of ${m[2]}`,`全${m[2]}問のうち${m[1]}問目`)],
+    [/^Pregunta (\d+) · sin límite$/,m=>pair('Question '+m[1]+' · unlimited',m[1]+'問目・無制限')],
+    [/^Esta sesión · (\d+) sin responder$/,m=>pair('This session · '+m[1]+' skipped','今回の練習・未解答'+m[1]+'問')],
+    [/^(.+?) · Repaso$/,m=>pair(t(m[1])+' · Review',t(m[1])+'・復習')],
+    [/^(\d+) pendientes$/,m=>pair(m[1]+' to review','復習'+m[1]+'項目')],
+    [/^(\d+(?: \/ \d+| de \d+)?) (parejas|preguntas)$/,m=>{const a=m[1].replace(' de ',' / '),b=m[2]==='parejas';return pair(a+(b?' pairs':' questions'),a+(b?'組':'問'));}],
+    [/^(\d+) en tu selección$/,m=>pair(m[1]+' selected',m[1]+'項目を選択中')],
+    [/^Une (\d+) kana con su(?:s)? lectura(?:s)?\.$/,m=>pair('Match '+m[1]+' kana to their readings.','かな'+m[1]+'個と読み方を組み合わせましょう。')],
+    [/^Tablero (\d+)$/,m=>pair('Board '+m[1],m[1]+'面目')],
+    [/^¡Pareja encontrada! (.+)$/,m=>pair('Match found! '+m[1],'ペア完成！ '+m[1])],
+    [/^(.+), pareja encontrada$/,m=>pair(m[1]+', matched',m[1]+'、ペア成立')],
+    [/^(.+?)(?:\. Pendiente de repaso)?\. Escuchar$/,m=>{
+      const due=m[0].includes('Pendiente');return pair(m[1]+(due?'. Due for review. Listen.':'. Listen.'),m[1]+(due?'。要復習。聞く。':'。聞く。'))}],
+    [/^(\d+) resultados · (.+)$/,m=>pair(m[1]+' results · '+t(m[2]),m[1]+'件・'+t(m[2]))],
+    [/^(\d+) (parejas|preguntas) · (\d+:\d+)(?: · (\d+) sin responder)?$/,m=>{const b=m[2]==='parejas';return pair(m[1]+(b?' pairs':' questions')+' · '+m[3]+(m[4]?' · '+m[4]+' skipped':''),m[1]+(b?'組':'問')+'・'+m[3]+(m[4]?'・未解答'+m[4]+'問':''));}],
+    [/^Repasar fallos \((\d+)\)$/,m=>pair('Review mistakes ('+m[1]+')','間違いを復習（'+m[1]+'）')],
+    [/^(.+) · Escribiste: (.+)$/,m=>pair(m[1]+' · You typed: '+m[2],m[1]+'・入力：'+m[2])],
+    [/^(.+)\. No se pudo reproducir el MP3 en este dispositivo\.$/,m=>pair(m[1]+'. Couldn’t play the MP3 on this device.',m[1]+'。この端末ではMP3を再生できませんでした。')],
+    [/^Repasos registrados: (\d+)$/,m=>pair('Recorded reviews: '+m[1],'復習記録：'+m[1]+'回')],
+  ];
+  function t(s){
+    if(lang==='es'||!s)return s;
+    if(Object.prototype.hasOwnProperty.call(dict,s))return dict[s][col];
+    for(const [re,f] of patterns){const m=s.match(re);if(m)return f(m);}
+    return s;
+  }
+  function text(n){
+    if(n.parentElement?.closest('script,style,code,body [lang],#prompt,.tile-content,.tile-romaji,.expr,.px,.shotNum,.shotGhost'))return;
+    const old=n.data.trim();if(!old)return;
+    const translated=t(old);
+    if(translated!==old)n.data=n.data.replace(old,translated);
+  }
+  const attrs=['aria-label','aria-valuetext','title','placeholder','alt'];
+  function attributes(el){for(const a of attrs)if(el.hasAttribute(a)){
+    const val=el.getAttribute(a),localized=t(val);
+    if(val!==localized)el.setAttribute(a,localized);
+  }}
+  function node(root){
+    if(root.nodeType===3)return text(root);
+    if(root.nodeType!==1||root.closest('script,style,body [lang],.px,.shotNum,.shotGhost,.meteor'))return;
+    attributes(root);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    for(let n=w.nextNode();n;n=w.nextNode())text(n);
+    for(const e of root.querySelectorAll(attrs.map(s=>'['+s+']').join(',')))attributes(e);
+  }
+  return {t,apply(){
+    document.documentElement.lang=lang;
+    document.title=t(document.title);
+    const desc=document.querySelector('meta[name="description"]'); if(desc)desc.content=t(desc.content);
+    for(const a of document.querySelectorAll('[data-ui-lang]')){
+      const u=new URL(location.href), pick=a.dataset.uiLang;
+      if(pick==='es')u.searchParams.delete('lang');else u.searchParams.set('lang',pick);
+      a.href=u.href;
+      if(pick===lang)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    }
+    for(const a of document.querySelectorAll('[data-ui-parent]')){
+      const u=new URL(a.href);
+      if(lang!=='es')u.searchParams.set('lang',lang);
+      a.href=u.href;
+    }
+    if(lang==='es')return;
+    node(document.body);
+    const updates=new MutationObserver(events=>{
+      for(const e of events){
+        if(e.type==='attributes')attributes(e.target);
+        else if(e.type==='characterData')text(e.target);
+        else for(const n of e.addedNodes)node(n);
+      }
+    });
+    updates.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attrs,characterData:true});
+  }};
+})();
+</script></head>
 <body>
   <a class="skip-link" href="#practice">Saltar a la práctica</a>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -278,12 +367,12 @@
   </svg>
   <div class="container">
     <header class="topbar">
-      <a class="brand" href="https://asallamsensei.com/" aria-label="Asallam Sensei, ir al inicio">
+      <a data-ui-parent class="brand" href="https://asallamsensei.com/" aria-label="Asallam Sensei, ir al inicio">
         <span class="brand-mark jp" lang="ja" aria-hidden="true">あ</span>
         <span><span class="brand-name">ASALLAM SENSEI</span><span class="brand-sub">Japonés, paso a paso</span></span>
       </a>
-      <nav class="topnav" aria-label="Navegación principal"><a class="nav-link" href="index.html">Inicio</a><a class="nav-link" href="japones.html">Japonés</a><a class="nav-link" href="progreso.html">Progreso</a><a class="nav-link donate-nav asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a><button id="theme-toggle" class="icon-button" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button></nav>
-    </header>
+      <nav class="topnav" aria-label="Navegación principal"><a data-ui-parent class="nav-link" href="index.html">Inicio</a><a data-ui-parent class="nav-link" href="japones.html">Japonés</a><a class="nav-link" href="progreso.html">Progreso</a><a class="nav-link donate-nav asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a><button id="theme-toggle" class="icon-button" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button></nav>
+    <span class="site-lang" role="group" aria-label="Selector de idioma"><a href="kana.html" data-ui-lang="es" lang="es" hreflang="es" aria-label="Español" aria-current="true">🇨🇴 <small aria-hidden="true">ES</small></a><a href="kana.html?lang=en" data-ui-lang="en" lang="en" hreflang="en" aria-label="English">🇬🇧 <small aria-hidden="true">EN</small></a><a href="kana.html?lang=ja" data-ui-lang="ja" lang="ja" hreflang="ja" aria-label="日本語">🇯🇵 <small aria-hidden="true">JA</small></a></span></header>
     <section class="hero" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Kana: Hiragana &amp; Katakana</h1>
@@ -1624,7 +1713,7 @@
     $("export-json").addEventListener("click", downloadData);
     $("reset-progress").addEventListener("click", function () {
       if (typeof $("reset-dialog").showModal === "function") $("reset-dialog").showModal();
-      else if (window.confirm("¿Borrar solo el progreso de este entrenador de kana?")) resetProgress();
+      else if (window.confirm(localeUI.t("¿Borrar solo el progreso de este entrenador de kana?"))) resetProgress();
     });
     $("cancel-reset").addEventListener("click", function () { $("reset-dialog").close(); });
     $("confirm-reset").addEventListener("click", resetProgress);
@@ -1704,7 +1793,7 @@
 }());
 
   </script>
-</body>
+<script>localeUI.apply()</script></body>
 </html>
 
 
