@@ -5,7 +5,8 @@ const pillars=qa('.book-pillar');
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
 const synth=window.speechSynthesis;
 synth?.getVoices();
-const saludosMp3=new Map(Object.entries({"olá!":"ola.mp3","oi!":"oi.mp3","bom dia!":"bom-dia.mp3","boa tarde!":"boa-tarde.mp3","boa noite!":"boa-noite.mp3","beleza?":"beleza.mp3","tudo bem?":"tudo-bem.mp3","tudo bom?":"tudo-bom.mp3","como vai?":"como-vai.mp3","tudo certo?":"tudo-certo.mp3","tudo bem! e você?":"tudo-bem-e-voce.mp3","tudo ótimo!":"tudo-otimo.mp3","mais ou menos.":"mais-ou-menos.mp3","tudo certo!":"tudo-certo-resposta.mp3","vou levando":"vou-levando.mp3","empurrando com a barriga!":"empurrando-com-a-barriga.mp3","tchau!":"tchau.mp3","até logo!":"ate-logo.mp3","até mais!":"ate-mais.mp3","adeus!":"adeus.mp3","falou!":"falou.mp3","até amanhã!":"ate-amanha.mp3","a gente se vê!":"a-gente-se-ve.mp3","boa sorte!":"boa-sorte.mp3"}));
+const saludosMp3=new Map(Object.entries({"olá!":"ola.mp3","oi!":"oi.mp3","bom dia!":"bom-dia.mp3","boa tarde!":"boa-tarde.mp3","boa noite!":"boa-noite.mp3","beleza?":"beleza.mp3","tudo bem?":"tudo-bem.mp3","tudo bom?":"tudo-bom.mp3","como vai?":"como-vai.mp3","tudo certo?":"tudo-certo.mp3","tudo bem! e você?":"tudo-bem-e-voce.mp3","tudo ótimo!":"tudo-otimo.mp3","mais ou menos.":"mais-ou-menos.mp3","tudo certo!":"tudo-certo-resposta.mp3","vou levando.":"vou-levando.mp3","dado":"dado.mp3","doce":"doce.mp3","duro":"duro.mp3","dia":"dia.mp3","dinheiro":"dinheiro.mp3","diferente":"diferente.mp3","empurrando com a barriga!":"empurrando-com-a-barriga.mp3","tchau!":"tchau.mp3","até logo!":"ate-logo.mp3","até mais!":"ate-mais.mp3","adeus!":"adeus.mp3","falou!":"falou.mp3","até amanhã!":"ate-amanha.mp3","a gente se vê!":"a-gente-se-ve.mp3","boa sorte!":"boa-sorte.mp3"}));
+const frasesMp3=new Map(Object.entries({"onde posso pegar minha mala?":"onde-posso-pegar-minha-mala.mp3","o café da manhã está incluído?":"o-cafe-da-manha-esta-incluido.mp3","o quarto tem ar-condicionado?":"o-quarto-tem-ar-condicionado.mp3","como chego neste endereço?":"como-chego-neste-endereco.mp3","onde fica a estação de metrô mais próxima?":"onde-fica-a-estacao-de-metro-mais-proxima.mp3","com licença, pode me ajudar?":"com-licenca-pode-me-ajudar.mp3","tem uma padaria perto daqui?":"tem-uma-padaria-perto-daqui.mp3","quanto custa isso?":"quanto-custa-isso.mp3","aceita cartão?":"aceita-cartao.mp3","posso experimentar?":"posso-experimentar.mp3","perdi meu passaporte. o que eu faço?":"perdi-meu-passaporte-o-que-eu-faco.mp3","preciso de um médico. onde tem um hospital?":"preciso-de-um-medico-onde-tem-um-hospital.mp3","socorro! chame a polícia!":"socorro-chame-a-policia.mp3","esse ônibus vai para o centro?":"esse-onibus-vai-para-o-centro.mp3"}));
 let playing=null,utterance=null,recording=null,errorButton=null,errorNote=null;
 for(const c of chapters)c.querySelector('.section-title').tabIndex=-1;
 index.querySelector('h2').tabIndex=-1;
@@ -82,8 +83,9 @@ document.addEventListener('click',e=>{
  if(l&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(l.getAttribute('href'));return}
  const b=e.target.closest('.listen');if(!b)return;
  if(playing===b){stop();return}stop();
- if(b.closest('#cap-02')){
-  const file=saludosMp3.get(b.dataset.phrase.toLowerCase().trim());
+ const mp3=b.closest('#cap-02')?saludosMp3:b.closest('#cap-03')?frasesMp3:null;
+ if(mp3){
+  const file=mp3.get(b.dataset.phrase.toLowerCase().trim());
   if(file){
    const a=new Audio(new URL('data/portugues/'+encodeURIComponent(file),document.baseURI));
    recording=a;markPlaying(b);
