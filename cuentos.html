@@ -454,7 +454,7 @@
     .brand-name,.brand-sub{display:block}.brand-name{font-size:13px;font-weight:800;letter-spacing:.09em}.brand-sub{font-size:12px;color:var(--muted)}
     .topnav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.topnav>*{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border:1px solid transparent;border-radius:10px;color:inherit;background:none;text-decoration:none;cursor:pointer;font-size:14px;font-weight:650}.topnav>*:hover{background:var(--card2)}.topnav .donate-nav,#theme{border-color:var(--line)}
     .skip-link{position:fixed;top:-60px;left:12px;z-index:10;padding:8px 12px;color:var(--text);background:var(--bg)}.skip-link:focus{top:12px}
-    .hero{padding:22px 0 18px}.hero p{color:var(--muted);margin:3px 0 0}
+    .hero{padding:22px 0 18px}.hero p{color:var(--muted);margin:5px 0 0;font-size:clamp(17px,2.4vw,22px);font-weight:600}
     .activity-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:15px}
     .activity-tab{background:none;color:var(--text);border:1px solid transparent;border-radius:10px;padding:7px 2px;min-height:44px;font-weight:700;font-size:clamp(12px,3.65vw,16px);cursor:pointer;white-space:nowrap}.activity-tab:hover{background:var(--card2)}.activity-tab[aria-pressed="true"]{background:rgba(139,92,246,.21);border-color:rgba(139,92,246,.55)}
     .topbar :focus-visible,.activity-tab:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
@@ -476,7 +476,7 @@
 <body>
   <a class="skip-link" href="#app">Ir a la práctica</a>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Asallam Sensei, inicio"><span class="brand-mark" lang="ja" aria-hidden="true">あ</span><span><span class="brand-name">ASALLAM SENSEI</span><span class="brand-sub">Cuentos japoneses</span></span></a>
+    <a class="brand" href="index.html" aria-label="Asallam Sensei, inicio"><span class="brand-mark" lang="ja" aria-hidden="true">あ</span><span><span class="brand-name">Asallam Sensei</span></span></a>
     <nav class="topnav" aria-label="Navegación">
       <a href="index.html">Inicio</a><a href="japones.html">Japonés</a>
       <a class="donate-nav asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer">♡ Donar</a>
@@ -484,7 +484,7 @@
     </nav>
   </header>
   <main class="app" id="app">
-    <div class="hero"><h1>Cuentos japoneses</h1><p lang="ja">物語で日本語</p></div>
+    <div class="hero"><h1 lang="ja">☆ 物語で日本語 ☆</h1><p>Cuentos japoneses</p></div>
     <p class="errorbox" id="loadError" role="status" hidden></p>
 
     <div class="layout">
