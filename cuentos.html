@@ -451,8 +451,8 @@
     .match-card[lang="ja"]{font-size:clamp(22px,3vw,32px);line-height:1.55}
     .match-card[lang="ja"] rt{font-size:.40em;line-height:1.04;letter-spacing:0}
     .match-content{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .study-progress-info[hidden]{display:none}
     .settings{min-width:0;padding:22px 20px}
-    .settings h2{font-size:17px;margin:0 0 20px}
     .settings .section+.section{margin-top:18px;padding-top:17px}
     .settings .section-title,.settings .field-label{display:block;color:var(--text);font-size:14px;font-weight:650;margin:0 0 7px;text-transform:none;letter-spacing:0}
     .settings select{width:100%;min-height:41px;padding:8px 9px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px}
@@ -467,8 +467,9 @@
     .settings summary{font-size:15px;font-weight:650;cursor:pointer}
     .settings details .field-label,.settings details .danger{margin-top:12px}
     .settings .note{margin:10px 0 0}
-    #allStories{width:100%;border-radius:9px;min-height:41px}
-    #allStories[aria-pressed=true]{border-color:var(--violet);background:rgba(139,92,246,.25);box-shadow:inset 0 0 0 1px var(--violet)}
+    .settings .story-choices{display:grid;gap:8px}
+    .settings .story-strip.is-all .story-btn[aria-pressed=true]{color:#ffe4e8;background:#722f45;border-color:#f28499;box-shadow:inset 0 0 0 1px #f28499}
+    :root[data-theme="light"] .settings .story-strip.is-all .story-btn[aria-pressed=true]{color:#55152a;background:#ffdde5;border-color:#a63f5d;box-shadow:inset 0 0 0 1px #a63f5d}
     @media(max-width:620px){.settings{padding:20px 16px}}
     .topbar{width:min(1180px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding:18px 0;border-bottom:1px solid var(--line);text-align:left}
     .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
@@ -476,7 +477,7 @@
     .brand-name,.brand-sub{display:block}.brand-name{font-size:13px;font-weight:800;letter-spacing:.09em}.brand-sub{font-size:12px;color:var(--muted)}
     .topnav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.topnav>*{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border:1px solid transparent;border-radius:10px;color:inherit;background:none;text-decoration:none;cursor:pointer;font-size:14px;font-weight:650}.topnav>*:hover{background:var(--card2)}.topnav .donate-nav,#theme{border-color:var(--line)}
     .skip-link{position:fixed;top:-60px;left:12px;z-index:10;padding:8px 12px;color:var(--text);background:var(--bg)}.skip-link:focus{top:12px}
-    .hero{padding:22px 0 18px}.hero p{color:var(--muted);margin:5px 0 0;font-size:clamp(17px,2.4vw,22px);font-weight:600}
+    .hero{padding:22px 0 18px;text-align:center}.hero p{color:var(--muted);margin:5px 0 0;font-size:clamp(17px,2.4vw,22px);font-weight:600}
     .activity-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:15px}
     .activity-tab{background:none;color:var(--text);border:1px solid transparent;border-radius:10px;padding:7px 2px;min-height:44px;font-weight:700;font-size:clamp(12px,3.65vw,16px);cursor:pointer;white-space:nowrap}.activity-tab:hover{background:var(--card2)}.activity-tab[aria-pressed="true"]{background:rgba(139,92,246,.21);border-color:rgba(139,92,246,.55)}
     .topbar :focus-visible,.activity-tab:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
@@ -520,8 +521,8 @@
 
 <div class="study-progress" id="studyProgress">
 
-  <div class="study-progress-info"><span id="sessionCount"></span></div>
-  <div class="study-progress-track">
+  <div class="study-progress-info" id="sessionCountRow"><span id="sessionCount"></span></div>
+  <div class="study-progress-track" id="studyProgressTrack" role="progressbar" aria-label="Progreso de la sesión">
     <div id="studyProgressBar"></div>
   </div>
 </div>
@@ -619,16 +620,18 @@
         
       </section>
 
-      <aside class="card side settings"><h2>A tu ritmo</h2>
+      <aside class="card side settings" aria-label="Configuración">
 
         <!-- Sección de cuentos -->
         <div class="section">
-          <div class="section-title">Cuentos</div><button type="button" class="btn" id="allStories" aria-pressed="false">Todos</button>
+          <div class="section-title">Cuentos</div>
       
           <nav
             class="story-strip"
             id="storyStrip"
             aria-label="Seleccionar cuento">
+            <div id="storyChoices" class="story-choices"></div>
+            <button type="button" class="btn pill story-btn" id="allStories" aria-pressed="false">Todos</button>
           </nav>
       
           <div class="badges story-info">
@@ -822,7 +825,13 @@ function sessionDone(){return state.study.target>0&&progressTotal()>=state.study
 function updateStudyProgress() {
   const total = progressTotal();
   const unit=state.activity==="match"?"parejas":state.activity==="write"?"respuestas":"preguntas";
+  $("sessionCountRow").hidden=state.activity==="match";
   $("sessionCount").textContent=`${total} / ${state.study.target} ${unit}`;
+  const track=$("studyProgressTrack");
+  track.setAttribute("aria-valuemin","0");
+  track.setAttribute("aria-valuemax",String(state.study.target||100));
+  track.setAttribute("aria-valuenow",String(total));
+  track.setAttribute("aria-valuetext",`${total} de ${state.study.target} ${unit}`);
   const percentage = Math.min(
     100,
     state.study.target>0?Math.round((total / state.study.target) * 100):0
@@ -920,9 +929,11 @@ function startNewStudy() {
     }
 
     function buildStoryButtons(){
-      $("allStories").setAttribute("aria-pressed",String(state.storyId==="all"));
-      $("storyStrip").innerHTML=STORY_CATALOG.map(s=>
-        `<button class="btn pill story-btn${s.id===state.storyId?" active":""}" data-story="${escapeHtml(s.id)}" aria-pressed="${s.id===state.storyId}" lang="ja">${escapeHtml(s.shortTitle)}</button>`
+      const all=state.storyId==="all";
+      $("allStories").setAttribute("aria-pressed",String(all));
+      $("storyStrip").classList.toggle("is-all",all);
+      $("storyChoices").innerHTML=STORY_CATALOG.map(s=>
+        `<button type="button" class="btn pill story-btn${s.id===state.storyId?" active":""}" data-story="${escapeHtml(s.id)}" aria-pressed="${all||s.id===state.storyId}" lang="ja">${escapeHtml(s.shortTitle)}</button>`
       ).join("");
       document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>loadStory(b.dataset.story));
     }
