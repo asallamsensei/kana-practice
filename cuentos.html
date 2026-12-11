@@ -210,7 +210,7 @@
 
 .match-board {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
   width:100%;
   margin:0 auto;
@@ -1106,20 +1106,9 @@ function renderMatchRound(keepCompletion = false) {
     audio.load();
   });
   
-  state.match.cards = shuffle(
-    words.flatMap((item, pair) => [
-      {
-        pair,
-        type:"jp",
-        item
-      },
-      {
-        pair,
-        type:"es",
-        item
-      }
-    ])
-  );
+  const japanese = shuffle(words.map((item,pair)=>({pair,type:"jp",item})));
+  const spanish = shuffle(words.map((item,pair)=>({pair,type:"es",item})));
+  state.match.cards = japanese.flatMap((card,index)=>[card,spanish[index]]);
 
   $("matchBoard").innerHTML =
     state.match.cards.map((card, index) => {
