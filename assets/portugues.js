@@ -62,54 +62,22 @@ applyTheme();for(const id of ['direction','length','matchLength','rate'])$(id).v
 $('theme').onclick=()=>{settings.theme=settings.theme==='dark'?'light':'dark';applyTheme();saveSettings();};
 for(const id of ['direction','length','matchLength','rate'])$(id).onchange=()=>{settings[id]=id==='direction'?$(id).value:Number($(id).value);saveSettings();if(id==='direction'&&loaded&&activity==='quiz'&&!summaryOpen)nextQuestion(true);if(id==='length')writing?.reset();if(id==='matchLength')matcher?.reset();updateStats();};
 $('autoAudio').onchange=()=>{settings.autoAudio=$('autoAudio').checked;if(!settings.autoAudio){discardPendingAutoAudio();quizMusic?.cancel();}saveSettings();};
-// A single cancellable player per page: direct MP3 first, then on-device Portuguese voice.
-const audioBase=new URL('data/portugues/',document.baseURI), unavailableFiles=new Set(), confirmedFiles=new Set(), probingFiles=new Set();
+// Pronunciation comes only from the shared MP3 bank. No voice fallback.
+const audioBase=new URL('data/portugues/',document.baseURI);
 const fileUrl=file=>new URL(encodeURIComponent(file),audioBase).href;
-function probeAudio(item){
- for(const file of audioFiles(item)){
-  if(confirmedFiles.has(file)||unavailableFiles.has(file)||probingFiles.has(file))continue;
-  probingFiles.add(file);
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1400);
-  fetch(fileUrl(file),{method:'HEAD',cache:'no-cache',signal:controller.signal}).then(res=>{
-   const type=res.headers?.get('content-type')||'';
-   if(res.ok&&/^(audio\/|application\/octet-stream\b|binary\/octet-stream\b)/i.test(type))confirmedFiles.add(file);
-   else if(res.status===404||res.status===410)unavailableFiles.add(file);
-  }).catch(()=>{}).finally(()=>{clearTimeout(timer);probingFiles.delete(file);});
- }
-}
 function mixedDirection(item){
- const direction=MODES[Math.floor(Math.random()*MODES.length)];
- if(!audioMode(direction)||brazilianVoice()||audioFiles(item).some(file=>confirmedFiles.has(file)))return direction;
- // Start discovery without holding up the quiz. Unknown audio is not an audible question.
- probeAudio(item);
- return Math.random()<.5?'pt_es':'es_pt';
+ const modes=audioFiles(item).length?MODES:['pt_es','es_pt'];
+ return modes[Math.floor(Math.random()*modes.length)];
 }
-let playingAudio=null,audioQueue=[],audioGeneration=0,voiceWait=null,winToken=0;
+let playingAudio=null,audioQueue=[],audioGeneration=0,winToken=0;
 function audioBusy(){return Boolean(playingAudio||audioQueue.length);}
-function portugueseVoices(){
- try{return (root.speechSynthesis?.getVoices()||[]).filter(v=>/^pt(?:[-_]|$)/i.test(v.lang));}catch{return [];}
-}
-function brazilianVoice(){
- const voices=portugueseVoices();
- return voices.find(v=>/^pt[-_]BR$/i.test(v.lang))||voices.find(v=>/^pt$/i.test(v.lang));
-}
-function awaitVoices(){
- if(brazilianVoice()||!root.speechSynthesis||!root.SpeechSynthesisUtterance)return Promise.resolve();
- if(!voiceWait)voiceWait=new Promise(resolve=>{
-  const synth=root.speechSynthesis;let timer;
-  const finish=()=>{clearTimeout(timer);synth.removeEventListener?.('voiceschanged',finish);resolve();};
-  synth.addEventListener?.('voiceschanged',finish);timer=setTimeout(finish,700);
- }).finally(()=>{voiceWait=null;});
- return voiceWait;
-}
 function activeAudio(req){return playingAudio===req&&req.epoch===audioGeneration&&(!req.automatic||settings.autoAudio)&&(!req.valid||req.valid());}
 function playFile(file,req){
- if(!root.Audio||unavailableFiles.has(file))return Promise.resolve(false);
+ if(!root.Audio)return Promise.resolve(false);
  return new Promise(resolve=>{
   let clip,timer,ended=false;
-  const finish=(ok,remember=false)=>{
+  const finish=ok=>{
    if(ended)return;ended=true;clearTimeout(timer);
-   if(ok)confirmedFiles.add(file);else if(remember){unavailableFiles.add(file);confirmedFiles.delete(file);}
    if(clip){clip.onplaying=clip.onended=clip.onerror=null;if(!ok){try{clip.pause();clip.removeAttribute('src');clip.load();}catch{}}}
    req.cancel=null;resolve(ok);
   };
@@ -119,29 +87,11 @@ function playFile(file,req){
    const timeout=()=>finish(false);
    clip.onplaying=()=>{clearTimeout(timer);timer=setTimeout(timeout,25000);};
    clip.onended=()=>finish(true);
-   clip.onerror=()=>finish(false,true);
+   clip.onerror=()=>finish(false);
    timer=setTimeout(timeout,2600);
    clip.src=fileUrl(file);
-   const play=clip.play();play?.catch(error=>finish(false,error?.name==='NotSupportedError'));
+   const play=clip.play();play?.catch(()=>finish(false));
   }catch{finish(false);}
- });
-}
-async function playVoice(text,req){
- await awaitVoices();
- if(!activeAudio(req))return false;
- const voice=brazilianVoice();
- if(!voice)return false;
- return new Promise(resolve=>{
-  let timer,ended=false;
-  const u=new root.SpeechSynthesisUtterance(text),synth=root.speechSynthesis;
-  const finish=(ok,cancel=false)=>{
-   if(ended)return;ended=true;clearTimeout(timer);u.onend=u.onerror=null;req.cancel=null;
-   if(cancel)try{synth.cancel();}catch{}resolve(ok);
-  };
-  u.lang='pt-BR';u.voice=voice;u.rate=settings.rate;
-  req.cancel=()=>finish(false,true);u.onend=()=>finish(true);u.onerror=()=>finish(false);
-  timer=setTimeout(()=>finish(false,true),15000);
-  try{synth.speak(u);}catch{finish(false);}
  });
 }
 async function pumpAudio(){
@@ -153,7 +103,6 @@ async function pumpAudio(){
    if(!activeAudio(req))break;
    if(await playFile(file,req)){ok=true;break;}
   }
-  if(!ok&&activeAudio(req))ok=await playVoice(typeof req.item==='string'?req.item:req.item.pt,req);
  }catch{}
  const valid=activeAudio(req);
  if(playingAudio===req)playingAudio=null;
@@ -211,10 +160,11 @@ function playQuestion(question=current,automatic=false){
   if(!pending()||automatic&&!settings.autoAudio)return;
   if(ok){question.heard=true;return;}
   if(!answered&&audioMode(question.direction)){
+   if(automatic){notice('Pulsa Escuchar para reproducir el MP3.');return;}
    const direction=question.direction==='audio_es'?'pt_es':'es_pt';
    renderQuestion(question.item,direction,{fallback:true});
-   notice('No hay audio disponible para esta entrada. La pregunta se puede responder como ejercicio de texto.');
-  }else if(!automatic)notice('No se pudo escuchar esta entrada. Comprueba que tu dispositivo tenga una voz de portugués de Brasil.');
+   notice('No se pudo reproducir el MP3. Puedes responder esta pregunta como ejercicio de texto.');
+  }else if(!automatic)notice('No se pudo reproducir el MP3. Comprueba la conexión y vuelve a intentarlo.');
  });
 }
 function answerText(){return current.item[answerField(current.direction)];}
@@ -322,7 +272,7 @@ function startSession(ids=null){
  session={correct:0,wrong:0,skipped:0,errors:new Set()};
  reviewPending=ids?new Set(ids):null;reviewSize=reviewPending?.size||0;summaryOpen=false;activity='quiz';nextQuestion();
 }
-function explore(){const q=searchText($('search').value);const found=catalog.filter(x=>settings.blocks.includes(x.block)&&searchText([x.pt,x.extra,x.es].join(' ')).includes(q));$('exploreCount').textContent=`${found.length} de ${catalog.length} entradas · abrir y escuchar no registra repasos`;$('wordGrid').replaceChildren();if(!found.length){const p=document.createElement('p');p.className='empty-state';p.textContent='No se encontraron entradas. Prueba con portugués o español.';$('wordGrid').append(p);}for(const item of found.slice(0,pageSize)){const card=document.createElement('article');card.className='word-card explore-card';const title=document.createElement('h3');title.className='';title.lang='pt-BR';title.textContent=item.pt;const pin=document.createElement('p');pin.lang='pt-BR';pin.textContent=item.extra;const es=document.createElement('p');es.textContent=item.es;const button=document.createElement('button');button.className='listen-button';button.textContent='🔊 Escuchar';button.setAttribute('aria-label','Escuchar '+item.pt);button.onclick=()=>{playAudio(item,{valid:()=>activity==='explore'}).then(ok=>{if(!ok&&activity==='explore')notice('No hay audio disponible para esta entrada. Comprueba que tu dispositivo tenga una voz de portugués de Brasil.');});};const history=document.createElement('div');history.innerHTML=ledger.render('portugues',item.id);card.append(title,...(item.extra?[pin]:[]),es,button,history);$('wordGrid').append(card);}$('more').hidden=found.length<=pageSize;}
+function explore(){const q=searchText($('search').value);const found=catalog.filter(x=>settings.blocks.includes(x.block)&&searchText([x.pt,x.extra,x.es].join(' ')).includes(q));$('exploreCount').textContent=`${found.length} de ${catalog.length} entradas · abrir y escuchar no registra repasos`;$('wordGrid').replaceChildren();if(!found.length){const p=document.createElement('p');p.className='empty-state';p.textContent='No se encontraron entradas. Prueba con portugués o español.';$('wordGrid').append(p);}for(const item of found.slice(0,pageSize)){const card=document.createElement('article');card.className='word-card explore-card';const title=document.createElement('h3');title.className='';title.lang='pt-BR';title.textContent=item.pt;const pin=document.createElement('p');pin.lang='pt-BR';pin.textContent=item.extra;const es=document.createElement('p');es.textContent=item.es;const button=document.createElement('button');button.className='listen-button';button.textContent='🔊 Escuchar';button.setAttribute('aria-label','Escuchar '+item.pt);button.onclick=()=>{playAudio(item,{valid:()=>activity==='explore'}).then(ok=>{if(!ok&&activity==='explore')notice('No se pudo reproducir el MP3. Comprueba la conexión y vuelve a intentarlo.');});};const history=document.createElement('div');history.innerHTML=ledger.render('portugues',item.id);card.append(title,...(item.extra?[pin]:[]),es,button,history);$('wordGrid').append(card);}$('more').hidden=found.length<=pageSize;}
 function applyBlocks(next){
  if(next.length===settings.blocks.length&&next.every(b=>settings.blocks.includes(b)))return;
  settings.blocks=next;
@@ -371,9 +321,9 @@ $('resetReviews').onclick=()=>{
  }
 };
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target?.isContentEditable||/INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target?.tagName||'')||activity!=='quiz'||summaryOpen||!loaded||!current)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target?.isContentEditable||/^(?:INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(e.target?.tagName||'')||activity!=='quiz'||summaryOpen||!loaded||!current)return;
  const key=e.key.toLowerCase(),index=/^[abcd]$/.test(key)?'abcd'.indexOf(key):-1;
- if((index>=0&&key.length===1)||/^[1-3]$/.test(key)){const i=index>=0?index:Number(key)-1;if(!answered&&current.options[i]!==undefined){e.preventDefault();respond(current.options[i]);}}
+ if((index>=0&&key.length===1)||/^[1-4]$/.test(key)){const i=index>=0?index:Number(key)-1;if(!answered&&current.options[i]!==undefined){e.preventDefault();respond(current.options[i]);}}
  else if(key==='enter'&&answered){e.preventDefault();advanceQuiz();}
  else if(key==='r'&&(answered||current.direction!=='es_pt')){e.preventDefault();playQuestion();}
 });

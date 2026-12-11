@@ -47,7 +47,10 @@ function create({host,items,settings,ledger,changed,notice}){
   if(!valid())return;
   listen.disabled=false;
   if(ok){heard=true;return;}
-  if(dictation&&!settled){dictation=false;fallback=true;displayPrompt();}
+  if(dictation&&!settled){
+   if(automatic){notice('Pulsa Escuchar para reproducir el MP3.');return;}
+   dictation=false;fallback=true;displayPrompt();
+  }else if(!automatic)notice('No se pudo reproducir el MP3. Comprueba la conexión y vuelve a intentarlo.');
  }
  function advance(){
   revision++;audio()?.stop();earnedCue=null;fallback=false;next.disabled=false;
