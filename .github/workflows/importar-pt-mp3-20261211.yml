@@ -1,0 +1,43 @@
+name: Importar los MP3 validados de Portugués
+on:
+  push:
+    branches: [pt-mp3-import-20261211]
+    paths: [.pt-mp3-import/payload.sha256]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validar e instalar el lote
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .pt-mp3-import/part-*.b64 | base64 -d > "$RUNNER_TEMP/pt-mp3.zip"
+          read -r hash < .pt-mp3-import/payload.sha256
+          printf '%s  %s\n' "$hash" "$RUNNER_TEMP/pt-mp3.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/pt-mp3.zip" <<'PY'
+          import hashlib, json, re, sys, zipfile
+          from pathlib import Path
+          root = Path('data/portugues')
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              m = json.loads(z.read('manifest.json'))
+              assert 1 <= len(m) <= 701
+              assert set(z.namelist()) == {'manifest.json', *m}
+              assert len(z.namelist()) == len(m) + 1
+              for name, sha in m.items():
+                  assert re.fullmatch('[a-z0-9-]+\\.mp3', name)
+                  assert not (root / name).exists(), name
+                  b = z.read(name)
+                  assert 1000 < len(b) < 120000 and (b[:3] == b'ID3' or b[0] == 255), name
+                  blob = b'blob ' + str(len(b)).encode() + bytes(1) + b
+                  assert hashlib.sha1(blob).hexdigest() == sha, name
+                  (root / name).write_bytes(b)
+              print('MP3 instalados:', len(m))
+          PY
+          git add -- data/portugues
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Prepara lote de MP3 brasileños validados'
+          git push origin HEAD:refs/heads/pt-mp3-import-20261211
