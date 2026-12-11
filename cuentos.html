@@ -1426,7 +1426,7 @@ document.addEventListener(
   event => {
     if (
       event.target.matches(
-        "input,textarea,select"
+        "input,textarea,select,button,a[href],[contenteditable]"
       )
     ) {
       return;
