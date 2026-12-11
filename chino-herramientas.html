@@ -17,7 +17,19 @@ main{width:min(100%,700px);margin:34px auto 0}h1{font-size:clamp(28px,5vw,39px);
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{--accent:var(--violet);display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;min-height:112px;padding:18px;border:1px solid var(--accent);border-radius:15px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 11%,transparent),transparent 65%),var(--surface);box-shadow:0 13px 28px #00000020}.card:hover{box-shadow:0 12px 26px #00000035;background-color:color-mix(in srgb,var(--surface) 93%,var(--accent))}.start{grid-column:1/-1;--accent:var(--gold)}.start .symbol{font-size:20px}.songs{--accent:var(--pink)}.symbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-size:26px}.title{display:block;color:var(--accent);font-size:18px;font-weight:720}.detail{display:block;color:var(--muted);font-size:14px;margin-top:3px}.arrow{color:var(--accent)}footer{margin:36px auto 24px;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:580px){.cards{grid-template-columns:1fr}.card{min-height:92px}main{margin-top:24px}}@media(max-width:390px){.brand-name{display:none}}
 </style>
-</head>
+<style>
+.site-lang {display:inline-flex;gap:.2rem;align-items:center;justify-content:center;flex:none;}
+.site-lang a {display:grid;place-items:center;min-width:2.25rem;min-height:2.25rem;padding:0 .3rem;border:1px solid transparent;border-radius:.55rem;text-decoration:none;color:inherit;font:600 .8rem system-ui;white-space:nowrap;}
+.site-lang a[aria-current="true"] {border-color:currentColor;}
+.site-lang a:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+.site-lang small{font-size:.7rem;}
+.site-languages-note[hidden]{display:none;} .site-languages-note{grid-column:1/-1;text-align:center;margin:.25rem 0 1rem;font-size:.82rem;opacity:.88;}
+.wrap > .site-lang {display:flex;margin-top:.75rem;}
+@media(max-width:680px){
+  .topbar>.site-lang{width:100%;order:9;margin-top:.45rem;margin-bottom:.1rem}
+  .topbar{flex-wrap:wrap;height:auto;min-height:65px;padding-bottom:.35rem;}
+}
+</style></head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <div class="shell">
@@ -26,7 +38,10 @@ main{width:min(100%,700px);margin:34px auto 0}h1{font-size:clamp(28px,5vw,39px);
 <nav class="topnav" aria-label="Opciones del sitio">
 <a class="asallam-donate" href="https://paypal.me/asallamsensei" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Donar</a>
 <button class="theme" type="button" id="theme" aria-label="Cambiar tema">☀</button>
-</nav></header>
+</nav><nav class="site-lang" aria-label="Selector de idioma">
+<a href="chino-herramientas.html" data-ui-lang="es" lang="es" hreflang="es" aria-label="Español" aria-current="true">🇨🇴 <small aria-hidden="true">ES</small></a>
+<a href="chino-herramientas.html?lang=en" data-ui-lang="en" lang="en" hreflang="en" aria-label="English">🇬🇧 <small aria-hidden="true">EN</small></a>
+<a href="chino-herramientas.html?lang=ja" data-ui-lang="ja" lang="ja" hreflang="ja" aria-label="日本語">🇯🇵 <small aria-hidden="true">JA</small></a></nav></header>
 <main id="main">
 <header class="intro"><h1>Chino con Asallam Sensei</h1><p>Empieza desde cero o elige qué quieres practicar.</p></header>
 <nav class="cards" aria-label="Herramientas de chino">
@@ -34,11 +49,55 @@ main{width:min(100%,700px);margin:34px auto 0}h1{font-size:clamp(28px,5vw,39px);
 <a class="card" href="chino.html"><span class="symbol" lang="zh" aria-hidden="true">字</span><span><span class="title">Vocabulario y práctica</span><span class="detail">Hanzi, pinyin y significado. Quiz, Emparejar y Explorar.</span></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="card songs" href="canciones-chino.html"><span class="symbol" aria-hidden="true">♫</span><span><span class="title">Canciones en chino</span><span class="detail">Practica vocabulario con canciones.</span></span><span class="arrow" aria-hidden="true">↗</span></a>
 </nav>
-</main>
+<p class="site-languages-note" hidden>Las actividades enlazadas pueden estar en español.</p></main>
 <footer class="asallam-footer"><span>© Asallam Sensei</span><span class="footer-star" aria-hidden="true">☆</span><a href="salon-honor.html">Salón de Honor 🏆</a></footer>
 </div>
 <script>
-(()=>{const root=document.documentElement,btn=document.getElementById('theme');function paint(){const light=root.dataset.theme==='light',label=light?'Cambiar a tema oscuro':'Cambiar a tema claro';btn.textContent=light?'☾':'☀';btn.setAttribute('aria-label',label);btn.title=label}
+const siteUI=(()=>{
+  'use strict';
+  const current=new URL(location.href), supplied=current.searchParams.get('lang');
+  const lang=['en','ja'].includes(supplied)?supplied:'es';
+  const terms={"Saltar al contenido": ["Skip to content", "本文へスキップ"], "Asallam Sensei, inicio": ["Asallam Sensei home", "Asallam Senseiのトップページ"], "Donar": ["Donate", "寄付する"], "Cambiar a tema claro": ["Switch to light theme", "ライトモードに切り替える"], "Cambiar a tema oscuro": ["Switch to dark theme", "ダークモードに切り替える"], "Cambiar tema": ["Change theme", "表示テーマを切り替える"], "Salón de Honor 🏆": ["Hall of Honor 🏆", "名誉の殿堂 🏆"], "Selector de idioma": ["Language selector", "表示言語"], "Las actividades enlazadas pueden estar en español.": ["Linked activities may be in Spanish.", "リンク先の練習ツールはスペイン語の場合があります。"], "Vocabulario": ["Vocabulary", "語彙"], "Chino con Asallam Sensei": ["Chinese with Asallam Sensei", "Asallam Senseiと学ぶ中国語"], "Opciones del sitio": ["Site options", "サイトの設定"], "Empieza desde cero o elige qué quieres practicar.": ["Start from scratch or choose what to practice.", "基礎から始めるか、練習したい内容を選びましょう。"], "Herramientas de chino": ["Chinese practice tools", "中国語の練習ツール"], "Chino desde cero": ["Chinese from scratch", "ゼロから学ぶ中国語"], "Empieza por la primera lección.": ["Start with the first lesson.", "第1課から始めましょう。"], "Vocabulario y práctica": ["Vocabulary and practice", "語彙と練習"], "Hanzi, pinyin y significado. Quiz, Emparejar y Explorar.": ["Chinese characters, pinyin and meanings. Quiz, Match and Browse.", "漢字・ピンイン・意味を確認。クイズ・ペア合わせ・一覧で練習できます。"], "Canciones en chino": ["Songs in Chinese", "中国語の歌"], "Practica vocabulario con canciones.": ["Practice vocabulary through songs.", "歌を通じて語彙を練習しましょう。"], "Empieza a aprender chino con Asallam Sensei o practica vocabulario y canciones en mandarín.": ["Learn Mandarin with Asallam Sensei from scratch or practice vocabulary through songs.", "Asallam Senseiと中国語を基礎から学んだり、語彙や歌で練習したりできます。"]};
+  const t=s=>lang==='es'||!Object.prototype.hasOwnProperty.call(terms,s)?s:terms[s][lang==='en'?0:1];
+  const coverage=(a,b)=> {
+    const nf=new Intl.NumberFormat(lang);
+    if(lang==='ja') return `全${nf.format(b)}項目中${nf.format(a)}項目に解答`;
+    if(lang==='en') return `${nf.format(a)} of ${nf.format(b)} answered`;
+    return a+' de '+b+' trabajados';
+  };
+  const queries=(url,selected)=>{if(selected==='es')url.searchParams.delete('lang'); else url.searchParams.set('lang',selected);return url;};
+  function apply(){
+    document.documentElement.lang=lang;
+    document.title=t(document.title);
+    const desc=document.querySelector('meta[name="description"]');
+    if(desc)desc.content=t(desc.content);
+    const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:n=>n.parentElement?.closest('script,style,[aria-hidden="true"],body [lang]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
+    });
+    for(let n=walk.nextNode();n;n=walk.nextNode()){
+      const k=n.data.trim(), value=t(k);
+      if(k!==value)n.data=n.data.replace(k,value);
+    }
+    for(const el of document.querySelectorAll('body [aria-label],body [alt],body [title]')){
+      if(el.hasAttribute('data-ui-lang'))continue;
+      for(const name of ['aria-label','alt','title'])if(el.hasAttribute(name))el.setAttribute(name,t(el.getAttribute(name)));
+    }
+    for(const a of document.querySelectorAll('.site-lang a')){
+      a.href=queries(new URL(location.href),a.dataset.uiLang).href;
+      if(a.dataset.uiLang===lang)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    }
+    const notice=document.querySelector('.site-languages-note'); if(notice)notice.hidden=lang==='es';
+    if(lang!=='es'&&true){
+      for(const a of document.querySelectorAll('a.brand,a.nav-home')){
+        if(a.getAttribute('href')==='index.html')a.href=queries(new URL(a.href),lang).href;
+      }
+    }
+  }
+  return {t,coverage,apply};
+})();
+</script><script>siteUI.apply()</script><script>
+(()=>{const root=document.documentElement,btn=document.getElementById('theme');function paint(){const light=root.dataset.theme==='light',label=siteUI.t(light?'Cambiar a tema oscuro':'Cambiar a tema claro');btn.textContent=light?'☾':'☀';btn.setAttribute('aria-label',label);btn.title=label}
 btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('asallam_ecosystem_theme',root.dataset.theme)}catch(e){}paint()});paint()})();
 </script>
 </body></html>
