@@ -38,10 +38,8 @@
     }
 
     .main {
-      padding:10px clamp(17px,3vw,30px) clamp(17px,3vw,30px);
-      min-height:590px;
-      display:flex;
-      flex-direction:column;
+      padding:25px 28px 20px;
+      min-width:0;
     }
     
     .side { padding:17px; position:sticky; top:14px }
@@ -202,8 +200,7 @@
 }
 
 .match-game {
-  flex:1;
-  padding:18px 0 4px;
+  padding:0;
   text-align:center;
 }
 
@@ -213,20 +210,22 @@
 
 .match-board {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  width:min(850px,100%);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  width:100%;
   margin:0 auto;
 }
 
 .match-card {
-  min-height:105px;
-  padding:14px 12px;
-  border:1px solid rgba(139,92,246,.43);
-  border-radius:18px;
+  min-height:94px;
+  min-width:0;
+  overflow-wrap:anywhere;
+  padding:12px 8px;
+  border:1px solid var(--line);
+  border-radius:13px;
   color:var(--text);
-  background:rgba(139,92,246,.1);
-  font-size:clamp(18px,2.2vw,25px);
+  background:var(--card2);
+  font-size:clamp(16px,2vw,22px);
   font-weight:750;
   cursor:pointer;
   transition:.16s;
@@ -262,6 +261,7 @@
 @media (max-width:620px) {
   .match-board {
     grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
   }
 
   .match-card {
@@ -270,6 +270,7 @@
 }
     
     .feedback { min-height:61px; margin:15px 0 0; font-size:19px; font-weight:750; line-height:1.45 }
+    #matchFeedback{min-height:0;margin:10px 0 0;font-size:15px}#matchFeedback:empty{display:none}
     .feedback.ok { color:#86efac }.feedback.no { color:#fca5a5 }
     .detail { display:block; color:var(--text); font-size:15px; font-weight:650; margin-top:3px }
     .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:9px }
@@ -300,7 +301,7 @@
 }
 
 .study-progress-track {
-  height: 9px;
+  height: 4px;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255,255,255,.09);
@@ -394,7 +395,7 @@
     0 0 16px rgba(250, 204, 21, 0.30);
 }
     
-    @media (max-width:900px) { .layout{grid-template-columns:1fr}.side{position:static}.main{min-height:560px} }
+    @media (max-width:900px) { .layout{grid-template-columns:1fr}.side{position:static} }
     @media (max-width:620px) {
       body{padding:18px 10px 44px}.answers{grid-template-columns:1fr}.answer{min-height:74px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}.two{grid-template-columns:1fr}.main{min-height:0}.quiz{padding-top:24px}
     }
@@ -468,7 +469,7 @@
     :root[data-theme="light"]{color-scheme:light;--bg:#f3f2ef;--card:#fff;--card2:#efedf6;--text:#20192f;--muted:#504860;--line:#dcd8e6;--violet:#6748af;--shadow:0 20px 48px #322d4310}
     :root[data-theme="light"] body{background:var(--bg)}:root[data-theme="light"] :is(.card,.quiz,.match-game){background:var(--card)}:root[data-theme="light"] :is(.btn,.answer,.match-card,.stat,.badge){color:var(--text);background-color:var(--card2)}
     :root[data-theme="light"] :is(.audio-btn.active,.feedback.ok){color:#176044}:root[data-theme="light"] :is(.danger,.feedback.no){color:#a52841}
-    @media(max-width:620px){body{padding-top:0}.topbar{padding:12px 0}.hero{padding:15px 0}.activity-tabs{gap:3px;margin-bottom:10px}.explore-grid{grid-template-columns:1fr}}
+    @media(max-width:620px){body{padding-top:0}.topbar{padding:12px 0}.hero{padding:15px 0}.main{padding:20px 12px 16px}.activity-tabs{gap:3px;margin-bottom:12px}.activity-tab{font-size:clamp(11px,3.6vw,14px)}.explore-grid{grid-template-columns:1fr}}
 
   </style>
 </head>
@@ -484,16 +485,16 @@
   </header>
   <main class="app" id="app">
     <div class="hero"><h1>Cuentos japoneses</h1><p lang="ja">物語で日本語</p></div>
-    <div class="activity-tabs" role="group" aria-label="Actividad">
-      <button class="activity-tab" data-activity="quiz" type="button" aria-pressed="false">Quiz</button>
-      <button class="activity-tab" data-activity="write" type="button" aria-pressed="false">Escribir</button>
-      <button class="activity-tab" data-activity="match" type="button" aria-pressed="true">Emparejar</button>
-      <button class="activity-tab" data-activity="explore" type="button" aria-pressed="false">Explorar</button>
-    </div>
     <p class="errorbox" id="loadError" role="status" hidden></p>
 
     <div class="layout">
       <section class="card main" id="exercisePanel" aria-label="Práctica">
+        <div class="activity-tabs" role="group" aria-label="Actividad">
+      <button class="activity-tab" data-activity="match" type="button" aria-pressed="true">Emparejar</button>
+      <button class="activity-tab" data-activity="quiz" type="button" aria-pressed="false">Quiz</button>
+      <button class="activity-tab" data-activity="write" type="button" aria-pressed="false">Escribir</button>
+      <button class="activity-tab" data-activity="explore" type="button" aria-pressed="false">Explorar</button>
+    </div>
 
 <div class="study-progress" id="studyProgress">
 
@@ -563,7 +564,7 @@
 
 <div class="match-game" id="matchGame" hidden>
   <div class="match-board" id="matchBoard"></div>
-  <div class="feedback" id="matchFeedback"></div>
+  <div class="feedback" id="matchFeedback" role="status"></div>
 </div>
         
 <div id="studyResults" class="study-results" hidden>
@@ -715,7 +716,7 @@ const state = {
   study:{
     correct:0,
     wrong:0,
-    target:34
+    target:25
   },
 
   match:{
@@ -821,7 +822,7 @@ function startNewStudy() {
   state.study = {
     correct:0,
     wrong:0,
-    target:state.activity === "match" ? 34 : 100
+    target:state.activity === "match" ? 25 : 100
   };
 
   state.match.first = null;
@@ -1021,13 +1022,13 @@ function renderExplore(){
 
 function renderMatchRound(keepCompletion = false) {
   pairMusic?.reset({ keepCompletion });
-  if (state.pool.length < 3) return;
+  if (!state.pool.length) return;
 
   state.match.first = null;
   state.match.locked = false;
   state.match.matched = 0;
 
-  const words = shuffle(state.pool).slice(0, 3);
+  const words = shuffle(state.pool).slice(0, 4);
 
   words.forEach(item => {
     const audio = new Audio(audioUrl(item));
@@ -1147,9 +1148,10 @@ function selectMatch(index, button) {
     state.study.correct++;
 
     saveStats();
-    pairMusic?.match({ complete: state.match.matched === state.match.cards.length / 2 });
+    const complete = state.match.matched === state.match.cards.length / 2;
+    pairMusic?.match({ complete });
 
-    if (state.match.matched === 3) {
+    if (complete) {
       state.match.rounds++;
       updateStudyProgress();
 
