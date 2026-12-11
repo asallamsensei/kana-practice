@@ -393,9 +393,7 @@
             <summary>Sonido y pronunciación</summary>
             <label class="check-row" for="sound-effects"><span>Efectos al responder</span><input id="sound-effects" type="checkbox" checked></label>
             <label class="check-row" for="auto-audio"><span>Audio tras responder</span><input id="auto-audio" type="checkbox" checked></label>
-            <div class="setting-group"><label class="setting-label" for="audio-source">Pronunciación</label><select id="audio-source"><option value="mp3" id="mp3-option" selected>Audios MP3 (predeterminado)</option><option value="tts">Sintetizador (voz japonesa)</option></select></div>
-            <div class="setting-group"><label class="setting-label" for="speech-rate">Velocidad <span id="rate-value">0.85×</span></label><input id="speech-rate" type="range" min="0.5" max="1.1" step="0.05" value="0.85"></div>
-            <p id="audio-status" class="setting-help" role="status">Buscando voz japonesa…</p>
+            <p class="setting-help">La pronunciación usa los MP3 del catálogo.</p>
           </details>
           <details id="progress-settings">
             <summary>Mi progreso</summary>
@@ -406,15 +404,9 @@
             <button id="reset-progress" class="button ghost small" type="button">Borrar mi progreso</button>
           </details>
           <details id="data-settings">
-            <summary>Mi lista de kana</summary>
-            <p id="data-label" class="setting-help">Lista incluida · 104 hiragana y 130 katakana.</p>
-            <div class="data-actions">
-              <button id="import-button" class="button small" type="button">Cargar JSON</button>
-              <button id="export-json" class="button small" type="button">Descargar lista</button>
-              <button id="restore-data" class="button ghost small" type="button" hidden>Restaurar lista incluida</button>
-            </div>
-            <input id="import-json" class="sr-only" type="file" accept=".json,application/json" aria-label="Cargar una lista JSON de hiragana y katakana" tabindex="-1">
-            <p class="setting-help">Usa las listas «hiragana» y «katakana», con pares de kana y romaji.</p>
+            <summary>Lista de kana</summary>
+            <p class="setting-help">104 hiragana y 130 katakana.</p>
+            <button id="export-json" class="button small" type="button">Descargar lista</button>
           </details>
           <details>
             <summary>Pequeñas pistas</summary>
@@ -423,7 +415,7 @@
             <p id="keyboard-hint" class="keyboard-hint"><kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd> para responder · <kbd>Enter</kbd> para continuar · <kbd>R</kbd> para escuchar</p>
             <p class="setting-help">Escribe el romaji de la tabla. Se aceptan algunas variantes, como «si» para «shi» y «hu» para «fu».</p>
             <p class="setting-help"><span lang="ja" class="jp">を・ヲ</span> se muestran como «wo»; también aceptamos «o», su lectura habitual. En dictado evitamos opciones que puedan sonar igual y aceptamos «o» o «wo» para ese grupo de sonidos.</p>
-            <p class="setting-help">La precisión incluye los «No lo sé». La voz sintetizada es una ayuda y puede variar entre dispositivos.</p>
+            <p class="setting-help">La precisión incluye los «No lo sé» cuando la pregunta se puede responder.</p>
           </details>
         </details>
       </aside>
@@ -438,7 +430,7 @@
     <h2 id="reset-title">¿Borrar tu progreso?</h2><p>Se borrarán las estadísticas y los fallos guardados de este entrenador. Tu lista de kana y tus ajustes se conservarán.</p>
     <div class="dialog-actions"><button id="cancel-reset" class="button" type="button">Conservar</button><button id="confirm-reset" class="button" type="button">Borrar progreso</button></div>
   </dialog>
-  <!-- Lista revisada: 104 hiragana + 130 katakana. Se puede reemplazar por otro JSON del mismo esquema. -->
+  <!-- Catálogo integrado: 104 hiragana y 130 katakana. -->
   <script src="assets/match-music.js?v=answer-victory-20261103"></script>
 <script id="kana-data" type="application/json">
 {"hiragana":[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"],["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"],["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"],["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"],["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"],["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"],["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"],["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"],["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"],["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"],["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"],["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"],["や","ya"],["ゆ","yu"],["よ","yo"],["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"],["わ","wa"],["を","wo"],["ん","n"],["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"],["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"],["しゃ","sha"],["しゅ","shu"],["しょ","sho"],["じゃ","ja"],["じゅ","ju"],["じょ","jo"],["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"],["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"],["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"],["びゃ","bya"],["びゅ","byu"],["びょ","byo"],["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"],["みゃ","mya"],["みゅ","myu"],["みょ","myo"],["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"]],"katakana":[["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"],["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"],["ガ","ga"],["ギ","gi"],["グ","gu"],["ゲ","ge"],["ゴ","go"],["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"],["ザ","za"],["ジ","ji"],["ズ","zu"],["ゼ","ze"],["ゾ","zo"],["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"],["ダ","da"],["ヂ","ji"],["ヅ","zu"],["デ","de"],["ド","do"],["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"],["ハ","ha"],["ヒ","hi"],["フ","fu"],["ヘ","he"],["ホ","ho"],["バ","ba"],["ビ","bi"],["ブ","bu"],["ベ","be"],["ボ","bo"],["パ","pa"],["ピ","pi"],["プ","pu"],["ペ","pe"],["ポ","po"],["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"],["ヤ","ya"],["ユ","yu"],["ヨ","yo"],["ラ","ra"],["リ","ri"],["ル","ru"],["レ","re"],["ロ","ro"],["ワ","wa"],["ヲ","wo"],["ン","n"],["キャ","kya"],["キュ","kyu"],["キョ","kyo"],["ギャ","gya"],["ギュ","gyu"],["ギョ","gyo"],["シャ","sha"],["シュ","shu"],["ショ","sho"],["ジャ","ja"],["ジュ","ju"],["ジョ","jo"],["チャ","cha"],["チュ","chu"],["チョ","cho"],["ニャ","nya"],["ニュ","nyu"],["ニョ","nyo"],["ヒャ","hya"],["ヒュ","hyu"],["ヒョ","hyo"],["ビャ","bya"],["ビュ","byu"],["ビョ","byo"],["ピャ","pya"],["ピュ","pyu"],["ピョ","pyo"],["ミャ","mya"],["ミュ","myu"],["ミョ","myo"],["リャ","rya"],["リュ","ryu"],["リョ","ryo"],["ファ","fa"],["フィ","fi"],["フェ","fe"],["フォ","fo"],["フュ","fyu"],["ティ","ti"],["トゥ","tu"],["ディ","di"],["ドゥ","du"],["デュ","dyu"],["チェ","che"],["シェ","she"],["ジェ","je"],["イェ","ye"],["ウィ","wi"],["ウェ","we"],["ウォ","wo"],["ヴァ","va"],["ヴィ","vi"],["ヴ","vu"],["ヴェ","ve"],["ヴォ","vo"],["ツァ","tsa"],["ツェ","tse"],["ツォ","tso"],["クォ","kwo"]]}
@@ -667,14 +659,7 @@
  * ENTRENADOR DE KANA · ASALLAM SENSEI
  * Archivo autónomo. No requiere paquetes ni un proceso de compilación.
  *
- * CONFIGURACIÓN OPCIONAL:
- * - dataUrl: "" usa el JSON incorporado. Puedes indicar "data/kana.json".
- *   El formato es { "hiragana": [["あ","a"]], "katakana": [["ア","a"]] }.
- * - audioBase: apunta a los MP3 originales de Asallam Sensei; los nombres
- *   corresponden al romaji del JSON: a.mp3, shi.mp3, etc. "" deja solo TTS.
- * - audioByScript: true añade hiragana/ o katakana/ a audioBase.
- *
- * Los MP3 se cargan del sitio original. Si falta uno, se usa la voz japonesa.
+ * Audios MP3 del catálogo: el nombre corresponde a su romaji.
  * Nunca se reproducen sonidos antes de una interacción.
  * Las estadísticas usan claves propias y no modifican las del entrenador N5.
  */
@@ -682,32 +667,25 @@
   "use strict";
 
   const CONFIG = Object.freeze({
-    dataUrl: "",
     audioBase: "https://asallamsensei.com/data/audios/",
-    audioByScript: false,
-    optionCount: 4,
-    maxImportBytes: 262144,
-    networkTimeoutMs: 8000
+    optionCount: 4
   });
   const Core = window.KanaCore;
   const $ = function (id) { return document.getElementById(id); };
   const all = function (selector) { return Array.from(document.querySelectorAll(selector)); };
   const KEYS = {
     prefs: "asallam_kana_preferences_v2",
-    progress: "asallam_kana_progress_v2",
-    custom: "asallam_kana_custom_data_v2"
+    progress: "asallam_kana_progress_v2"
   };
   const QUESTION_MODES = Object.freeze(["kana-romaji", "romaji-kana", "listen"]);
   const DEFAULT_PREFS = {
     scope: "hiragana", activity: "quiz", modes: QUESTION_MODES, length: 20,
     pairs: 4, review: false, effects: true, autoAudio: true,
-    audioSource: "mp3", audioSourceVersion: 1, rate: 0.85, theme: "dark"
+    theme: "dark"
   };
   let storageAvailable = true;
   let state;
   const guided=window.AsallamJourneyHooks.create("kana");
-  let loadVersion = 0;
-  let importedFileVersion = 0;
   let heartbeat = null;
   let pendingStorageNotice = false;
   let noticeTimer = null;
@@ -734,10 +712,6 @@
       }
       return false;
     }
-  }
-  function removeStorage(key) {
-    try { localStorage.removeItem(key); return true; }
-    catch (error) { storageAvailable = false; updateStorageStatus(); return false; }
   }
   function safeNumber(value) {
     return typeof value === "number" && Number.isFinite(value) && value >= 0
@@ -774,15 +748,12 @@
   }
   function cleanPrefs(value) {
     const prefs = Object.assign({}, DEFAULT_PREFS, { modes: QUESTION_MODES.slice() });
-    if (!value || typeof value !== "object") {
-      if (!CONFIG.audioBase) prefs.audioSource = "tts";
-      return prefs;
-    }
+    if (!value || typeof value !== "object") return prefs;
     const choices = {
       scope: ["hiragana", "katakana", "mixed"],
       activity: ["quiz", "write", "match", "explore"],
       length: [0, 10, 20, 40], pairs: [3, 4, 6],
-      theme: ["dark", "light"], audioSource: ["tts", "mp3"]
+      theme: ["dark", "light"]
     };
     Object.keys(choices).forEach(function (key) {
       if (choices[key].includes(value[key])) prefs[key] = value[key];
@@ -792,18 +763,9 @@
       const selected = QUESTION_MODES.filter(function (mode) { return value.modes.includes(mode); });
       if (selected.length) prefs.modes = selected;
     }
-    // La edición anterior forzaba TTS al no tener ruta MP3. Restaurar MP3 una
-    // vez; después se respeta la fuente que el usuario elija en esta edición.
-    if (value.audioSourceVersion !== DEFAULT_PREFS.audioSourceVersion) {
-      prefs.audioSource = DEFAULT_PREFS.audioSource;
-    }
     ["review", "effects", "autoAudio"].forEach(function (key) {
       if (typeof value[key] === "boolean") prefs[key] = value[key];
     });
-    if (typeof value.rate === "number" && Number.isFinite(value.rate)) {
-      prefs.rate = Math.min(1.1, Math.max(0.5, value.rate));
-    }
-    if (!CONFIG.audioBase) prefs.audioSource = "tts";
     return prefs;
   }
   function savePreferences() { if(guided.active)return; writeStorage(KEYS.prefs, state.prefs); }
@@ -1004,7 +966,7 @@
       button.classList.toggle("is-mixed", mixed && selected);
       button.disabled = mode === "mix" ? available.length < 2 : !available.includes(mode);
       button.title = mode === "listen" && !audioAvailable()
-        ? "Necesitas una voz japonesa o audios propios para el dictado."
+        ? "El navegador no puede reproducir los MP3 del dictado."
         : mode === "romaji-kana" && state.prefs.activity === "write"
           ? "En Escribir, la respuesta se introduce en romaji." : "";
     });
@@ -1018,16 +980,6 @@
     $("review-only").checked = state.prefs.review;
     $("sound-effects").checked = state.prefs.effects;
     $("auto-audio").checked = state.prefs.autoAudio;
-    $("audio-source").value = state.prefs.audioSource;
-    const mp3SpeedLocked = state.prefs.audioSource === "mp3";
-    $("speech-rate").disabled = mp3SpeedLocked;
-    $("speech-rate").value = mp3SpeedLocked ? 1 : state.prefs.rate;
-    $("rate-value").textContent = mp3SpeedLocked
-      ? "Original"
-      : state.prefs.rate.toFixed(2) + "×";
-    $("data-label").textContent = (state.custom ? "Tu lista" : state.remote ? "Lista del sitio" : "Lista incluida")
-      + " · " + state.data.hiragana.length + " hiragana y " + state.data.katakana.length + " katakana.";
-    $("restore-data").hidden = !state.custom;
     $("theme-toggle").setAttribute("aria-label", "Cambiar a tema " + (state.prefs.theme === "dark" ? "claro" : "oscuro"));
     document.documentElement.dataset.theme = state.prefs.theme;
     const help = {
@@ -1076,7 +1028,7 @@
     $("empty-title").textContent = state.prefs.review ? "Todo al día." : "No hay kana en esta selección.";
     $("empty-copy").textContent = state.prefs.review
       ? "No tienes lecturas pendientes de repaso aquí. Puedes seguir practicando con toda la selección."
-      : "Elige otra escritura o carga una lista que contenga kana.";
+      : "Elige otra escritura para seguir practicando.";
     setView("empty");
     renderStats();
   }
@@ -1102,7 +1054,9 @@
     }
     const item = state.deck.next();
     if (!item) { showEmpty(); return; }
-    const mode = chooseMode();
+    renderQuestion(item, chooseMode(), focus);
+  }
+  function renderQuestion(item, mode, focus) {
     const auditory = mode === "listen";
     const direction = mode === "romaji-kana" || auditory ? "romaji-kana" : "kana-romaji";
     state.current = {
@@ -1421,7 +1375,7 @@
       button.append(history);
       button.addEventListener("click", function () {
         if (audioAvailable()) playItem(item);
-        else showNotice(item.kana + " · " + item.romaji + ". No hay una voz japonesa disponible en este dispositivo.");
+        else showNotice(item.kana + " · " + item.romaji + ". No se pudo reproducir el MP3 en este dispositivo.");
       });
       fragment.appendChild(button);
     });
@@ -1454,187 +1408,90 @@
     $("summary-title").focus({ preventScroll: true });
   }
 
-  // AUDIO: un reproductor MP3 reutilizable, sin filtros; respaldo TTS y callbacks cancelables.
-  const sound = {
-    voice: null, clip: null, utterance: null, context: null, token: 0,
-    pending: null, watchdog: null, failedClips: new Set()
-  };
-  function japaneseVoice() {
-    try {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
-      const voices = speechSynthesis.getVoices();
-      return voices.find(function (voice) { return /^ja-jp$/i.test(voice.lang); })
-        || voices.find(function (voice) { return /^ja(?:-|$)/i.test(voice.lang); }) || null;
-    } catch (error) { return null; }
-  }
+  // Audio de pronunciación: solo MP3. Los efectos del juego son independientes.
+  const sound = { clip: null, context: null, token: 0, pending: null };
   function audioAvailable() {
-    return !!(state && state.prefs.audioSource === "mp3" && CONFIG.audioBase) || !!sound.voice;
-  }
-  function refreshVoice() {
-    sound.voice = japaneseVoice();
-    if (!state) return;
-    updateAudioUI();
-    renderControls();
-  }
-  function updateAudioUI() {
-    const mp3 = state.prefs.audioSource === "mp3" && CONFIG.audioBase;
-    $("mp3-option").hidden = !CONFIG.audioBase;
-    $("audio-status").textContent = mp3
-      ? "Se usan los MP3 de Asallam Sensei. Si falta un archivo o falla la carga, se usa el sintetizador japonés disponible."
-      : sound.voice ? "Voz japonesa disponible. La pronunciación puede variar entre dispositivos."
-        : "No hay una voz japonesa disponible. Puedes seguir con las actividades visuales.";
-    $("listen-question").disabled = !audioAvailable();
+    return typeof Audio === "function";
   }
   function stopAudio() {
     sound.token += 1;
-    if (sound.watchdog) { clearTimeout(sound.watchdog); sound.watchdog = null; }
-    if (sound.pending) { const settle = sound.pending; sound.pending = null; settle(false); }
+    if (sound.pending) sound.pending("stopped");
     if (sound.clip) {
       sound.clip.onended = null; sound.clip.onerror = null;
-      try { sound.clip.pause(); } catch (error) { /* La práctica no depende del audio. */ }
+      try { sound.clip.pause(); } catch (error) { /* La práctica sigue disponible. */ }
     }
-    if (sound.utterance) {
-      sound.utterance.onstart = null; sound.utterance.onend = null; sound.utterance.onerror = null;
-      sound.utterance = null;
-    }
-    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (error) { /* Sin voz. */ }
     $("listen-question").classList.remove("playing");
   }
-  function spokenText(item) {
-    if (item.kana === "を") return "お";
-    if (item.kana === "ヲ") return "オ";
-    if (item.kana === "は") return "ハ";
-    if (item.kana === "へ") return "ヘ";
-    return item.kana;
-  }
-  function speechPlayback(item, token) {
-    sound.voice = japaneseVoice() || sound.voice;
-    if (!sound.voice || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      showNotice("No hay una voz japonesa disponible. Puedes practicar sin audio o elegir audios propios.");
-      return Promise.resolve(false);
-    }
-    return new Promise(function (resolve) {
-      let settled = false;
-      let ownWatchdog = null;
-      function settle(ok) {
-        if (settled) return;
-        settled = true;
-        if (sound.pending === settle) sound.pending = null;
-        if (ownWatchdog) {
-          clearTimeout(ownWatchdog);
-          if (sound.watchdog === ownWatchdog) sound.watchdog = null;
-          ownWatchdog = null;
-        }
-        resolve(ok);
-      }
-      sound.pending = settle;
-      const utterance = new SpeechSynthesisUtterance(spokenText(item));
-      sound.utterance = utterance;
-      utterance.lang = "ja-JP";
-      utterance.voice = sound.voice;
-      utterance.rate = state.prefs.rate;
-      utterance.pitch = 1;
-      utterance.volume = 1;
-      utterance.onstart = function () {
-        if (token !== sound.token) { settle(false); return; }
-        $("listen-question").classList.add("playing");
-        settle(true);
-      };
-      utterance.onend = function () {
-        if (token === sound.token) $("listen-question").classList.remove("playing");
-        settle(token === sound.token);
-      };
-      utterance.onerror = function (event) {
-        settle(false);
-        if (token !== sound.token || ["canceled", "interrupted"].includes(event.error)) return;
-        $("listen-question").classList.remove("playing");
-        showNotice("No se pudo reproducir la voz. Pulsa Escuchar para intentarlo de nuevo.");
-      };
-      ownWatchdog = setTimeout(function () {
-        settle(false);
-        if (token === sound.token) showNotice("El audio no ha empezado. Pulsa Escuchar o cambia a una pregunta visual.");
-      }, 5000);
-      sound.watchdog = ownWatchdog;
-      try { speechSynthesis.speak(utterance); }
-      catch (error) { settle(false); showNotice("Este navegador no pudo iniciar la voz japonesa."); }
-    });
-  }
   function mp3Source(item) {
-    const base = CONFIG.audioBase.replace(/\/?$/, "/");
-    return base + (CONFIG.audioByScript ? item.script + "/" : "") + encodeURIComponent(item.romaji) + ".mp3";
+    return CONFIG.audioBase + encodeURIComponent(item.romaji) + ".mp3";
   }
   function mp3Playback(item, token) {
-    const source = mp3Source(item);
-    if (sound.failedClips.has(source) || typeof Audio !== "function") return speechPlayback(item, token);
+    if (!audioAvailable()) return Promise.resolve("failed");
     return new Promise(function (resolve) {
       let settled = false;
-      let fallingBack = false;
-      let ownWatchdog = null;
-      function settle(ok) {
+      let watchdog = null;
+      function finish(status) {
         if (settled) return;
         settled = true;
-        if (sound.pending === settle) sound.pending = null;
-        if (ownWatchdog) {
-          clearTimeout(ownWatchdog);
-          if (sound.watchdog === ownWatchdog) sound.watchdog = null;
-          ownWatchdog = null;
-        }
-        resolve(ok);
+        if (watchdog !== null) clearTimeout(watchdog);
+        if (sound.pending === finish) sound.pending = null;
+        resolve(status);
       }
-      sound.pending = settle;
       const clip = sound.clip || (sound.clip = new Audio());
+      sound.pending = finish;
       clip.preload = "auto";
       function fail(error) {
-        if (token !== sound.token) { settle(false); return; }
-        if (fallingBack) return;
-        fallingBack = true;
-        if (error && error.name === "NotAllowedError") {
-          settle(false);
-          showNotice("Tu navegador pide un toque para activar el audio. Pulsa Escuchar.", false, 6000);
-          return;
-        }
-        sound.failedClips.add(source);
-        if (ownWatchdog) {
-          clearTimeout(ownWatchdog);
-          if (sound.watchdog === ownWatchdog) sound.watchdog = null;
-          ownWatchdog = null;
-        }
-        if (sound.pending === settle) sound.pending = null;
+        if (settled || token !== sound.token) return;
         clip.onended = null; clip.onerror = null;
-        try { clip.pause(); } catch (ignored) { /* Se pasa al sintetizador. */ }
-        speechPlayback(item, token).then(settle);
+        try { clip.pause(); } catch (ignored) { /* Se puede reintentar. */ }
+        if (error && error.name === "NotAllowedError") {
+          finish("blocked");
+          showNotice("Pulsa Escuchar para activar el audio.", false, 6000);
+        } else {
+          finish("failed");
+          clip.removeAttribute("src");
+          clip.load();
+        }
       }
       clip.onended = function () {
-        if (token === sound.token && clip.ended) $("listen-question").classList.remove("playing");
+        if (token === sound.token) $("listen-question").classList.remove("playing");
       };
       clip.onerror = function () { if (clip.error) fail(clip.error); };
-      ownWatchdog = setTimeout(function () { fail(new Error("Tiempo de espera del MP3")); }, 6500);
-      sound.watchdog = ownWatchdog;
+      watchdog = setTimeout(function () { fail(); }, 6500);
       try {
+        const source = mp3Source(item);
         if (clip.getAttribute("src") !== source) clip.src = source;
         else clip.currentTime = 0;
-        const playing = clip.play();
-        Promise.resolve(playing).then(function () {
-          if (token !== sound.token) { settle(false); return; }
-          if (fallingBack) return;
+        Promise.resolve(clip.play()).then(function () {
+          if (settled || token !== sound.token) return;
           $("listen-question").classList.add("playing");
-          settle(true);
+          finish("started");
         }).catch(fail);
       } catch (error) { fail(error); }
     });
   }
-  function playItem(item) {
+  function playItem(item, silentFailure) {
     stopAudio();
-    if (!item) return Promise.resolve(false);
+    if (!item) return Promise.resolve("stopped");
     const token = sound.token;
-    if (state.prefs.audioSource === "mp3" && CONFIG.audioBase) return mp3Playback(item, token);
-    return speechPlayback(item, token);
+    return mp3Playback(item, token).then(function (status) {
+      if (status === "failed" && token === sound.token && !silentFailure) {
+        showNotice("No se pudo reproducir el MP3. Puedes volver a intentarlo.", false, 6000);
+      }
+      return status;
+    });
   }
   function playCurrent() {
     const question = state.current;
     if (!question || state.view !== "quiz") return;
-    playItem(question.item).then(function (started) {
-      if (!started || state.current !== question || state.view !== "quiz" || question.answered) return;
+    playItem(question.item, question.auditory && !question.heard && !question.answered).then(function (status) {
+      if (state.current !== question || state.view !== "quiz" || question.answered) return;
+      if (status === "failed" && question.auditory && !question.heard) {
+        renderQuestion(question.item, "kana-romaji", true);
+        showNotice("No se pudo cargar el MP3. Esta pregunta pasó a modo visual.", false, 6000);
+        return;
+      }
+      if (status !== "started") return;
       question.heard = true;
       if (question.auditory) {
         all("#answer-options button").forEach(function (button) { button.disabled = false; });
@@ -1673,83 +1530,6 @@
     } catch (error) { /* Los efectos nunca bloquean la respuesta. */ }
   }
 
-  // CARGA DE DATOS: se valida antes de sustituir una lista que funciona.
-  function applyData(validated, source) {
-    loadVersion += 1;
-    state.data = validated.data;
-    state.items = validated.items;
-    window.AsallamReviews?.registerCatalog("kana", state.items.map(item => item.id));
-    state.custom = source === "custom";
-    state.remote = source === "remote";
-    if (!state.custom) {
-      state.baseData = validated.data;
-      state.baseSource = source;
-    }
-    startSession();
-    if (validated.warnings.length) showNotice(validated.warnings.join(" "));
-  }
-  async function loadExternalData() {
-    if (!CONFIG.dataUrl || state.custom) return;
-    const version = ++loadVersion;
-    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    let timeout;
-    try {
-      const request = fetch(CONFIG.dataUrl, controller ? { signal: controller.signal, cache: "no-cache" } : { cache: "no-cache" });
-      const response = await Promise.race([
-        request,
-        new Promise(function (_, reject) {
-          timeout = setTimeout(function () {
-            if (controller) controller.abort();
-            reject(new Error("La carga tardó demasiado."));
-          }, CONFIG.networkTimeoutMs);
-        })
-      ]);
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const raw = await response.json();
-      const validated = Core.validateData(raw);
-      if (version !== loadVersion) return;
-      applyData(validated, "remote");
-      showNotice("La lista del sitio está lista para practicar.");
-    } catch (error) {
-      if (version !== loadVersion) return;
-      showNotice("No se pudo cargar la lista externa. Sigue disponible la lista incorporada de 234 entradas.", true);
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-  function readFile(file) {
-    if (typeof file.text === "function") return file.text();
-    return new Promise(function (resolve, reject) {
-      const reader = new FileReader();
-      reader.onload = function () { resolve(String(reader.result)); };
-      reader.onerror = function () { reject(new Error("No se pudo leer el archivo.")); };
-      reader.readAsText(file, "UTF-8");
-    });
-  }
-  async function importFile(event) {
-    const input = event.target;
-    const file = input.files && input.files[0];
-    if (!file) return;
-    const version = ++importedFileVersion;
-    try {
-      if (file.size > CONFIG.maxImportBytes) throw new Error("La lista supera el límite de 256 KB.");
-      const text = await readFile(file);
-      if (version !== importedFileVersion) return;
-      let raw;
-      try { raw = JSON.parse(text.replace(/^\uFEFF/, "")); }
-      catch (error) { throw new Error("El JSON no es válido. Revisa las comas, las comillas y las dos listas."); }
-      const validated = Core.validateData(raw);
-      applyData(validated, "custom");
-      const saved = writeStorage(KEYS.custom, validated.data);
-      showNotice("Lista cargada: " + validated.items.length + " entradas."
-        + (validated.warnings.length ? " " + validated.warnings.join(" ") : "")
-        + (!saved ? " Se usará durante esta sesión; no se pudo guardar en el navegador." : ""));
-    } catch (error) {
-      showNotice(error.message || "No se pudo cargar la lista. Tu selección anterior sigue disponible.", true);
-    } finally {
-      input.value = "";
-    }
-  }
   function downloadData() {
     try {
       const blob = new Blob([JSON.stringify(state.data, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
@@ -1819,17 +1599,6 @@
     });
     $("sound-effects").addEventListener("change", function () { matchMusic?.cancel(); state.prefs.effects = this.checked; savePreferences(); });
     $("auto-audio").addEventListener("change", function () { matchMusic?.cancel(); state.prefs.autoAudio = this.checked; savePreferences(); });
-    $("audio-source").addEventListener("change", function () {
-      matchMusic?.cancel();
-      state.prefs.audioSource = this.value === "mp3" && CONFIG.audioBase ? "mp3" : "tts";
-      sound.failedClips.clear(); stopAudio(); savePreferences(); refreshVoice();
-      if (state.current && state.current.auditory && !state.current.answered) playCurrent();
-    });
-    $("speech-rate").addEventListener("input", function () {
-      matchMusic?.cancel();
-      state.prefs.rate = Math.min(1.1, Math.max(0.5, Number(this.value) || 0.85));
-      $("rate-value").textContent = state.prefs.rate.toFixed(2) + "×"; savePreferences();
-    });
     $("theme-toggle").addEventListener("click", function () {
       state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
       savePreferences(); renderControls();
@@ -1850,17 +1619,7 @@
       state.prefs.review = false; savePreferences(); startSession({ focus: true });
     });
     $("search-kana").addEventListener("input", function () { if (state.prefs.activity === "explore") renderExplore(); });
-    $("import-button").addEventListener("click", function () { $("import-json").click(); });
-    $("import-json").addEventListener("change", importFile);
     $("export-json").addEventListener("click", downloadData);
-    $("restore-data").addEventListener("click", function () {
-      importedFileVersion += 1;
-      const removed = removeStorage(KEYS.custom);
-      applyData(Core.validateData(state.baseData), state.baseSource);
-      showNotice("Se ha restaurado la lista del sitio."
-        + (!removed ? " No se pudo borrar la selección guardada del navegador." : ""));
-      if (CONFIG.dataUrl && state.baseSource === "builtin") loadExternalData();
-    });
     $("reset-progress").addEventListener("click", function () {
       if (typeof $("reset-dialog").showModal === "function") $("reset-dialog").showModal();
       else if (window.confirm("¿Borrar solo el progreso de este entrenador de kana?")) resetProgress();
@@ -1908,10 +1667,6 @@
         if (state.prefs.activity === "match" && state.view === "match") nextBoard();
       }
     });
-    if (window.speechSynthesis) {
-      if (typeof speechSynthesis.addEventListener === "function") speechSynthesis.addEventListener("voiceschanged", refreshVoice);
-      else speechSynthesis.onvoiceschanged = refreshVoice;
-    }
   }
   function tick() {
     if (!state) return;
@@ -1923,31 +1678,20 @@
     try {
       const builtIn = Core.validateData(JSON.parse($("kana-data").textContent));
       const prefs = cleanPrefs(readStorage(KEYS.prefs));
-      const storedData = guided.active ? null : readStorage(KEYS.custom);
-      let validated = builtIn;
-      let custom = false;
-      if (storedData) {
-        try { validated = Core.validateData(storedData); custom = true; }
-        catch (error) { removeStorage(KEYS.custom); }
-      }
       state = {
         prefs: prefs, progress: cleanProgress(readStorage(KEYS.progress)),
-        data: validated.data, items: validated.items, baseData: builtIn.data, baseSource: "builtin",
-        custom: custom, remote: false, session: newSession(), current: null,
+        data: builtIn.data, items: builtIn.items, session: newSession(), current: null,
         deck: null, deckSignature: "", matchQueue: [], matchTiles: [],
         selected: null, locked: false, boardMatched: 0, boardSize: 0,
         epoch: 0, timers: new Set(), view: "quiz"
       };
       window.AsallamReviews?.registerCatalog("kana", state.items.map(item => item.id));
       guided.checkCatalog(state.items.map(item=>item.id));
-      sound.voice = japaneseVoice();
       bindEvents();
       updateStorageStatus();
-      updateAudioUI();
       startSession();
       heartbeat = setInterval(tick, 1000);
       if (!storageAvailable) showNotice("El guardado no está disponible en este navegador. Puedes practicar durante esta sesión.");
-      if(!guided.active)loadExternalData();
       guided.lock();
     } catch (error) {
       showNotice("No se pudo iniciar el entrenador. Revisa el JSON incorporado: " + error.message, true);
