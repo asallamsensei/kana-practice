@@ -1161,9 +1161,10 @@ function renderMatchRound(keepCompletion = false) {
     audio.preload="auto";
     state.preparedAudio.set(item.id,audio);
   }
-  const japanese = shuffle(words.map((item,pair)=>({pair,type:"jp",item})));
-  const spanish = shuffle(words.map((item,pair)=>({pair,type:"es",item})));
-  state.match.cards = japanese.flatMap((card,index)=>[card,spanish[index]]);
+  state.match.cards = shuffle(words.flatMap((item,pair)=>[
+    {pair,type:"jp",item},
+    {pair,type:"es",item}
+  ]));
 
   $("matchBoard").innerHTML =
     state.match.cards.map((card, index) => {
