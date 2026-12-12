@@ -457,7 +457,6 @@
     .session-meta .btn{margin-left:auto}
     .session-clock{margin:7px 0 0;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
     .review-btn{margin-top:10px;width:100%}.review-btn[aria-pressed=true]{outline:2px solid var(--violet)}
-    #allStories{margin-top:3px}.quiz[hidden]{display:none}
     .manga-footer{width:min(1180px,100%);margin:18px auto 0;text-align:center;color:var(--muted);font-size:13px}
     .manga-footer a{color:var(--text)}
     .match-content{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -635,27 +634,13 @@
 
       <aside class="card side settings" aria-label="Configuración">
 
-        <!-- Colecciones de manga -->
         <div class="section">
-          <div class="section-title">Capítulos y bloques</div>
-      
-          <nav
-            class="story-strip"
-            id="storyStrip"
-            aria-label="Seleccionar capítulo o bloque">
-            <div id="storyChoices" class="story-choices"></div>
-            <button type="button" class="btn pill story-btn" id="allStories" aria-pressed="false">Todos</button>
-          </nav>
-      
-          <div class="badges story-info">
-            <span class="badge" id="storyBadge">Cargando…</span>
-            <span class="badge" id="poolBadge">0 palabras</span>
-          </div>
+          <div class="section-title">Majo Taisen · Capítulo 1</div>
+          <span class="badge" id="poolBadge">Cargando…</span>
         </div>
-      
         <div class="section">
           <label for="itemType" class="field-label">Contenido</label>
-          <select id="itemType"><option value="mix">Palabras y kanji</option><option value="palabras">Palabras y expresiones</option><option value="kanji">Kanji</option></select>
+          <select id="itemType"><option value="mix">Todo el capítulo</option><option value="exercise">Vocabulario de la tarea</option><option value="title">Palabras del título</option></select>
           <button class="btn pill review-btn" id="reviewErrors" type="button" aria-pressed="false">Repasar mis errores</button>
         </div>
         <!-- Sección de modos -->
@@ -716,32 +701,11 @@
     "use strict";
 
     
-    const STORY_CATALOG = [
-      {id:"majo-taisen-01",file:"data/manga-majo-taisen-01.json",shortTitle:"Majo Taisen · Capítulo 1"},
-      ...Array.from({length:9},(_,i)=>({id:"Bloque_"+(i+1),shortTitle:"Bloque "+(i+1),legacy:true}))
-    ];
+    const CHAPTER={id:"majo-taisen-01",file:"data/manga-majo-taisen-01.json"};
     const STORAGE_KEY="asallam_manga_stats_v3", ERROR_KEY="asallam_manga_errors_v1";
     const AUDIO_DIR="data/audios/manga/";
-    const packedLegacy=new Map();
-    let legacyData;
-    const loadLegacy=()=>legacyData??=(fetch("data/manga.json").then(response=>{
-      if(!response.ok)throw new Error("No se pudo cargar el banco original.");
-      return response.json();
-    }).catch(error=>{legacyData=null;throw error}));
-    function adaptLegacy(data,id){
-      if(packedLegacy.has(id))return packedLegacy.get(id);
-      const block=data[id], pack=(records,type)=>(records||[]).map((x,i)=>({
-        id:`${id}:${type}:${i+1}`,japanese:x.japones,spanish:x.espanol,kind:type,
-        reading:x.romaji||x.lecturas_kanji||"",romaji:x.romaji||x.lecturas_kanji||"",
-        acceptedAnswers:type==="kanji"?String(x.lecturas_kanji||"").split(/\s*\/\s*/):[],
-        audio:type==="palabras"&&x.romaji?String(x.romaji).trim()+".mp3":null,
-        furigana:[{text:x.japones}],audioBase:AUDIO_DIR
-      }));
-      const words=[...pack(block.palabras,"palabras"),...pack(block.kanji,"kanji")];
-      packedLegacy.set(id,words);return words;
-    }
 const state = {
-  storyRequest:0, activeIds:[STORY_CATALOG[0].id], review:false, roundSerial:0, preparedAudio:new Map(),
+  storyRequest:0, review:false, roundSerial:0, preparedAudio:new Map(),
   activityEpoch:0,
   writeLastId:null,
   all:[],
@@ -796,16 +760,11 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     const prefs={quizLength:40,writeLength:40,matchLength:40,boardPairs:4,itemType:"mix",audioRate:1,autoAudio:true,furigana:true,mode:"mix"};
     try {
       const saved=JSON.parse(localStorage.getItem(prefKey)||"{}");
-      for(const [key,allowed] of Object.entries({quizLength:lengths,writeLength:lengths,matchLength:lengths,boardPairs:[2,3,4,6],itemType:["mix","palabras","kanji"],audioRate:[0.7,0.85,1],autoAudio:[true,false],furigana:[true,false],mode:["mix","jp_es","es_jp","dictation"]})){
+      for(const [key,allowed] of Object.entries({quizLength:lengths,writeLength:lengths,matchLength:lengths,boardPairs:[2,3,4,6],itemType:["mix","exercise","title"],audioRate:[0.7,0.85,1],autoAudio:[true,false],furigana:[true,false],mode:["mix","jp_es","es_jp","dictation"]})){
         if(allowed.includes(saved?.[key]))prefs[key]=saved[key];
       }
-      const ids=Array.isArray(saved.activeIds)?saved.activeIds:JSON.parse(localStorage.getItem("mangaQuizPrefs_v2")||"{}").tareasSeleccionadas;
-      if(Array.isArray(ids)){
-        const valid=STORY_CATALOG.filter(story=>ids.includes(story.id)).map(story=>story.id);
-        if(valid.length)state.activeIds=valid;
-      }
     } catch {}
-    function savePrefs(){try{localStorage.setItem(prefKey,JSON.stringify({...prefs,activeIds:state.activeIds}))}catch{}}
+    function savePrefs(){try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
     function nextQuizItem(){
       if(!state.quizQueue.length){
         state.quizQueue=shuffle(state.mode==="dictation"?state.pool.filter(hasMp3):state.pool);
@@ -817,10 +776,10 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     }
 
     const audioNote="MP3 pendiente";
-    const itemKind=item=>item.kind||"palabras";
+    const inSection=item=>prefs.itemType==="mix"||item.section===prefs.itemType;
     const hasMp3=item=>Boolean(item?.audio&&!item.audioPending);
     const japaneseVoice=()=>voices.find(v=>/^ja(?:[-_]|$)/i.test(v.lang));
-    const canPlay=item=>Boolean(item&&(state.audioMode==="tts"?japaneseVoice()&&itemKind(item)!=="kanji":hasMp3(item)));
+    const canPlay=item=>Boolean(item&&(state.audioMode==="tts"?japaneseVoice():hasMp3(item)));
     const glossKey=x=>String(x??"").normalize("NFKC").toLowerCase().replace(/[.!?¿¡。！？]/g,"").replace(/\s+/g," ").trim();
     const jpKey=x=>normalizeSearch(x).replace(/[\s\p{P}]/gu,"");
     function glossParts(value){return new Set(glossKey(value).split(/[,;](?![^()]*\))/).map(x=>x.trim()).filter(Boolean))}
@@ -851,7 +810,7 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
       paintReview();
     }
     function paintReview(){
-      const errors=readErrors(),btn=$("reviewErrors"),n=state.all.filter(x=>errors[x.id]&&(prefs.itemType==="mix"||itemKind(x)===prefs.itemType)).length;
+      const errors=readErrors(),btn=$("reviewErrors"),n=state.all.filter(x=>errors[x.id]&&inSection(x)).length;
       btn.disabled=n===0&&!state.review;
       btn.textContent=state.review?"Salir del repaso":n?`Repasar mis errores · ${n}`:"Repasar mis errores";
       btn.setAttribute("aria-pressed",String(state.review));
@@ -864,21 +823,13 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     }
 
 function statsKey(){
-  const scope=state.activeIds.slice().sort().join("|");
+  const scope=CHAPTER.id;
   if(state.review)return `${scope}__${prefs.itemType}__review__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
   return `${scope}__${prefs.itemType}__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
 }
-function legacyStats(){
-  if(state.review||state.activity!=="quiz"||state.activeIds.some(id=>!id.startsWith("Bloque_")))return {};
-  const key=`${prefs.itemType}__${state.mode}__${state.activeIds.slice().sort().join("|")}`;
-  try{
-    const s=JSON.parse(localStorage.getItem("mangaQuizStats_v2")||"{}")[key];
-    return s?{correct:s.aciertos,wrong:s.errores,streak:s.racha,best:s.mejorRacha}:{};
-  }catch{return {}}
-}
     function readStatsStore(){ try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch{return{}} }
     function loadStats(){
-      const saved=readStatsStore()[statsKey()]||legacyStats();
+      const saved=readStatsStore()[statsKey()]||{};
       state.stats={correct:+saved.correct||0,wrong:+saved.wrong||0,streak:+saved.streak||0,best:+saved.best||0};
       paintStats();
     }
@@ -1027,53 +978,25 @@ function startNewStudy() {
       });
     }
 
-    function buildStoryButtons(){
-      const all=state.activeIds.length===STORY_CATALOG.length;
-      const selected=new Set(state.activeIds);
-      $("allStories").setAttribute("aria-pressed",String(all));
-      $("storyStrip").classList.toggle("is-all",all);
-      $("storyChoices").innerHTML=STORY_CATALOG.map(s=>
-        `<button type="button" class="btn pill story-btn${selected.has(s.id)?" active":""}" data-story="${escapeHtml(s.id)}" aria-pressed="${selected.has(s.id)}">${escapeHtml(s.shortTitle)}</button>`
-      ).join("");
-      document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>{
-        const id=b.dataset.story,chosen=new Set(state.activeIds);
-        if(chosen.size===STORY_CATALOG.length||chosen.size===1&&chosen.has(id))return loadStories([id]);
-        if(chosen.has(id))chosen.delete(id);else chosen.add(id);
-        return loadStories(STORY_CATALOG.filter(s=>chosen.has(s.id)).map(s=>s.id));
-      });
-    }
-
-    async function loadStories(ids){
-      const requested=STORY_CATALOG.filter(s=>ids.includes(s.id));
-      if(!requested.length)return;
+    async function loadChapter(){
       const request=++state.storyRequest;
-      state.activityEpoch++;pairMusic?.cancel();stopAudio();state.activeIds=requested.map(s=>s.id);savePrefs();
+      state.activityEpoch++;pairMusic?.cancel();stopAudio();
       state.current=null;state.answered=false;state.pool=[];state.all=[];state.lastId=null;state.writeLastId=null;state.review=false;
       $("exploreSearch").value="";$("loadError").hidden=true;$("exercisePanel").hidden=true;
-      $("storyBadge").textContent="Cargando…";$("poolBadge").textContent="0 fichas";
-      $("app").classList.add("loading"); buildStoryButtons();
+      $("poolBadge").textContent="Cargando…";$("app").classList.add("loading");
       try{
-        const stories=await Promise.all(requested.map(async story=>{
-          if(story.legacy)return {story,words:adaptLegacy(await loadLegacy(),story.id)};
-          const response=await fetch(story.file);
-          if(!response.ok)throw new Error(`HTTP ${response.status}`);
-          const data=await response.json();
-          const words=Array.isArray(data.vocabulary)?data.vocabulary.filter(validItem):[];
-          if(words.length<3)throw new Error("No hay suficientes entradas válidas.");
-          return {story,words:words.map(word=>({...word,id:`${story.id}:${word.id}`,audioBase:data.audio?.basePath||AUDIO_DIR}))};
-        }));
+        const response=await fetch(CHAPTER.file,{cache:"no-cache"});
+        if(!response.ok)throw new Error(`HTTP ${response.status}`);
+        const data=await response.json();
         if(request!==state.storyRequest)return;
-        const unique=new Map();
-        for(const item of stories.flatMap(story=>story.words)){
-          const key=itemKind(item)+"__"+jpKey(item.japanese);
-          if(!unique.has(key))unique.set(key,item);
-        }
-        state.all=[...unique.values()];
-        $("storyBadge").textContent=ids.length===STORY_CATALOG.length?"Todo Manga":ids.length>1?`${ids.length} colecciones`:requested[0].shortTitle;
+        const words=Array.isArray(data.vocabulary)?data.vocabulary.filter(validItem):[];
+        if(words.length<3)throw new Error("No hay suficientes entradas válidas.");
+        state.all=words.map(word=>({...word,id:`${CHAPTER.id}:${word.id}`,audioBase:data.audio?.basePath||AUDIO_DIR}));
         updatePool();loadStats();startNewStudy();
       }catch(error){
         if(request!==state.storyRequest)return;
-        $("loadError").textContent=`No pude cargar la práctica. ${error.message} Selecciona la colección para reintentar.`;
+        $("poolBadge").textContent="0 fichas";
+        $("loadError").textContent=`No pude cargar Majo Taisen. ${error.message} Recarga la página para reintentar.`;
         $("loadError").hidden=false;
       }finally{if(request===state.storyRequest)$("app").classList.remove("loading")}
     }
@@ -1082,7 +1005,7 @@ function startNewStudy() {
 
     function updatePool(){
       const errors=readErrors();
-      state.pool=state.all.filter(x=>(prefs.itemType==="mix"||itemKind(x)===prefs.itemType)&&(!state.review||errors[x.id]));
+      state.pool=state.all.filter(x=>inSection(x)&&(!state.review||errors[x.id]));
       $("poolBadge").textContent=`${state.pool.length} fichas`;
       const d=document.querySelector('[data-mode="dictation"]');
       d.disabled=!state.pool.some(hasMp3); d.title=d.disabled?"No hay MP3 disponibles en esta selección":"";
@@ -1383,7 +1306,7 @@ function selectMatch(index, button) {
         const correct=answerText(state.current,mode);
         for(const item of shuffle(state.all)){
           if(item.id===state.current.id||conflict(item,state.current,mode))continue;
-          if(prefs.itemType!=="mix"&&itemKind(item)!==prefs.itemType)continue;
+          // Distractores de Majo Taisen, incluso si estudias solo una sección.
           const label=answerText(item,mode);
           if(glossKey(label)===glossKey(correct)||candidates.some(x=>glossKey(answerText(x,mode))===glossKey(label)))continue;
           candidates.push(item);
@@ -1600,7 +1523,6 @@ function resetStats() {
       const elapsed=Math.floor((Date.now()-state.startedAt)/1000);
       clock.textContent=`${Math.floor(elapsed/60)}:${String(elapsed%60).padStart(2,"0")}`;
     }
-    $("allStories").onclick=()=>loadStories(state.activeIds.length===STORY_CATALOG.length?[STORY_CATALOG[0].id]:STORY_CATALOG.map(s=>s.id));
     $("itemType").value=prefs.itemType;
     $("itemType").onchange=e=>{prefs.itemType=e.target.value;state.review=false;savePrefs();updatePool();loadStats();startNewStudy()};
     $("reviewErrors").onclick=()=>{state.review=!state.review;updatePool();loadStats();startNewStudy()};
@@ -1698,7 +1620,7 @@ document.addEventListener(
     document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===state.mode);b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode))});
 
     setActivity(state.activity);
-    loadStories(state.activeIds);
+    loadChapter();
   </script>
 </body>
 </html>
