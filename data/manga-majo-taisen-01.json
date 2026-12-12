@@ -71,7 +71,7 @@
       "spanish": "¡brujas! (llamado brusco)",
       "section": "exercise",
       "audio": "majo-01-majodomo-yo.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "魔女どもよ",
       "tts": "魔女どもよ",
       "note": "ども pluraliza con tono despectivo o brusco; よ marca el llamado."
@@ -89,7 +89,7 @@
       "spanish": "en otro tiempo",
       "section": "exercise",
       "audio": "majo-01-katsute.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "かつて",
       "tts": "かつて"
     },
@@ -107,7 +107,7 @@
       "spanish": "deseo, afán",
       "section": "exercise",
       "audio": "majo-01-yoku.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "よく",
       "tts": "よく",
       "note": "En la ficha aparece entre comillas: 『欲』."
@@ -126,7 +126,7 @@
       "spanish": "fuerza mental",
       "section": "exercise",
       "audio": "majo-01-seishinryoku.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "せいしんりょく",
       "tts": "せいしんりょく"
     },
@@ -143,7 +143,7 @@
       "spanish": "por así decirlo",
       "section": "exercise",
       "audio": "majo-01-iwaba.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "いわば",
       "tts": "いわば"
     },
@@ -200,7 +200,7 @@
       "spanish": "dejaron su nombre en la historia",
       "section": "exercise",
       "audio": "majo-01-rekishi-ni-na-o-nokoshita.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "歴史に名を残した",
       "tts": "歴史に名を残した",
       "note": "La frase por sí sola no marca singular o plural; «dejaron» corresponde al contexto."
@@ -218,7 +218,7 @@
       "spanish": "y aun así",
       "section": "exercise",
       "audio": "majo-01-nanoni.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "なのに",
       "tts": "なのに"
     },
@@ -235,7 +235,7 @@
       "spanish": "de una vez, sin demora",
       "section": "exercise",
       "audio": "majo-01-sassato.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "さっさと",
       "tts": "さっさと",
       "note": "Puede sonar impaciente al dar una orden."
@@ -254,7 +254,7 @@
       "spanish": "familia ilustre",
       "section": "exercise",
       "audio": "majo-01-meika.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "めいか",
       "tts": "めいか"
     },
@@ -278,7 +278,7 @@
       "spanish": "la razón es…",
       "section": "exercise",
       "audio": "majo-01-sono-riyuu-wa.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "その理由は",
       "tts": "その理由は",
       "note": "La partícula は se pronuncia wa.",
@@ -303,7 +303,7 @@
       "spanish": "sumamente",
       "section": "exercise",
       "audio": "majo-01-kiwamete.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "きわめて",
       "tts": "きわめて"
     },
@@ -321,7 +321,7 @@
       "spanish": "simple, sencillo",
       "section": "exercise",
       "audio": "majo-01-shinpuru.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "シンプル",
       "tts": "シンプル",
       "note": "Lectura indicada en el manga: シンプル. La lectura habitual de 単純 es たんじゅん (tanjun)."
@@ -343,7 +343,7 @@
       "spanish": "aquí… (en la arena)",
       "section": "exercise",
       "audio": "majo-01-koko-wa.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "ココは",
       "tts": "ココは",
       "note": "El globo escribe 闘技場 y marca ココ encima: se dice koko wa. La lectura habitual del sustantivo es とうぎじょう.",
@@ -368,7 +368,7 @@
       "spanish": "poco a poco",
       "section": "exercise",
       "audio": "majo-01-sukoshi-zutsu.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "少しずつ",
       "tts": "少しずつ",
       "note": "La ficha conserva 少しづつ como en el globo. La grafía habitual es 少しずつ; ambas se pronuncian igual.",
@@ -391,7 +391,7 @@
       "spanish": "bruja",
       "section": "title",
       "audio": "majo-01-majo.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "魔女",
       "tts": "魔女"
     },
@@ -409,7 +409,7 @@
       "spanish": "gran guerra, gran conflicto",
       "section": "title",
       "audio": "majo-01-taisen.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "たいせん",
       "tts": "たいせん"
     },
@@ -431,7 +431,7 @@
       "spanish": "Guerra de brujas (título breve)",
       "section": "title",
       "audio": "majo-01-majo-taisen.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "まじょたいせん",
       "tts": "まじょたいせん"
     },
@@ -449,7 +449,7 @@
       "spanish": "32 personas (contador de personas)",
       "section": "title",
       "audio": "majo-01-sanjuuni-nin.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "三十二人",
       "tts": "三十二人",
       "note": "人 se lee にん con 32.",
@@ -472,7 +472,7 @@
       "spanish": "talento extraordinario",
       "section": "title",
       "audio": "majo-01-isai.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "いさい",
       "tts": "いさい",
       "note": "En 異才の魔女 describe el talento de las brujas."
@@ -501,7 +501,7 @@
       "spanish": "matarse entre sí",
       "section": "title",
       "audio": "majo-01-koroshiau.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "殺し合う",
       "tts": "殺し合う",
       "note": "合う tras la raíz verbal indica reciprocidad: la acción se realiza mutuamente."
@@ -520,7 +520,7 @@
       "spanish": "arena de combate",
       "section": "reading",
       "audio": "majo-01-tougijou.mp3",
-      "audioPending": true,
+      "audioPending": false,
       "audioText": "とうぎじょう",
       "tts": "とうぎじょう",
       "note": "Lectura habitual fuera del globo que marca ココ.",
