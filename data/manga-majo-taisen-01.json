@@ -42,8 +42,16 @@
       "reading": "しんれんさい",
       "furigana": [
         {
-          "text": "新連載",
-          "reading": "しんれんさい"
+          "text": "新",
+          "reading": "しん"
+        },
+        {
+          "text": "連",
+          "reading": "れん"
+        },
+        {
+          "text": "載",
+          "reading": "さい"
         }
       ],
       "romaji": "shinrensai",
@@ -60,8 +68,12 @@
       "reading": "まじょどもよ",
       "furigana": [
         {
-          "text": "魔女",
-          "reading": "まじょ"
+          "text": "魔",
+          "reading": "ま"
+        },
+        {
+          "text": "女",
+          "reading": "じょ"
         },
         {
           "text": "どもよ"
@@ -118,8 +130,16 @@
       "reading": "せいしんりょく",
       "furigana": [
         {
-          "text": "精神力",
-          "reading": "せいしんりょく"
+          "text": "精",
+          "reading": "せい"
+        },
+        {
+          "text": "神",
+          "reading": "しん"
+        },
+        {
+          "text": "力",
+          "reading": "りょく"
         }
       ],
       "romaji": "seishinryoku",
@@ -153,8 +173,12 @@
       "reading": "ほんとうに",
       "furigana": [
         {
-          "text": "本当",
-          "reading": "ほんとう"
+          "text": "本",
+          "reading": "ほん"
+        },
+        {
+          "text": "当",
+          "reading": "とう"
         },
         {
           "text": "に"
@@ -175,8 +199,12 @@
       "reading": "れきしになをのこした",
       "furigana": [
         {
-          "text": "歴史",
-          "reading": "れきし"
+          "text": "歴",
+          "reading": "れき"
+        },
+        {
+          "text": "史",
+          "reading": "し"
         },
         {
           "text": "に"
@@ -246,8 +274,12 @@
       "reading": "めいか",
       "furigana": [
         {
-          "text": "名家",
-          "reading": "めいか"
+          "text": "名",
+          "reading": "めい"
+        },
+        {
+          "text": "家",
+          "reading": "か"
         }
       ],
       "romaji": "meika",
@@ -267,8 +299,12 @@
           "text": "その"
         },
         {
-          "text": "理由",
-          "reading": "りゆう"
+          "text": "理",
+          "reading": "り"
+        },
+        {
+          "text": "由",
+          "reading": "ゆう"
         },
         {
           "text": "は"
@@ -383,8 +419,12 @@
       "reading": "まじょ",
       "furigana": [
         {
-          "text": "魔女",
-          "reading": "まじょ"
+          "text": "魔",
+          "reading": "ま"
+        },
+        {
+          "text": "女",
+          "reading": "じょ"
         }
       ],
       "romaji": "majo",
@@ -401,8 +441,12 @@
       "reading": "たいせん",
       "furigana": [
         {
-          "text": "大戦",
-          "reading": "たいせん"
+          "text": "大",
+          "reading": "たい"
+        },
+        {
+          "text": "戦",
+          "reading": "せん"
         }
       ],
       "romaji": "taisen",
@@ -419,12 +463,20 @@
       "reading": "まじょたいせん",
       "furigana": [
         {
-          "text": "魔女",
-          "reading": "まじょ"
+          "text": "魔",
+          "reading": "ま"
         },
         {
-          "text": "大戦",
-          "reading": "たいせん"
+          "text": "女",
+          "reading": "じょ"
+        },
+        {
+          "text": "大",
+          "reading": "たい"
+        },
+        {
+          "text": "戦",
+          "reading": "せん"
         }
       ],
       "romaji": "majo taisen",
@@ -441,8 +493,12 @@
       "reading": "さんじゅうににん",
       "furigana": [
         {
-          "text": "32人",
-          "reading": "さんじゅうににん"
+          "text": "32",
+          "reading": "さんじゅうに"
+        },
+        {
+          "text": "人",
+          "reading": "にん"
         }
       ],
       "romaji": "sanjūni nin",
@@ -464,8 +520,12 @@
       "reading": "いさい",
       "furigana": [
         {
-          "text": "異才",
-          "reading": "いさい"
+          "text": "異",
+          "reading": "い"
+        },
+        {
+          "text": "才",
+          "reading": "さい"
         }
       ],
       "romaji": "isai",
@@ -512,8 +572,16 @@
       "reading": "とうぎじょう",
       "furigana": [
         {
-          "text": "闘技場",
-          "reading": "とうぎじょう"
+          "text": "闘",
+          "reading": "とう"
+        },
+        {
+          "text": "技",
+          "reading": "ぎ"
+        },
+        {
+          "text": "場",
+          "reading": "じょう"
         }
       ],
       "romaji": "tōgijō",
