@@ -635,12 +635,10 @@
       <aside class="card side settings" aria-label="Configuración">
 
         <div class="section">
-          <div class="section-title">Majo Taisen · Capítulo 1</div>
+          <div class="section-title">Majo Taisen (1)</div>
           <span class="badge" id="poolBadge">Cargando…</span>
         </div>
         <div class="section">
-          <label for="itemType" class="field-label">Contenido</label>
-          <select id="itemType"><option value="mix">Todo el capítulo</option><option value="exercise">Vocabulario de la tarea</option><option value="title">Palabras del título</option></select>
           <button class="btn pill review-btn" id="reviewErrors" type="button" aria-pressed="false">Repasar mis errores</button>
         </div>
         <!-- Sección de modos -->
@@ -757,10 +755,10 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     };
     const pick = list => list[Math.floor(Math.random()*list.length)];
     const prefKey="asallam_manga_preferences_v3", lengths=[10,20,40,60,100,0];
-    const prefs={quizLength:40,writeLength:40,matchLength:40,boardPairs:4,itemType:"mix",audioRate:1,autoAudio:true,furigana:true,mode:"mix"};
+    const prefs={quizLength:40,writeLength:40,matchLength:40,boardPairs:4,audioRate:1,autoAudio:true,furigana:true,mode:"mix"};
     try {
       const saved=JSON.parse(localStorage.getItem(prefKey)||"{}");
-      for(const [key,allowed] of Object.entries({quizLength:lengths,writeLength:lengths,matchLength:lengths,boardPairs:[2,3,4,6],itemType:["mix","exercise","title"],audioRate:[0.7,0.85,1],autoAudio:[true,false],furigana:[true,false],mode:["mix","jp_es","es_jp","dictation"]})){
+      for(const [key,allowed] of Object.entries({quizLength:lengths,writeLength:lengths,matchLength:lengths,boardPairs:[2,3,4,6],audioRate:[0.7,0.85,1],autoAudio:[true,false],furigana:[true,false],mode:["mix","jp_es","es_jp","dictation"]})){
         if(allowed.includes(saved?.[key]))prefs[key]=saved[key];
       }
     } catch {}
@@ -776,7 +774,6 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     }
 
     const audioNote="MP3 pendiente";
-    const inSection=item=>prefs.itemType==="mix"||item.section===prefs.itemType;
     const hasMp3=item=>Boolean(item?.audio&&!item.audioPending);
     const japaneseVoice=()=>voices.find(v=>/^ja(?:[-_]|$)/i.test(v.lang));
     const canPlay=item=>Boolean(item&&(state.audioMode==="tts"?japaneseVoice():hasMp3(item)));
@@ -810,7 +807,7 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
       paintReview();
     }
     function paintReview(){
-      const errors=readErrors(),btn=$("reviewErrors"),n=state.all.filter(x=>errors[x.id]&&inSection(x)).length;
+      const errors=readErrors(),btn=$("reviewErrors"),n=state.all.filter(x=>errors[x.id]).length;
       btn.disabled=n===0&&!state.review;
       btn.textContent=state.review?"Salir del repaso":n?`Repasar mis errores · ${n}`:"Repasar mis errores";
       btn.setAttribute("aria-pressed",String(state.review));
@@ -824,8 +821,8 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
 
 function statsKey(){
   const scope=CHAPTER.id;
-  if(state.review)return `${scope}__${prefs.itemType}__review__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
-  return `${scope}__${prefs.itemType}__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
+  if(state.review)return `${scope}__mix__review__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
+  return `${scope}__mix__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
 }
     function readStatsStore(){ try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch{return{}} }
     function loadStats(){
@@ -1005,7 +1002,7 @@ function startNewStudy() {
 
     function updatePool(){
       const errors=readErrors();
-      state.pool=state.all.filter(x=>inSection(x)&&(!state.review||errors[x.id]));
+      state.pool=state.all.filter(x=>!state.review||errors[x.id]);
       $("poolBadge").textContent=`${state.pool.length} fichas`;
       const d=document.querySelector('[data-mode="dictation"]');
       d.disabled=!state.pool.some(hasMp3); d.title=d.disabled?"No hay MP3 disponibles en esta selección":"";
@@ -1306,7 +1303,6 @@ function selectMatch(index, button) {
         const correct=answerText(state.current,mode);
         for(const item of shuffle(state.all)){
           if(item.id===state.current.id||conflict(item,state.current,mode))continue;
-          // Distractores de Majo Taisen, incluso si estudias solo una sección.
           const label=answerText(item,mode);
           if(glossKey(label)===glossKey(correct)||candidates.some(x=>glossKey(answerText(x,mode))===glossKey(label)))continue;
           candidates.push(item);
@@ -1523,8 +1519,6 @@ function resetStats() {
       const elapsed=Math.floor((Date.now()-state.startedAt)/1000);
       clock.textContent=`${Math.floor(elapsed/60)}:${String(elapsed%60).padStart(2,"0")}`;
     }
-    $("itemType").value=prefs.itemType;
-    $("itemType").onchange=e=>{prefs.itemType=e.target.value;state.review=false;savePrefs();updatePool();loadStats();startNewStudy()};
     $("reviewErrors").onclick=()=>{state.review=!state.review;updatePool();loadStats();startNewStudy()};
     $("audioSource").addEventListener("change",()=>{if(state.activity==="explore")renderExplore()});
     $("audioSource").onchange=e=>setAudioMode(e.target.value);
