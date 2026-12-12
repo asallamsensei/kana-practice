@@ -635,7 +635,8 @@
       <aside class="card side settings" aria-label="Configuración">
 
         <div class="section">
-          <div class="section-title">Majo Taisen (1)</div>
+          <div class="section-title">Capítulos</div>
+          <div id="chapterOptions" class="story-strip" role="group" aria-label="Capítulos de manga"></div>
           <span class="badge" id="poolBadge">Cargando…</span>
         </div>
         <div class="section">
@@ -699,11 +700,11 @@
     "use strict";
 
     
-    const CHAPTER={id:"majo-taisen-01",file:"data/manga-majo-taisen-01.json"};
+    const CHAPTERS=[{id:"majo-taisen-01",title:"Majo Taisen (1)",file:"data/manga-majo-taisen-01.json"}];
     const STORAGE_KEY="asallam_manga_stats_v3", ERROR_KEY="asallam_manga_errors_v1";
     const AUDIO_DIR="data/audios/manga/";
 const state = {
-  storyRequest:0, review:false, roundSerial:0, preparedAudio:new Map(),
+  chapter:CHAPTERS[0],storyRequest:0, review:false, roundSerial:0, preparedAudio:new Map(),
   activityEpoch:0,
   writeLastId:null,
   all:[],
@@ -820,7 +821,7 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     }
 
 function statsKey(){
-  const scope=CHAPTER.id;
+  const scope=state.chapter?.id||"no-chapter";
   if(state.review)return `${scope}__mix__review__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
   return `${scope}__mix__${state.activity}__${state.activity==="quiz"?state.mode:""}`;
 }
@@ -975,25 +976,44 @@ function startNewStudy() {
       });
     }
 
-    async function loadChapter(){
+    function renderChapters(){
+      const panel=$("chapterOptions");
+      panel.innerHTML=CHAPTERS.map(chapter=>{
+        const active=state.chapter?.id===chapter.id;
+        return `<button type="button" class="btn pill story-btn${active?" active":""}" data-chapter="${escapeHtml(chapter.id)}" aria-pressed="${active}">${escapeHtml(chapter.title)}</button>`;
+      }).join("");
+      panel.querySelectorAll("[data-chapter]").forEach(btn=>btn.onclick=()=>{
+        const choice=CHAPTERS.find(chapter=>chapter.id===btn.dataset.chapter);
+        if(choice)void loadChapter(state.chapter?.id===choice.id?null:choice,choice.id);
+      });
+    }
+
+    async function loadChapter(chapter=state.chapter,refocusId=null){
       const request=++state.storyRequest;
       state.activityEpoch++;pairMusic?.cancel();stopAudio();
+      state.chapter=chapter;renderChapters();
+      if(refocusId)Array.from($("chapterOptions").querySelectorAll("[data-chapter]")).find(btn=>btn.dataset.chapter===refocusId)?.focus();
       state.current=null;state.answered=false;state.pool=[];state.all=[];state.lastId=null;state.writeLastId=null;state.review=false;
       $("exploreSearch").value="";$("loadError").hidden=true;$("exercisePanel").hidden=true;
+      if(!chapter){
+        updatePool();
+        $("loadError").textContent="Selecciona un capítulo para practicar.";
+        $("app").classList.remove("loading");return;
+      }
       $("poolBadge").textContent="Cargando…";$("app").classList.add("loading");
       try{
-        const response=await fetch(CHAPTER.file,{cache:"no-cache"});
+        const response=await fetch(chapter.file,{cache:"no-cache"});
         if(!response.ok)throw new Error(`HTTP ${response.status}`);
         const data=await response.json();
         if(request!==state.storyRequest)return;
         const words=Array.isArray(data.vocabulary)?data.vocabulary.filter(validItem):[];
         if(words.length<3)throw new Error("No hay suficientes entradas válidas.");
-        state.all=words.map(word=>({...word,id:`${CHAPTER.id}:${word.id}`,audioBase:data.audio?.basePath||AUDIO_DIR}));
+        state.all=words.map(word=>({...word,id:`${chapter.id}:${word.id}`,audioBase:data.audio?.basePath||AUDIO_DIR}));
         updatePool();loadStats();startNewStudy();
       }catch(error){
         if(request!==state.storyRequest)return;
         $("poolBadge").textContent="0 fichas";
-        $("loadError").textContent=`No pude cargar Majo Taisen. ${error.message} Recarga la página para reintentar.`;
+        $("loadError").textContent=`No pude cargar ${chapter.title}. ${error.message} Selecciona el capítulo otra vez para reintentar.`;
         $("loadError").hidden=false;
       }finally{if(request===state.storyRequest)$("app").classList.remove("loading")}
     }
@@ -1009,7 +1029,7 @@ function startNewStudy() {
       if(d.disabled&&state.mode==="dictation")state.mode="mix";
       document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===state.mode);b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode))});
       $("loadError").hidden=Boolean(state.pool.length);
-      if(!state.pool.length)$("loadError").textContent=state.review?"No quedan fichas por repasar.":"No hay fichas de ese tipo en la selección.";
+      if(!state.pool.length)$("loadError").textContent=!state.chapter?"Selecciona un capítulo para practicar.":state.review?"No quedan fichas por repasar.":"No hay fichas en el capítulo."
       paintReview();
     }
 
