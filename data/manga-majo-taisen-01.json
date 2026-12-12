@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.0.0",
+  "story": {
+    "id": "majo_taisen_01",
+    "title": {
+      "japanese": "魔女大戦 32人の異才の魔女は殺し合う",
+      "reading": "まじょたいせん さんじゅうににんのいさいのまじょはころしあう",
+      "spanish": "Majo Taisen · Capítulo 1"
+    },
+    "slug": "majo-taisen-01",
+    "language": "ja",
+    "translationLanguage": "es",
+    "source": {
+      "work": "魔女大戦 32人の異才の魔女は殺し合う",
+      "chapter": 1,
+      "worksheet": "Majo Taisen-1.pdf",
+      "website": "https://catalog.coamix.co.jp/majotaisen/"
+    },
+    "notes": [
+      "La ficha distingue la lectura que se ve en el globo de la lectura habitual: 単純 (シンプル) y 闘技場は (ココは).",
+      "少しづつ es la grafía del globo; 少しずつ es la habitual. La pronunciación es la misma."
+    ]
+  },
+  "features": {
+    "vocabulary": true,
+    "furiganaDefault": true,
+    "audioModes": [
+      "mp3"
+    ],
+    "defaultAudioMode": "mp3",
+    "ttsFallback": false
+  },
+  "audio": {
+    "basePath": "data/audios/manga/",
+    "fileNaming": "explicit",
+    "extension": ".mp3"
+  },
+  "vocabulary": [
+    {
+      "id": "v01",
+      "japanese": "新連載",
+      "reading": "しんれんさい",
+      "furigana": [
+        {
+          "text": "新連載",
+          "reading": "しんれんさい"
+        }
+      ],
+      "romaji": "shinrensai",
+      "spanish": "nueva serie por entregas",
+      "section": "exercise",
+      "audio": "majo-01-shinrensai.mp3",
+      "audioPending": true,
+      "audioText": "しんれんさい",
+      "tts": "しんれんさい"
+    },
+    {
+      "id": "v02",
+      "japanese": "魔女どもよ",
+      "reading": "まじょどもよ",
+      "furigana": [
+        {
+          "text": "魔女",
+          "reading": "まじょ"
+        },
+        {
+          "text": "どもよ"
+        }
+      ],
+      "romaji": "majodomo yo",
+      "spanish": "¡brujas! (llamado brusco)",
+      "section": "exercise",
+      "audio": "majo-01-majodomo-yo.mp3",
+      "audioPending": true,
+      "audioText": "魔女どもよ",
+      "tts": "魔女どもよ",
+      "note": "ども pluraliza con tono despectivo o brusco; よ marca el llamado."
+    },
+    {
+      "id": "v03",
+      "japanese": "かつて",
+      "reading": "かつて",
+      "furigana": [
+        {
+          "text": "かつて"
+        }
+      ],
+      "romaji": "katsute",
+      "spanish": "en otro tiempo",
+      "section": "exercise",
+      "audio": "majo-01-katsute.mp3",
+      "audioPending": true,
+      "audioText": "かつて",
+      "tts": "かつて"
+    },
+    {
+      "id": "v04",
+      "japanese": "欲",
+      "reading": "よく",
+      "furigana": [
+        {
+          "text": "欲",
+          "reading": "よく"
+        }
+      ],
+      "romaji": "yoku",
+      "spanish": "deseo, afán",
+      "section": "exercise",
+      "audio": "majo-01-yoku.mp3",
+      "audioPending": true,
+      "audioText": "よく",
+      "tts": "よく",
+      "note": "En la ficha aparece entre comillas: 『欲』."
+    },
+    {
+      "id": "v05",
+      "japanese": "精神力",
+      "reading": "せいしんりょく",
+      "furigana": [
+        {
+          "text": "精神力",
+          "reading": "せいしんりょく"
+        }
+      ],
+      "romaji": "seishinryoku",
+      "spanish": "fuerza mental",
+      "section": "exercise",
+      "audio": "majo-01-seishinryoku.mp3",
+      "audioPending": true,
+      "audioText": "せいしんりょく",
+      "tts": "せいしんりょく"
+    },
+    {
+      "id": "v06",
+      "japanese": "いわば",
+      "reading": "いわば",
+      "furigana": [
+        {
+          "text": "いわば"
+        }
+      ],
+      "romaji": "iwaba",
+      "spanish": "por así decirlo",
+      "section": "exercise",
+      "audio": "majo-01-iwaba.mp3",
+      "audioPending": true,
+      "audioText": "いわば",
+      "tts": "いわば"
+    },
+    {
+      "id": "v07",
+      "japanese": "本当に",
+      "reading": "ほんとうに",
+      "furigana": [
+        {
+          "text": "本当",
+          "reading": "ほんとう"
+        },
+        {
+          "text": "に"
+        }
+      ],
+      "romaji": "hontō ni",
+      "spanish": "de verdad",
+      "section": "exercise",
+      "audio": "hontou ni.mp3",
+      "audioPending": false,
+      "acceptedAnswers": [
+        "hontou ni"
+      ]
+    },
+    {
+      "id": "v08",
+      "japanese": "歴史に名を残した",
+      "reading": "れきしになをのこした",
+      "furigana": [
+        {
+          "text": "歴史",
+          "reading": "れきし"
+        },
+        {
+          "text": "に"
+        },
+        {
+          "text": "名",
+          "reading": "な"
+        },
+        {
+          "text": "を"
+        },
+        {
+          "text": "残",
+          "reading": "のこ"
+        },
+        {
+          "text": "した"
+        }
+      ],
+      "romaji": "rekishi ni na o nokoshita",
+      "spanish": "dejaron su nombre en la historia",
+      "section": "exercise",
+      "audio": "majo-01-rekishi-ni-na-o-nokoshita.mp3",
+      "audioPending": true,
+      "audioText": "歴史に名を残した",
+      "tts": "歴史に名を残した",
+      "note": "La frase por sí sola no marca singular o plural; «dejaron» corresponde al contexto."
+    },
+    {
+      "id": "v09",
+      "japanese": "なのに",
+      "reading": "なのに",
+      "furigana": [
+        {
+          "text": "なのに"
+        }
+      ],
+      "romaji": "nanoni",
+      "spanish": "y aun así",
+      "section": "exercise",
+      "audio": "majo-01-nanoni.mp3",
+      "audioPending": true,
+      "audioText": "なのに",
+      "tts": "なのに"
+    },
+    {
+      "id": "v10",
+      "japanese": "さっさと",
+      "reading": "さっさと",
+      "furigana": [
+        {
+          "text": "さっさと"
+        }
+      ],
+      "romaji": "sassato",
+      "spanish": "de una vez, sin demora",
+      "section": "exercise",
+      "audio": "majo-01-sassato.mp3",
+      "audioPending": true,
+      "audioText": "さっさと",
+      "tts": "さっさと",
+      "note": "Puede sonar impaciente al dar una orden."
+    },
+    {
+      "id": "v11",
+      "japanese": "名家",
+      "reading": "めいか",
+      "furigana": [
+        {
+          "text": "名家",
+          "reading": "めいか"
+        }
+      ],
+      "romaji": "meika",
+      "spanish": "familia ilustre",
+      "section": "exercise",
+      "audio": "majo-01-meika.mp3",
+      "audioPending": true,
+      "audioText": "めいか",
+      "tts": "めいか"
+    },
+    {
+      "id": "v12",
+      "japanese": "その理由は",
+      "reading": "そのりゆうは",
+      "furigana": [
+        {
+          "text": "その"
+        },
+        {
+          "text": "理由",
+          "reading": "りゆう"
+        },
+        {
+          "text": "は"
+        }
+      ],
+      "romaji": "sono riyū wa",
+      "spanish": "la razón es…",
+      "section": "exercise",
+      "audio": "majo-01-sono-riyuu-wa.mp3",
+      "audioPending": true,
+      "audioText": "その理由は",
+      "tts": "その理由は",
+      "note": "La partícula は se pronuncia wa.",
+      "acceptedAnswers": [
+        "sono riyuu wa"
+      ]
+    },
+    {
+      "id": "v13",
+      "japanese": "極めて",
+      "reading": "きわめて",
+      "furigana": [
+        {
+          "text": "極",
+          "reading": "きわ"
+        },
+        {
+          "text": "めて"
+        }
+      ],
+      "romaji": "kiwamete",
+      "spanish": "sumamente",
+      "section": "exercise",
+      "audio": "majo-01-kiwamete.mp3",
+      "audioPending": true,
+      "audioText": "きわめて",
+      "tts": "きわめて"
+    },
+    {
+      "id": "v14",
+      "japanese": "単純",
+      "reading": "シンプル",
+      "furigana": [
+        {
+          "text": "単純",
+          "reading": "シンプル"
+        }
+      ],
+      "romaji": "shinpuru",
+      "spanish": "simple, sencillo",
+      "section": "exercise",
+      "audio": "majo-01-shinpuru.mp3",
+      "audioPending": true,
+      "audioText": "シンプル",
+      "tts": "シンプル",
+      "note": "Lectura indicada en el manga: シンプル. La lectura habitual de 単純 es たんじゅん (tanjun)."
+    },
+    {
+      "id": "v15",
+      "japanese": "闘技場は",
+      "reading": "ココは",
+      "furigana": [
+        {
+          "text": "闘技場",
+          "reading": "ココ"
+        },
+        {
+          "text": "は"
+        }
+      ],
+      "romaji": "koko wa",
+      "spanish": "aquí… (en la arena)",
+      "section": "exercise",
+      "audio": "majo-01-koko-wa.mp3",
+      "audioPending": true,
+      "audioText": "ココは",
+      "tts": "ココは",
+      "note": "El globo escribe 闘技場 y marca ココ encima: se dice koko wa. La lectura habitual del sustantivo es とうぎじょう.",
+      "acceptedAnswers": [
+        "ここは"
+      ]
+    },
+    {
+      "id": "v16",
+      "japanese": "少しづつ",
+      "reading": "すこしづつ",
+      "furigana": [
+        {
+          "text": "少",
+          "reading": "すこ"
+        },
+        {
+          "text": "しづつ"
+        }
+      ],
+      "romaji": "sukoshi zutsu",
+      "spanish": "poco a poco",
+      "section": "exercise",
+      "audio": "majo-01-sukoshi-zutsu.mp3",
+      "audioPending": true,
+      "audioText": "少しずつ",
+      "tts": "少しずつ",
+      "note": "La ficha conserva 少しづつ como en el globo. La grafía habitual es 少しずつ; ambas se pronuncian igual.",
+      "acceptedAnswers": [
+        "少しずつ",
+        "すこしずつ"
+      ]
+    },
+    {
+      "id": "t01",
+      "japanese": "魔女",
+      "reading": "まじょ",
+      "furigana": [
+        {
+          "text": "魔女",
+          "reading": "まじょ"
+        }
+      ],
+      "romaji": "majo",
+      "spanish": "bruja",
+      "section": "title",
+      "audio": "majo-01-majo.mp3",
+      "audioPending": true,
+      "audioText": "魔女",
+      "tts": "魔女"
+    },
+    {
+      "id": "t02",
+      "japanese": "大戦",
+      "reading": "たいせん",
+      "furigana": [
+        {
+          "text": "大戦",
+          "reading": "たいせん"
+        }
+      ],
+      "romaji": "taisen",
+      "spanish": "gran guerra, gran conflicto",
+      "section": "title",
+      "audio": "majo-01-taisen.mp3",
+      "audioPending": true,
+      "audioText": "たいせん",
+      "tts": "たいせん"
+    },
+    {
+      "id": "t03",
+      "japanese": "魔女大戦",
+      "reading": "まじょたいせん",
+      "furigana": [
+        {
+          "text": "魔女",
+          "reading": "まじょ"
+        },
+        {
+          "text": "大戦",
+          "reading": "たいせん"
+        }
+      ],
+      "romaji": "majo taisen",
+      "spanish": "Guerra de brujas (título breve)",
+      "section": "title",
+      "audio": "majo-01-majo-taisen.mp3",
+      "audioPending": true,
+      "audioText": "まじょたいせん",
+      "tts": "まじょたいせん"
+    },
+    {
+      "id": "t04",
+      "japanese": "32人",
+      "reading": "さんじゅうににん",
+      "furigana": [
+        {
+          "text": "32人",
+          "reading": "さんじゅうににん"
+        }
+      ],
+      "romaji": "sanjūni nin",
+      "spanish": "32 personas (contador de personas)",
+      "section": "title",
+      "audio": "majo-01-sanjuuni-nin.mp3",
+      "audioPending": true,
+      "audioText": "三十二人",
+      "tts": "三十二人",
+      "note": "人 se lee にん con 32.",
+      "acceptedAnswers": [
+        "三十二人",
+        "sanjuu ni nin"
+      ]
+    },
+    {
+      "id": "t05",
+      "japanese": "異才",
+      "reading": "いさい",
+      "furigana": [
+        {
+          "text": "異才",
+          "reading": "いさい"
+        }
+      ],
+      "romaji": "isai",
+      "spanish": "talento extraordinario",
+      "section": "title",
+      "audio": "majo-01-isai.mp3",
+      "audioPending": true,
+      "audioText": "いさい",
+      "tts": "いさい",
+      "note": "En 異才の魔女 describe el talento de las brujas."
+    },
+    {
+      "id": "t06",
+      "japanese": "殺し合う",
+      "reading": "ころしあう",
+      "furigana": [
+        {
+          "text": "殺",
+          "reading": "ころ"
+        },
+        {
+          "text": "し"
+        },
+        {
+          "text": "合",
+          "reading": "あ"
+        },
+        {
+          "text": "う"
+        }
+      ],
+      "romaji": "koroshiau",
+      "spanish": "matarse entre sí",
+      "section": "title",
+      "audio": "majo-01-koroshiau.mp3",
+      "audioPending": true,
+      "audioText": "殺し合う",
+      "tts": "殺し合う",
+      "note": "合う tras la raíz verbal indica reciprocidad: la acción se realiza mutuamente."
+    },
+    {
+      "id": "r01",
+      "japanese": "闘技場",
+      "reading": "とうぎじょう",
+      "furigana": [
+        {
+          "text": "闘技場",
+          "reading": "とうぎじょう"
+        }
+      ],
+      "romaji": "tōgijō",
+      "spanish": "arena de combate",
+      "section": "reading",
+      "audio": "majo-01-tougijou.mp3",
+      "audioPending": true,
+      "audioText": "とうぎじょう",
+      "tts": "とうぎじょう",
+      "note": "Lectura habitual fuera del globo que marca ココ.",
+      "acceptedAnswers": [
+        "tougijou"
+      ]
+    }
+  ]
+}
