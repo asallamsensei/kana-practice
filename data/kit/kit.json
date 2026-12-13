@@ -14,6 +14,7 @@
         "japones": "はな",
         "avanzado": "花",
         "espanol": "flor",
+        "pista": "planta",
         "audio": "hana_flor.mp3",
         "extra": ""
       },
@@ -21,6 +22,7 @@
         "japones": "はな",
         "avanzado": "鼻",
         "espanol": "nariz",
+        "pista": "parte del cuerpo",
         "audio": "hana_nariz.mp3",
         "extra": ""
       },
@@ -433,7 +435,8 @@
       {
         "japones": "こい",
         "avanzado": "恋",
-        "espanol": "amor",
+        "espanol": "amor (romántico)",
+        "pista": "sentimiento",
         "audio": "koi_amor.mp3",
         "extra": ""
       },
@@ -441,6 +444,7 @@
         "japones": "こい",
         "avanzado": "鯉",
         "espanol": "carpa",
+        "pista": "animal",
         "audio": "koi_pez.mp3",
         "extra": ""
       },
@@ -609,6 +613,7 @@
         "japones": "いし",
         "avanzado": "石",
         "espanol": "piedra",
+        "pista": "material",
         "audio": "ishi_piedra.mp3",
         "extra": ""
       },
@@ -616,6 +621,7 @@
         "japones": "いし",
         "avanzado": "意志",
         "espanol": "voluntad",
+        "pista": "determinación",
         "audio": "ishi_voluntad.mp3",
         "extra": ""
       },
@@ -727,7 +733,7 @@
       {
         "japones": "あした",
         "avanzado": "明日",
-        "espanol": "mañana",
+        "espanol": "mañana (día siguiente)",
         "audio": "ashita.mp3",
         "extra": ""
       }
@@ -889,13 +895,13 @@
       },
       {
         "japones": "アイスクリーム",
-        "espanol": "helado",
+        "espanol": "helado (forma completa)",
         "audio": "aisukuriimu.mp3",
         "extra": ""
       },
       {
         "japones": "アイス",
-        "espanol": "helado",
+        "espanol": "helado (forma abreviada)",
         "audio": "aisu.mp3",
         "extra": ""
       },
@@ -961,7 +967,7 @@
       },
       {
         "japones": "サンキュー",
-        "espanol": "gracias",
+        "espanol": "gracias (préstamo coloquial del inglés)",
         "audio": "sankyuu.mp3",
         "extra": ""
       },
@@ -1051,13 +1057,13 @@
       },
       {
         "japones": "ハンバーガー",
-        "espanol": "hamburguesa",
+        "espanol": "hamburguesa (forma completa)",
         "audio": "hanbaagaa.mp3",
         "extra": ""
       },
       {
         "japones": "バーガー",
-        "espanol": "hamburguesa",
+        "espanol": "hamburguesa (forma abreviada)",
         "audio": "baagaa.mp3",
         "extra": ""
       },
@@ -1069,13 +1075,13 @@
       },
       {
         "japones": "エコノミークラス",
-        "espanol": "clase económica",
+        "espanol": "clase económica (forma completa)",
         "audio": "ekonomiikurasu.mp3",
         "extra": ""
       },
       {
         "japones": "エコノミー",
-        "espanol": "clase económica",
+        "espanol": "clase económica (forma abreviada)",
         "audio": "ekonomii.mp3",
         "extra": ""
       },
@@ -1352,7 +1358,7 @@
       {
         "japones": "あい",
         "avanzado": "愛",
-        "espanol": "amor",
+        "espanol": "amor (afecto en sentido amplio)",
         "audio": "ai.mp3",
         "extra": ""
       },
@@ -1387,14 +1393,14 @@
       {
         "japones": "あお",
         "avanzado": "青",
-        "espanol": "azul",
+        "espanol": "azul (sustantivo)",
         "audio": "ao.mp3",
         "extra": ""
       },
       {
         "japones": "あおい",
         "avanzado": "青い",
-        "espanol": "azul",
+        "espanol": "azul (adjetivo)",
         "audio": "aoi.mp3",
         "extra": ""
       },
@@ -1464,7 +1470,7 @@
       {
         "japones": "あさ",
         "avanzado": "朝",
-        "espanol": "mañana",
+        "espanol": "mañana (parte del día)",
         "audio": "asa.mp3",
         "extra": ""
       },
@@ -1577,6 +1583,7 @@
         "japones": "はな",
         "avanzado": "花",
         "espanol": "flor",
+        "pista": "planta",
         "audio": "hana_flor.mp3",
         "extra": ""
       },
@@ -2269,7 +2276,7 @@
       {
         "japones": "あした",
         "avanzado": "明日",
-        "espanol": "mañana",
+        "espanol": "mañana (día siguiente)",
         "audio": "ashita.mp3",
         "extra": ""
       },
@@ -2405,7 +2412,7 @@
       },
       {
         "japones": "アイス",
-        "espanol": "helado, hielo",
+        "espanol": "helado (forma abreviada), hielo (según el contexto)",
         "audio": "aisu.mp3",
         "extra": ""
       },
@@ -2825,7 +2832,7 @@
       },
       {
         "japones": "サンキュー",
-        "espanol": "gracias coloquial (del inglés \"thank you\")",
+        "espanol": "gracias (préstamo coloquial del inglés)",
         "audio": "sankyuu.mp3",
         "extra": ""
       },
@@ -3408,6 +3415,7 @@
       {
         "japones": "木",
         "espanol": "árbol",
+        "pistaAudio": "naturaleza",
         "audio": "ki.mp3",
         "extra": ""
       },
@@ -3545,7 +3553,7 @@
       },
       {
         "japones": "男",
-        "espanol": "hombre",
+        "espanol": "hombre (uso general)",
         "audio": "otoko.mp3",
         "extra": ""
       },
@@ -3642,6 +3650,7 @@
       {
         "japones": "気",
         "espanol": "energía, espíritu",
+        "pistaAudio": "estado o ánimo",
         "audio": "ki.mp3",
         "extra": ""
       },
@@ -3935,7 +3944,7 @@
       },
       {
         "japones": "青",
-        "espanol": "azul, sustantivo",
+        "espanol": "azul (sustantivo)",
         "audio": "ao.mp3",
         "extra": ""
       },
@@ -3959,7 +3968,7 @@
       },
       {
         "japones": "青い",
-        "espanol": "azul, adjetivo",
+        "espanol": "azul (adjetivo)",
         "audio": "aoi.mp3",
         "extra": ""
       },
@@ -4067,7 +4076,7 @@
       },
       {
         "japones": "男性",
-        "espanol": "hombre",
+        "espanol": "hombre (registro formal)",
         "audio": "dansei.mp3",
         "extra": ""
       },
@@ -4205,7 +4214,7 @@
       },
       {
         "japones": "ありがとう",
-        "espanol": "gracias",
+        "espanol": "gracias (expresión japonesa habitual)",
         "audio": "arigatou.mp3",
         "extra": ""
       },
