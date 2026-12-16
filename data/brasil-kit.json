@@ -1286,27 +1286,23 @@
       "title": "Números",
       "blocks": [
         {
-          "text": "Los números son esenciales para cualquier viajero, ya sea para comprar, pedir comida, preguntar precios o dar información personal.",
-          "type": "text"
+          "type": "text",
+          "text": "Para pedir cantidades, entender precios y orientarte en Brasil."
         },
         {
-          "text": "Números básicos",
-          "type": "heading"
+          "type": "heading",
+          "text": "Del 0 al 10"
         },
         {
           "type": "table",
-          "source": 23,
           "rows": [
             [
               {
                 "text": "0"
               },
               {
-                "text": "Zero",
+                "text": "zero",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1314,12 +1310,8 @@
                 "text": "1"
               },
               {
-                "text": "Um / Uma",
+                "text": "um / uma",
                 "lang": "pt-BR"
-              },
-              {
-                "text": "(Masculino/Femenino)",
-                "rowspan": 2
               }
             ],
             [
@@ -1327,11 +1319,8 @@
                 "text": "2"
               },
               {
-                "text": "Dois / Duas",
+                "text": "dois / duas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1339,11 +1328,8 @@
                 "text": "3"
               },
               {
-                "text": "Três",
+                "text": "três",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1351,11 +1337,8 @@
                 "text": "4"
               },
               {
-                "text": "Quatro",
+                "text": "quatro",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1363,11 +1346,8 @@
                 "text": "5"
               },
               {
-                "text": "Cinco",
+                "text": "cinco",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1375,11 +1355,8 @@
                 "text": "6"
               },
               {
-                "text": "Seis",
+                "text": "seis",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1387,11 +1364,8 @@
                 "text": "7"
               },
               {
-                "text": "Sete",
+                "text": "sete",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1399,11 +1373,8 @@
                 "text": "8"
               },
               {
-                "text": "Oito",
+                "text": "oito",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1411,11 +1382,8 @@
                 "text": "9"
               },
               {
-                "text": "Nove",
+                "text": "nove",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1423,34 +1391,26 @@
                 "text": "10"
               },
               {
-                "text": "Dez",
+                "text": "dez",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ]
           ]
         },
         {
-          "text": "De 11 a 20 (Del 11 al 20)",
-          "type": "heading"
+          "type": "heading",
+          "text": "Del 11 al 20"
         },
         {
           "type": "table",
-          "source": 24,
           "rows": [
             [
               {
                 "text": "11"
               },
               {
-                "text": "Onze",
+                "text": "onze",
                 "lang": "pt-BR"
-              },
-              {
-                "text": "Quatorze y catorze son dos formas correctas de decir y escribir 14. Ambas se usan en Brasil.",
-                "rowspan": 10
               }
             ],
             [
@@ -1458,11 +1418,8 @@
                 "text": "12"
               },
               {
-                "text": "Doze",
+                "text": "doze",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1470,11 +1427,8 @@
                 "text": "13"
               },
               {
-                "text": "Treze",
+                "text": "treze",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1482,11 +1436,8 @@
                 "text": "14"
               },
               {
-                "text": "Quatorze / Catorze",
+                "text": "quatorze / catorze",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1494,11 +1445,8 @@
                 "text": "15"
               },
               {
-                "text": "Quinze",
+                "text": "quinze",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1506,11 +1454,8 @@
                 "text": "16"
               },
               {
-                "text": "Dezesseis",
+                "text": "dezesseis",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1518,11 +1463,8 @@
                 "text": "17"
               },
               {
-                "text": "Dezessete",
+                "text": "dezessete",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1530,11 +1472,8 @@
                 "text": "18"
               },
               {
-                "text": "Dezoito",
+                "text": "dezoito",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1542,11 +1481,8 @@
                 "text": "19"
               },
               {
-                "text": "Dezenove",
+                "text": "dezenove",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1554,44 +1490,38 @@
                 "text": "20"
               },
               {
-                "text": "Vinte",
+                "text": "vinte",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ]
           ]
         },
         {
-          "text": "",
-          "images": [
-            "assets/brasil-kit/img-06.jpg"
-          ],
-          "type": "text"
+          "type": "text",
+          "text": "Uno y dos: Elige según lo que cuentas: um café / uma água y dois cafés / duas águas."
         },
         {
-          "text": "Comparación de búsquedas de quatorze y catorze en Google Trends. Mide el interés de búsqueda del período de la gráfica, no cómo se pronuncia el número ni qué forma es más formal.",
-          "type": "text"
+          "type": "text",
+          "text": "El 14: Quatorze y catorze son correctos. Aprende una forma y reconoce la otra."
         },
         {
-          "text": "Dezenas (Decenas)",
-          "type": "heading"
+          "type": "heading",
+          "text": "Decenas y centenas"
+        },
+        {
+          "type": "heading",
+          "text": "Del 30 al 100"
         },
         {
           "type": "table",
-          "source": 25,
           "rows": [
             [
               {
                 "text": "30"
               },
               {
-                "text": "Trinta",
+                "text": "trinta",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1599,11 +1529,8 @@
                 "text": "40"
               },
               {
-                "text": "Quarenta",
+                "text": "quarenta",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1611,11 +1538,8 @@
                 "text": "50"
               },
               {
-                "text": "Cinquenta",
+                "text": "cinquenta",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1623,11 +1547,8 @@
                 "text": "60"
               },
               {
-                "text": "Sessenta",
+                "text": "sessenta",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1635,11 +1556,8 @@
                 "text": "70"
               },
               {
-                "text": "Setenta",
+                "text": "setenta",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1647,11 +1565,8 @@
                 "text": "80"
               },
               {
-                "text": "Oitenta",
+                "text": "oitenta",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1659,11 +1574,8 @@
                 "text": "90"
               },
               {
-                "text": "Noventa",
+                "text": "noventa",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1671,34 +1583,26 @@
                 "text": "100"
               },
               {
-                "text": "Cem",
+                "text": "cem",
                 "lang": "pt-BR"
-              },
-              {
-                "text": "En adelante: Cento e um, cento e dois…"
               }
             ]
           ]
         },
         {
-          "text": "Centenas e milhares (Cientos y miles)",
-          "type": "heading"
+          "type": "heading",
+          "text": "Del 200 al 900"
         },
         {
           "type": "table",
-          "source": 26,
           "rows": [
             [
               {
                 "text": "200"
               },
               {
-                "text": "Duzentos / Duzentas",
+                "text": "duzentos / duzentas",
                 "lang": "pt-BR"
-              },
-              {
-                "text": "(Masculino/Femenino)",
-                "rowspan": 6
               }
             ],
             [
@@ -1706,11 +1610,8 @@
                 "text": "300"
               },
               {
-                "text": "Trezentos / Trezentas",
+                "text": "trezentos / trezentas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1718,11 +1619,8 @@
                 "text": "400"
               },
               {
-                "text": "Quatrocentos / Quatrocentas",
+                "text": "quatrocentos / quatrocentas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1730,11 +1628,8 @@
                 "text": "500"
               },
               {
-                "text": "Quinhentos / Quinhentas",
+                "text": "quinhentos / quinhentas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1742,11 +1637,8 @@
                 "text": "600"
               },
               {
-                "text": "Seiscentos / Seiscentas",
+                "text": "seiscentos / seiscentas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1754,11 +1646,8 @@
                 "text": "700"
               },
               {
-                "text": "Setecentos / Setecentas",
+                "text": "setecentos / setecentas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
             ],
             [
@@ -1766,12 +1655,8 @@
                 "text": "800"
               },
               {
-                "text": "Oitocentos / Oitocentas",
+                "text": "oitocentos / oitocentas",
                 "lang": "pt-BR"
-              },
-              {
-                "text": "(Masculino/Femenino)",
-                "rowspan": 2
               }
             ],
             [
@@ -1779,23 +1664,42 @@
                 "text": "900"
               },
               {
-                "text": "Novecentos / Novecentas",
+                "text": "novecentos / novecentas",
                 "lang": "pt-BR"
-              },
-              {
-                "skip": true
               }
-            ],
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Cien no es ciento: Cem se usa para 100 exactos: cem reais. Del 101 al 199, usa cento: cento e um, cento e dois."
+        },
+        {
+          "type": "text",
+          "text": "Para unir: Usa e entre decenas y unidades: 23, vinte e três."
+        },
+        {
+          "type": "text",
+          "text": "Concuerda con lo que cuentas: Duzentos reais (doscientos reales), pero duzentas pessoas (doscientas personas)."
+        },
+        {
+          "type": "heading",
+          "text": "Miles, fracciones y medidas"
+        },
+        {
+          "type": "heading",
+          "text": "Miles y millones"
+        },
+        {
+          "type": "table",
+          "rows": [
             [
               {
                 "text": "1.000"
               },
               {
-                "text": "Mil",
+                "text": "mil",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1803,11 +1707,8 @@
                 "text": "2.000"
               },
               {
-                "text": "Dois mil",
+                "text": "dois mil",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1815,11 +1716,8 @@
                 "text": "10.000"
               },
               {
-                "text": "Dez mil",
+                "text": "dez mil",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1827,11 +1725,8 @@
                 "text": "100.000"
               },
               {
-                "text": "Cem mil",
+                "text": "cem mil",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ],
             [
@@ -1839,33 +1734,34 @@
                 "text": "1.000.000"
               },
               {
-                "text": "Um milhão",
+                "text": "um milhão",
                 "lang": "pt-BR"
-              },
-              {
-                "text": ""
               }
             ]
           ]
         },
         {
-          "text": "Frações e medidas comuns (Fracciones y medidas comunes)",
-          "type": "heading"
+          "type": "text",
+          "text": "Mil exactos: Para 1.000 se dice mil, sin um. Para 1.000.000, um milhão."
+        },
+        {
+          "type": "heading",
+          "text": "Fracciones y medidas"
         },
         {
           "type": "table",
-          "source": 27,
           "rows": [
             [
               {
                 "text": "1/2"
               },
               {
-                "text": "Meio / Meia (también: um meio)",
+                "text": "meio / meia",
                 "lang": "pt-BR"
               },
               {
-                "text": "Meio quilo, meia hora."
+                "text": "Meio quilo, meia hora.",
+                "lang": "pt-BR"
               }
             ],
             [
@@ -1873,11 +1769,12 @@
                 "text": "1/3"
               },
               {
-                "text": "Um terço",
+                "text": "um terço",
                 "lang": "pt-BR"
               },
               {
-                "text": ""
+                "text": "—",
+                "lang": "pt-BR"
               }
             ],
             [
@@ -1885,11 +1782,12 @@
                 "text": "1/4"
               },
               {
-                "text": "Um quarto",
+                "text": "um quarto",
                 "lang": "pt-BR"
               },
               {
-                "text": ""
+                "text": "—",
+                "lang": "pt-BR"
               }
             ],
             [
@@ -1897,11 +1795,12 @@
                 "text": "1/8"
               },
               {
-                "text": "Um oitavo",
+                "text": "um oitavo",
                 "lang": "pt-BR"
               },
               {
-                "text": ""
+                "text": "—",
+                "lang": "pt-BR"
               }
             ],
             [
@@ -1909,26 +1808,35 @@
                 "text": "1,5"
               },
               {
-                "text": "Um e meio / Uma e meia",
+                "text": "um e meio / uma e meia",
                 "lang": "pt-BR"
               },
               {
-                "text": "Um quilo e meio, uma hora e meia."
+                "text": "Um quilo e meio, uma hora e meia.",
+                "lang": "pt-BR"
               }
             ]
           ]
         },
         {
-          "text": "Exemplos (Ejemplos)",
-          "type": "heading"
+          "type": "text",
+          "text": "Medio o media: Meio quilo (medio kilo) y meia hora (media hora). Para la fracción ½ como número también se dice um meio."
+        },
+        {
+          "type": "heading",
+          "text": "Números en acción"
+        },
+        {
+          "type": "text",
+          "text": "Diez frases para el restaurante, el transporte y la calle."
         },
         {
           "type": "table",
-          "source": 28,
           "rows": [
             [
               {
-                "text": "Me dá um, por favor."
+                "text": "Me dá um, por favor.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Deme uno, por favor."
@@ -1936,7 +1844,8 @@
             ],
             [
               {
-                "text": "Quero dois, por favor."
+                "text": "Quero dois, por favor.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Quiero dos, por favor."
@@ -1944,7 +1853,8 @@
             ],
             [
               {
-                "text": "Quero três desses."
+                "text": "Quero três desses.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Quiero tres de esos."
@@ -1952,7 +1862,8 @@
             ],
             [
               {
-                "text": "Uma mesa para dois, por favor."
+                "text": "Uma mesa para dois, por favor.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Una mesa para dos, por favor."
@@ -1960,7 +1871,8 @@
             ],
             [
               {
-                "text": "Isso custa trinta e cinco reais."
+                "text": "Isso custa trinta e cinco reais.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Esto cuesta treinta y cinco reales."
@@ -1968,7 +1880,8 @@
             ],
             [
               {
-                "text": "Pegue o ônibus vinte e três."
+                "text": "Pegue o ônibus vinte e três.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Tome el autobús 23."
@@ -1976,7 +1889,8 @@
             ],
             [
               {
-                "text": "O ônibus sai às oito e meia."
+                "text": "O ônibus sai às oito e meia.",
+                "lang": "pt-BR"
               },
               {
                 "text": "El autobús sale a las ocho y media."
@@ -1984,15 +1898,17 @@
             ],
             [
               {
-                "text": "O hotel fica a duas quadras daqui."
+                "text": "O hotel fica a duas quadras daqui.",
+                "lang": "pt-BR"
               },
               {
-                "text": "El hotel está a dos cuadras de aquí."
+                "text": "El hotel queda a dos cuadras de aquí."
               }
             ],
             [
               {
-                "text": "Me vê um café e dois pães, por favor."
+                "text": "Me vê um café e dois pães, por favor.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Tráigame un café y dos panes, por favor."
@@ -2000,13 +1916,18 @@
             ],
             [
               {
-                "text": "Quero meio quilo de queijo."
+                "text": "Quero meio quilo de queijo.",
+                "lang": "pt-BR"
               },
               {
                 "text": "Quiero medio kilo de queso."
               }
             ]
           ]
+        },
+        {
+          "type": "text",
+          "text": "Al pedir: Me dá y me vê son expresiones coloquiales comunes en Brasil. Con por favor suenan corteses."
         }
       ]
     },
