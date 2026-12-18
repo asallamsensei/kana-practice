@@ -4,8 +4,8 @@ const SETTINGS_KEY='asallam_portugues_settings_v1';
 const BLOCK_LABELS={saludos:'Saludos',cotidiano:'Vida cotidiana',comida:'Comidas y bebidas',transporte:'Transporte y direcciones',social:'Vida social',aeroporto:'Aeropuerto',hospedagem:'Hospedaje',compras:'Compras y dinero',emergencias:'Emergencias',numeros:'Números y cantidades',cores:'Colores',tempo:'Tiempo y horarios',praia:'Playa',gramatica:'Gramática cotidiana'};
 const BLOCKS=Object.keys(BLOCK_LABELS);
 const MODES=['pt_es','es_pt','audio_es','audio_pt'];
-const defaults={direction:'mixed',length:40,matchLength:39,autoAudio:true,rate:1,theme:'dark',blocks:BLOCKS.slice()};
-function settingsValid(v){return v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>Object.hasOwn(defaults,k))&&(!Object.hasOwn(v,'direction')||['mixed',...MODES,'dictado'].includes(v.direction))&&(!Object.hasOwn(v,'length')||[0,10,20,40].includes(v.length))&&(!Object.hasOwn(v,'matchLength')||[0,9,21,39].includes(v.matchLength))&&(!Object.hasOwn(v,'autoAudio')||typeof v.autoAudio==='boolean')&&(!Object.hasOwn(v,'rate')||[.7,.85,1].includes(v.rate))&&(!Object.hasOwn(v,'blocks')||(Array.isArray(v.blocks)&&v.blocks.length>0&&new Set(v.blocks).size===v.blocks.length&&v.blocks.every(b=>BLOCKS.includes(b))))&&(!Object.hasOwn(v,'theme')||['dark','light'].includes(v.theme));}
+const defaults={direction:'mixed',length:40,matchLength:39,pairsPerBoard:4,autoAudio:true,rate:1,theme:'dark',blocks:BLOCKS.slice()};
+function settingsValid(v){return v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>Object.hasOwn(defaults,k))&&(!Object.hasOwn(v,'direction')||['mixed',...MODES,'dictado'].includes(v.direction))&&(!Object.hasOwn(v,'length')||[0,10,20,40].includes(v.length))&&(!Object.hasOwn(v,'matchLength')||[0,9,21,39].includes(v.matchLength))&&(!Object.hasOwn(v,'pairsPerBoard')||[3,4,6].includes(v.pairsPerBoard))&&(!Object.hasOwn(v,'autoAudio')||typeof v.autoAudio==='boolean')&&(!Object.hasOwn(v,'rate')||[.7,.85,1].includes(v.rate))&&(!Object.hasOwn(v,'blocks')||(Array.isArray(v.blocks)&&v.blocks.length>0&&new Set(v.blocks).size===v.blocks.length&&v.blocks.every(b=>BLOCKS.includes(b))))&&(!Object.hasOwn(v,'theme')||['dark','light'].includes(v.theme));}
 function readVariants(values){return Array.isArray(values)?[...new Set(values.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean))]:[];}
 function normalize(raw){if(!Array.isArray(raw)||!raw.length)throw Error('Catálogo vacío o incompatible.');const map=new Map();for(const group of raw){if(!BLOCKS.includes(group.bloque)||!Array.isArray(group.items))throw Error('Bloque incompatible.');for(const row of group.items){if(!row||['portugues','espanol'].some(k=>typeof row[k]!=='string'||!row[k].trim()))throw Error('Hay una entrada incompleta en el catálogo.');const item={pt:row.portugues.trim(),es:row.espanol.trim(),extra:String(row.extra||'').trim(),audio:safeAudioFile(row.audio),block:group.bloque,ptVariants:readVariants(row.variantes_pt),esVariants:readVariants(row.variantes_es),confusionGroup:typeof row.grupo_confusion==='string'?row.grupo_confusion:''};item.id=[item.pt,item.es].join('||');if(!map.has(item.id))map.set(item.id,item);}}return [...map.values()];}
 const audioMode=d=>['audio_es','audio_pt','dictado'].includes(d);
@@ -51,16 +51,16 @@ if(!root.document)return;
 const $=id=>document.getElementById(id), ledger=root.AsallamReviews;
 let settings={...defaults},settingsBroken=false;
 try{const raw=localStorage.getItem(SETTINGS_KEY);if(raw!==null){const v=JSON.parse(raw);if(!settingsValid(v))throw Error('Ajustes incompatibles.');settings={...defaults,...v};if(Array.isArray(v.blocks)&&v.blocks.length===BLOCKS.length-1&&BLOCKS.filter(b=>b!=='gramatica').every(b=>v.blocks.includes(b)))settings.blocks=BLOCKS.slice();if(settings.direction==='dictado')settings.direction='audio_pt';}else if(localStorage.getItem('asallam_ecosystem_theme')==='light')settings.theme='light';}catch{settingsBroken=true;}
-let catalog=[],current=null,activity='quiz',loaded=false,answered=false,session={correct:0,wrong:0,skipped:0,streak:0,errors:new Set()},reviewPending=null,reviewSize=0,pageSize=24,noticeTimer,summaryOpen=false,quizScopeDirty=false;
+let catalog=[],current=null,activity='match',loaded=false,answered=false,session={correct:0,wrong:0,skipped:0,streak:0,errors:new Set()},reviewPending=null,reviewSize=0,pageSize=24,noticeTimer,summaryOpen=false,quizScopeDirty=false;
 const selectedItems=()=>catalog.filter(x=>settings.blocks.includes(x.block));
-const matcher=root.AsallamLanguageMatching?.create({host:$('matching'),ledger,audioBusy:audioBusy,app:'portugues',items:selectedItems,reviewErrors:true,waitForCorrectAudio:true,waitForCue,sessionLength:()=>settings.matchLength,mixedTiles:true,concise:true,onAudioStop:stopAudio,onCorrectAudio:(item,options)=>playAudio(item,{...options,automatic:true}),labels:x=>[x.pt,x.es],langs:['pt-BR','es'],sideNames:['Portugués','Español'],conflicts:sameMeaningDomain,changed:()=>{if(loaded)updateStats();}});
+const matcher=root.AsallamLanguageMatching?.create({host:$('matching'),ledger,audioBusy:audioBusy,app:'portugues',items:selectedItems,reviewErrors:true,waitForCorrectAudio:true,waitForCue,boardSize:()=>settings.pairsPerBoard,autoAdvance:true,sessionLength:()=>settings.matchLength,mixedTiles:true,concise:true,onAudioStop:stopAudio,onCorrectAudio:(item,options)=>playAudio(item,{...options,automatic:true}),labels:x=>[x.pt,x.es],langs:['pt-BR','es'],sideNames:['Portugués','Español'],conflicts:sameMeaningDomain,changed:()=>{if(loaded)updateStats();}});
 const quizMusic=root.MatchMusic?.create({isBusy:audioBusy});
 function notice(message){clearTimeout(noticeTimer);$('notice').textContent=message;$('notice').hidden=false;noticeTimer=setTimeout(()=>{$('notice').hidden=true;},6000);}
 function saveSettings(){quizMusic?.cancel();if(settingsBroken){notice('Los ajustes guardados no se han modificado porque no se pudieron leer. Puedes continuar sin guardar cambios.');return;}try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch{notice('No se pudieron guardar los ajustes en este navegador.');}}
 function applyTheme(){$('theme').textContent=settings.theme==='light'?'☾':'☀';$('theme').setAttribute('aria-label',settings.theme==='light'?'Activar tema oscuro':'Activar tema claro');document.documentElement.dataset.theme=settings.theme;}
-applyTheme();for(const id of ['direction','length','matchLength','rate'])$(id).value=String(settings[id]);$('autoAudio').checked=settings.autoAudio;
+applyTheme();for(const id of ['direction','length','matchLength','pairsPerBoard','rate'])$(id).value=String(settings[id]);$('autoAudio').checked=settings.autoAudio;
 $('theme').onclick=()=>{settings.theme=settings.theme==='dark'?'light':'dark';applyTheme();saveSettings();};
-for(const id of ['direction','length','matchLength','rate'])$(id).onchange=()=>{settings[id]=id==='direction'?$(id).value:Number($(id).value);saveSettings();if(id==='direction'&&loaded&&activity==='quiz'&&!summaryOpen)nextQuestion(true);if(id==='length')writing?.reset();if(id==='matchLength')matcher?.reset();updateStats();};
+for(const id of ['direction','length','matchLength','pairsPerBoard','rate'])$(id).onchange=()=>{settings[id]=id==='direction'?$(id).value:Number($(id).value);saveSettings();if(id==='direction'&&loaded&&activity==='quiz'&&!summaryOpen)nextQuestion(true);if(id==='length')writing?.reset();if(id==='matchLength'||id==='pairsPerBoard')matcher?.reset();updateStats();};
 $('autoAudio').onchange=()=>{settings.autoAudio=$('autoAudio').checked;if(!settings.autoAudio){discardPendingAutoAudio();quizMusic?.cancel();}saveSettings();};
 // Pronunciation comes only from the shared MP3 bank. No voice fallback.
 const audioBase=new URL('data/portugues/',document.baseURI);
@@ -145,7 +145,7 @@ function switchActivity(next){
  activity=next;
  if(loaded&&activity==='match')matcher?.activate();
  if(loaded&&activity==='explore')explore();
- if(loaded&&activity==='quiz'&&quizScopeDirty&&!reviewPending&&!summaryOpen){nextQuestion(true);return;}
+ if(loaded&&activity==='quiz'&&(!current||quizScopeDirty)&&!reviewPending&&!summaryOpen){nextQuestion(true);return;}
  showPanels();
 }
 const writing=root.AsallamPortugueseWriting?.create({host:$('writing'),items:selectedItems,settings:()=>settings,ledger,changed:()=>updateStats(),notice});
@@ -222,6 +222,7 @@ function showPanels(){
  if(quizOptions)quizOptions.hidden=activity!=='quiz';
  if(lengthOptions)lengthOptions.hidden=activity!=='quiz'&&activity!=='write';
  if(matchOptions)matchOptions.hidden=activity!=='match';
+ $('exerciseTop').hidden=activity==='match';
  if(longSession)longSession.textContent=activity==='write'?'Toda la selección':'Sin límite';
  $('practice').hidden=!loaded||activity!=='quiz'||summaryOpen;
  $('exploring').hidden=!loaded||activity!=='explore';$('matching').hidden=!loaded||activity!=='match';
@@ -249,9 +250,9 @@ function renderQuestion(item,direction,{fallback=false}={}){
  let choicePool=selectedItems();if(!choicePool.includes(item))choicePool=[item,...choicePool];
  current={item,direction,heard:false,options:choices(item,direction,choicePool,Math.random,catalog)};
  answered=false;summaryOpen=false;
- $('prompt').textContent=audioMode(direction)?'Escucha y elige':direction==='pt_es'?item.pt:item.es;
+ $('prompt').textContent=audioMode(direction)?(direction==='audio_es'?'Escucha y elige en español':'Escucha y elige en portugués'):direction==='pt_es'?item.pt:item.es;
  $('prompt').lang=direction==='pt_es'?'pt-BR':'es';$('prompt').classList.toggle('pt',direction==='pt_es');
- $('pinyin').textContent='';$('questionLabel').textContent=(fallback?'Sin audio · ':'')+(audioMode(direction)?(direction==='audio_es'?'¿Qué significa lo que escuchas?':'¿Qué escuchas en portugués?'):direction==='pt_es'?'¿Qué significa en español?':'¿Cómo se dice en portugués?');
+ $('pinyin').textContent='';const label=$('questionLabel');label.textContent=audioMode(direction)?'':(fallback?'Sin audio · ':'')+(direction==='pt_es'?'Elige en español':'Elige en portugués');label.hidden=!label.textContent;
  $('listen').hidden=direction==='es_pt';$('feedback').hidden=true;$('feedback').replaceChildren();$('next').disabled=true;$('skip').disabled=false;
  $('options').replaceChildren();
  current.options.forEach((text,i)=>{
@@ -367,6 +368,6 @@ document.addEventListener('keydown',e=>{
 });
 root.addEventListener('pagehide',()=>{quizMusic?.cancel();stopAudio();});
 root.addEventListener('storage',e=>{if(e.key==='asallam_reviews_v1_portugues'||e.key===null){updateStats();if(activity==='explore'&&loaded)explore();}});
-async function load(){loaded=false;$('loading').hidden=false;$('loading').textContent='Cargando vocabulario…';$('retry').hidden=true;showPanels();try{if(!ledger)throw Error('No se pudo cargar el registro de repasos. Recarga la página.');const response=await fetch('data/brasil.json?v=kit-brasil-chavo-20261207');if(!response.ok)throw Error('No se pudo descargar el vocabulario.');catalog=normalize(await response.json());ledger.registerCatalog('portugues',catalog.map(x=>x.id));loaded=true;renderBlocks();$('loading').hidden=true;$('catalogIntro').textContent=catalog.length+' palabras y expresiones de Brasil · '+BLOCKS.length+' bloques';nextQuestion();if(activity==='explore')explore();if(activity==='match')matcher?.activate();if(settingsBroken)notice('No se pudieron leer los ajustes guardados. Se usan valores predeterminados sin sobrescribirlos.');}catch(error){$('loading').textContent=error.message||'No se pudo cargar el vocabulario.';$('retry').hidden=false;$('poolCount').textContent='Catálogo no disponible';showPanels();}}
+async function load(){loaded=false;$('loading').hidden=false;$('loading').textContent='Cargando vocabulario…';$('retry').hidden=true;showPanels();try{if(!ledger)throw Error('No se pudo cargar el registro de repasos. Recarga la página.');const response=await fetch('data/brasil.json?v=kit-brasil-chavo-20261207');if(!response.ok)throw Error('No se pudo descargar el vocabulario.');catalog=normalize(await response.json());ledger.registerCatalog('portugues',catalog.map(x=>x.id));loaded=true;renderBlocks();$('loading').hidden=true;$('catalogIntro').textContent=catalog.length+' palabras y expresiones de Brasil · '+BLOCKS.length+' bloques';if(activity==='quiz')nextQuestion();else showPanels();if(activity==='explore')explore();if(activity==='match')matcher?.activate();if(settingsBroken)notice('No se pudieron leer los ajustes guardados. Se usan valores predeterminados sin sobrescribirlos.');}catch(error){$('loading').textContent=error.message||'No se pudo cargar el vocabulario.';$('retry').hidden=false;$('poolCount').textContent='Catálogo no disponible';showPanels();}}
 $('retry').onclick=load;load();
 })(typeof window!=='undefined'?window:globalThis);
