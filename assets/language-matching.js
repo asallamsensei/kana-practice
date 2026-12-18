@@ -25,7 +25,21 @@ function advanceAutomatically(endSession=false){
   else newBoard();
  });
 }
-function pick(tile){if(!active||finished||locked||!tiles.includes(tile)||tile.matched||tile===first)return;if(first&&first.side===tile.side){first.button.classList.remove('is-selected');first.button.setAttribute('aria-pressed','false');first=null;}tile.button.classList.add('is-selected');tile.button.setAttribute('aria-pressed','true');if(!first){first=tile;return;}const previous=first;first=null;if(previous.item.id===tile.item.id){for(const t of [previous,tile]){t.matched=true;t.button.disabled=true;t.button.classList.remove('is-selected');t.button.classList.add('is-matched');t.button.setAttribute('aria-pressed','false');}correct++;streak++;completed.add(tile.item.id);const complete=tiles.every(x=>x.matched);if(config.onCorrectAudio){const valid=()=>active&&tiles.includes(tile)&&tile.matched;let done;const cue=new Promise(resolve=>{done=resolve;});if(config.waitForCorrectAudio)boardCues.push(cue);const after=(cancelled)=>{if(cancelled||!valid()){done();return;}try{Promise.resolve(config.onCorrectAudio(tile.item,{valid,automatic:true})).then(done,done);}catch{done();}};if(music)music.match({complete,after});else after();}else music?.match({complete});ledger.record(app,tile.item.id,'Emparejar','correct');feedback.textContent='✓ '+config.labels(tile.item).join(' · ');if(tiles.every(x=>x.matched)){round++;feedback.textContent+=' · Tablero completo.';}const atTarget=Boolean(sessionLength()&&correct>=sessionLength());
+function pick(tile){if(!active||finished||locked||!tiles.includes(tile)||tile.matched||tile===first)return;if(first&&first.side===tile.side){first.button.classList.remove('is-selected');first.button.setAttribute('aria-pressed','false');first=null;}tile.button.classList.add('is-selected');tile.button.setAttribute('aria-pressed','true');if(!first){first=tile;return;}const previous=first;first=null;if(previous.item.id===tile.item.id){for(const t of [previous,tile]){t.matched=true;t.button.disabled=true;t.button.classList.remove('is-selected');t.button.classList.add('is-matched');t.button.setAttribute('aria-pressed','false');}correct++;streak++;completed.add(tile.item.id);const complete=tiles.every(x=>x.matched);if(config.onCorrectAudio){
+const epoch=generation,valid=()=>active&&epoch===generation&&tiles.includes(tile)&&tile.matched;
+const separateFanfare=complete&&config.fanfareAfterAudio&&typeof music?.correct==='function';
+let done;const cue=new Promise(resolve=>{done=resolve;});
+if(config.waitForCorrectAudio)boardCues.push(cue);
+const afterAudio=()=>{
+ if(!separateFanfare||!valid()){done();return;}
+ try{music.correct(undefined,done);}catch{done();}
+};
+const after=cancelled=>{
+ if(cancelled||!valid()){done();return;}
+ try{Promise.resolve(config.onCorrectAudio(tile.item,{valid,automatic:true})).then(afterAudio,afterAudio);}catch{afterAudio();}
+};
+if(music)music.match({complete:complete&&!separateFanfare,after});else after();
+}else music?.match({complete});ledger.record(app,tile.item.id,'Emparejar','correct');feedback.textContent='✓ '+config.labels(tile.item).join(' · ');if(tiles.every(x=>x.matched)){round++;feedback.textContent+=' · Tablero completo.';}const atTarget=Boolean(sessionLength()&&correct>=sessionLength());
 if(config.autoAdvance&&complete){stats();show();advanceAutomatically(atTarget);return;}
 if(atTarget){finishSession(true);return;}stats();show();return;}wrong++;streak=0;if(review)mistakes.set(previous.item.id,previous.item);ledger.record(app,previous.item.id,'Emparejar','wrong');stats();feedback.textContent='✕ No son pareja. Inténtalo otra vez.';locked=true;for(const t of [previous,tile])t.button.classList.add('is-wrong');const epoch=generation;timer=root.setTimeout(()=>{if(epoch!==generation||!active)return;for(const t of [previous,tile]){t.button.classList.remove('is-selected','is-wrong');t.button.setAttribute('aria-pressed','false');}locked=false;timer=null;},650);}
 function activate(){active=true;if(!tiles.length)newBoard();
