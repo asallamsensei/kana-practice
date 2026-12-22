@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b19">
-<meta name="description" content="Kits de iniciación al japonés y al chino, preparación JLPT N5 a N1 y asesorías académicas con Asallam Sensei.">
+<meta name="description" content="Kits de iniciación al japonés y al chino, preparación JLPT N5 a N1, asesorías académicas y diseño de páginas web con Asallam Sensei.">
 <title>Asallam Sensei</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('asallam_ecosystem_theme')==='light'?'light':'dark'}catch(e){}</script>
 <style>
@@ -244,6 +244,11 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 .profile-copy .quote,.profile-copy .contact-note,.profile-copy .email,.profile-copy .contact-title{font-size:15px;line-height:1.35}
 }
 @media(max-width:370px){.profile-copy h1{font-size:20px}.profile-copy .powered{font-size:12px}}
+/* Dos servicios comerciales adicionales, en la tercera fila. */
+.path.path-web{--card-accent:#70d9b7;--card-tint:#52bc9b24}
+.path.path-other{--card-accent:#f2ac71;--card-tint:#dd985a24}
+:root[data-theme="light"] .path.path-web{--card-accent:#12684e}
+:root[data-theme="light"] .path.path-other{--card-accent:#94490b}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 </head>
@@ -283,6 +288,8 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 <!-- Preparación general retirada de esta portada; sigue disponible en Cerebros Fritos. <a class="path honor-card path-exams" href="https://cerebrosfritos.com/preparacion-examenes.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12l2 2 5-5m-7 9h8"/></svg></span><span><span class="path-title">Preparación para exámenes</span><span class="path-subtitle">Concursos de mérito · ICFES · UNAL · UNAM · JLPT y más</span></span><span class="path-arrow" aria-hidden="true">↗</span></a> -->
 <a class="path honor-card path-exams" href="#jlpt" data-panel="jlpt"><span class="path-symbol" lang="ja" aria-hidden="true">試</span><span><span class="path-title">Preparación para el JLPT</span><span class="path-subtitle">N5 · N4 · N3 · N2 · N1</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-tutoring" href="#asesorias" data-panel="asesorias"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span><span><span class="path-title">Asesorías Académicas</span><span class="path-subtitle">TESIS · APA · materias universitarias</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
+<a class="path honor-card path-web" href="#diseno-web" data-panel="diseno-web"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18m-11 4-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/></svg></span><span><span class="path-title">Diseño de páginas web</span><span class="path-subtitle">Con dominio propio · Bueno, bonito y barato</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
+<a class="path honor-card path-other" href="#otros" data-panel="otros"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span><span class="path-title">Otros cursos y servicios</span><span class="path-subtitle">Idiomas · Formación y más</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 </nav>
 <p class="language-note" hidden>Some learning activities open in Spanish.</p>
 </main>
@@ -294,6 +301,8 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 <dialog id="kit" aria-labelledby="kit-title"><div class="dialog-head"><h2 id="kit-title">Kit de iniciación al japonés</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Tus materiales iniciales en PDF: hiragana, katakana, kanji y vocabulario N5.</p><p class="price">US$5</p><p class="fine">Si me escribes durante un vivo, tienes descuento. Consúltame las condiciones.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20kit%20de%20iniciaci%C3%B3n%20al%20japon%C3%A9s." target="_blank" rel="noopener noreferrer">Consultar por el kit <span aria-hidden="true">↗</span></a><a class="dialog-link" href="japones.html">Ir a la práctica gratuita <span aria-hidden="true">→</span></a></div></dialog>
 <dialog id="kit-chino" aria-labelledby="kit-chino-title"><div class="dialog-head"><h2 id="kit-chino-title">Kit de iniciación al chino</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Cinco cuadernillos en PDF para practicar palabras básicas, pinyin, hanzi y frases. Incluyen ejercicios de escritura y diálogos.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20kit%20de%20iniciaci%C3%B3n%20al%20chino." target="_blank" rel="noopener noreferrer">Consultar por el kit <span aria-hidden="true">↗</span></a></div></dialog>
 <dialog id="jlpt" aria-labelledby="jlpt-title"><div class="dialog-head"><h2 id="jlpt-title">Preparación para el JLPT</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Prepárate para el examen de japonés desde N5 hasta N1. Cuéntame a qué nivel quieres presentarte.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20preparaci%C3%B3n%20para%20el%20JLPT." target="_blank" rel="noopener noreferrer">Consultar por la preparación <span aria-hidden="true">↗</span></a></div></dialog>
+<dialog id="diseno-web" aria-labelledby="diseno-web-title"><div class="dialog-head"><h2 id="diseno-web-title">Diseño de páginas web</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Tu negocio en internet, con dominio propio. Cuéntame qué necesitas y te preparo una cotización. Consulta por entrega el mismo día para páginas sencillas.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20dise%C3%B1o%20de%20una%20p%C3%A1gina%20web%20con%20dominio%20propio." target="_blank" rel="noopener noreferrer">Cotizar mi página web <span aria-hidden="true">↗</span></a></div></dialog>
+<dialog id="otros" aria-labelledby="otros-title"><div class="dialog-head"><h2 id="otros-title">Otros cursos y servicios</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Cursos de japonés, chino, coreano, inglés y portugués. Preparación para concursos de méritos y exámenes de ingreso. Cuéntame qué quieres aprender o qué servicio necesitas.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20tus%20otros%20cursos%20y%20servicios." target="_blank" rel="noopener noreferrer">Consultar cursos y servicios <span aria-hidden="true">↗</span></a></div></dialog>
 <script>
 (()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme');
 // Only the home page is bilingual. Keep all learning tool URLs unchanged.
@@ -318,7 +327,7 @@ document.querySelectorAll('[data-home-lang]').forEach(link=>{
 if(english){
   root.lang='en';
   document.title='Asallam Sensei | Language learning and tutoring';
-  $('meta[name="description"]').content='Japanese and Chinese starter kits, JLPT N5–N1 preparation and academic tutoring with Asallam Sensei.';
+  $('meta[name="description"]').content='Japanese and Chinese starter kits, JLPT N5–N1 preparation, academic tutoring and website design with Asallam Sensei.';
   for(const [selector,label] of [
     ['.brand','Asallam Sensei, home'],['.top-actions','Site options'],
     ['.language-picker','Homepage language'],['.profile-card','Contact information'],
@@ -341,6 +350,16 @@ if(english){
     ['.path-japanese .path-title','Japanese'],['.path[href="herramientas-ingles.html"] .path-title','English'],
     ['.path[href="#asesorias"] .path-title','Academic Tutoring'],
     ['.path[href="#asesorias"] .path-subtitle','THESIS SUPPORT · APA STYLE · UNIVERSITY SUBJECTS'],
+    ['.path[href="#diseno-web"] .path-title','Website Design'],
+    ['.path[href="#diseno-web"] .path-subtitle','Your own domain · Quality design at an affordable price'],
+    ['#diseno-web-title','Website Design'],
+    ['#diseno-web > p','Bring your business online with your own domain. Tell me what you need and I’ll prepare a quote. Ask about same-day delivery for simple websites.'],
+    ['#diseno-web .dialog-link','Request a website quote '],
+    ['.path[href="#otros"] .path-title','Other Courses and Services'],
+    ['.path[href="#otros"] .path-subtitle','Languages · Training and more'],
+    ['#otros-title','Other Courses and Services'],
+    ['#otros > p','Japanese, Chinese, Korean, English and Portuguese courses. Preparation for civil service and entrance exams. Tell me what you want to learn or what service you need.'],
+    ['#otros .dialog-link','Ask about courses and services '],
     ['.path-chinese .path-title','Chinese'],['.path-korean .path-title','Korean'],
     ['.path-portuguese .path-title','Portuguese'],['footer a','Hall of Fame 🏆'],
     ['#ingles-title','English Through Songs'],
@@ -367,7 +386,9 @@ if(english){
     ['asesorias','Hi, I’d like more information about academic tutoring.'],
     ['kit','Hi, I’d like to know more about the Japanese Starter Kit.'],
     ['kit-chino','Hi, I’d like to know more about the Chinese Starter Kit.'],
-    ['jlpt','Hi, I’d like to know more about JLPT preparation.']
+    ['jlpt','Hi, I’d like to know more about JLPT preparation.'],
+    ['diseno-web','Hi, I’d like a quote for a website with my own domain.'],
+    ['otros','Hi, I’d like to know more about your other courses and services.']
   ]){
     const link=$('#'+id+' .dialog-link[href^="https://wa.me/"]');
     const target=new URL(link.href);
@@ -379,7 +400,7 @@ if(english){
 if(japanese){
   root.lang='ja';
   document.title='Asallam Sensei | 語学学習・個別指導';
-  $('meta[name="description"]').content='Asallam Senseiの日本語・中国語入門キット、JLPT N5〜N1対策、個別指導をご案内します。';
+  $('meta[name="description"]').content='Asallam Senseiの日本語・中国語入門キット、JLPT N5〜N1対策、個別指導、ウェブサイト制作をご案内します。';
   for(const [selector,label] of [
     ['.brand','Asallam Sensei ホーム'],['.top-actions','サイト設定'],
     ['.language-picker','トップページの言語'],['.profile-card','お問い合わせ'],
@@ -402,6 +423,16 @@ if(japanese){
     ['.path-japanese .path-title','日本語'],['.path[href="herramientas-ingles.html"] .path-title','英語'],
     ['.path[href="#asesorias"] .path-title','学習・論文サポート'],
     ['.path[href="#asesorias"] .path-subtitle','論文・APAスタイル・大学の科目'],
+    ['.path[href="#diseno-web"] .path-title','ウェブサイト制作'],
+    ['.path[href="#diseno-web"] .path-subtitle','独自ドメイン・高品質・お手頃な価格'],
+    ['#diseno-web-title','ウェブサイト制作'],
+    ['#diseno-web > p','独自ドメインでビジネスのウェブサイトを制作します。ご希望を伺い、お見積もりいたします。シンプルなサイトの当日納品についてもご相談ください。'],
+    ['#diseno-web .dialog-link','ウェブサイト制作の見積もりを依頼する '],
+    ['.path[href="#otros"] .path-title','その他の講座・サービス'],
+    ['.path[href="#otros"] .path-subtitle','語学・学習サポートなど'],
+    ['#otros-title','その他の講座・サービス'],
+    ['#otros > p','日本語、中国語、韓国語、英語、ポルトガル語の講座。公務員採用試験や入学試験の対策。学びたい内容や必要なサービスについてご相談ください。'],
+    ['#otros .dialog-link','講座・サービスについて問い合わせる '],
     ['.path-chinese .path-title','中国語'],['.path-korean .path-title','韓国語'],
     ['.path-portuguese .path-title','ポルトガル語'],['footer a','名誉の殿堂 🏆'],
     ['#ingles-title','歌で学ぶ英語'],
@@ -429,7 +460,9 @@ if(japanese){
     ['asesorias','こんにちは。個別指導について詳しく教えていただけますか。'],
     ['kit','こんにちは。日本語入門キットについて詳しく教えていただけますか。'],
     ['kit-chino','こんにちは。中国語入門キットについて詳しく教えていただけますか。'],
-    ['jlpt','こんにちは。JLPT対策について詳しく教えていただけますか。']
+    ['jlpt','こんにちは。JLPT対策について詳しく教えていただけますか。'],
+    ['diseno-web','こんにちは。独自ドメインのウェブサイト制作について見積もりをお願いします。'],
+    ['otros','こんにちは。その他の講座・サービスについて詳しく教えていただけますか。']
   ]){
     const link=$('#'+id+' .dialog-link[href^="https://wa.me/"]');
     const target=new URL(link.href);
