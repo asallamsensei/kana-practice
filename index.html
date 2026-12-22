@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b19">
-<meta name="description" content="Kit de iniciación al japonés, preparación para exámenes y asesorías académicas con Asallam Sensei.">
+<meta name="description" content="Kits de iniciación al japonés y al chino, preparación JLPT N5 a N1 y asesorías académicas con Asallam Sensei.">
 <title>Asallam Sensei</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('asallam_ecosystem_theme')==='light'?'light':'dark'}catch(e){}</script>
 <style>
@@ -159,7 +159,7 @@ dialog ul,.dialog-link,summary{font-size:15px}
 .section-label{margin:15px 0 8px}
 .paths{margin-top:0;grid-auto-rows:auto;gap:10px}
 .path{min-height:94px;padding:14px}
-.path-kit{grid-column:1/-1;min-height:86px}
+.path-kit{grid-column:auto}
 footer{margin-top:18px}
 @media(max-width:760px){
 .topbar{display:flex;justify-content:space-between;height:58px;gap:7px;border-bottom:1px solid var(--line)}
@@ -194,6 +194,37 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 .avatar{width:65px;height:65px}
 .path-title{font-size:17px}
 }
+/* Segunda revisión comercial: perfil de dos columnas, servicios de igual tamaño. */
+.profile-top{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:center;justify-content:stretch}
+.profile-media{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.profile-media .avatar{width:116px;height:116px}
+.profile-media .socials{display:grid;grid-template-columns:repeat(4,36px);gap:5px;margin:0}
+.profile-media .social-pill{width:36px;height:36px;min-height:36px;padding:6px;border-radius:9px}
+.profile-media .social-pill img{width:22px;height:22px}
+.profile-copy h1{font-size:clamp(23px,4vw,32px)}
+.profile-copy .powered{display:block;position:static;vertical-align:baseline;margin:2px 0 0;font-size:11px}
+.profile-copy .quote{margin:7px 0 9px}
+.profile-copy .contact-title a{justify-content:flex-start}
+.profile-copy .email{margin:7px 0 0}
+.paths{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+.path{min-height:104px}
+.path.path-kit-chinese{--card-accent:#ff8f91;--card-tint:#ed777b24}
+.path.path-exams{--card-accent:#79baff;--card-tint:#619bed30}
+:root[data-theme="light"] .path.path-kit-chinese{--card-accent:#a52738}
+:root[data-theme="light"] .path.path-exams{--card-accent:#144f9d}
+@media(max-width:760px){
+.profile-top{grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.profile-media .avatar{width:94px;height:94px}
+.profile-media .socials{grid-template-columns:repeat(2,44px);gap:4px}
+.profile-media .social-pill{width:44px;height:34px;min-height:34px}
+.profile-copy h1{font-size:clamp(20px,5vw,26px)}
+.profile-copy .powered{font-size:10px}
+.profile-copy .quote{margin:6px 0}
+.profile-copy .email{font-size:11px;overflow-wrap:anywhere}
+.paths{grid-template-columns:minmax(0,1fr)}
+.path{min-height:78px}
+}
+@media(max-width:370px){.profile-top{grid-template-columns:90px minmax(0,1fr);gap:9px}.profile-media .avatar{width:80px;height:80px}.profile-media .socials{grid-template-columns:repeat(2,38px)}.profile-media .social-pill{width:38px}.profile-copy h1{font-size:19px}.profile-copy .contact-title{font-size:13px}}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 </head>
@@ -212,18 +243,26 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 </header>
 <main class="home" id="main">
 <section class="profile-card honor-card" aria-label="Mi tarjeta de presentación">
-<div class="profile-top"><img class="avatar" src="data/asallam.jpg" alt="Asallam Sensei" width="104" height="104" fetchpriority="high"><div class="profile-copy"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p><p class="contact-title"><a href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: @asallamsensei"><img src="data/paginas/whatsapp.png" alt="" width="22" height="22"><span>@asallamsensei</span></a></p><p class="contact-note">Si TikTok o WhatsApp no colaboran,<br>guarda mi contacto y escríbeme.</p></div></div>
-<div class="socials" aria-label="Mis redes"><a class="social-pill" href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img src="data/paginas/whatsapp.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://instagram.com/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="data/paginas/instagram.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://tiktok.com/@asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img src="data/paginas/tiktok.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://youtube.com/@asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="data/paginas/youtube.png" alt="" width="19" height="19"></a></div><a class="email" href="mailto:asallamsensei@gmail.com">asallamsensei@gmail.com</a>
+<div class="profile-top">
+  <div class="profile-media"><img class="avatar" src="data/asallam.jpg" alt="Asallam Sensei" width="104" height="104" fetchpriority="high">
+    <div class="socials" aria-label="Mis redes"><a class="social-pill" href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img src="data/paginas/whatsapp.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://instagram.com/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="data/paginas/instagram.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://tiktok.com/@asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img src="data/paginas/tiktok.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://youtube.com/@asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="data/paginas/youtube.png" alt="" width="19" height="19"></a></div></div>
+  <div class="profile-copy"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p><p class="contact-title"><a href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: @asallamsensei"><img src="data/paginas/whatsapp.png" alt="" width="22" height="22"><span>@asallamsensei</span></a></p><p class="contact-note">Si TikTok o WhatsApp no colaboran,<br>guarda mi contacto y escríbeme.</p>
+    <a class="email" href="mailto:asallamsensei@gmail.com">asallamsensei@gmail.com</a></div>
+</div>
 </section>
 <p class="section-label">Elige tu camino</p>
 <nav class="paths" aria-label="Áreas de aprendizaje">
 <a class="path honor-card path-kit" href="#kit" data-panel="kit"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4V4Zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-3h3V4Z"/></svg></span><span><span class="path-title">Kit de Iniciación al Japonés</span><span class="path-subtitle">Escribe durante el vivo para obtener un descuento 😏</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
-<!-- Accesos de idiomas ocultos en la portada comercial. Conservar páginas y URLs para alumnos.\n<a class="path honor-card path-japanese" href="japones.html"><span class="path-symbol" lang="ja" aria-hidden="true">あ</span><span><span class="path-title">Japonés</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span><img class="mobile-character mobile-nezuko" aria-hidden="true" data-decor="data/pictures/chibi-nezuko.png" alt="" width="1254" height="1254" decoding="async" fetchpriority="low"></a>
+<a class="path honor-card path-kit-chinese" href="#kit-chino" data-panel="kit-chino"><span class="path-symbol" lang="zh" aria-hidden="true">中</span><span><span class="path-title">Kit de Iniciación al Chino</span><span class="path-subtitle">5 cuadernillos para aprender y escribir</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
+<!-- Accesos de idiomas ocultos en la portada comercial. Conservar páginas y URLs para alumnos.
+<a class="path honor-card path-japanese" href="japones.html"><span class="path-symbol" lang="ja" aria-hidden="true">あ</span><span><span class="path-title">Japonés</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span><img class="mobile-character mobile-nezuko" aria-hidden="true" data-decor="data/pictures/chibi-nezuko.png" alt="" width="1254" height="1254" decoding="async" fetchpriority="low"></a>
 <a class="path honor-card path-chinese" href="chino-herramientas.html"><span class="path-symbol" lang="zh" aria-hidden="true">中</span><span><span class="path-title">Chino</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-korean" href="coreano.html"><span class="path-symbol" lang="ko" aria-hidden="true">한</span><span><span class="path-title">Coreano</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-english" href="herramientas-ingles.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg></span><span><span class="path-title">Inglés</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-portuguese" href="portugues.html"><span class="path-symbol" lang="pt" aria-hidden="true">ã</span><span><span class="path-title">Portugués</span><span class="path-subtitle">Herramientas para aprender y repasar</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
--->\n<a class="path honor-card path-exams" href="https://cerebrosfritos.com/preparacion-examenes.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12l2 2 5-5m-7 9h8"/></svg></span><span><span class="path-title">Preparación para exámenes</span><span class="path-subtitle">Concursos de mérito · ICFES · UNAL · UNAM · JLPT y más</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
+-->
+<!-- Preparación general retirada de esta portada; sigue disponible en Cerebros Fritos. <a class="path honor-card path-exams" href="https://cerebrosfritos.com/preparacion-examenes.html"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12l2 2 5-5m-7 9h8"/></svg></span><span><span class="path-title">Preparación para exámenes</span><span class="path-subtitle">Concursos de mérito · ICFES · UNAL · UNAM · JLPT y más</span></span><span class="path-arrow" aria-hidden="true">↗</span></a> -->
+<a class="path honor-card path-exams" href="#jlpt" data-panel="jlpt"><span class="path-symbol" lang="ja" aria-hidden="true">試</span><span><span class="path-title">Preparación para el JLPT</span><span class="path-subtitle">N5 · N4 · N3 · N2 · N1</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 <a class="path honor-card path-tutoring" href="#asesorias" data-panel="asesorias"><span class="path-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span><span><span class="path-title">Asesorías Académicas</span><span class="path-subtitle">TESIS · APA · materias universitarias</span></span><span class="path-arrow" aria-hidden="true">↗</span></a>
 </nav>
 <p class="language-note" hidden>Some learning activities open in Spanish.</p>
@@ -234,6 +273,8 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 <dialog id="ingles" aria-labelledby="ingles-title"><div class="dialog-head"><h2 id="ingles-title">Inglés con canciones</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Escucha, imita y habla con las canciones que te gustan. Practica con estas herramientas gratuitas o consúltame por el curso.</p><div class="dialog-links"><a class="dialog-link" href="ingles.html">Practicar vocabulario <span aria-hidden="true">→</span></a><a class="dialog-link" href="englishmemory.html">English Memory <span aria-hidden="true">→</span></a><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Ingl%C3%A9s%20con%20canciones." target="_blank" rel="noopener noreferrer">Consultar el curso <span aria-hidden="true">↗</span></a></div></dialog>
 <dialog id="asesorias" aria-labelledby="asesorias-title"><div class="dialog-head"><h2 id="asesorias-title">Asesorías académicas</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Acompañamiento en tesis y normas APA, y apoyo para preparar talleres y parciales. Cuéntame el tema y lo revisamos juntos.</p><details><summary>Materias en las que puedo orientarte</summary><p>Estadística, cálculo, física, química, contabilidad, inglés, ecuaciones diferenciales, álgebra y estática.</p></details><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20acad%C3%A9mica." target="_blank" rel="noopener noreferrer">Consultar asesoría <span aria-hidden="true">↗</span></a></div></dialog>
 <dialog id="kit" aria-labelledby="kit-title"><div class="dialog-head"><h2 id="kit-title">Kit de iniciación al japonés</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Tus materiales iniciales en PDF: hiragana, katakana, kanji y vocabulario N5.</p><p class="price">US$5</p><p class="fine">Si me escribes durante un vivo, tienes descuento. Consúltame las condiciones.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20kit%20de%20iniciaci%C3%B3n%20al%20japon%C3%A9s." target="_blank" rel="noopener noreferrer">Consultar por el kit <span aria-hidden="true">↗</span></a><a class="dialog-link" href="japones.html">Ir a la práctica gratuita <span aria-hidden="true">→</span></a></div></dialog>
+<dialog id="kit-chino" aria-labelledby="kit-chino-title"><div class="dialog-head"><h2 id="kit-chino-title">Kit de iniciación al chino</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Cinco cuadernillos en PDF para practicar palabras básicas, pinyin, hanzi y frases. Incluyen ejercicios de escritura y diálogos.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20kit%20de%20iniciaci%C3%B3n%20al%20chino." target="_blank" rel="noopener noreferrer">Consultar por el kit <span aria-hidden="true">↗</span></a></div></dialog>
+<dialog id="jlpt" aria-labelledby="jlpt-title"><div class="dialog-head"><h2 id="jlpt-title">Preparación para el JLPT</h2><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div><p>Prepárate para el examen de japonés desde N5 hasta N1. Cuéntame a qué nivel quieres presentarte.</p><div class="dialog-links"><a class="dialog-link" href="https://wa.me/asallamsensei?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20preparaci%C3%B3n%20para%20el%20JLPT." target="_blank" rel="noopener noreferrer">Consultar por la preparación <span aria-hidden="true">↗</span></a></div></dialog>
 <script>
 (()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme');
 // Only the home page is bilingual. Keep all learning tool URLs unchanged.
@@ -244,7 +285,8 @@ const english=currentLanguage==='en',japanese=currentLanguage==='ja';
 const $=selector=>document.querySelector(selector);
 const directText=(selector,value)=>{
   const el=$(selector);
-  if(!el)return; // Las tarjetas de idiomas pueden estar ocultas por comentario HTML.\n  const node=Array.from(el.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+  if(!el)return; // Las tarjetas de idiomas pueden estar ocultas por comentario HTML.
+  const node=Array.from(el.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
   if(node)node.textContent=value;
 };
 document.querySelectorAll('[data-home-lang]').forEach(link=>{
@@ -257,7 +299,7 @@ document.querySelectorAll('[data-home-lang]').forEach(link=>{
 if(english){
   root.lang='en';
   document.title='Asallam Sensei | Language learning and tutoring';
-  $('meta[name="description"]').content='Japanese starter kit, exam preparation and academic tutoring with Asallam Sensei.';
+  $('meta[name="description"]').content='Japanese and Chinese starter kits, JLPT N5–N1 preparation and academic tutoring with Asallam Sensei.';
   for(const [selector,label] of [
     ['.brand','Asallam Sensei, home'],['.top-actions','Site options'],
     ['.language-picker','Homepage language'],['.profile-card','Contact information'],
@@ -269,6 +311,14 @@ if(english){
     ['.quote','“The more you practice, the more you learn.”'],['.section-label','Choose what to learn'],
     ['.path[href="#kit"] .path-title','Japanese Starter Kit'],
     ['.path[href="#kit"] .path-subtitle','Message me during a livestream for a discount 😏'],
+    ['.path[href="#kit-chino"] .path-title','Chinese Starter Kit'],
+    ['.path[href="#kit-chino"] .path-subtitle','5 workbooks for learning and writing'],
+    ['#kit-chino-title','Chinese Starter Kit'],
+    ['#kit-chino > p','Five PDF workbooks for basic words, pinyin, hanzi and phrases. Includes writing exercises and dialogues.'],
+    ['#kit-chino .dialog-link','Ask about the kit '],
+    ['#jlpt-title','JLPT Preparation'],
+    ['#jlpt > p','Prepare for the Japanese language exam from N5 to N1. Tell me which level you are aiming for.'],
+    ['#jlpt .dialog-link','Ask about preparation '],
     ['.path-japanese .path-title','Japanese'],['.path[href="herramientas-ingles.html"] .path-title','English'],
     ['.path[href="#asesorias"] .path-title','Academic Tutoring'],
     ['.path[href="#asesorias"] .path-subtitle','THESIS SUPPORT · APA STYLE · UNIVERSITY SUBJECTS'],
@@ -290,15 +340,15 @@ if(english){
     ['#kit .dialog-link:nth-child(2)','Open free Japanese practice ']
   ])directText(selector,value);
   document.querySelectorAll('.paths a:not([data-panel]):not(.path-exams) .path-subtitle').forEach(el=>el.textContent='Tools for learning and review');
-  $('.path-exams').href='https://cerebrosfritos.com/preparacion-examenes.html?lang=en';
-  $('.path-exams .path-title').textContent="Exam preparation";
-  $('.path-exams .path-subtitle').textContent="Civil service exams · ICFES · UNAL · UNAM · JLPT and more";
+  $('.path-exams .path-title').textContent="JLPT Preparation";
   $('.contact-note').replaceChildren(document.createTextNode('If TikTok or WhatsApp is giving you trouble,'),document.createElement('br'),document.createTextNode('save my contact and send me a message.'));
   // No mostramos avisos de herramientas de idiomas en la portada comercial.
   for(const [id,body] of [
     ['ingles','Hi, I’d like to know more about the English Through Songs course.'],
     ['asesorias','Hi, I’d like more information about academic tutoring.'],
-    ['kit','Hi, I’d like to know more about the Japanese Starter Kit.']
+    ['kit','Hi, I’d like to know more about the Japanese Starter Kit.'],
+    ['kit-chino','Hi, I’d like to know more about the Chinese Starter Kit.'],
+    ['jlpt','Hi, I’d like to know more about JLPT preparation.']
   ]){
     const link=$('#'+id+' .dialog-link[href^="https://wa.me/"]');
     const target=new URL(link.href);
@@ -310,7 +360,7 @@ if(english){
 if(japanese){
   root.lang='ja';
   document.title='Asallam Sensei | 語学学習・個別指導';
-  $('meta[name="description"]').content='Asallam Senseiの日本語入門キット、試験対策、個別指導をご案内します。';
+  $('meta[name="description"]').content='Asallam Senseiの日本語・中国語入門キット、JLPT N5〜N1対策、個別指導をご案内します。';
   for(const [selector,label] of [
     ['.brand','Asallam Sensei ホーム'],['.top-actions','サイト設定'],
     ['.language-picker','トップページの言語'],['.profile-card','お問い合わせ'],
@@ -322,6 +372,14 @@ if(japanese){
     ['.quote','「練習すればするほど、身につく。」'],['.section-label','学びたい分野を選ぶ'],
     ['.path[href="#kit"] .path-title','日本語入門キット'],
     ['.path[href="#kit"] .path-subtitle','ライブ配信中にメッセージを送ると割引になります 😏'],
+    ['.path[href="#kit-chino"] .path-title','中国語入門キット'],
+    ['.path[href="#kit-chino"] .path-subtitle','学習と書き取りのための5冊'],
+    ['#kit-chino-title','中国語入門キット'],
+    ['#kit-chino > p','基本単語、ピンイン、漢字、フレーズを学ぶ5冊のPDF教材。書き取り練習や会話も収録しています。'],
+    ['#kit-chino .dialog-link','キットについて問い合わせる '],
+    ['#jlpt-title','JLPT対策'],
+    ['#jlpt > p','日本語能力試験のN5からN1まで対策します。受験したいレベルを教えてください。'],
+    ['#jlpt .dialog-link','試験対策について問い合わせる '],
     ['.path-japanese .path-title','日本語'],['.path[href="herramientas-ingles.html"] .path-title','英語'],
     ['.path[href="#asesorias"] .path-title','学習・論文サポート'],
     ['.path[href="#asesorias"] .path-subtitle','論文・APAスタイル・大学の科目'],
@@ -343,16 +401,16 @@ if(japanese){
     ['#kit .dialog-link:nth-child(2)','日本語を無料で練習する ']
   ])directText(selector,value);
   document.querySelectorAll('.paths a:not([data-panel]):not(.path-exams) .path-subtitle').forEach(el=>el.textContent='学習・復習ツール');
-  $('.path-exams').href='https://cerebrosfritos.com/preparacion-examenes.html?lang=ja';
-  $('.path-exams .path-title').textContent="試験対策";
-  $('.path-exams .path-subtitle').textContent="公務員採用試験・ICFES・UNAL・UNAM・JLPT など";
+  $('.path-exams .path-title').textContent="JLPT対策";
   $('.contact-note').replaceChildren(document.createTextNode('TikTokやWhatsAppでうまく連絡できない場合は、'),document.createElement('br'),document.createTextNode('連絡先を保存してメッセージを送ってください。'));
   $('.language-note').textContent='一部の学習ツールはスペイン語で表示されます。';
   // No mostramos avisos de herramientas de idiomas en la portada comercial.
   for(const [id,body] of [
     ['ingles','こんにちは。歌で学ぶ英語コースについて詳しく教えていただけますか。'],
     ['asesorias','こんにちは。個別指導について詳しく教えていただけますか。'],
-    ['kit','こんにちは。日本語入門キットについて詳しく教えていただけますか。']
+    ['kit','こんにちは。日本語入門キットについて詳しく教えていただけますか。'],
+    ['kit-chino','こんにちは。中国語入門キットについて詳しく教えていただけますか。'],
+    ['jlpt','こんにちは。JLPT対策について詳しく教えていただけますか。']
   ]){
     const link=$('#'+id+' .dialog-link[href^="https://wa.me/"]');
     const target=new URL(link.href);
