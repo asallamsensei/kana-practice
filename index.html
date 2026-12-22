@@ -225,6 +225,22 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 .path{min-height:78px}
 }
 @media(max-width:370px){.profile-top{grid-template-columns:90px minmax(0,1fr);gap:9px}.profile-media .avatar{width:80px;height:80px}.profile-media .socials{grid-template-columns:repeat(2,38px)}.profile-media .social-pill{width:38px}.profile-copy h1{font-size:19px}.profile-copy .contact-title{font-size:13px}}
+/* Texto de presentación legible, con GPT como exponente del nombre. */
+.home{width:min(900px,100%)}
+.profile-copy h1{font-size:clamp(30px,3.5vw,38px);line-height:1.25}
+.profile-copy .powered{display:inline-block;position:relative;vertical-align:super;top:-.45em;margin:0 0 0 .3em;font-size:15px;line-height:1.1;letter-spacing:0}
+.profile-copy .quote,.profile-copy .contact-note,.profile-copy .email,.profile-copy .contact-title{font-size:16px;line-height:1.4}
+.profile-copy .email{margin:7px 0 0}
+@media(max-width:900px){
+.profile-copy h1{font-size:30px}
+.profile-copy .powered{font-size:15px}
+}
+@media(max-width:760px){
+.profile-copy h1{display:inline-block;position:relative;padding-top:18px;font-size:clamp(21px,5.3vw,29px)}
+.profile-copy .powered{position:absolute;top:0;right:0;margin:0;font-size:12px}
+.profile-copy .quote,.profile-copy .contact-note,.profile-copy .email,.profile-copy .contact-title{font-size:15px;line-height:1.35}
+}
+@media(max-width:370px){.profile-copy h1{font-size:20px}.profile-copy .powered{font-size:12px}}
 </style>
 <link rel="stylesheet" href="assets/donate-button.css?v=20261031b">
 </head>
@@ -246,7 +262,7 @@ html body .topbar a.asallam-donate[href]{font-size:12px;padding:6px}
 <div class="profile-top">
   <div class="profile-media"><img class="avatar" src="data/asallam.jpg" alt="Asallam Sensei" width="104" height="104" fetchpriority="high">
     <div class="socials" aria-label="Mis redes"><a class="social-pill" href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img src="data/paginas/whatsapp.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://instagram.com/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="data/paginas/instagram.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://tiktok.com/@asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img src="data/paginas/tiktok.png" alt="" width="19" height="19"></a><a class="social-pill" href="https://youtube.com/@asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="data/paginas/youtube.png" alt="" width="19" height="19"></a></div></div>
-  <div class="profile-copy"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p><p class="contact-title"><a href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: @asallamsensei"><img src="data/paginas/whatsapp.png" alt="" width="22" height="22"><span>@asallamsensei</span></a></p><p class="contact-note">Si TikTok o WhatsApp no colaboran,<br>guarda mi contacto y escríbeme.</p>
+  <div class="profile-copy"><h1>Asallam Sensei<sup class="powered">Potenciado por GPT</sup></h1><p class="quote">“Entre más tarea, más aprendes.”</p><p class="contact-title"><a href="https://wa.me/asallamsensei" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: @asallamsensei"><img src="data/paginas/whatsapp.png" alt="" width="22" height="22"><span>@asallamsensei</span></a></p><p class="contact-note">Si TikTok o WhatsApp no colaboran, guarda mi contacto y escríbeme.</p>
     <a class="email" href="mailto:asallamsensei@gmail.com">asallamsensei@gmail.com</a></div>
 </div>
 </section>
@@ -341,7 +357,7 @@ if(english){
   ])directText(selector,value);
   document.querySelectorAll('.paths a:not([data-panel]):not(.path-exams) .path-subtitle').forEach(el=>el.textContent='Tools for learning and review');
   $('.path-exams .path-title').textContent="JLPT Preparation";
-  $('.contact-note').replaceChildren(document.createTextNode('If TikTok or WhatsApp is giving you trouble,'),document.createElement('br'),document.createTextNode('save my contact and send me a message.'));
+  $('.contact-note').textContent='If TikTok or WhatsApp is giving you trouble, save my contact and send me a message.';
   // No mostramos avisos de herramientas de idiomas en la portada comercial.
   for(const [id,body] of [
     ['ingles','Hi, I’d like to know more about the English Through Songs course.'],
@@ -402,7 +418,7 @@ if(japanese){
   ])directText(selector,value);
   document.querySelectorAll('.paths a:not([data-panel]):not(.path-exams) .path-subtitle').forEach(el=>el.textContent='学習・復習ツール');
   $('.path-exams .path-title').textContent="JLPT対策";
-  $('.contact-note').replaceChildren(document.createTextNode('TikTokやWhatsAppでうまく連絡できない場合は、'),document.createElement('br'),document.createTextNode('連絡先を保存してメッセージを送ってください。'));
+  $('.contact-note').textContent='TikTokやWhatsAppでうまく連絡できない場合は、連絡先を保存してメッセージを送ってください。';
   $('.language-note').textContent='一部の学習ツールはスペイン語で表示されます。';
   // No mostramos avisos de herramientas de idiomas en la portada comercial.
   for(const [id,body] of [
