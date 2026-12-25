@@ -798,7 +798,7 @@ function updateStructure(){
  }
  const total=Object.values(counts).reduce((n,v)=>n+v,0);
  $('start').disabled=total===0;$('plan').hidden=false;
- $('plan').textContent=total?total+' preguntas · '+(exam?bank.timings[level].join(' / ')+' min por bloque · No oficial':'Sin reloj'):'Selecciona al menos un tipo de pregunta.';
+ $('plan').textContent=total?total+' preguntas · '+(exam?bank.timings[level].join(' / ')+' min por bloque · Simulacro no oficial':'Sin reloj'):'Selecciona al menos un tipo de pregunta.';
  $('quantityNotice').hidden=true;
  for(const b of $('modeGroupPicker').querySelectorAll('[data-mode-group]'))b.setAttribute('aria-pressed',String(b.dataset.modeGroup===(exam?'exam':'study')));
  savePrefs();
