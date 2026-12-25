@@ -1409,14 +1409,14 @@
       "type": "listening-response",
       "prompt": "最も適切な応答はどれですか。",
       "options": [
-        "では、回覧だけ済ませて、配布はまだしません。",
-        "では、回覧の前に印刷して配っておきます。",
-        "では、回覧を省いて配布だけ済ませます。"
+        "では、社内での共有だけ済ませて、配布はまだしません。",
+        "では、共有の前に印刷して外部に配っておきます。",
+        "では、社内での共有を省いて外部への配布だけ済ませます。"
       ],
       "answer": 0,
-      "explanation": "～にとどめる impone el límite de circular internamente. No se distribuye antes de circular ni se omite la revisión interna: el límite es la circulación.",
-      "script": "今回の原稿は社内での回覧にとどめて、外への配布は控えてください。\n1．では、回覧だけ済ませて、配布はまだしません。。\n2．では、回覧の前に印刷して配っておきます。。\n3．では、回覧を省いて配布だけ済ませます。。",
-      "audio": "./audios/jlpt-simulacro/v7/n1/n1-a-listening-response-07.mp3"
+      "explanation": "～にとどめる limita la acción a compartir el borrador dentro de la empresa. Solo la respuesta que se compromete a compartirlo internamente y no distribuirlo todavía respeta la instrucción. Distribuirlo fuera antes de compartirlo internamente, u omitir esa fase y distribuirlo fuera, incumplen la petición.",
+      "script": "今回の原稿は社内での共有にとどめて、外への配布は控えてください。\n1番。では、社内での共有だけ済ませて、配布はまだしません。\n2番。では、共有の前に印刷して外部に配っておきます。\n3番。では、社内での共有を省いて外部への配布だけ済ませます。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n1-a-listening-response-07.mp3"
     },
     {
       "id": "n1-a-listening-response-08",
@@ -1506,9 +1506,9 @@
         "薄い紙と濃い色のインク"
       ],
       "answer": 3,
-      "explanation": "La prueba del plegado exige papel fino y la señalización accesible exige tinta oscura. El papel grueso impide cerrar el sobre y la tinta clara perjudica la lectura al aire libre; solo papel fino con tinta oscura satisface ambas condiciones.",
-      "script": "工房で、学校の配布物を印刷する材料を選びます。\n男：色は薄いインクのほうが予算は少なくて済みます。紙は厚いもののほうが手触りがいいです。\n女：今日は試しに指定の封筒に入れました。折り目が二か所あるので、厚い紙ではふたが閉じません。サイズは変えられないそうです。\n男：色についてはどうしましょう。映像で見た感じでは薄い色もきれいですが。\n女：文字が小さく、今回は屋外の案内で読むので、学校から淡いインクは避けるようにと言われました。印刷内容はもう確定しています。\n男：なら、見た目と値段より読みやすさと封筒を優先して、今日中に材料を注文します。",
-      "audio": "./audios/jlpt-simulacro/v7/n1/n1-a-listening-integrated-02.mp3"
+      "explanation": "El papel grueso impide cerrar el sobre, de modo que debe ser fino. La tinta clara tampoco sirve: la señalización se leerá al aire libre, con caracteres pequeños, y la escuela pidió evitarla. Solo el papel fino con tinta oscura cumple las dos condiciones.",
+      "script": "工房で、学校の配布物を印刷する材料を選びます。\n男：色は薄いインクのほうが予算は少なくて済みます。紙は厚いもののほうが手触りがいいです。\n女：今日は試しに指定の封筒に入れました。折り目が二か所あるので、厚みのある紙を使うと、封筒のふたが閉まりません。サイズは変えられないそうです。\n男：色についてはどうしましょう。映像で見た感じでは薄い色もきれいですが。\n女：文字が小さく、今回は屋外の案内で読むので、学校から淡いインクは避けるようにと言われました。印刷内容はもう確定しています。\n男：なら、見た目と値段より読みやすさと封筒を優先して、今日中に材料を注文します。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n1-a-listening-integrated-02.mp3"
     },
     {
       "id": "n1-a-listening-integrated-03",
@@ -2780,15 +2780,15 @@
       "type": "listening-gist",
       "prompt": "話し手が反対しているのはどのような考えですか。",
       "options": [
-        "失敗を恐れて案を初めから退ける考え",
+        "失敗を恐れて案を初めから却下する考え",
         "守れない約束は減らすべきだという考え",
         "試行後に元の方法へ戻せるようにする考え",
         "手順の変更前に少人数で試すという考え"
       ],
       "answer": 0,
-      "explanation": "Distingue entre descartar un cambio solo porque podría fallar y ensayarlo de manera reversible, reduciendo el costo del fallo. No se opone a reducir promesas impracticables, ensayar con pocas personas ni poder regresar al método previo; se rechaza descartar el ensayo por miedo al fracaso.",
-      "script": "業務改善の研修で講師が話しています。新しい手順を提案すると、失敗したらどうするのか、と聞かれます。もちろん、後戻りできない手順なら慎重に考えるべきでしょう。ただ、この問いが、失敗の可能性が一つでもあれば何もしない、という意味になると話は別です。影響の範囲を限定して試し、うまくいかなければ元に戻す、と先に決めておく。そうすれば、慎重さを手放すことなく、新しい方法を試せるわけです。話し手が反対しているのはどのような考えですか。\n1番。失敗を恐れて案を初めから退ける考え。\n2番。守れない約束は減らすべきだという考え。\n3番。試行後に元の方法へ戻せるようにする考え。\n4番。手順の変更前に少人数で試すという考え。",
-      "audio": "./audios/jlpt-simulacro/v9/n1/n1-b-listening-gist-02.mp3"
+      "explanation": "El hablante cuestiona rechazar una propuesta desde el principio solo porque existe la posibilidad de fracasar. Recomienda ensayar en un ámbito limitado y reversible, por lo que restaurar el método anterior o probar primero con pocas personas son propuestas compatibles con su postura. La reducción de promesas incumplibles no es el tema del discurso.",
+      "script": "業務改善の研修で講師が話しています。新しい手順を提案すると、失敗したらどうするのか、と聞かれます。もちろん、後戻りできない手順なら慎重に考えるべきでしょう。ただ、この問いが、失敗の可能性が一つでもあれば何もしない、という意味になると話は別です。影響の範囲を限定して試し、うまくいかなければ元に戻す、と先に決めておく。そうすれば、慎重さを手放すことなく、新しい方法を試せるわけです。話し手が反対しているのはどのような考えですか。\n1番。失敗を恐れて案を初めから却下する考え。\n2番。守れない約束は減らすべきだという考え。\n3番。試行後に元の方法へ戻せるようにする考え。\n4番。手順の変更前に少人数で試すという考え。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n1-b-listening-gist-02.mp3"
     },
     {
       "id": "n1-b-listening-gist-03",
