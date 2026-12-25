@@ -1994,12 +1994,12 @@
       "options": [
         "図書館にあります。",
         "学校の近くです。",
-        "はい、もうしました。"
+        "はい、もう終わりました。"
       ],
       "answer": 2,
-      "explanation": "もう…ましたか pregunta si la tarea ya está hecha. はい、もうしました lo confirma. Contraste: 「図書館にあります。」: ubicación en biblioteca, no cumplimiento; 「学校の近くです。」: ubicación cerca de escuela.",
-      "script": "話を聞いて、いちばんいい答えを選んでください。\nもう宿題をしましたか。\n1番。図書館にあります。\n2番。学校の近くです。\n3番。はい、もうしました。",
-      "audio": "data/jlpt-simulacro/audios/n5-b-067.mp3"
+      "explanation": "昨日の宿題はしましたか pregunta si hizo la tarea de ayer. はい、もう終わりました confirma que ya terminó. 図書館にあります señala ubicación de algo y 学校の近くです cercanía a la escuela, no si hizo la tarea.",
+      "script": "話を聞いて、いちばんいい答えを選んでください。\n昨日の宿題はしましたか。\n1番。図書館にあります。\n2番。学校の近くです。\n3番。はい、もう終わりました。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n5-b-067.mp3"
     },
     {
       "section": "vocabulary",
@@ -2645,10 +2645,10 @@
         "砂糖"
       ],
       "answer": 2,
-      "explanation": "El café ya lleva azúcar. El hombre añadirá leche, tal como pide la mujer. Contraste: 「塩」: no menciona añadir sal; 「水」: no pide añadir agua; 「砂糖」: el azúcar ya la añadió.",
-      "script": "男の人は、これから何を入れますか。\n男：コーヒー、できました。砂糖は入れますか。\n女：さっき入れました。牛乳を少しお願いします。\n男：はい。冷たい牛乳でいいですか。\n女：ええ、お願いします。\n男の人は、これから何を入れますか。",
+      "explanation": "La mujer ya puso azúcar y pide ミルク (leche), equivalente aquí a 牛乳. El hombre confirma que está fría. 塩 no aparece; 水 no se pide; 砂糖 ya se añadió.",
+      "script": "男の人は、これから何を入れますか。\n男：コーヒー、できました。砂糖は入れますか。\n女：さっき入れました。ミルクを少しお願いします。\n男：はい。冷たいミルクですね。\n女：ええ、お願いします。\n男の人は、これから何を入れますか。",
       "id": "n5-c-045",
-      "audio": "data/jlpt-simulacro/audios/n5-c-045.mp3"
+      "audio": "./assets/jlpt-audio-rubric-v1/n5-c-045.mp3"
     },
     {
       "section": "listening",
@@ -2709,10 +2709,10 @@
         "時計"
       ],
       "answer": 0,
-      "explanation": "Deciden comprar una bufanda porque la madre camina al aire libre incluso en invierno. Descartan flores y jersey. Contraste: 「セーター」: la madre ya tiene muchos suéteres; 「花」: la hermana comprará las flores; 「時計」: no proponen reloj.",
-      "script": "二人は、お母さんに何をあげますか。\n男：母のたんじょう日に何をあげようか。花はどう？\n女：花は姉が買うよ。セーターはたくさん持っているね。\n男：母は冬も外を歩くから、マフラーがいいかな。\n女：うん、それにしよう。\n二人は、お母さんに何をあげますか。",
+      "explanation": "La madre camina fuera en invierno. Proponen マフラー (bufanda), que se confirma con 首にまくもの (algo para enrollar al cuello), y aceptan. セーター se descarta porque ya tiene muchos; 花 porque la hermana las comprará; 時計 nunca lo proponen.",
+      "script": "二人は、お母さんに何をあげますか。\n男：母のたんじょう日に何をあげようか。花はどう？\n女：花は姉が買うよ。セーターはたくさん持っているね。\n男：母は冬も外を歩くから、マフラーはどう？首にまくものだよ。\n女：うん、それにしよう。\n二人は、お母さんに何をあげますか。",
       "id": "n5-c-049",
-      "audio": "data/jlpt-simulacro/audios/n5-c-049.mp3"
+      "audio": "./assets/jlpt-audio-rubric-v1/n5-c-049.mp3"
     },
     {
       "section": "listening",
@@ -5858,8 +5858,8 @@
       ],
       "answer": 2,
       "explanation": "おだいじに desea que la persona enferma se cuide y se recupere. Contraste: 「おめでとう。」: felicitación, no deseo de recuperación; 「おさきにしつれいします。」: despedida de quien se retira antes, no deseo de salud.",
-      "script": "友だちが病気で学校を休んでいます。電話をおわるとき、友だちに何と言いますか。\n1番。おめでとう。\n2番。おさきにしつれいします。\n3番。おだいじに。",
-      "audio": "data/jlpt-simulacro/v6/audios/n5-f-060.mp3"
+      "script": "友だちはかぜをひいて、学校を休んでいます。電話をおわるとき、友だちに何と言いますか。\n1番。おめでとう。\n2番。おさきにしつれいします。\n3番。おだいじに。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n5-f-060.mp3"
     },
     {
       "id": "n5-f-061",
