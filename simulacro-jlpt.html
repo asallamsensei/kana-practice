@@ -50,6 +50,7 @@ fieldset.mix-field{padding:10px 14px;border:1px solid var(--edge);border-radius:
 
 .answer-sheet{margin:.75rem 0 0;padding:.6rem 0}
 .answer-sheet summary{font-size:.88rem;color:var(--purple)}
+.sheet-format-header{font-size:.75rem;font-weight:700;line-height:1.35;color:var(--muted);border-top:1px solid var(--edge);padding:.45rem .18rem .18rem;margin-top:.35rem;overflow-wrap:anywhere}.sheet-format-header:first-child{border-top:none;margin-top:0}.sheet-format-header [lang="ja"]{display:block;color:var(--ink);font-size:.88rem}
 .sheet-row{display:flex;align-items:center;gap:.28rem;margin:.28rem 0;padding:.12rem;border:1px solid transparent;border-radius:6px}
 .sheet-current{border-color:var(--purple)}
 .sheet-no,.sheet-bubble{min-width:32px;width:32px;height:32px;padding:0;font-size:.78rem;line-height:1}
@@ -377,9 +378,10 @@ const typeJapanese={'kanji-reading':'漢字の読み方',orthography:'表記','w
 function renderAnswerSheet(){
  const sheet=$('answerSheet'),rows=$('answerSheetRows');sheet.hidden=state.mode!=='exam';
  rows.replaceChildren();if(sheet.hidden)return;
- const strict=liveListening();
+ const strict=liveListening();let previousType=null;
  for(const [pos,id]of activeIds().entries()){
   const q=questionFor(state,id),row=el('div',undefined,'sheet-row'+(pos===state.pos?' sheet-current':''));
+  if(q.type!==previousType){const heading=el('div',undefined,'sheet-format-header'),jp=el('span',typeJapanese[q.type]||'');jp.lang='ja';heading.setAttribute('role','heading');heading.setAttribute('aria-level','4');heading.append(jp,el('span',typeLabels[q.type]));rows.append(heading);previousType=q.type;}
   const n=el('button',String(pos+1),'sheet-no');n.type='button';n.disabled=strict;n.setAttribute('aria-label','Ir a pregunta '+(pos+1));n.onclick=()=>navigate(pos);row.append(n);
   for(const [display,canonical]of optionOrder(q,state).entries()){
    const chosen=state.answers[id]===canonical;
