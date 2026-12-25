@@ -7293,8 +7293,8 @@
       ],
       "answer": 0,
       "explanation": "La razón explícita es escuchar a quienes crearon las obras. Cercano tiene entrada barata y más cuadros; comprar obras no se menciona. Le interesan charlas de artistas.",
-      "script": "男の人が遠い美術館を選ぶ理由は何ですか。\n女：近所の美術館は安くていいけれど、なぜ遠くの美術館に行くんですか。\n男：絵の数なら、近くの美術館のほうが多いです。でも遠い方は作品を作った人の話が聞けます。毎回そのために行くんです。\n男の人が遠い美術館を選ぶ理由は何ですか。",
-      "audio": "./audios/jlpt-simulacro/v8/n3-e-082.mp3"
+      "script": "男の人が遠い美術館を選ぶ理由は何ですか。\n女：近所の美術館は安くていいけれど、なぜ遠くの美術館に行くんですか。\n男：絵の数なら、近くの美術館のほうが多いです。でも遠い方は作品を作った人の話を聞くことができます。毎回そのために行くんです。\n男の人が遠い美術館を選ぶ理由は何ですか。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n3-e-082.mp3"
     },
     {
       "id": "n3-e-083",
@@ -7422,7 +7422,7 @@
       "explanation": "Pide transmitir la pregunta, no datos de contacto ni reprogramar. No pide recuperar datos de contacto ni cambiar horario; quiere que profesor transmita la pregunta.",
       "script": "教室の発表が終わりました。質問したかったのですが時間がなかったので、先生に発表した人の連絡先ではなく質問を届けてもらいたいです。\nこのとき、何と言いますか。\n1番。この質問を発表した方にお伝えいただけますか。\n2番。発表した方の連絡先を元に戻せますか。\n3番。質問の時間を発表の前に変えていただけますか。",
       "scene": "教室の発表が終わりました。質問したかったのですが時間がなかったので、先生に発表した人の連絡先ではなく質問を届けてもらいたいです。",
-      "audio": "data/jlpt-simulacro/v6/audios/n3-e-090.mp3"
+      "audio": "./assets/jlpt-audio-rubric-v1/n3-e-090.mp3"
     },
     {
       "id": "n3-e-091",
