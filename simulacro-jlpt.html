@@ -86,6 +86,7 @@ fieldset.mix-field{padding:10px 14px;border:1px solid var(--edge);border-radius:
 .type-result-grid{display:grid;gap:.55rem;margin:.65rem 0}
 .type-result-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.7rem;border:1px solid var(--edge);border-radius:.5rem}
 .type-result-name,.type-result-counts{display:grid;gap:.2rem;min-width:0;overflow-wrap:anywhere}
+.type-result-bar{display:flex;height:.55rem;overflow:hidden;border-radius:999px;background:var(--edge);border:1px solid var(--edge);min-width:0}.type-result-bar span{display:block;height:100%;flex:0 0 auto}.type-result-bar .hit{background:#4fba83}.type-result-bar .miss{background:#dd6968}.type-result-bar .blank{background:#869cb6}.type-result-bar .skip{background:repeating-linear-gradient(135deg,#bda66b 0 4px,#847751 4px 8px)}.type-result-legend{display:flex;gap:.35rem .8rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}.type-result-legend span{display:inline-flex;align-items:center;gap:.3rem}.type-result-legend i{width:.7rem;height:.7rem;border-radius:.18rem;display:inline-block}.type-result-legend .hit{background:#4fba83}.type-result-legend .miss{background:#dd6968}.type-result-legend .blank{background:#869cb6}.type-result-legend .skip{background:repeating-linear-gradient(135deg,#bda66b 0 4px,#847751 4px 8px)}
 .type-result-actions{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
 .type-result-actions button{padding:.4rem .6rem;font-size:.82rem}
 .review-controls select{max-width:100%;min-width:10rem}
@@ -820,7 +821,7 @@ function renderTypeResults(){
  const rows=typeBreakdown(resultState),root=$('typeResults'),filter=$('reviewType');
  root.replaceChildren(el('h2','Diagnóstico por tipo de pregunta'));
  const needs=rows.filter(r=>r.wrong+r.unanswered>0).sort((a,b)=>(b.wrong+b.unanswered)-(a.wrong+a.unanswered));
- if(needs.length)root.append(el('p','Prioridad de repaso según este intento: '+needs.slice(0,3).map(r=>typeLabels[r.type]+' ('+(r.wrong+r.unanswered)+')').join(' · ')+'.','notice'));
+ if(needs.length)root.append(el('p','Prioridad por cantidad de errores o preguntas sin responder: '+needs.slice(0,3).map(r=>typeLabels[r.type]+' ('+(r.wrong+r.unanswered)+')').join(' · ')+'.','notice'));
  else if(rows.some(r=>r.omittedAudio))root.append(el('p','No hubo errores ni preguntas sin responder entre los ítems no omitidos. Hay pistas no evaluadas por fallo de audio.','notice'));
  else root.append(el('p','No hubo errores ni preguntas sin responder en este intento.','notice'));
  const details=el('details');details.append(el('summary',rows.length===1?'Ver este tipo de pregunta':'Ver los '+rows.length+' tipos de este intento'));
@@ -830,7 +831,15 @@ function renderTypeResults(){
   const row=el('div',undefined,'type-result-row'),name=el('div',undefined,'type-result-name');
   name.append(el('strong',typeLabels[r.type]),el('span',typeJapanese[r.type],'muted'));
   const counts=el('div',undefined,'type-result-counts');
-  counts.append(el('strong',r.correct+' / '+r.total+' '+(r.correct===1?'acierto':'aciertos')),el('span',r.wrong+' '+(r.wrong===1?'error':'errores')+' · '+r.unanswered+' sin responder'+(r.omittedAudio?' · '+r.omittedAudio+' '+(r.omittedAudio===1?'omitida':'omitidas')+' por audio':''),'muted'));
+  const eligible=r.total-r.omittedAudio,rate=eligible?Math.round(100*r.correct/eligible):null;
+  const bar=el('div',undefined,'type-result-bar');
+  bar.setAttribute('role','img');
+  bar.setAttribute('aria-label',r.correct+' aciertos, '+r.wrong+' errores, '+r.unanswered+' sin responder, '+r.omittedAudio+' omitidas por audio');
+  for(const [n,cls] of [[r.correct,'hit'],[r.wrong,'miss'],[r.unanswered,'blank'],[r.omittedAudio,'skip']]){
+   if(!n)continue;
+   const part=el('span',undefined,cls);part.style.width=100*n/r.total+'%';part.setAttribute('aria-hidden','true');bar.append(part);
+  }
+  counts.append(el('strong',(eligible?r.correct+' / '+eligible+' aciertos · '+rate+' %':'Sin datos evaluables')),bar,el('span',r.wrong+' '+(r.wrong===1?'error':'errores')+' · '+r.unanswered+' sin responder'+(r.omittedAudio?' · '+r.omittedAudio+' '+(r.omittedAudio===1?'omitida':'omitidas')+' por audio':''),'muted'));
   const actions=el('div',undefined,'type-result-actions'),view=el('button','Ver respuestas'),practice=el('button','Practicar tipo');
   view.type=practice.type='button';
   view.onclick=()=>{filter.value=r.type;review();$('review').scrollIntoView({block:'start'})};
@@ -839,7 +848,11 @@ function renderTypeResults(){
   actions.append(view,practice);row.append(name,counts,actions);grid.append(row);
   const opt=el('option',typeLabels[r.type]);opt.value=r.type;filter.append(opt);
  }
- details.append(grid);root.append(details,el('p','Los ítems sin audio funcional se distinguen de los errores. Estos datos describen este intento, no una puntuación escalada.','muted'));
+ const legend=el('div',undefined,'type-result-legend');
+  for(const [cls,label] of [['hit','Aciertos'],['miss','Errores'],['blank','Sin responder'],['skip','Omisión de audio']]){
+   const item=el('span',label),dot=el('i',undefined,cls);dot.setAttribute('aria-hidden','true');item.prepend(dot);legend.append(item);
+  }
+  details.append(legend,grid);root.append(details,el('p','El porcentaje excluye las omisiones técnicas, no las preguntas en blanco. Es un resultado de práctica, no una puntuación escalada.','muted'));
 }
 function results(selected=state){if(!selected||selected.phase!=='done'||selected.level!==level)return;resultState=selected;$('onlyWrong').checked=false;show('results');let sc=score(resultState);$('resultMeta').textContent=`${resultState.code} · ${resultState.mode==='exam'?'Simulacro completo de práctica':sessionName(resultState)} · ${new Date(resultState.ended).toLocaleString('es')}`;$('metrics').replaceChildren();for(const [value,label]of [[`${sc.correct}/${sc.total}`,'Aciertos'],[`${Math.round(sc.correct/sc.total*100)}%`,'Acierto directo'],[`${sc.total-sc.answered}`,'Sin responder']]){let c=el('div',undefined,'card metric');c.append(el('strong',value),el('span',label,'muted'));$('metrics').append(c)}$('sectionResults').replaceChildren(el('h2','Resultado por habilidad'));for(const section of Object.keys(labels)){let qs=resultState.ids.map(id=>questionFor(resultState,id)).filter(q=>q.section===section);if(!qs.length)continue;let r=el('div',undefined,'history-row');r.append(el('span',labels[section]+(section==='listening'?' · audio sintético':'')),el('strong',`${qs.filter(q=>resultState.answers[q.id]===q.answer).length} / ${qs.length}`));$('sectionResults').append(r)}if(Object.keys(resultState.skippedAudio).length)$('sectionResults').append(el('p',`${Object.keys(resultState.skippedAudio).length} preguntas omitidas por fallo de audio. Esta sesión no evalúa toda la escucha.`,'notice'));$('retry').disabled=!resultState.ids.some(id=>!resultState.skippedAudio[id]&&resultState.answers[id]!==questionFor(resultState,id).answer);renderScoringGroups(resultState);renderTypeResults();review()}
 function review(){$('review').replaceChildren(el('h2','Revisión de respuestas'));const solvedGroups=new Set;for(const id of resultState.ids){let q=questionFor(resultState,id),a=resultState.answers[id],ok=a===q.answer;if($('reviewType').value!=='all'&&q.type!==$('reviewType').value)continue;if($('onlyWrong').checked&&ok)continue;let d=el('article',undefined,'review-item');d.append(el('h3',`${ok?'✓':'○'} ${typeLabels[q.type]} · ${id}`));if(visualFor(q))d.append(visualDocument(q));if(q.passage&&!q.visual)d.append(el('p',q.passage,'question passage'));if(q.scene)d.append(el('p',q.scene,'question'));d.append(el('p',q.prompt,'question'),el('p',`Tu respuesta: ${resultState.skippedAudio?.[id]?'Omitida por fallo de audio':a===undefined?'Sin responder':q.options[a]}`),el('p',`Correcta: ${q.options[q.answer]}`),el('p',q.explanation));if(q.type==='text-grammar'&&!solvedGroups.has(q.groupId)){const solved=completedGrammarText(q,resultState,false);if(solved){d.append(solved);solvedGroups.add(q.groupId)}}if(q.script){let det=el('details');det.append(el('summary','Guion de escucha sintética'),el('p',q.script,'question'));d.append(det)}$('review').append(d)}}
