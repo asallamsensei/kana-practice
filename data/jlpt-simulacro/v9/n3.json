@@ -5754,7 +5754,7 @@
         "十時半"
       ],
       "answer": 3,
-      "explanation": "Las nueve y media es la nueva hora de inicio, no de entrega.",
+      "explanation": "La revisión comenzará a las nueve y media y terminará aproximadamente a las diez y media. Las nueve, nueve y media y diez no son la hora estimada de finalización.",
       "script": "点検が終わる見込みは何時ですか。\n女：明日の車の点検、予約した九時のままでいいですか。\n男：担当者が少し遅れるそうです。九時半なら始められます。\n女：十時には車を出せますか。\n男：三十分では難しいですね。十時半ごろになると思います。\n点検が終わる見込みは何時ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-081.mp3"
     },
@@ -5770,7 +5770,7 @@
         "閉店前"
       ],
       "answer": 0,
-      "explanation": "El pan de molde solo está disponible al mediodía.",
+      "explanation": "El pan de molde solo está disponible al mediodía. El pan de las cinco es redondo, no de molde; solo a mediodía se vende 食パン.",
       "script": "女の人が食パンを買うなら、いつ行くといいですか。\n女：あのパン屋のパン、夕方には全部売れてしまいますか。\n男：種類は少なくなるけど、五時には焼き立てのパンが一度だけ追加されるよ。\n女：食パンを買いたいんだけど。\n男：食パンは昼だけ。夕方は丸いパンだけなんだ。\n女の人が食パンを買うなら、いつ行くといいですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-082.mp3"
     },
@@ -5786,7 +5786,7 @@
         "青い型"
       ],
       "answer": 0,
-      "explanation": "Elige la verde por la canasta grande, no por el color.",
+      "explanation": "Elige la verde por la canasta grande, no por el color. Roja canasta pequeña, negra sin canasta, azul no se menciona; verde grande.",
       "script": "女の人はどの自転車を選びますか。\n男：赤い自転車ですか。メーカーは同じですが、その型はかごが小さいんです。\n女：通勤の荷物が多いので、かごは大事です。緑の型はどうですか。\n男：緑の型なら大きなかごです。黒い型には付きません。\n女：色より荷物ですから、それにします。\n女の人はどの自転車を選びますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-083.mp3"
     },
@@ -5802,7 +5802,7 @@
         "受付へ近道で行けるから"
       ],
       "answer": 2,
-      "explanation": "Prefiere el acceso con paso peatonal continuo por seguridad.",
+      "explanation": "Prefiere el acceso con paso peatonal continuo por seguridad. El cercano tiene vehículos de carga, el lejano acera continua; no elige por funcionario, recepción o recibir carga.",
       "script": "女の人が遠い入口を使う理由は何ですか。\n男：近い方の入口はどうして使わないんですか。\n女：朝は搬入の車がよく通るんです。近くても、歩く人には危ない時があります。人が入る方は遠回りですが、歩道が続いています。\n女の人が遠い入口を使う理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-084.mp3"
     },
@@ -5818,7 +5818,7 @@
         "木曜日"
       ],
       "answer": 1,
-      "explanation": "El jueves se envía y el viernes se espera que llegue.",
+      "explanation": "El jueves se envía y el viernes se espera que llegue. Martes hoy, miércoles elaboración y jueves envío; llega viernes a domicilio.",
       "script": "新しいカードは何曜日に届く予定ですか。\n女：会員の住所を変更すると、新しいカードはいつ届きますか。\n男：今日が火曜ですね。作成は明日で、発送は木曜です。金曜に届く見込みです。\n女：受け取りに来られるのは木曜だけなんですが。\n男：今回は店ではなく、登録された住所に届きます。\n新しいカードは何曜日に届く予定ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-085.mp3"
     },
@@ -5834,7 +5834,7 @@
         "新しい知識を覚えなくていいこと"
       ],
       "answer": 1,
-      "explanation": "Destaca tener ayuda inmediata para las tareas que no entiende.",
+      "explanation": "Destaca tener ayuda inmediata para las tareas que no entiende. Horas extra disminuyeron, descanso igual y tiene mucho que aprender; agradece que le ayuden a resolver dudas enseguida.",
       "script": "男の人が新しい仕事で特にありがたいと思うことは何ですか。\n女：新しい仕事はどうですか。\n男：仕事の内容は好きなんですが、学ぶことが多くて。\n女：前より忙しくなりましたか。\n男：むしろ残業が減りました。休みも同じです。一番ありがたいのは、分からない仕事をすぐ見てもらえることです。\n男の人が新しい仕事で特にありがたいと思うことは何ですか。",
       "audio": "./audios/jlpt-simulacro/v8/n3-d-086.mp3"
     },
@@ -5850,7 +5850,7 @@
         "日ごとに物の置き場所を変えると注意力が上がる"
       ],
       "answer": 0,
-      "explanation": "Ubicar las llaves donde se calza vincula el hábito nuevo a una acción estable.",
+      "explanation": "Ubicar las llaves donde se calza vincula el hábito nuevo a una acción estable. Nota en escritorio fallaba, no propone contar olvidos o cambiar ubicaciones; llaves junto a zapatos une hábito nuevo y acción cotidiana.",
       "script": "玄関の鍵をよく忘れるので、最初は机の上にメモを置きました。でも机を見ない日には役に立ちませんでした。今は靴を履くところに鍵を掛けます。靴は出かけるたびに触るので、忘れにくくなりました。記憶を頼りにせず、いつもの動きに工夫を足すと続きやすいですね。\nこの人が伝えたいことは何ですか。\n1番。対策はいつもの行動と結び付けると続きやすい\n2番。忘れ物はメモに数を記録すると比較しやすい\n3番。玄関には必要な物をなるべく置かない方がよい\n4番。日ごとに物の置き場所を変えると注意力が上がる",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-087.mp3"
     },
@@ -5866,7 +5866,7 @@
         "重要な言葉も例を添えれば伝えられる"
       ],
       "answer": 3,
-      "explanation": "Mantiene el vocabulario importante, pero lo hace accesible mediante ejemplos.",
+      "explanation": "Mantiene el vocabulario importante, pero lo hace accesible mediante ejemplos. Eliminar términos eliminó distinciones; solo jerga o solo ejemplos no basta. Conserva términos esenciales y agrega ejemplos.",
       "script": "子ども向けの説明会で、難しい言葉を全部外そうと思ったことがあります。すると、大切な違いまで伝わらなくなりました。今は大事な言葉は残して、その後で身近な例を出します。簡単にするとは、必要な言葉を無くすことより、理解できる道を作ることだと思います。\nこの人の考えに合うものはどれですか。\n1番。難しい言葉は説明の最後まで言わない方がよい\n2番。専門用語だけで伝えると時間が短くなる\n3番。子ども向けの説明には例だけ用意すればよい\n4番。重要な言葉も例を添えれば伝えられる",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-088.mp3"
     },
@@ -5882,7 +5882,7 @@
         "意見が異なるときは案を全部捨てた方が早い"
       ],
       "answer": 1,
-      "explanation": "La consulta temprana evita tener que rehacer partes inviables.",
+      "explanation": "La consulta temprana evita tener que rehacer partes inviables. Antes terminaba todo solo y rehacía, no pide desechar plan ni limitar consulta a alabar producto acabado; consulta pronto.",
       "script": "私は以前、一人で新しい案を完成させてから同僚に話していました。失敗したら恥ずかしいからです。でも、早い段階で見せると、実現が難しい部分をすぐ指摘してもらえます。今は最初に、決まった所と決めていない所を分けて話します。相談する時間が増えても、やり直しが減りました。\nこの人が特に伝えたいことは何ですか。\n1番。案がまとまっていない時は一人で決め切るべきだ\n2番。案は早めに相談すると大きな手戻りを防げる\n3番。相談は完成品のよい所を確認するために行う\n4番。意見が異なるときは案を全部捨てた方が早い",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-089.mp3"
     },
@@ -5897,7 +5897,7 @@
         "坂道を通らずに行ける道はありますか。"
       ],
       "answer": 2,
-      "explanation": "Pregunta por una ruta que evite pendientes.",
+      "explanation": "Pregunta por una ruta que evite pendientes. Preguntar vistas desde cuesta o si al subir se ve estación requiere pendiente; solicita camino sin cuesta.",
       "script": "観光案内所で、坂道を通らない道を教えてもらいたいです。\nこのとき、何と言いますか。\n1番。坂道から見える場所を教えてください。\n2番。坂道を上ると駅が見えますか。\n3番。坂道を通らずに行ける道はありますか。",
       "scene": "観光案内所で、坂道を通らない道を教えてもらいたいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-090.mp3"
@@ -5913,7 +5913,7 @@
         "日付だけ、もう一度確認してもらえますか。"
       ],
       "answer": 2,
-      "explanation": "Pide revisar únicamente el dato problemático sin acusar.",
+      "explanation": "Pide revisar únicamente el dato problemático sin acusar. No pide corregir todo salvo fecha ni evitar consultar autor; solicita con cortesía comprobar solo fecha.",
       "script": "後輩が作った資料で日付だけが違っています。責めずに直してもらいたいです。\nこのとき、何と言いますか。\n1番。日付さえなければ、ほかは全部直してください。\n2番。資料を作った人に日付を聞かないでください。\n3番。日付だけ、もう一度確認してもらえますか。",
       "scene": "後輩が作った資料で日付だけが違っています。責めずに直してもらいたいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-091.mp3"
@@ -5929,7 +5929,7 @@
         "今週の予約を来週の金曜に変更できますか。"
       ],
       "answer": 2,
-      "explanation": "Pide cambiar una reserva existente a la fecha elegida.",
+      "explanation": "Pide cambiar una reserva existente a la fecha elegida. Mantener la reserva no cambia día, consultar si hay ocupación próxima no traslada explícitamente la cita; solicita cambio directo.",
       "script": "美容院に電話しました。予約を取り消さず、今週の金曜から来週の金曜へ動かしたいです。\nこのとき、何と言いますか。\n1番。今週の金曜の予約をこのままにできますか。\n2番。来週の金曜は予約が入っていませんか。\n3番。今週の予約を来週の金曜に変更できますか。",
       "scene": "美容院に電話しました。予約を取り消さず、今週の金曜から来週の金曜へ動かしたいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-092.mp3"
@@ -5945,7 +5945,7 @@
         "この棚なら空いているので使ってください。"
       ],
       "answer": 0,
-      "explanation": "La solicitud es mover la caja, no usarla.",
+      "explanation": "La solicitud es mover la caja, no usarla. Pedir introducir almuerzo en la caja ajena o decir que use estante libre no solicita retirar caja vacía.",
       "script": "共有の冷蔵庫に自分のお弁当を入れる場所がありません。持ち主に、空の箱をよけてもらいたいです。\nこのとき、何と言いますか。\n1番。この空の箱を少し動かしてもらえませんか。\n2番。この箱にお弁当を入れてもよろしいですか。\n3番。この棚なら空いているので使ってください。",
       "scene": "共有の冷蔵庫に自分のお弁当を入れる場所がありません。持ち主に、空の箱をよけてもらいたいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-d-093.mp3"
@@ -5961,7 +5961,7 @@
         "担当の伊藤さんに連絡してください。"
       ],
       "answer": 2,
-      "explanation": "Responde quién recibe el aviso.",
+      "explanation": "Responde quién recibe el aviso. Esperar aviso del responsable o enviar material a asistentes no responde a quién notificar ausencia; contactar a Ito.",
       "script": "男：明日の見学会、欠席する場合は誰に知らせますか。\n最もよい返事を選んでください。\n1番。担当者から欠席の連絡が来るまでお待ちください。\n2番。見学会に出席する人には資料を送ってください。\n3番。担当の伊藤さんに連絡してください。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-094.mp3",
       "optionsSpoken": true
@@ -5977,7 +5977,7 @@
         "扉を閉めてから、荷物を確認します。"
       ],
       "answer": 1,
-      "explanation": "Acepta comprobar el posible obstáculo.",
+      "explanation": "Acepta comprobar el posible obstáculo. Añadir equipaje ante la puerta empeoraría el obstáculo y cerrarla antes de comprobar no es posible; mirar abajo responde.",
       "script": "女：扉が閉まらないので、荷物が挟まっていないか見てください。\n最もよい返事を選んでください。\n1番。分かりました。荷物を扉の前に置きますね。\n2番。分かりました。下の方を確かめます。\n3番。扉を閉めてから、荷物を確認します。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-095.mp3",
       "optionsSpoken": true
@@ -5993,7 +5993,7 @@
         "それなら今日中にどうしても送らなくちゃね。"
       ],
       "answer": 0,
-      "explanation": "Al ampliar el plazo podrá revisar más.",
+      "explanation": "Al ampliar el plazo podrá revisar más. Ayer y hoy contradicen el plazo de la próxima semana; queda tiempo para revisar.",
       "script": "男：これ、今日中に送るべきだと思っていたけど、締め切りは来週だって。\n最もよい返事を選んでください。\n1番。そうか。なら、もう少し見直せるね。\n2番。そうか。では、締め切りは昨日だったんだね。\n3番。それなら今日中にどうしても送らなくちゃね。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-096.mp3",
       "optionsSpoken": true
@@ -6009,7 +6009,7 @@
         "そうですか。元の資料に合わせて数字を確認してください。"
       ],
       "answer": 0,
-      "explanation": "Responde al posible error con una comprobación.",
+      "explanation": "Responde al posible error con una comprobación. Cambiar cifras correctas crea errores y pedir a la otra persona comprobar invierte la responsabilidad; se disculpa y coteja fuente.",
       "script": "女：昨日あなたが作ってくれた表、一か所だけ数字が違っているようです。\n最もよい返事を選んでください。\n1番。申し訳ありません。元の資料を確認します。\n2番。分かりました。違っていない数字もまとめて変えます。\n3番。そうですか。元の資料に合わせて数字を確認してください。",
       "audio": "./assets/jlpt-audio-audit-v3/n3-d-097.mp3",
       "optionsSpoken": true
@@ -6025,7 +6025,7 @@
         "「閉店」は裏にしますね。"
       ],
       "answer": 1,
-      "explanation": "Acepta girar el cartel al lado de cerrado.",
+      "explanation": "Acepta girar el cartel al lado de cerrado. 営業中 visible o 閉店 detrás contradicen el pedido de exhibir cerrado.",
       "script": "男：帰る前に、札を裏返して「閉店」にしておいてくれない？\n最もよい返事を選んでください。\n1番。分かりました。「営業中」の面を表にしておきます。\n2番。はい、「閉店」の面を表にしておきます。\n3番。「閉店」は裏にしますね。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-098.mp3",
       "optionsSpoken": true
@@ -6041,7 +6041,7 @@
         "このボタンを押すと、一枚ずつ読み込まれます。"
       ],
       "answer": 0,
-      "explanation": "Da la instrucción precisa que pide.",
+      "explanation": "Da la instrucción precisa que pide. 両面 imprime dos caras y 一枚ずつ読み込む escanea por hojas; 片面 una cara.",
       "script": "女：このコピー機は片面だけ印刷したい時、どこを押せばいいですか。\n最もよい返事を選んでください。\n1番。この画面で「片面」を選んでください。\n2番。ここで「両面」を選べば、裏にも印刷できますよ。\n3番。このボタンを押すと、一枚ずつ読み込まれます。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-099.mp3",
       "optionsSpoken": true
@@ -6057,7 +6057,7 @@
         "案内を見て、日付を確かめてみましょう。"
       ],
       "answer": 2,
-      "explanation": "Sugiere verificar la fecha ante la sala vacía.",
+      "explanation": "Sugiere verificar la fecha ante la sala vacía. Verificar después no resuelve la incertidumbre actual y tamaño de sala no explica ausencia; consulta aviso.",
       "script": "男：どうして会場が空いているのかな。今日、説明会があるはずだけど。\n最もよい返事を選んでください。\n1番。そうですね。日付は説明会が終わってから確認しましょう。\n2番。説明会の会場は広いほうがいいですよね。\n3番。案内を見て、日付を確かめてみましょう。",
       "audio": "./assets/jlpt-audio-audit-v3/n3-d-100.mp3",
       "optionsSpoken": true
@@ -6073,7 +6073,7 @@
         "いいよ。何曜日と替えればいい？"
       ],
       "answer": 2,
-      "explanation": "Acepta y pregunta el día concreto del cambio.",
+      "explanation": "Acepta y pregunta el día concreto del cambio. No se ha acordado todavía el cambio y pide solo un día, no todo el calendario.",
       "script": "女：来週の休み、まだ決めていなければ一日交代してもらえない？\n最もよい返事を選んでください。\n1番。はい、来週の休みはもう私と交代したんですね。\n2番。それなら私の休みを全部決めておいてください。\n3番。いいよ。何曜日と替えればいい？",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-101.mp3",
       "optionsSpoken": true
@@ -6089,7 +6089,7 @@
         "薬を飲む時間が食前に変わったんですね。"
       ],
       "answer": 0,
-      "explanation": "Remite la duda de un medicamento concreto a un profesional en vez de improvisar indicaciones.",
+      "explanation": "Remite la duda de un medicamento concreto a un profesional en vez de improvisar indicaciones. Repetir que se toma después de comer no responde al olvido; cambiar a antes de comida no se dijo. Consultar farmacéutico evita improvisar.",
       "script": "男：この薬は食事の後に飲むんですね。飲み忘れたらどうすればいいですか。\n最もよい返事を選んでください。\n1番。飲み忘れた場合は薬剤師に確認してください。\n2番。はい、飲み忘れないように食後と書いてあるんですね。\n3番。薬を飲む時間が食前に変わったんですね。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-d-102.mp3",
       "optionsSpoken": true
@@ -6106,7 +6106,7 @@
         "いりゃい"
       ],
       "answer": 1,
-      "explanation": "依頼 se lee いらい: solicitud o encargo."
+      "explanation": "依頼 se lee いらい: solicitud o encargo. 依＝い, 頼＝らい; no らん, だい ni りゃい."
     },
     {
       "id": "n3-e-002",
@@ -6120,7 +6120,7 @@
         "せつぶ"
       ],
       "answer": 1,
-      "explanation": "設備 se lee せつび y significa instalaciones o equipamiento."
+      "explanation": "設備 se lee せつび y significa instalaciones o equipamiento. 設＝せつ, 備＝び; no せい, せっぴ ni ぶ."
     },
     {
       "id": "n3-e-003",
@@ -6134,7 +6134,7 @@
         "ぎそ"
       ],
       "answer": 1,
-      "explanation": "基礎 se lee きそ: base o fundamento."
+      "explanation": "基礎 se lee きそ: base o fundamento. 基＝き, 礎＝そ; no ぞ, そう ni ぎ."
     },
     {
       "id": "n3-e-004",
@@ -6148,7 +6148,7 @@
         "はぞん"
       ],
       "answer": 1,
-      "explanation": "破損 se lee はそん: daño material."
+      "explanation": "破損 se lee はそん: daño material. 破＝は, 損＝そん; no ば, さん ni ぞん."
     },
     {
       "id": "n3-e-005",
@@ -6162,7 +6162,7 @@
         "ていおん"
       ],
       "answer": 1,
-      "explanation": "提案 se lee ていあん: propuesta."
+      "explanation": "提案 se lee ていあん: propuesta. 提＝てい, 案＝あん; no だい, て breve ni おん."
     },
     {
       "id": "n3-e-006",
@@ -6176,7 +6176,7 @@
         "ようか"
       ],
       "answer": 2,
-      "explanation": "余暇 se lee よか: tiempo libre."
+      "explanation": "余暇 se lee よか: tiempo libre. 余＝よ, 暇＝か; no が, け ni よう."
     },
     {
       "id": "n3-e-007",
@@ -6190,7 +6190,7 @@
         "きょうそう"
       ],
       "answer": 3,
-      "explanation": "競争 se lee きょうそう: competencia."
+      "explanation": "競争 se lee きょうそう: competencia. 競＝きょう, 争＝そう; no きゅう, きょ breve ni ぞう."
     },
     {
       "id": "n3-e-008",
@@ -6204,7 +6204,7 @@
         "いじょう"
       ],
       "answer": 3,
-      "explanation": "異常 se lee いじょう: anomalía."
+      "explanation": "異常 se lee いじょう: anomalía. 異＝い, 常＝じょう; no しょう, そん ni じょ breve."
     },
     {
       "id": "n3-e-009",
@@ -6218,7 +6218,7 @@
         "痛勤"
       ],
       "answer": 1,
-      "explanation": "通勤 es el desplazamiento habitual al trabajo."
+      "explanation": "通勤 es el desplazamiento habitual al trabajo. 通 ir habitualmente y 勤 trabajar; 金 dinero, 近 proximidad y 痛 dolor no escriben desplazamiento laboral."
     },
     {
       "id": "n3-e-010",
@@ -6232,7 +6232,7 @@
         "起限"
       ],
       "answer": 1,
-      "explanation": "期限 establece un plazo límite."
+      "explanation": "期限 establece un plazo límite. 期 plazo y 限 límite; 現 actualidad, 機 ocasión y 起 comenzar no forman 期限."
     },
     {
       "id": "n3-e-011",
@@ -6246,7 +6246,7 @@
         "冷ます"
       ],
       "answer": 3,
-      "explanation": "冷ます es dejar bajar la temperatura. 冷やす se lee ひやす."
+      "explanation": "冷ます es dejar bajar la temperatura. 冷やす se lee ひやす. 覚ます despertar; 寒ます no es forma estándar y 冷やす se lee ひやす. 冷ます permite que el pan pierda calor."
     },
     {
       "id": "n3-e-012",
@@ -6260,7 +6260,7 @@
         "勤張"
       ],
       "answer": 2,
-      "explanation": "緊張 significa tensión o nerviosismo."
+      "explanation": "緊張 significa tensión o nerviosismo. 緊 tenso y 張 estirar/tensar; 近 cercano, 帳 cuaderno y 勤 trabajar no forman nerviosismo."
     },
     {
       "id": "n3-e-013",
@@ -6274,7 +6274,7 @@
         "電灯"
       ],
       "answer": 2,
-      "explanation": "伝統 es tradición; 電灯 es una luz eléctrica, aunque suena igual."
+      "explanation": "伝統 es tradición; 電灯 es una luz eléctrica, aunque suena igual. 伝 transmitir y 統 continuar/unificar; 灯 lámpara y 電 electricidad no escriben tradición."
     },
     {
       "id": "n3-e-014",
@@ -6288,7 +6288,7 @@
         "核歩"
       ],
       "answer": 0,
-      "explanation": "確保 es asegurar disponibilidad o posesión de algo."
+      "explanation": "確保 es asegurar disponibilidad o posesión de algo. 確 seguro y 保 conservar; 各 cada, 補 compensar, 核 núcleo y 歩 caminar no escriben asegurar plaza."
     },
     {
       "id": "n3-e-015",
@@ -6302,7 +6302,7 @@
         "避ける"
       ],
       "answer": 3,
-      "explanation": "避ける se usa para evitar una situación o momento."
+      "explanation": "避ける se usa para evitar una situación o momento. 除く excluir un elemento, 減らす reducir cantidad y 離す separar; 避ける evitar el periodo concurrido."
     },
     {
       "id": "n3-e-016",
@@ -6316,7 +6316,7 @@
         "先に"
       ],
       "answer": 3,
-      "explanation": "先に marca que se agotó antes de que ocurriese lo esperado."
+      "explanation": "先に marca que se agotó antes de que ocurriese lo esperado. 緩やかに lentamente, 主に principalmente y 新たに nuevamente; 先に antes de que bajara el precio."
     },
     {
       "id": "n3-e-017",
@@ -6325,12 +6325,12 @@
       "prompt": "あと一人誘えば、試合に必要な（　）がそろう。",
       "options": [
         "人数",
-        "種類",
-        "日数",
-        "費用"
+        "体力",
+        "経験",
+        "技術"
       ],
       "answer": 0,
-      "explanation": "人数がそろう indica que ya hay suficientes participantes."
+      "explanation": "人数がそろう quiere decir completar número de integrantes; 体力 fuerza, 経験 experiencia y 技術 destreza son cualidades, no el número que completa una persona más."
     },
     {
       "id": "n3-e-018",
@@ -6344,7 +6344,7 @@
         "引き返され"
       ],
       "answer": 2,
-      "explanation": "情報が引き継がれる significa que la información pasa al sustituto."
+      "explanation": "情報が引き継がれる significa que la información pasa al sustituto. 引き伸ばされ alargar, 引き止められ retener y 引き返され volver; 引き継がれ transferir información al nuevo responsable."
     },
     {
       "id": "n3-e-019",
@@ -6358,7 +6358,7 @@
         "困難"
       ],
       "answer": 3,
-      "explanation": "困難 expresa la dificultad práctica de seguir reparando sin repuestos."
+      "explanation": "困難 expresa la dificultad práctica de seguir reparando sin repuestos. 複雑 complejo, 退屈 aburrido y 派手 llamativo; falta de piezas hace difícil continuar."
     },
     {
       "id": "n3-e-020",
@@ -6372,7 +6372,7 @@
         "時間変更"
       ],
       "answer": 1,
-      "explanation": "Se exige una confirmación de reserva pese a la gratuidad."
+      "explanation": "Se exige una confirmación de reserva pese a la gratuidad. 料金不足 pago insuficiente, 道順案内 indicación de ruta y 時間変更 cambio de hora; solo 予約確認 acredita reserva de entrada."
     },
     {
       "id": "n3-e-021",
@@ -6386,7 +6386,7 @@
         "うながした"
       ],
       "answer": 0,
-      "explanation": "声を出すのをこらえる es contener las ganas de hacer ruido."
+      "explanation": "声を出すのをこらえる es contener las ganas de hacer ruido. かさねる acumular, たしかめる comprobar y うながす incitar; こらえる contener voz involuntaria."
     },
     {
       "id": "n3-e-022",
@@ -6400,7 +6400,7 @@
         "取り替えて"
       ],
       "answer": 1,
-      "explanation": "手伝う es ayudar con la acción de cargar."
+      "explanation": "手伝う es ayudar con la acción de cargar. 引き取る recoger, 通す pasar/dejar pasar y 取り替える sustituir; 手伝う ayudar a cargar."
     },
     {
       "id": "n3-e-023",
@@ -6414,7 +6414,7 @@
         "残って"
       ],
       "answer": 2,
-      "explanation": "予約が埋まる indica que se ocuparon las plazas disponibles."
+      "explanation": "予約が埋まる indica que se ocuparon las plazas disponibles. 崩れる desmoronarse, 沈む hundirse y 残る quedar disponible; 埋まる llenarse las plazas."
     },
     {
       "id": "n3-e-024",
@@ -6428,7 +6428,7 @@
         "決めて"
       ],
       "answer": 3,
-      "explanation": "Determinar primero el presupuesto permite posponer la elección de color."
+      "explanation": "Determinar primero el presupuesto permite posponer la elección de color. 残す dejar sobrante, 開ける abrir y 包む envolver; 決める establecer presupuesto de antemano."
     },
     {
       "id": "n3-e-025",
@@ -6442,7 +6442,7 @@
         "手間"
       ],
       "answer": 2,
-      "explanation": "飾り es la decoración del escaparate."
+      "explanation": "飾り es la decoración del escaparate. 細工 artesanía/manipulación, 余白 espacio blanco y 手間 esfuerzo; 飾り decoración estacional."
     },
     {
       "id": "n3-e-026",
@@ -6456,7 +6456,7 @@
         "別の人に判断を任せましょう"
       ],
       "answer": 2,
-      "explanation": "様子を見る es esperar observando cómo evolucionan las cosas."
+      "explanation": "様子を見る es esperar observando cómo evolucionan las cosas. No exige actuar inmediatamente, abandonar conversación sin pensar ni delegar la decisión; esperar y observar."
     },
     {
       "id": "n3-e-027",
@@ -6470,7 +6470,7 @@
         "今回は途中まで一緒に行くことにした"
       ],
       "answer": 1,
-      "explanation": "見送る puede significar no seguir adelante esta vez."
+      "explanation": "見送る puede significar no seguir adelante esta vez. No adelanta la fecha, pide opinión ni acompaña a alguien parcialmente; 見送る aquí significa posponer/no ejecutar esta vez."
     },
     {
       "id": "n3-e-028",
@@ -6484,7 +6484,7 @@
         "思い当たることがある"
       ],
       "answer": 3,
-      "explanation": "心当たり indica que algo viene a la mente como pista o explicación."
+      "explanation": "心当たり indica que algo viene a la mente como pista o explicación. No es escuchar por primera vez, estar en desacuerdo ni recordar un discurso exactamente; algo le resulta reconocible o posible explicación."
     },
     {
       "id": "n3-e-029",
@@ -6498,7 +6498,7 @@
         "事情を知らずに謝った"
       ],
       "answer": 2,
-      "explanation": "口を出す es intervenir con una opinión en un asunto ajeno."
+      "explanation": "口を出す es intervenir con una opinión en un asunto ajeno. Escuchar callado, transmitir lo dicho o disculparse sin contexto no implica entrometerse opinando."
     },
     {
       "id": "n3-e-030",
@@ -6512,7 +6512,7 @@
         "嫌な発言を最後まで聞いた"
       ],
       "answer": 0,
-      "explanation": "不満をこぼす es quejarse; no es derramar algo físico."
+      "explanation": "不満をこぼす es quejarse; no es derramar algo físico. Resolver rápido un asunto desagradable, anunciar satisfacción u oír un comentario no son expresar queja."
     },
     {
       "id": "n3-e-031",
@@ -6526,7 +6526,7 @@
         "来月の注文が決まったので、受けた数を担当者に見込んだ。"
       ],
       "answer": 0,
-      "explanation": "〜と見込む es estimar que algo sucederá."
+      "explanation": "〜と見込む es estimar que algo sucederá. Sacar pedido del sobre, depositar recibo o comunicar cifras son acciones distintas de estimar demanda futura."
     },
     {
       "id": "n3-e-032",
@@ -6540,7 +6540,7 @@
         "父の代から続く店を受け継いで経営している。"
       ],
       "answer": 3,
-      "explanation": "受け継ぐ implica tomar el relevo y continuar algo heredado."
+      "explanation": "受け継ぐ implica tomar el relevo y continuar algo heredado. Pagar comida, preguntar teléfono y mostrar plato no representan heredar y continuar un negocio."
     },
     {
       "id": "n3-e-033",
@@ -6554,7 +6554,7 @@
         "引っ越して半年で、新しい町に馴染んできた。"
       ],
       "answer": 3,
-      "explanation": "馴染む es adaptarse y sentirse familiarizado."
+      "explanation": "馴染む es adaptarse y sentirse familiarizado. Leer mapa, escribir domicilio y transportar equipaje son acciones distintas de adaptarse a un lugar; 新しい町に馴染む."
     },
     {
       "id": "n3-e-034",
@@ -6568,7 +6568,7 @@
         "気に入った時計の写真を引き取って撮った。"
       ],
       "answer": 2,
-      "explanation": "引き取る aquí es recoger el objeto una vez terminado el servicio."
+      "explanation": "引き取る aquí es recoger el objeto una vez terminado el servicio. Recibir descuento, aprender nombres de piezas o tomar fotos no equivalen a recoger el reloj reparado."
     },
     {
       "id": "n3-e-035",
@@ -6582,7 +6582,7 @@
         "予定が変わったので、船の予約の取り消しを申し出た。"
       ],
       "answer": 3,
-      "explanation": "予約の取り消し significa cancelación de una reserva. En un anuncio sobre un barco que no va a salir, la palabra usual sería 欠航."
+      "explanation": "予約の取り消し significa cancelación de una reserva. En un anuncio sobre un barco que no va a salir, la palabra usual sería 欠航. No sirve para buscar asiento, leer sobre balanceo o presentar billete de embarque; cancelar reserva es dejarla sin efecto."
     },
     {
       "id": "n3-e-036",
@@ -6596,7 +6596,7 @@
         "したばかりです"
       ],
       "answer": 2,
-      "explanation": "〜なかっただろう expresa el resultado contrafáctico."
+      "explanation": "〜なかっただろう expresa el resultado contrafáctico. したくなるところでした deseo hipotético, しておくようだ preparación aparente y したばかりです logro reciente; しなかっただろう contrafactual."
     },
     {
       "id": "n3-e-037",
@@ -6610,7 +6610,7 @@
         "持ち込んでもしかたありません"
       ],
       "answer": 0,
-      "explanation": "〜てはいけない enuncia una prohibición."
+      "explanation": "〜てはいけない enuncia una prohibición. ことがありました hecho pasado, ほどです grado y しかたありません resignación; てはいけません prohibición."
     },
     {
       "id": "n3-e-038",
@@ -6624,7 +6624,7 @@
         "ありました"
       ],
       "answer": 1,
-      "explanation": "〜てしまう expresa un descuido ya consumado."
+      "explanation": "〜てしまう expresa un descuido ya consumado. みせました demostrar, おきました preparar deliberadamente y ありました estado resultante; しまいました descuido consumado."
     },
     {
       "id": "n3-e-039",
@@ -6638,7 +6638,7 @@
         "渡ることにします"
       ],
       "answer": 2,
-      "explanation": "開通式 es la inauguración; hasta mañana todavía no se puede cruzar. 渡ることができません expresa esa imposibilidad."
+      "explanation": "開通式 es la inauguración; hasta mañana todavía no se puede cruzar. 渡ることができません expresa esa imposibilidad. 渡ったはず expectativa pasada, 渡るしか opción única y 渡ることにします decisión; できません imposibilidad."
     },
     {
       "id": "n3-e-040",
@@ -6652,7 +6652,7 @@
         "に沿って"
       ],
       "answer": 1,
-      "explanation": "にもかかわらず contrapone el olvido y que encontraran la reserva."
+      "explanation": "にもかかわらず contrapone el olvido y que encontraran la reserva. ばかりか no solo, にともなって cambio acompañante y に沿って conformidad; にもかかわらず concesión."
     },
     {
       "id": "n3-e-041",
@@ -6666,7 +6666,7 @@
         "を通して"
       ],
       "answer": 2,
-      "explanation": "につれて presenta dos cambios graduales relacionados."
+      "explanation": "につれて presenta dos cambios graduales relacionados. について tema, として función y を通して medio; につれて cambio paralelo gradual."
     },
     {
       "id": "n3-e-042",
@@ -6680,7 +6680,7 @@
         "にしたがって"
       ],
       "answer": 1,
-      "explanation": "にとって señala la perspectiva y も añade ‘incluso’."
+      "explanation": "にとって señala la perspectiva y も añade ‘incluso’. に対して destinatario/contraste, に代わって sustitución y にしたがって conformidad; にとっても incluso desde perspectiva de expertos."
     },
     {
       "id": "n3-e-043",
@@ -6694,7 +6694,7 @@
         "たたびに"
       ],
       "answer": 0,
-      "explanation": "Hasta que llegue la persona encargada."
+      "explanation": "Hasta que llegue la persona encargada. てから después de llegar, る途中 durante el camino y たたびに cada llegada; るまで establece espera hasta llegada."
     },
     {
       "id": "n3-e-044",
@@ -6708,7 +6708,7 @@
         "して"
       ],
       "answer": 3,
-      "explanation": "〜てある describe el estado resultante de una preparación deliberada."
+      "explanation": "〜てある describe el estado resultante de una preparación deliberada. しに finalidad de desplazamiento, するで y したと no forman el estado resultante; してある describe preparación ya realizada."
     },
     {
       "id": "n3-e-045",
@@ -6722,7 +6722,7 @@
         "わりに"
       ],
       "answer": 2,
-      "explanation": "〜以上 expresa ‘ahora que he asumido el trabajo’ y deriva una obligación."
+      "explanation": "〜以上 expresa ‘ahora que he asumido el trabajo’ y deriva una obligación. 最中 durante, うちだけ solo mientras, わりに contraste; 以上 compromete al sujeto por haber aceptado el encargo."
     },
     {
       "id": "n3-e-046",
@@ -6736,7 +6736,7 @@
         "つもりを"
       ],
       "answer": 1,
-      "explanation": "場合も significa prever también el caso de no poder sentarse."
+      "explanation": "場合も significa prever también el caso de no poder sentarse. ばかりに causa negativa, ところで giro discursivo y つもりを intención; 場合も incluye la contingencia."
     },
     {
       "id": "n3-e-047",
@@ -6750,7 +6750,7 @@
         "ばかりで"
       ],
       "answer": 0,
-      "explanation": "目的 ために indica la finalidad de limitar los gastos."
+      "explanation": "目的 ために indica la finalidad de limitar los gastos. といって cita/matiza, とはいえ concede y ばかりで restricción; ために finalidad de ahorrar."
     },
     {
       "id": "n3-e-048",
@@ -6764,7 +6764,7 @@
         "までを"
       ],
       "answer": 2,
-      "explanation": "へ marca el destino al que se devuelve."
+      "explanation": "へ marca el destino al que se devuelve. しか exclusión con negación, こそ énfasis y までを límite de objeto; へ destino de devolución."
     },
     {
       "id": "n3-e-049",
@@ -6778,7 +6778,7 @@
         "書類が"
       ],
       "answer": 1,
-      "explanation": "Orden: 必要な → 書類が → そろっているか → 確かめてください. Compruebe si están reunidos los documentos necesarios."
+      "explanation": "Orden: 必要な → 書類が → そろっているか → 確かめてください. Compruebe si están reunidos los documentos necesarios. 必要な書類が sujeto; そろっているか pregunta indirecta y 確かめてください instrucción."
     },
     {
       "id": "n3-e-050",
@@ -6792,7 +6792,7 @@
         "白線"
       ],
       "answer": 2,
-      "explanation": "Orden: 白線 → の外まで → 下がって → ください. Cuando suene la señal de salida, retroceda hasta quedar fuera de la línea."
+      "explanation": "Orden: 白線 → の外まで → 下がって → ください. Cuando suene la señal de salida, retroceda hasta quedar fuera de la línea. 白線の外まで fija el destino, 下がってください petición de retroceder; 下がって va antes de ください."
     },
     {
       "id": "n3-e-051",
@@ -6806,7 +6806,7 @@
         "人へ"
       ],
       "answer": 2,
-      "explanation": "Orden: 必要な → 人へ → 譲ること → にした. Decidió regalar la ropa usada a quien la necesitara, en lugar de tirarla."
+      "explanation": "Orden: 必要な → 人へ → 譲ること → にした. Decidió regalar la ropa usada a quien la necesitara, en lugar de tirarla. 必要な人へ destinatario y 譲ることにした decisión; 譲ること ocupa la estrella."
     },
     {
       "id": "n3-e-052",
@@ -6820,7 +6820,7 @@
         "遠くの"
       ],
       "answer": 0,
-      "explanation": "Orden: いれば → 遠くの → 山まで → 見えます. Con buen tiempo se ve hasta la montaña lejana."
+      "explanation": "Orden: いれば → 遠くの → 山まで → 見えます. Con buen tiempo se ve hasta la montaña lejana. 晴れていれば condición, 遠くの山まで alcance visual y 見えます predicado; 山まで precede a ver."
     },
     {
       "id": "n3-e-053",
@@ -6834,7 +6834,7 @@
         "忘れない"
       ],
       "answer": 2,
-      "explanation": "Orden: 渡すのを → 忘れない → ように → 紙に書いた. Anoté los datos para no olvidarme de entregarlos."
+      "explanation": "Orden: 渡すのを → 忘れない → ように → 紙に書いた. Anoté los datos para no olvidarme de entregarlos. 渡すのを忘れない evitar olvidar la entrega, ように introduce propósito y 紙に書いた acción."
     },
     {
       "id": "n3-e-054",
@@ -6848,7 +6848,7 @@
         "ものではなかった"
       ],
       "answer": 0,
-      "explanation": "だろう marca la suposición que tenía de niño.",
+      "explanation": "だろう marca la suposición que tenía de niño. にすぎない solo, ばかりだった solo/repetición pasada y ものではなかった negación general; だろう expresa estimación infantil.",
       "passage": " 祖父の店には、一つ一つ手で作った木の道具が並んでいる。子どものころ、私は新しい形ばかり作ればもっと客が増える（１）と思っていた。祖父は、「形を変える前に、毎日使う人に話を聞くほうが先だ」と言った。\nある日、何十年も使ったしゃもじを持って客が来た。少し短くなったが、とても持ちやすいという。祖父は使い込まれたしゃもじの持ち手の太さを測り、次に作るしゃもじの持ち手を太くする（２）。古い物を見せてもらった（３）、なぜ使いやすいかが分かったのだ。\n最近は似た道具を機械で安く作れる。（４）、この店では、同じ形の道具でも、使う人が希望すれば長さや重さを変える。大量に売る方法ではないが、この店ならではのやり方（５）と思う。",
       "groupId": "n3-e-g01"
     },
@@ -6864,7 +6864,7 @@
         "おそれがある"
       ],
       "answer": 1,
-      "explanation": "ことにした indica que tomó la decisión tras examinar el utensilio.",
+      "explanation": "ことにした indica que tomó la decisión tras examinar el utensilio. わけがない imposible, に決まっている certeza inferida y おそれがある riesgo; ことにした decisión deliberada.",
       "passage": " 祖父の店には、一つ一つ手で作った木の道具が並んでいる。子どものころ、私は新しい形ばかり作ればもっと客が増える（１）と思っていた。祖父は、「形を変える前に、毎日使う人に話を聞くほうが先だ」と言った。\nある日、何十年も使ったしゃもじを持って客が来た。少し短くなったが、とても持ちやすいという。祖父は使い込まれたしゃもじの持ち手の太さを測り、次に作るしゃもじの持ち手を太くする（２）。古い物を見せてもらった（３）、なぜ使いやすいかが分かったのだ。\n最近は似た道具を機械で安く作れる。（４）、この店では、同じ形の道具でも、使う人が希望すれば長さや重さを変える。大量に売る方法ではないが、この店ならではのやり方（５）と思う。",
       "groupId": "n3-e-g01"
     },
@@ -6880,7 +6880,7 @@
         "おかげで"
       ],
       "answer": 3,
-      "explanation": "おかげで presenta la causa favorable del descubrimiento.",
+      "explanation": "おかげで presenta la causa favorable del descubrimiento. ところへ momento, わりに contraste y ばかりか adición; おかげで causa favorable de comprender.",
       "passage": " 祖父の店には、一つ一つ手で作った木の道具が並んでいる。子どものころ、私は新しい形ばかり作ればもっと客が増える（１）と思っていた。祖父は、「形を変える前に、毎日使う人に話を聞くほうが先だ」と言った。\nある日、何十年も使ったしゃもじを持って客が来た。少し短くなったが、とても持ちやすいという。祖父は使い込まれたしゃもじの持ち手の太さを測り、次に作るしゃもじの持ち手を太くする（２）。古い物を見せてもらった（３）、なぜ使いやすいかが分かったのだ。\n最近は似た道具を機械で安く作れる。（４）、この店では、同じ形の道具でも、使う人が希望すれば長さや重さを変える。大量に売る方法ではないが、この店ならではのやり方（５）と思う。",
       "groupId": "n3-e-g01"
     },
@@ -6896,7 +6896,7 @@
         "それなら"
       ],
       "answer": 2,
-      "explanation": "Contrapone la fabricación industrial económica a la adaptación artesanal.",
+      "explanation": "Contrapone la fabricación industrial económica a la adaptación artesanal. つまり reformula, そのため consecuencia y それなら condición; しかし contrapone producción industrial y adaptación manual.",
       "passage": " 祖父の店には、一つ一つ手で作った木の道具が並んでいる。子どものころ、私は新しい形ばかり作ればもっと客が増える（１）と思っていた。祖父は、「形を変える前に、毎日使う人に話を聞くほうが先だ」と言った。\nある日、何十年も使ったしゃもじを持って客が来た。少し短くなったが、とても持ちやすいという。祖父は使い込まれたしゃもじの持ち手の太さを測り、次に作るしゃもじの持ち手を太くする（２）。古い物を見せてもらった（３）、なぜ使いやすいかが分かったのだ。\n最近は似た道具を機械で安く作れる。（４）、この店では、同じ形の道具でも、使う人が希望すれば長さや重さを変える。大量に売る方法ではないが、この店ならではのやり方（５）と思う。",
       "groupId": "n3-e-g01"
     },
@@ -6912,7 +6912,7 @@
         "なら"
       ],
       "answer": 1,
-      "explanation": "La frase citada como pensamiento termina de forma afirmativa, やり方だと思う.",
+      "explanation": "La frase citada como pensamiento termina de forma afirmativa, やり方だと思う. なのを marca subordinada, にして cambio/estado y なら condición; だ cierra la afirmación antes de と思う.",
       "passage": " 祖父の店には、一つ一つ手で作った木の道具が並んでいる。子どものころ、私は新しい形ばかり作ればもっと客が増える（１）と思っていた。祖父は、「形を変える前に、毎日使う人に話を聞くほうが先だ」と言った。\nある日、何十年も使ったしゃもじを持って客が来た。少し短くなったが、とても持ちやすいという。祖父は使い込まれたしゃもじの持ち手の太さを測り、次に作るしゃもじの持ち手を太くする（２）。古い物を見せてもらった（３）、なぜ使いやすいかが分かったのだ。\n最近は似た道具を機械で安く作れる。（４）、この店では、同じ形の道具でも、使う人が希望すれば長さや重さを変える。大量に売る方法ではないが、この店ならではのやり方（５）と思う。",
       "groupId": "n3-e-g01"
     },
@@ -6928,7 +6928,7 @@
         "明日の正午までに自分で園に電話する"
       ],
       "answer": 3,
-      "explanation": "La hora no elimina la excepción para recogedores sin registro: el responsable debe llamar antes del mediodía del mismo día. No basta con que llame el abuelo.",
+      "explanation": "La hora no elimina la excepción para recogedores sin registro: el responsable debe llamar antes del mediodía del mismo día. No basta con que llame el abuelo. El abuelo no puede llamar por sí solo, no es necesario acompañarle y el horario no elimina requisito de registro previo; protector llama antes de mediodía.",
       "passage": "保育園から保護者の方へ\n四月から、園児を迎えに来る方の名前を、保護者が事前に登録することになりました。登録してある方が迎えに来る場合は、予定の時刻が変わっても、午後六時までなら連絡はいりません。登録されていない方に頼む場合は、当日の正午までに、必ず保護者から園へ電話してください。電話で迎えに来る方のお名前を確認します。迎えを頼まれた方からの電話では受け付けません。"
     },
     {
@@ -6943,7 +6943,7 @@
         "ほかの人の案を前の日にまとめている"
       ],
       "answer": 2,
-      "explanation": "Al recibir el tema de antemano, escribe una idea propia la noche anterior. No decide por sí solo los temas ni recopila las ideas ajenas.",
+      "explanation": "Al recibir el tema de antemano, escribe una idea propia la noche anterior. No decide por sí solo los temas ni recopila las ideas ajenas. El tema lo facilitan antes, no lo elige esa mañana ni dirige reunión; registra su propia idea, no recopila las demás.",
       "passage": "朝の会議で意見を聞かれても、その場ではなかなか案が浮かばなかった。会議を進める人に不満があったわけではない。初めて聞く話を理解しながら、自分の考えをまとめるのが難しかったのだ。そこで、話し合うテーマを前日のうちに知らせてもらうよう提案した。それ以来、前の晩に自分の案を一つだけメモしておく。おかげで、当日はほかの人の考えも落ち着いて聞けるようになった。"
     },
     {
@@ -6958,7 +6958,7 @@
         "「人物あり」と書く"
       ],
       "answer": 1,
-      "explanation": "Para fotografías tomadas en casa se escribe solo 自宅; la regla sobre permiso de otras personas no afecta el rótulo.",
+      "explanation": "Para fotografías tomadas en casa se escribe solo 自宅; la regla sobre permiso de otras personas no afecta el rótulo. No escribe dirección, no deja campo en blanco ni etiqueta persona; el aviso exige 自宅 para fotos caseras.",
       "passage": "写真展に応募する方へ\nスマートフォンで撮った写真を、一人二枚まで応募できます。写真と一緒に、名前、作品の題名、撮影場所を書いた紙を出してください。町で撮った写真には公園や店などの名前を書きますが、家の中で撮影した場合は住所を書かず、「自宅」とだけ記入してください。本人以外の人物が大きく写っている場合は、その方に展示の許可を取ってからお申し込みください。"
     },
     {
@@ -6973,7 +6973,7 @@
         "連絡せず金曜に替わるのを待つ"
       ],
       "answer": 1,
-      "explanation": "Quien no puede el miércoles por la tarde y prefiere las nueve debe llamar a más tardar el martes a las 18:00 y cambiar la reserva al viernes.",
+      "explanation": "Quien no puede el miércoles por la tarde y prefiere las nueve debe llamar a más tardar el martes a las 18:00 y cambiar la reserva al viernes. Miércoles solo tarde, jueves cerrado y no se cambia automáticamente; llamar martes 18:00 como máximo para viernes.",
       "passage": "お車の点検予約について\n水曜日の午前九時にご予約いただいていますが、駐車場の工事のため、水曜の点検は午後一時以降のみとなりました。同じ水曜の午後に替えるか、午前九時をご希望なら金曜に変更できます。木曜は定休日です。こちらで自動的に予約を取り直すことはありません。お手数ですが、変更先が決まりましたら、火曜の午後六時までに受付へお電話ください。"
     },
     {
@@ -6988,7 +6988,7 @@
         "魚の値段を変更して売った"
       ],
       "answer": 0,
-      "explanation": "Sugirió otro pescado apto para cocinar del modo previsto, y más barato.",
+      "explanation": "Sugirió otro pescado apto para cocinar del modo previsto, y más barato. No vende pescado más caro, todo sobrante ni cambia precio; recomienda otro para guisar.",
       "passage": " 父は地元の魚屋をずっと利用している。私は以前、市場の品物が安いかどうかだけで店を比べていた。店主はある日、買おうと思った魚を見て、「今日は煮るならこちらがいい」と、少し安い別の魚を勧めた。売りたい品を必ず勧めると思っていたので、驚いた。\nその後、料理の予定を伝えて魚を選んでもらうことが増えた。少し値段が高い日でも、家で使い切れる分を買うようになり、結果として捨てることは減った。値段を比べるのをやめたわけではない。自分では予測できないことを教えてもらえる点も、店を選ぶ理由になったのだ。",
       "groupId": "n3-e-g06"
     },
@@ -7004,7 +7004,7 @@
         "使い切れる量を選び廃棄が減った"
       ],
       "answer": 3,
-      "explanation": "Al contar qué planea cocinar, compra una cantidad que realmente puede usar.",
+      "explanation": "Al contar qué planea cocinar, compra una cantidad que realmente puede usar. No compra por lotes al cierre ni siempre decide por precio; ajusta compra a lo que cocinará y tira menos.",
       "passage": " 父は地元の魚屋をずっと利用している。私は以前、市場の品物が安いかどうかだけで店を比べていた。店主はある日、買おうと思った魚を見て、「今日は煮るならこちらがいい」と、少し安い別の魚を勧めた。売りたい品を必ず勧めると思っていたので、驚いた。\nその後、料理の予定を伝えて魚を選んでもらうことが増えた。少し値段が高い日でも、家で使い切れる分を買うようになり、結果として捨てることは減った。値段を比べるのをやめたわけではない。自分では予測できないことを教えてもらえる点も、店を選ぶ理由になったのだ。",
       "groupId": "n3-e-g06"
     },
@@ -7020,7 +7020,7 @@
         "魚を調理しなくてもすぐ食べられること"
       ],
       "answer": 0,
-      "explanation": "Ahora valora el asesoramiento además del precio.",
+      "explanation": "Ahora valora el asesoramiento además del precio. Sigue comparando precios, no garantiza misma tarifa ni producto preparado; añade valor del consejo.",
       "passage": " 父は地元の魚屋をずっと利用している。私は以前、市場の品物が安いかどうかだけで店を比べていた。店主はある日、買おうと思った魚を見て、「今日は煮るならこちらがいい」と、少し安い別の魚を勧めた。売りたい品を必ず勧めると思っていたので、驚いた。\nその後、料理の予定を伝えて魚を選んでもらうことが増えた。少し値段が高い日でも、家で使い切れる分を買うようになり、結果として捨てることは減った。値段を比べるのをやめたわけではない。自分では予測できないことを教えてもらえる点も、店を選ぶ理由になったのだ。",
       "groupId": "n3-e-g06"
     },
@@ -7036,7 +7036,7 @@
         "別の係に記録を頼むこと"
       ],
       "answer": 0,
-      "explanation": "Al no ver pájaros por la mañana, pensó primero en mover la caja.",
+      "explanation": "Al no ver pájaros por la mañana, pensó primero en mover la caja. No plantea alimentar pájaros, cerrar patio ni ceder registro; quiere trasladar caja al no ver aves.",
       "passage": " 学校の校庭には鳥の巣箱がある。私は記録係になってから毎朝同じ時刻に見に行ったが、一か月たっても鳥の姿は見えなかった。そこで、巣箱の位置を変えたいと先生に相談した。先生は、鳥が来ないと決める前に、観察の時刻を変えてみるように言った。\n午後に静かに見守ると、親鳥が餌を運んでいた。朝は生徒が近くに集まり、鳥はあまり寄らなかったようだ。翌週、一日を三つの時間帯に分けて見たところ、昼休みのあとに来ることが多いと分かった。目に見えないことを、存在しないことと間違えないよう、記録には見た時刻も残している。",
       "groupId": "n3-e-g07"
     },
@@ -7052,7 +7052,7 @@
         "見に行く時刻を変えた"
       ],
       "answer": 3,
-      "explanation": "Cambió la hora antes de decidir que el lugar era inadecuado.",
+      "explanation": "Cambió la hora antes de decidir que el lugar era inadecuado. No cambió forma, delegó mañana ni borró registros; observó a otra hora.",
       "passage": " 学校の校庭には鳥の巣箱がある。私は記録係になってから毎朝同じ時刻に見に行ったが、一か月たっても鳥の姿は見えなかった。そこで、巣箱の位置を変えたいと先生に相談した。先生は、鳥が来ないと決める前に、観察の時刻を変えてみるように言った。\n午後に静かに見守ると、親鳥が餌を運んでいた。朝は生徒が近くに集まり、鳥はあまり寄らなかったようだ。翌週、一日を三つの時間帯に分けて見たところ、昼休みのあとに来ることが多いと分かった。目に見えないことを、存在しないことと間違えないよう、記録には見た時刻も残している。",
       "groupId": "n3-e-g07"
     },
@@ -7068,7 +7068,7 @@
         "生徒が記録を書いた回数を調べるため"
       ],
       "answer": 2,
-      "explanation": "La hora aclara condiciones de observación: no ver algo en un momento no prueba su ausencia.",
+      "explanation": "La hora aclara condiciones de observación: no ver algo en un momento no prueba su ausencia. No trata de informar horario del patio, contar todos los pájaros ni frecuencia de apuntes; registra condiciones al interpretar ausencia aparente.",
       "passage": " 学校の校庭には鳥の巣箱がある。私は記録係になってから毎朝同じ時刻に見に行ったが、一か月たっても鳥の姿は見えなかった。そこで、巣箱の位置を変えたいと先生に相談した。先生は、鳥が来ないと決める前に、観察の時刻を変えてみるように言った。\n午後に静かに見守ると、親鳥が餌を運んでいた。朝は生徒が近くに集まり、鳥はあまり寄らなかったようだ。翌週、一日を三つの時間帯に分けて見たところ、昼休みのあとに来ることが多いと分かった。目に見えないことを、存在しないことと間違えないよう、記録には見た時刻も残している。",
       "groupId": "n3-e-g07"
     },
@@ -7084,7 +7084,7 @@
         "来客の予約が三件とも取り消されていたから"
       ],
       "answer": 2,
-      "explanation": "El problema era encontrar la acción inicial, no traducir el contenido.",
+      "explanation": "El problema era encontrar la acción inicial, no traducir el contenido. Comprendían idioma, pero no orden de documentos ni primera acción; no se habla de prohibir anotar nombres o cancelar citas.",
       "passage": " 職場で外国からの来客を迎える際、私は説明をすべて外国語に直せば、相手が困ることはないと考えていた。しかしある日、受付に置いた三枚の説明を来客が読み、どれを最初に読めばよいか分からずに立ったままでいた。文は理解できても、自分が今すべきことが伝わっていなかったのである。\nそこで受付の担当者に、よく聞かれる質問を尋ねた。来客は、名前をどこに書くか、次にどの階へ行くかをまず知りたいという。私は規則の説明を全部減らすのではなく、最初の紙には今することを二つだけ書いた。詳しい説明は、あとで必要になったとき読めるよう別に置いた。\nその後、一人で受付を済ませられる人が増えた。ただ、約束の相手の名前が分からない場合など、紙だけで解決できないことも残った。そのため、紙の下に短い文で「迷ったら声をかけてください」と加えた。文章を分けることと、人に聞けることの両方が役立ったようだ。\n翻訳の正しさを軽く考えるつもりはない。しかし、正しく書くだけでは十分ではない。読む人がその情報をいつ使うのかを考え、必要な順に並べることが、仕事の場では大切だ。このやり方は外国語だけでなく、日本語の説明にも使えると思う。",
       "groupId": "n3-e-g08"
     },
@@ -7100,7 +7100,7 @@
         "外国語をやめて絵だけを載せた"
       ],
       "answer": 2,
-      "explanation": "Priorizó dos acciones inmediatas y separó el detalle.",
+      "explanation": "Priorizó dos acciones inmediatas y separó el detalle. No juntó normas en una hoja, ni desplazó datos a otro piso, ni eliminó texto; priorizó dos acciones y separó detalle.",
       "passage": " 職場で外国からの来客を迎える際、私は説明をすべて外国語に直せば、相手が困ることはないと考えていた。しかしある日、受付に置いた三枚の説明を来客が読み、どれを最初に読めばよいか分からずに立ったままでいた。文は理解できても、自分が今すべきことが伝わっていなかったのである。\nそこで受付の担当者に、よく聞かれる質問を尋ねた。来客は、名前をどこに書くか、次にどの階へ行くかをまず知りたいという。私は規則の説明を全部減らすのではなく、最初の紙には今することを二つだけ書いた。詳しい説明は、あとで必要になったとき読めるよう別に置いた。\nその後、一人で受付を済ませられる人が増えた。ただ、約束の相手の名前が分からない場合など、紙だけで解決できないことも残った。そのため、紙の下に短い文で「迷ったら声をかけてください」と加えた。文章を分けることと、人に聞けることの両方が役立ったようだ。\n翻訳の正しさを軽く考えるつもりはない。しかし、正しく書くだけでは十分ではない。読む人がその情報をいつ使うのかを考え、必要な順に並べることが、仕事の場では大切だ。このやり方は外国語だけでなく、日本語の説明にも使えると思う。",
       "groupId": "n3-e-g08"
     },
@@ -7116,7 +7116,7 @@
         "紙の説明を今後使わなくなるため"
       ],
       "answer": 1,
-      "explanation": "Aún quedaban casos que exigían ayuda humana.",
+      "explanation": "Aún quedaban casos que exigían ayuda humana. Aumentó autosuficiencia, pero no todos los casos se resuelven con papel; no pretende memorizar nombres o abandonar avisos.",
       "passage": " 職場で外国からの来客を迎える際、私は説明をすべて外国語に直せば、相手が困ることはないと考えていた。しかしある日、受付に置いた三枚の説明を来客が読み、どれを最初に読めばよいか分からずに立ったままでいた。文は理解できても、自分が今すべきことが伝わっていなかったのである。\nそこで受付の担当者に、よく聞かれる質問を尋ねた。来客は、名前をどこに書くか、次にどの階へ行くかをまず知りたいという。私は規則の説明を全部減らすのではなく、最初の紙には今することを二つだけ書いた。詳しい説明は、あとで必要になったとき読めるよう別に置いた。\nその後、一人で受付を済ませられる人が増えた。ただ、約束の相手の名前が分からない場合など、紙だけで解決できないことも残った。そのため、紙の下に短い文で「迷ったら声をかけてください」と加えた。文章を分けることと、人に聞けることの両方が役立ったようだ。\n翻訳の正しさを軽く考えるつもりはない。しかし、正しく書くだけでは十分ではない。読む人がその情報をいつ使うのかを考え、必要な順に並べることが、仕事の場では大切だ。このやり方は外国語だけでなく、日本語の説明にも使えると思う。",
       "groupId": "n3-e-g08"
     },
@@ -7132,7 +7132,7 @@
         "日本語の説明には工夫を加える必要がない"
       ],
       "answer": 1,
-      "explanation": "La organización temporal de la información se suma a la precisión.",
+      "explanation": "La organización temporal de la información se suma a la precisión. No sacrifica precisión, no exige exactamente tres hojas y también aplica a japonés; ordena según cuándo se necesita información.",
       "passage": " 職場で外国からの来客を迎える際、私は説明をすべて外国語に直せば、相手が困ることはないと考えていた。しかしある日、受付に置いた三枚の説明を来客が読み、どれを最初に読めばよいか分からずに立ったままでいた。文は理解できても、自分が今すべきことが伝わっていなかったのである。\nそこで受付の担当者に、よく聞かれる質問を尋ねた。来客は、名前をどこに書くか、次にどの階へ行くかをまず知りたいという。私は規則の説明を全部減らすのではなく、最初の紙には今することを二つだけ書いた。詳しい説明は、あとで必要になったとき読めるよう別に置いた。\nその後、一人で受付を済ませられる人が増えた。ただ、約束の相手の名前が分からない場合など、紙だけで解決できないことも残った。そのため、紙の下に短い文で「迷ったら声をかけてください」と加えた。文章を分けることと、人に聞けることの両方が役立ったようだ。\n翻訳の正しさを軽く考えるつもりはない。しかし、正しく書くだけでは十分ではない。読む人がその情報をいつ使うのかを考え、必要な順に並べることが、仕事の場では大切だ。このやり方は外国語だけでなく、日本語の説明にも使えると思う。",
       "groupId": "n3-e-g08"
     },
@@ -7148,7 +7148,7 @@
         "2,360円"
       ],
       "answer": 3,
-      "explanation": "La única sala que admite seis personas, proyector y bebidas es la 2. Dos horas con el descuento cuestan 1.200 × 2 × 0,9 = 2.160 yenes. El proyector suma 200 yenes sin descuento: total 2.360.",
+      "explanation": "La única sala que admite seis personas, proyector y bebidas es la 2. Dos horas con el descuento cuestan 1.200 × 2 × 0,9 = 2.160 yenes. El proyector suma 200 yenes sin descuento: total 2.360. 2.160 olvida proyector, 2.400 olvida descuento y proyector, 2.600 ignora descuento. 2.360 resultado con proyector.",
       "passage": "まちの交流館　貸し会議室\n【部屋・定員・一時間の料金】\n1号室｜四人まで｜900円｜映写機なし｜飲食可\n2号室｜八人まで｜1,200円｜映写機あり｜飲み物のみ可\n3号室｜十二人まで｜1,500円｜映写機あり｜飲食不可\n\n定員には、講師や見学する方も含まれます。二時間以上予約し、利用する全員が学生証を提示する団体には、部屋代を一割引きします。映写機は一回200円で、何時間使っても同じ金額です。映写機の代金には学生割引がありません。紙とペンは無料で用意します。必要な数を予約時にお伝えください。飲食物を持ち込む場合は、持ち帰り用の袋も各自でご用意ください。\n\n【予約するには】受付の営業時間は9:00～18:00です。利用日の二週間前から前日の18:00まで、電話または窓口で予約できます。休館日の翌日に使う場合は、その前の開館日の18:00が締め切りです。映写機を使う方は部屋と一緒にお申し込みください。映写機の動作確認や部屋の準備のため、予約時刻より前に部屋へ入ることはできません。確認は予約時間の中で行ってください。\n\n【変更・取り消し】利用時間の変更は、前日の締め切りまでは一度だけ無料です。当日は予約を前に早める変更はできませんが、後の時間が空いていれば延長できます。延長した時間も一時間ごとにお支払いください。予約を取り消す場合、前日までは無料ですが、当日は部屋代の半額がかかります。",
       "groupId": "n3-e-g09"
     },
@@ -7164,7 +7164,7 @@
         "当日九時に来れば事前予約ができる"
       ],
       "answer": 1,
-      "explanation": "Si el día anterior al uso está cerrado, el plazo acaba a las 18:00 del último día abierto, aquí el domingo. A las 18:30 ya no se puede hacer la reserva del martes.",
+      "explanation": "Si el día anterior al uso está cerrado, el plazo acaba a las 18:00 del último día abierto, aquí el domingo. A las 18:30 ya no se puede hacer la reserva del martes. Domingo 18:30 pasó cierre, lunes descanso y llegar martes no es reserva previa; proyector debe reservarse con sala.",
       "passage": "まちの交流館　貸し会議室\n【部屋・定員・一時間の料金】\n1号室｜四人まで｜900円｜映写機なし｜飲食可\n2号室｜八人まで｜1,200円｜映写機あり｜飲み物のみ可\n3号室｜十二人まで｜1,500円｜映写機あり｜飲食不可\n\n定員には、講師や見学する方も含まれます。二時間以上予約し、利用する全員が学生証を提示する団体には、部屋代を一割引きします。映写機は一回200円で、何時間使っても同じ金額です。映写機の代金には学生割引がありません。紙とペンは無料で用意します。必要な数を予約時にお伝えください。飲食物を持ち込む場合は、持ち帰り用の袋も各自でご用意ください。\n\n【予約するには】受付の営業時間は9:00～18:00です。利用日の二週間前から前日の18:00まで、電話または窓口で予約できます。休館日の翌日に使う場合は、その前の開館日の18:00が締め切りです。映写機を使う方は部屋と一緒にお申し込みください。映写機の動作確認や部屋の準備のため、予約時刻より前に部屋へ入ることはできません。確認は予約時間の中で行ってください。\n\n【変更・取り消し】利用時間の変更は、前日の締め切りまでは一度だけ無料です。当日は予約を前に早める変更はできませんが、後の時間が空いていれば延長できます。延長した時間も一時間ごとにお支払いください。予約を取り消す場合、前日までは無料ですが、当日は部屋代の半額がかかります。",
       "groupId": "n3-e-g09"
     },
@@ -7180,7 +7180,7 @@
         "印刷する紙の量"
       ],
       "answer": 1,
-      "explanation": "Conserva la posición de los productos y corrige la lista.",
+      "explanation": "Conserva la posición de los productos y corrige la lista. No cambia posición de productos ni altura, y la impresión es posterior; modifica listado de números.",
       "script": "女の人は何を直しますか。\n女：棚の番号と商品名が合っていないんです。商品を移せばいいですか。\n男：商品は高さに合わせて置いてあります。動かさず、番号の一覧を直してください。\n女：では、一覧を印刷する前に並び順を修正します。\n女の人は何を直しますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-075.mp3"
     },
@@ -7196,7 +7196,7 @@
         "札を切って準備する"
       ],
       "answer": 3,
-      "explanation": "Cada ficha debe dividirse en dos antes de abrir.",
+      "explanation": "Cada ficha debe dividirse en dos antes de abrir. Antes de abrir corta fichas; después una mitad va al abrigo y la otra al cliente, no dos enteras ni escribir números.",
       "script": "男の人は開場前に何をしますか。\n男：お客様のコートを預かるとき、この札も渡しますか。\n女：はい。ただし、一枚ずつ半分に切ってください。片方をコートに、同じ番号の半分をお客様に渡します。\n男：では、開場までに切っておきます。\n男の人は開場前に何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-076.mp3"
     },
@@ -7212,7 +7212,7 @@
         "印刷を終えてから男性に渡す"
       ],
       "answer": 0,
-      "explanation": "Debe colocar la traducción ya recibida en el formato.",
+      "explanation": "Debe colocar la traducción ya recibida en el formato. Traducción ya recibida, no cambia ubicación y mostrará antes de imprimir; incorporarla a la plantilla.",
       "script": "女の人は次に何をしますか。\n女：刷り直した案内は入口に置きました。\n男：外国語版だけまだ必要です。翻訳文はメールで送りましたから、同じ形式に入れてみてください。\n女：印刷する前に内容をお見せしますね。\n女の人は次に何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-077.mp3"
     },
@@ -7228,7 +7228,7 @@
         "もう一枚バスの券を見せる"
       ],
       "answer": 2,
-      "explanation": "El billete del barco se acepta en el autobús alternativo.",
+      "explanation": "El billete del barco se acepta en el autobús alternativo. No solicita reembolso, compra otro billete ni enseña uno de autobús; conserva el del barco y lo muestra.",
       "script": "女の人はバスに乗るとき何をしますか。\n男：次の船は強風で出ません。駅行きの代わりのバスがあります。\n女：船の券はもう買いました。バス代も必要ですか。\n男：その券を乗る時に見せれば乗れます。券は払戻しせずにそのまま持っていてください。\n女の人はバスに乗るとき何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-078.mp3"
     },
@@ -7244,7 +7244,7 @@
         "大きな写真以外の二枚"
       ],
       "answer": 1,
-      "explanation": "La más grande va con la presentación; solo la otra que muestra el nombre queda al final.",
+      "explanation": "La más grande va con la presentación; solo la otra que muestra el nombre queda al final. La foto grande va junto a presentación y de las dos restantes conserva solo la que permite leer nombre.",
       "script": "女の人は最後のページに何を置きますか。\n女：原稿の最後に写真を三枚入れる予定です。\n男：ページが足りないので二枚にしましょう。一番大きい写真は紹介の横に移してください。残り二枚のうち、店の名前が読める方だけ最後に残します。\n女：分かりました。\n女の人は最後のページに何を置きますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-079.mp3"
     },
@@ -7260,7 +7260,7 @@
         "車を移動させる人の一覧"
       ],
       "answer": 1,
-      "explanation": "Ella prepara el mapa; él se encarga del aviso.",
+      "explanation": "Ella prepara el mapa; él se encarga del aviso. Él contacta residentes; trabajo ruidoso es viernes y no se pide cambiar horario o elaborar lista. Ella hace mapa.",
       "script": "女の人は何を準備しますか。\n男：工事の説明は終わりましたね。土曜日は騒音が出ますか。\n女：音が出る作業は金曜日です。ただ、工事車両は土曜日も通ります。駐車する人に移動をお願いしないと。\n男：住民への連絡は僕がします。車の通る場所を地図で示してくれますか。\n女：ええ。\n女の人は何を準備しますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-080.mp3"
     },
@@ -7276,7 +7276,7 @@
         "今日の夕方"
       ],
       "answer": 2,
-      "explanation": "Solo solicita arreglo de botones, que termina el lunes.",
+      "explanation": "Solo solicita arreglo de botones, que termina el lunes. Martes es fecha en que desea usarla, miércoles reparación de costura que no solicita; solo botones listo lunes.",
       "script": "ジャケットはいつ受け取れますか。\n男：このジャケットを修理すると、来週火曜までに使えますか。\n女：ボタンだけなら月曜に渡せます。縫い直しは水曜までかかります。\n男：袖はまだ使えるので、今日はボタンをお願いします。\nジャケットはいつ受け取れますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-081.mp3"
     },
@@ -7292,7 +7292,7 @@
         "新しい作品を買えるから"
       ],
       "answer": 0,
-      "explanation": "La razón explícita es escuchar a quienes crearon las obras.",
+      "explanation": "La razón explícita es escuchar a quienes crearon las obras. Cercano tiene entrada barata y más cuadros; comprar obras no se menciona. Le interesan charlas de artistas.",
       "script": "男の人が遠い美術館を選ぶ理由は何ですか。\n女：近所の美術館は安くていいけれど、なぜ遠くの美術館に行くんですか。\n男：絵の数なら、近くの美術館のほうが多いです。でも遠い方は作品を作った人の話が聞けます。毎回そのために行くんです。\n男の人が遠い美術館を選ぶ理由は何ですか。",
       "audio": "./audios/jlpt-simulacro/v8/n3-e-082.mp3"
     },
@@ -7308,7 +7308,7 @@
         "点検の入口"
       ],
       "answer": 0,
-      "explanation": "La recepción de las nueve se hará en el edificio anexo.",
+      "explanation": "La recepción de las nueve se hará en el edificio anexo. Edificio principal cerrado hasta las diez y traslado a las diez y media; recepción a las nueve en anexo.",
       "script": "九時にはどこへ行けばいいですか。\n男：研修の集合は九時に本館でしたか。\n女：点検で本館に入れるのは十時です。九時に別館で受付をして、本館には十時半に移動します。\n男：始まりは遅れないんですね。\n九時にはどこへ行けばいいですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-083.mp3"
     },
@@ -7324,7 +7324,7 @@
         "日曜以降に取り置きを始める"
       ],
       "answer": 0,
-      "explanation": "Elige la recogida el sábado dentro del plazo de reserva.",
+      "explanation": "Elige la recogida el sábado dentro del plazo de reserva. Hoy cierra por la noche, entrega cuesta 800 y reserva ya disponible hasta domingo; recoge sábado.",
       "script": "男の人は品物をどう受け取る予定ですか。\n女：箱は配達すると八百円かかります。お店で取ると無料ですが、今日の夜は閉まります。\n男：明日は用事があります。急ぎではないので、土曜に店へ行けますか。\n女：はい。取り置きは日曜までです。\n男の人は品物をどう受け取る予定ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-084.mp3"
     },
@@ -7340,7 +7340,7 @@
         "午前午後とも小学生だけが参加できるから"
       ],
       "answer": 1,
-      "explanation": "El hermano solo puede asistir por la mañana si lo acompaña su madre.",
+      "explanation": "El hermano solo puede asistir por la mañana si lo acompaña su madre. La madre está disponible de mañana y puede acompañar al hermano de primaria; tarde exige secundaria, no hay diferencia de precio citada.",
       "script": "女の人が午前の教室を選ぶ理由は何ですか。\n女：週末の教室、午後の方が都合はいいんですが、小学生の弟も参加できますか。\n男：午後は中学生以上です。午前の工作なら、小学生も保護者がいれば参加できます。\n女：母が午前に来られるので、そちらにします。\n女の人が午前の教室を選ぶ理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-085.mp3"
     },
@@ -7356,7 +7356,7 @@
         "七百円"
       ],
       "answer": 3,
-      "explanation": "Tres pequeños suman 500 y el grande de queso añade 200.",
+      "explanation": "Tres pequeños suman 500 y el grande de queso añade 200. 500 es solo pequeño, 600 y 800 no resultan de sumar oferta de tres pequeños y grande 200; total 700.",
       "script": "全部でいくら払いますか。\n女：このパン、三つで五百円と書いてありますが、どの味を選んでもいいですか。\n男：小さいものなら組み合わせられます。チーズだけは大きい方しかないので、一個二百円です。\n女：では小さいパンを三つと、大きいチーズを一つください。\n全部でいくら払いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-086.mp3"
     },
@@ -7372,7 +7372,7 @@
         "作業を始める順番を分かるようにすること"
       ],
       "answer": 3,
-      "explanation": "Distingue cómo empezar, no reduce el material a ciegas.",
+      "explanation": "Distingue cómo empezar, no reduce el material a ciegas. Conserva todos los documentos, pero identifica cuál abrir primero y cuáles revisar después; no exige leer todo ni usar última versión sin verificar.",
       "script": "急な休みで代わりの人に作業を頼んだとき、机の上に資料を全部置いて出ました。翌日、どの版を使えばよいか迷ったと言われました。それ以来、資料の数は減らさず、最初に開く物と後で見る物だけを分けています。引き継ぐ相手にとって、まず始められる状態が大切なのだと思います。\nこの人は仕事を引き継ぐとき何が大切だと考えていますか。\n1番。資料の数をできるだけ少なくすること\n2番。最新版だけを確認せずに使ってもらうこと\n3番。最初に全資料を読んでもらってから任せること\n4番。作業を始める順番を分かるようにすること",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-087.mp3"
     },
@@ -7388,7 +7388,7 @@
         "個人の好みと品物の質を分けて伝えるとよい"
       ],
       "answer": 3,
-      "explanation": "Propone comunicar el gusto subjetivo sin confundirlo con calidad.",
+      "explanation": "Propone comunicar el gusto subjetivo sin confundirlo con calidad. No requiere gustos iguales, acuerdo previo ni guardar silencio; distingue preferencias propias y calidad para informar.",
       "script": "旅行先で有名な料理を頼んだのに、私は味が苦手でした。悪い店だと思いかけましたが、一緒に行った友人は大喜びでした。今は店について話すとき、自分の好みと、料理そのものの質を区別するようにしています。「私には合わなかった」と言うだけでも、次に行く人の役に立つと思います。\nこの人の意見に合うものはどれですか。\n1番。名前の知られた店は同じ味にすべきだ\n2番。友人と同じ意見になってから感想を話すべきだ\n3番。好きではない料理については何も言う必要がない\n4番。個人の好みと品物の質を分けて伝えるとよい",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-088.mp3"
     },
@@ -7404,7 +7404,7 @@
         "空き時間ができたら別の予定で埋めるべきだ"
       ],
       "answer": 2,
-      "explanation": "Un margen protege las citas del efecto de una demora.",
+      "explanation": "Un margen protege las citas del efecto de una demora. No cancela todo ni exige acabar trabajo antes o llenar huecos; deja margen para absorber demoras.",
       "script": "昔は予定が空いていると、時間を無駄にした気がして仕事を詰めていました。ところが、小さな遅れが出ると、その後の約束まで全部ずれてしまいます。今は予定の間に少し空きを入れ、何もなければ考えを整理します。何もない時間も、予定を守るために必要なのです。\n話している人が伝えたいことは何ですか。\n1番。遅れが出た日は予定を全部取り消せばよい\n2番。約束を守るには仕事を先に全部終えるべきだ\n3番。予定の間に余裕を入れることには意味がある\n4番。空き時間ができたら別の予定で埋めるべきだ",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-089.mp3"
     },
@@ -7419,7 +7419,7 @@
         "質問の時間を発表の前に変えていただけますか。"
       ],
       "answer": 0,
-      "explanation": "Pide transmitir la pregunta, no datos de contacto ni reprogramar.",
+      "explanation": "Pide transmitir la pregunta, no datos de contacto ni reprogramar. No pide recuperar datos de contacto ni cambiar horario; quiere que profesor transmita la pregunta.",
       "script": "教室の発表が終わりました。質問したかったのですが時間がなかったので、先生に発表した人の連絡先ではなく質問を届けてもらいたいです。\nこのとき、何と言いますか。\n1番。この質問を発表した方にお伝えいただけますか。\n2番。発表した方の連絡先を元に戻せますか。\n3番。質問の時間を発表の前に変えていただけますか。",
       "scene": "教室の発表が終わりました。質問したかったのですが時間がなかったので、先生に発表した人の連絡先ではなく質問を届けてもらいたいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-090.mp3"
@@ -7435,7 +7435,7 @@
         "恐れ入りますが、荷物の名前をお聞きしてもよろしいですか。"
       ],
       "answer": 0,
-      "explanation": "Solicita espacio para sentarse.",
+      "explanation": "Solicita espacio para sentarse. Pedir al otro bajar en siguiente estación o nombre del equipaje no libera asiento; solicita desplazar equipaje cortésmente.",
       "script": "電車の中で、隣の席に大きな荷物が置いてあります。座りたいので、持ち主に丁寧に頼みます。\nこのとき、何と言いますか。\n1番。恐れ入りますが、お荷物をよけていただけますか。\n2番。お荷物を持って次の駅で降りてくださいませんか。\n3番。恐れ入りますが、荷物の名前をお聞きしてもよろしいですか。",
       "scene": "電車の中で、隣の席に大きな荷物が置いてあります。座りたいので、持ち主に丁寧に頼みます。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-091.mp3"
@@ -7451,7 +7451,7 @@
         "なくしてすみません。別の品でもよければ買ってお返しします。"
       ],
       "answer": 2,
-      "explanation": "Se disculpa y ofrece reponer la pérdida con otro modelo.",
+      "explanation": "Se disculpa y ofrece reponer la pérdida con otro modelo. Pedir otro préstamo o solo ubicación de tienda no ofrece restitución posible; se disculpa y propone sustituir por otro modelo.",
       "script": "仕事で借りたペンをなくしました。同じ商品を探しましたが、売っている店が見つかりません。別の品でよければ買って返したいです。\nこのとき、何と言いますか。\n1番。別の品はまだ買っていないので、ペンをもう一本貸してください。\n2番。なくしてすみません。どの店で買ったかだけ教えてください。\n3番。なくしてすみません。別の品でもよければ買ってお返しします。",
       "scene": "仕事で借りたペンをなくしました。同じ商品を探しましたが、売っている店が見つかりません。別の品でよければ買って返したいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-092.mp3"
@@ -7467,7 +7467,7 @@
         "店先で自転車を置いてもよい場所はありますか。"
       ],
       "answer": 2,
-      "explanation": "Pregunta por un lugar permitido que no bloquee la entrada.",
+      "explanation": "Pregunta por un lugar permitido que no bloquee la entrada. Preguntar dónde comprar una bicicleta o pedir préstamo de la que hay en entrada no resuelve aparcamiento sin obstrucción.",
       "script": "お店の前に自転車を止めようとしています。入口の邪魔をしない置き場所を聞きたいです。\nこのとき、何と言いますか。\n1番。入口の近くで自転車を買える店はありますか。\n2番。入口の自転車を私が借りてもかまいませんか。\n3番。店先で自転車を置いてもよい場所はありますか。",
       "scene": "お店の前に自転車を止めようとしています。入口の邪魔をしない置き場所を聞きたいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-e-093.mp3"
@@ -7483,7 +7483,7 @@
         "この料理は以前も注文されたことがありますね。"
       ],
       "answer": 1,
-      "explanation": "Aclara que no tiene condimento picante.",
+      "explanation": "Aclara que no tiene condimento picante. Condimentos de otras recetas e historial del pedido no dicen si esta es picante; responde que no lleva sazón picante.",
       "script": "男：この料理、辛いものが苦手な人でも食べられそうですか。\n最もよい返事を選んでください。\n1番。辛い味付けの調味料は別の料理にも使っています。\n2番。辛い味付けはしていないので大丈夫ですよ。\n3番。この料理は以前も注文されたことがありますね。",
       "audio": "./assets/jlpt-audio-audit-v3/n3-e-094.mp3",
       "optionsSpoken": true
@@ -7499,9 +7499,9 @@
         "それなら、遠いほうの駅を選び直しましょう。"
       ],
       "answer": 1,
-      "explanation": "Sugiere comprobar si se eligió otra estación.",
-      "script": "女：すぐ近くの駅に行くはずなのに、地図ではずいぶん遠いですね。\n最もよい返事を選んでください。\n1番。駅の出口の番号を一度調べてみましょう。\n2番。別の駅を選んでいないか見てみましょう。\n3番。それなら、遠いほうの駅を選び直しましょう。",
-      "audio": "./assets/jlpt-audio-audit-v3/n3-e-095.mp3",
+      "explanation": "La aplicación muestra una estación lejana al buscar por nombre; conviene comprobar si se seleccionó una estación distinta. El número de salida solo orienta dentro de la estación elegida; elegir otra vez la lejana no resuelve el problema.",
+      "script": "女：近くの駅に行くつもりで地図アプリに駅名を入れたんですが、ずいぶん遠い駅が出てきたんです。\n最もよい返事を選んでください。\n1番。駅の出口の番号を一度調べてみましょう。\n2番。別の駅を選んでいないか見てみましょう。\n3番。それなら、遠いほうの駅を選び直しましょう。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n3-e-095.mp3",
       "optionsSpoken": true
     },
     {
@@ -7515,7 +7515,7 @@
         "赤い印はどこに付ければいいですか。"
       ],
       "answer": 1,
-      "explanation": "Responde cuál de las dos tiene la marca.",
+      "explanation": "Responde cuál de las dos tiene la marca. Dejar batería sin marca o preguntar dónde poner una no identifica inutilizable; la marcada en rojo es la que no funciona.",
       "script": "男：この電池は、まだ使えるものと分けて捨てたいんです。どちらが使えない方ですか。\n最もよい返事を選んでください。\n1番。印のない方を机に置いておきますね。\n2番。赤い印が付いた方が使えません。\n3番。赤い印はどこに付ければいいですか。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-e-096.mp3",
       "optionsSpoken": true
@@ -7531,7 +7531,7 @@
         "いいえ。では、私からのメールを確認してください。"
       ],
       "answer": 0,
-      "explanation": "Confirma la recepción y se disculpa por tardar en responder.",
+      "explanation": "Confirma la recepción y se disculpa por tardar en responder. Decir que llegó la respuesta propia invierte roles; pedir revisar correo propio no responde a si recibió el mensaje.",
       "script": "女：お返事がないので心配しました。メールは届いていましたか。\n最もよい返事を選んでください。\n1番。はい、届いていました。返事が遅れてすみません。\n2番。はい。こちらからの返事が届いていたんですね。\n3番。いいえ。では、私からのメールを確認してください。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-e-097.mp3",
       "optionsSpoken": true
@@ -7547,7 +7547,7 @@
         "明日は机の並べ方を先に決めておきました。"
       ],
       "answer": 0,
-      "explanation": "Acepta la ayuda y reparte otra tarea.",
+      "explanation": "Acepta la ayuda y reparte otra tarea. Cerrar ventana contradice abrirla, y determinar mañana disposición de mesas no acepta la ayuda; él abre ventanas y ella coloca mesas.",
       "script": "男：明日の当番なんですが、私が先に行って窓を開けておきましょうか。\n最もよい返事を選んでください。\n1番。助かります。私は机を並べますね。\n2番。ありがとうございます。では、先に窓を閉めておいてください。\n3番。明日は机の並べ方を先に決めておきました。",
       "audio": "./assets/jlpt-audio-audit-v3/n3-e-098.mp3",
       "optionsSpoken": true
@@ -7563,7 +7563,7 @@
         "そうですね。ねじが緩んでいる椅子を使いましょう。"
       ],
       "answer": 0,
-      "explanation": "Responde al problema con una acción coherente.",
+      "explanation": "Responde al problema con una acción coherente. Ajustar altura no resuelve tornillo flojo y seguir usando silla inestable no corrige el problema; apretarlo primero.",
       "script": "女：この椅子、座ると少し動きますね。ねじが緩んでいるようです。\n最もよい返事を選んでください。\n1番。では、使う前にねじを締め直しましょう。\n2番。では、ねじではなく椅子の高さを調節しましょう。\n3番。そうですね。ねじが緩んでいる椅子を使いましょう。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-e-099.mp3",
       "optionsSpoken": true
@@ -7579,7 +7579,7 @@
         "そうですか。早めに受付に届けておきましょう。"
       ],
       "answer": 2,
-      "explanation": "Sugiere llevar la mochila equivocada a objetos perdidos.",
+      "explanation": "Sugiere llevar la mochila equivocada a objetos perdidos. No debe quedarse con la bolsa similar ni afirmar que era suya cuando ya comprobó que no; llevar a recepción.",
       "script": "男：カバンを見たら、私のじゃありませんでした。似た物と間違えたかもしれません。\n最もよい返事を選んでください。\n1番。では、似ているカバンを持って帰れば大丈夫ですね。\n2番。そうですか。そのカバンがあなたの物だったんですね。\n3番。そうですか。早めに受付に届けておきましょう。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-e-100.mp3",
       "optionsSpoken": true
@@ -7595,7 +7595,7 @@
         "ほかのメニューも全部終わったんですね。"
       ],
       "answer": 1,
-      "explanation": "Pide saber qué platos siguen disponibles.",
+      "explanation": "Pide saber qué platos siguen disponibles. No puede pedir menú del día agotado; no están agotados todos los demás. Pregunta cuáles permanecen disponibles.",
       "script": "女：本日の定食は終わったんですが、別のメニューならまだ作れます。\n最もよい返事を選んでください。\n1番。では、終わった定食をもう一度注文します。\n2番。では、今頼めるものを教えてください。\n3番。ほかのメニューも全部終わったんですね。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-e-101.mp3",
       "optionsSpoken": true
@@ -7611,7 +7611,7 @@
         "分かりました。一番上に置きます。"
       ],
       "answer": 2,
-      "explanation": "Ponerla arriba protege el contenido de la carga.",
+      "explanation": "Ponerla arriba protege el contenido de la carga. Ponerla abajo u otra caja encima ejercería carga que rompe el contenido; arriba evita peso sobre ella.",
       "script": "男：この箱、上に物を重ねると中身が壊れます。\n最もよい返事を選んでください。\n1番。分かりました。一番下に置いておきます。\n2番。では、上に箱を重ねておきます。\n3番。分かりました。一番上に置きます。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-e-102.mp3",
       "optionsSpoken": true
@@ -7628,7 +7628,7 @@
         "ちょうぜん"
       ],
       "answer": 0,
-      "explanation": "直前 se lee ちょくぜん: justo antes."
+      "explanation": "直前 se lee ちょくぜん: justo antes. 直＝ちょく y 前＝ぜん, no せん, じき ni ちょう."
     },
     {
       "id": "n3-f-002",
@@ -7642,7 +7642,7 @@
         "しゃんさ"
       ],
       "answer": 1,
-      "explanation": "審査 se lee しんさ: evaluación o revisión selectiva."
+      "explanation": "審査 se lee しんさ: evaluación o revisión selectiva. 審＝しん, 査＝さ; no ざ, しゅん ni しゃん."
     },
     {
       "id": "n3-f-003",
@@ -7656,7 +7656,7 @@
         "ぐんらん"
       ],
       "answer": 1,
-      "explanation": "混乱 se lee こんらん: confusión o desorden."
+      "explanation": "混乱 se lee こんらん: confusión o desorden. 混＝こん, 乱＝らん; no なん, こ ni ぐん."
     },
     {
       "id": "n3-f-004",
@@ -7670,7 +7670,7 @@
         "いりか"
       ],
       "answer": 0,
-      "explanation": "入荷 se lee にゅうか: entrada de mercancía."
+      "explanation": "入荷 se lee にゅうか: entrada de mercancía. 入＝にゅう, 荷＝か; no が, け ni いり."
     },
     {
       "id": "n3-f-005",
@@ -7684,7 +7684,7 @@
         "こうせん"
       ],
       "answer": 2,
-      "explanation": "更新 se lee こうしん: renovación o actualización."
+      "explanation": "更新 se lee こうしん: renovación o actualización. 更＝こう, 新＝しん; no じん, かい ni せん."
     },
     {
       "id": "n3-f-006",
@@ -7698,7 +7698,7 @@
         "しゅつびん"
       ],
       "answer": 2,
-      "explanation": "出品 se lee しゅっぴん: presentar o exhibir un artículo."
+      "explanation": "出品 se lee しゅっぴん: presentar o exhibir un artículo. 出品 se pronuncia con geminación しゅっ y 品＝ぴん, no しゅつひん, しゅうひん ni しゅつびん."
     },
     {
       "id": "n3-f-007",
@@ -7712,7 +7712,7 @@
         "とうげん"
       ],
       "answer": 2,
-      "explanation": "統計 se lee とうけい: estadística."
+      "explanation": "統計 se lee とうけい: estadística. 統＝とう, 計＝けい; no どう, と breve ni げん."
     },
     {
       "id": "n3-f-008",
@@ -7726,7 +7726,7 @@
         "きょうき"
       ],
       "answer": 2,
-      "explanation": "景気 se lee けいき: coyuntura económica."
+      "explanation": "景気 se lee けいき: coyuntura económica. 景＝けい, 気＝き; no け breve, ぎ ni きょう."
     },
     {
       "id": "n3-f-009",
@@ -7740,7 +7740,7 @@
         "身積もり"
       ],
       "answer": 2,
-      "explanation": "見積もり es una estimación presupuestaria."
+      "explanation": "見積もり es una estimación presupuestaria. 見 mirar y 積 estimar/acumular; 績 resultado, 決 decidir y 身 cuerpo no escriben presupuesto."
     },
     {
       "id": "n3-f-010",
@@ -7754,7 +7754,7 @@
         "由来"
       ],
       "answer": 3,
-      "explanation": "由来 es el origen de una costumbre o expresión."
+      "explanation": "由来 es el origen de una costumbre o expresión. 由 origen y 来 venir; 有 existencia, 頼 confianza y 油 aceite no forman origen histórico."
     },
     {
       "id": "n3-f-011",
@@ -7768,7 +7768,7 @@
         "不十分"
       ],
       "answer": 3,
-      "explanation": "不十分 se lee ふじゅうぶん y significa insuficiente; la orientación no daba toda la información necesaria."
+      "explanation": "不十分 se lee ふじゅうぶん y significa insuficiente; la orientación no daba toda la información necesaria. 不 negación y 十分 suficiente. 重 peso y 文 escrito no corresponden; 不足分 se lee ふそくぶん, cantidad faltante."
     },
     {
       "id": "n3-f-012",
@@ -7782,7 +7782,7 @@
         "陰象"
       ],
       "answer": 1,
-      "explanation": "印象 es impresión; 印章 se refiere a un sello, aunque suena igual."
+      "explanation": "印象 es impresión; 印章 se refiere a un sello, aunque suena igual. 印 marca y 象 imagen; 印章 sello, 照 iluminar e 陰 sombra no escriben impresión."
     },
     {
       "id": "n3-f-013",
@@ -7796,7 +7796,7 @@
         "詳才"
       ],
       "answer": 2,
-      "explanation": "詳細 significa detalles."
+      "explanation": "詳細 significa detalles. 詳 detallado y 細 fino; 少 poco, 最 máximo y 才 talento no forman detalle."
     },
     {
       "id": "n3-f-014",
@@ -7810,7 +7810,7 @@
         "参地"
       ],
       "answer": 2,
-      "explanation": "産地 es la zona de procedencia."
+      "explanation": "産地 es la zona de procedencia. 産 producir y 地 lugar; 算 calcular, 値 valor y 参 participar no escriben lugar de origen."
     },
     {
       "id": "n3-f-015",
@@ -7824,7 +7824,7 @@
         "重ねて"
       ],
       "answer": 1,
-      "explanation": "誤って equivale a equivocadamente."
+      "explanation": "誤って equivale a equivocadamente. 並べて alinear, 守って proteger y 重ねて superponer; 誤って expresa interpretación errónea."
     },
     {
       "id": "n3-f-016",
@@ -7838,7 +7838,7 @@
         "適合し"
       ],
       "answer": 3,
-      "explanation": "適合する es ser compatible con la máquina."
+      "explanation": "適合する es ser compatible con la máquina. 結論 concluir, 合計 sumar y 混合 mezclar; 適合 cumplir una norma de compatibilidad."
     },
     {
       "id": "n3-f-017",
@@ -7852,7 +7852,7 @@
         "方角"
       ],
       "answer": 2,
-      "explanation": "結論を出す es llegar a una conclusión."
+      "explanation": "結論を出す es llegar a una conclusión. 見本 muestra, 役割 función y 方角 dirección; 結論を出す adoptar una conclusión."
     },
     {
       "id": "n3-f-018",
@@ -7866,7 +7866,7 @@
         "名刺"
       ],
       "answer": 1,
-      "explanation": "目印 es un punto de referencia que ayuda a orientarse."
+      "explanation": "目印 es un punto de referencia que ayuda a orientarse. 名札 etiqueta de identificación, 目盛り graduación y 名刺 tarjeta de visita; 目印 referencia para orientarse."
     },
     {
       "id": "n3-f-019",
@@ -7880,7 +7880,7 @@
         "割合"
       ],
       "answer": 1,
-      "explanation": "上限 es el máximo permitido."
+      "explanation": "上限 es el máximo permitido. 余分 excedente, 要点 punto esencial y 割合 proporción; 上限 máximo permitido."
     },
     {
       "id": "n3-f-020",
@@ -7894,7 +7894,7 @@
         "取り付けて"
       ],
       "answer": 2,
-      "explanation": "蒸し返す es volver a sacar un asunto ya tratado."
+      "explanation": "蒸し返す es volver a sacar un asunto ya tratado. 差し替える sustituir, 持ち寄る traer colectivamente y 取り付ける instalar/conseguir; 蒸し返す reabrir tema ya tratado."
     },
     {
       "id": "n3-f-021",
@@ -7908,7 +7908,7 @@
         "緩め"
       ],
       "answer": 1,
-      "explanation": "妨げる es dificultar o impedir."
+      "explanation": "妨げる es dificultar o impedir. 揃える alinear, 延ばす prolongar y 緩める aflojar; 妨げる obstaculizar movimiento."
     },
     {
       "id": "n3-f-022",
@@ -7922,7 +7922,7 @@
         "限度"
       ],
       "answer": 1,
-      "explanation": "評価 es la valoración del conjunto."
+      "explanation": "評価 es la valoración del conjunto. 期限 plazo, 資格 cualificación y 限度 límite; 評価 valoración del conjunto."
     },
     {
       "id": "n3-f-023",
@@ -7936,7 +7936,7 @@
         "タイトル"
       ],
       "answer": 2,
-      "explanation": "インクが落ちる significa que se borra o desprende la tinta."
+      "explanation": "インクが落ちる significa que se borra o desprende la tinta. Botón, etiqueta y título no son material impreso soluble; la tinta se desprende al mojarse."
     },
     {
       "id": "n3-f-024",
@@ -7950,7 +7950,7 @@
         "開封"
       ],
       "answer": 0,
-      "explanation": "再開 es reanudar una actividad interrumpida."
+      "explanation": "再開 es reanudar una actividad interrumpida. 公開 publicar, 展開 desplegar/desarrollar y 開封 abrir un paquete; 再開 reanudar trabajo detenido."
     },
     {
       "id": "n3-f-025",
@@ -7964,7 +7964,7 @@
         "並んだ"
       ],
       "answer": 2,
-      "explanation": "言葉を選ぶ es escoger cuidadosamente cómo expresarse."
+      "explanation": "言葉を選ぶ es escoger cuidadosamente cómo expresarse. 集める reunir, 戻す devolver y 並ぶ alinearse; 言葉を選ぶ escoger cómo expresarse."
     },
     {
       "id": "n3-f-026",
@@ -7978,7 +7978,7 @@
         "この機械はしばらく誰にも使わせない"
       ],
       "answer": 1,
-      "explanation": "近いうちに se refiere a un futuro no lejano, no a proximidad espacial."
+      "explanation": "近いうちに se refiere a un futuro no lejano, no a proximidad espacial. No expresa tienda cercana, continuar sin cambiar o restringir uso; 近々 futuro próximo y 交換 sustituir."
     },
     {
       "id": "n3-f-027",
@@ -7992,7 +7992,7 @@
         "彼女は無理なくできると言った"
       ],
       "answer": 1,
-      "explanation": "気が進まない significa no tener ganas o no estar convencido."
+      "explanation": "気が進まない significa no tener ganas o no estar convencido. No refiere avance físico, prisa ni facilidad; 乗り気ではない falta de disposición."
     },
     {
       "id": "n3-f-028",
@@ -8006,7 +8006,7 @@
         "予算を計算するために品を選んだ"
       ],
       "answer": 0,
-      "explanation": "見合う significa ajustarse a lo previsto."
+      "explanation": "見合う significa ajustarse a lo previsto. No excede presupuesto, lo ignora ni compra para calcularlo; se ajusta a él."
     },
     {
       "id": "n3-f-029",
@@ -8020,7 +8020,7 @@
         "使った量より少なく払ってください"
       ],
       "answer": 1,
-      "explanation": "〜分だけ delimita el pago a la cantidad consumida."
+      "explanation": "〜分だけ delimita el pago a la cantidad consumida. No paga independencia de uso, parte no usada anticipada ni menos de lo usado; correspondencia exacta al consumo."
     },
     {
       "id": "n3-f-030",
@@ -8034,7 +8034,7 @@
         "全く考えず形だけを選んだ"
       ],
       "answer": 1,
-      "explanation": "一応 aquí matiza que se logró un estado provisional."
+      "explanation": "一応 aquí matiza que se logró un estado provisional. No consulta forma, desecha ni decide sin pensar; ひとまずまとまった logró organizar idea provisionalmente."
     },
     {
       "id": "n3-f-031",
@@ -8048,7 +8048,7 @@
         "買ったかばんを三つに費やして並べ直した。"
       ],
       "answer": 0,
-      "explanation": "時間を費やす es dedicar tiempo a una tarea."
+      "explanation": "時間を費やす es dedicar tiempo a una tarea. 費やす no equivale a leer etiqueta, recibir foto o dividir bolsos; se dedica tiempo o recursos."
     },
     {
       "id": "n3-f-032",
@@ -8062,7 +8062,7 @@
         "毎月の出費の名前を帳面から抑えて書いた。"
       ],
       "answer": 0,
-      "explanation": "出費を抑える es contener o limitar el gasto. Para sujetar físicamente una hoja se usa 押さえる."
+      "explanation": "出費を抑える es contener o limitar el gasto. Para sujetar físicamente una hoja se usa 押さえる. Sujetar papel se escribe 押さえる; trasladar gastos al futuro o copiar nombres no es contener gasto."
     },
     {
       "id": "n3-f-033",
@@ -8076,7 +8076,7 @@
         "道路の様子が気になり、地図を滞って見た。"
       ],
       "answer": 0,
-      "explanation": "滞る indica que un proceso se retrasa o queda estancado."
+      "explanation": "滞る indica que un proceso se retrasa o queda estancado. Enviar inmediatamente contradice 滞る; escribir dirección o consultar mapa no son procesos estancados en ese uso."
     },
     {
       "id": "n3-f-034",
@@ -8090,7 +8090,7 @@
         "材料の手間が高かったので、会計を分けた。"
       ],
       "answer": 0,
-      "explanation": "手間 es el trabajo o esfuerzo que requiere un proceso."
+      "explanation": "手間 es el trabajo o esfuerzo que requiere un proceso. No es porción de ingrediente, objeto caliente ni precio del material, sino labor requerida."
     },
     {
       "id": "n3-f-035",
@@ -8104,7 +8104,7 @@
         "楽器の値段を手放して店に聞いた。"
       ],
       "answer": 2,
-      "explanation": "手放す puede significar desprenderse definitivamente de una posesión."
+      "explanation": "手放す puede significar desprenderse definitivamente de una posesión. Soltar instrumento no afina, sostenerlo con ambas manos contradice soltar y precio no es posesión de que desprenderse; aquí renunciar a un objeto querido."
     },
     {
       "id": "n3-f-036",
@@ -8118,7 +8118,7 @@
         "とたんに"
       ],
       "answer": 1,
-      "explanation": "終わるまでは indica que se mantiene la restricción hasta que finalicen las obras."
+      "explanation": "終わるまでは indica que se mantiene la restricción hasta que finalicen las obras. たびに cada ocasión, につれて cambio gradual y とたんに instante; までは mantiene restricción hasta final."
     },
     {
       "id": "n3-f-037",
@@ -8132,7 +8132,7 @@
         "ところで"
       ],
       "answer": 1,
-      "explanation": "とはいえ introduce una salvedad tras reconocer la dificultad."
+      "explanation": "とはいえ introduce una salvedad tras reconocer la dificultad. と言えば evocar tema, にともなって acompañar cambio y ところで giro discursivo; とはいえ salvedad."
     },
     {
       "id": "n3-f-038",
@@ -8146,7 +8146,7 @@
         "に代わり"
       ],
       "answer": 1,
-      "explanation": "〜をきっかけに presenta un acontecimiento como detonante para hacer otra cosa."
+      "explanation": "〜をきっかけに presenta un acontecimiento como detonante para hacer otra cosa. に反して contra, にすぎず meramente y に代わり sustitución; をきっかけに detonante."
     },
     {
       "id": "n3-f-039",
@@ -8160,7 +8160,7 @@
         "しか"
       ],
       "answer": 3,
-      "explanation": "歩くしかなかった significa que no había otra opción."
+      "explanation": "歩くしかなかった significa que no había otra opción. べきでは recomendación negativa, つもりも negación de intención y はずも negación de expectativa; しか única opción."
     },
     {
       "id": "n3-f-040",
@@ -8174,7 +8174,7 @@
         "ばかりを"
       ],
       "answer": 2,
-      "explanation": "〜たうえで expresa hacer una cosa después de completar otra."
+      "explanation": "〜たうえで expresa hacer una cosa después de completar otra. かぎりに, どころに y ばかりを no forman secuencia deliberada; うえで después de leer y considerar."
     },
     {
       "id": "n3-f-041",
@@ -8188,7 +8188,7 @@
         "つもりを"
       ],
       "answer": 1,
-      "explanation": "らしい señala una inferencia o información indirecta."
+      "explanation": "らしい señala una inferencia o información indirecta. ばかりな no corresponde a afirmación final, そうなを deja modificación incompleta y つもりを indica objeto de intención; らしい información inferida."
     },
     {
       "id": "n3-f-042",
@@ -8202,7 +8202,7 @@
         "するほどに"
       ],
       "answer": 2,
-      "explanation": "せずに indica evitar conformarse con fijar objetivos."
+      "explanation": "せずに indica evitar conformarse con fijar objetivos. しただけに causa especial, したあげく resultado tras proceso y するほどに grado; せずに evita quedarse satisfecho."
     },
     {
       "id": "n3-f-043",
@@ -8216,7 +8216,7 @@
         "ほうが"
       ],
       "answer": 3,
-      "explanation": "〜たほうが compara dos métodos."
+      "explanation": "〜たほうが compara dos métodos. ためで causa, とおりが conformidad/resultante y それでも conector; ほうが comparación explícita con より."
     },
     {
       "id": "n3-f-044",
@@ -8230,7 +8230,7 @@
         "を中心に"
       ],
       "answer": 0,
-      "explanation": "一部を除いて indica exceptuar una parte del material."
+      "explanation": "一部を除いて indica exceptuar una parte del material. を比べて comparar, にしては contraste de expectativa y を中心に centrarse; を除いて restringe todo salvo parte pública."
     },
     {
       "id": "n3-f-045",
@@ -8244,7 +8244,7 @@
         "こととしていた"
       ],
       "answer": 0,
-      "explanation": "ようになった se refiere a un cambio efectivo, no a una decisión."
+      "explanation": "ようになった se refiere a un cambio efectivo, no a una decisión. ことにあった, ばかりと思う y こととしていた no expresan cambio de capacidad ocurrido; ようになった sí."
     },
     {
       "id": "n3-f-046",
@@ -8258,7 +8258,7 @@
         "ないでいられない"
       ],
       "answer": 0,
-      "explanation": "読めないことはない expresa una posibilidad limitada: no es imposible."
+      "explanation": "読めないことはない expresa una posibilidad limitada: no es imposible. なければならない obligación, るところだった estuvo a punto y ないでいられない no poder evitar; ないことはない doble negación que matiza posibilidad."
     },
     {
       "id": "n3-f-047",
@@ -8272,7 +8272,7 @@
         "ところ"
       ],
       "answer": 3,
-      "explanation": "〜たところ introduce el resultado constatado de preguntar."
+      "explanation": "〜たところ introduce el resultado constatado de preguntar. として en calidad de, に沿って conformidad y けれどもなく secuencia impropia; ところ resultado de consulta."
     },
     {
       "id": "n3-f-048",
@@ -8286,7 +8286,7 @@
         "のに"
       ],
       "answer": 2,
-      "explanation": "〜するよう呼びかける significa instar a que se tome una precaución."
+      "explanation": "〜するよう呼びかける significa instar a que se tome una precaución. おかげで causa favorable, ためだけ finalidad exclusiva y のに concesión; よう expresa contenido de la exhortación."
     },
     {
       "id": "n3-f-049",
@@ -8300,7 +8300,7 @@
         "にした"
       ],
       "answer": 0,
-      "explanation": "Orden: 変更の → 内容を → 知らせること → にした. Se decidió comunicar el contenido del cambio antes de modificar el plan."
+      "explanation": "Orden: 変更の → 内容を → 知らせること → にした. Se decidió comunicar el contenido del cambio antes de modificar el plan. 変更の内容を objeto, 知らせることにした decisión; 知らせること precede にした."
     },
     {
       "id": "n3-f-050",
@@ -8314,7 +8314,7 @@
         "組み立てる"
       ],
       "answer": 0,
-      "explanation": "Orden: 自分で → 組み立てる → こと → ができるので専門家を呼ぶ. Se puede ensamblar personalmente, así que no hace falta un profesional."
+      "explanation": "Orden: 自分で → 組み立てる → こと → ができるので専門家を呼ぶ. Se puede ensamblar personalmente, así que no hace falta un profesional. 自分で組み立てること sustantiva acción; ができるので enlaza posibilidad con no necesidad de profesional."
     },
     {
       "id": "n3-f-051",
@@ -8328,7 +8328,7 @@
         "よっては"
       ],
       "answer": 2,
-      "explanation": "Orden: 数量に → よっては → 単価が安く → なる場合があります. Según la cantidad encargada, el precio unitario puede ser menor."
+      "explanation": "Orden: 数量に → よっては → 単価が安く → なる場合があります. Según la cantidad encargada, el precio unitario puede ser menor. 数量によっては depende del volumen, 単価が安くなる cambio de precio; 単価が安く precede a なる."
     },
     {
       "id": "n3-f-052",
@@ -8342,7 +8342,7 @@
         "書類は"
       ],
       "answer": 3,
-      "explanation": "Orden: 置いて → ある → 書類は → まだ使います. Todavía se van a usar los documentos que están sobre la mesa."
+      "explanation": "Orden: 置いて → ある → 書類は → まだ使います. Todavía se van a usar los documentos que están sobre la mesa. 置いてある modifica documentos; 書類は tema antes de まだ使います."
     },
     {
       "id": "n3-f-053",
@@ -8356,7 +8356,7 @@
         "場所を"
       ],
       "answer": 3,
-      "explanation": "Orden: ころに → 訪れた → 場所を → 探しています. Busca un lugar que visitó cuando era niño."
+      "explanation": "Orden: ころに → 訪れた → 場所を → 探しています. Busca un lugar que visitó cuando era niño. ころに訪れた modifica 場所; を objeto de 探しています, así 場所を ocupa la estrella."
     },
     {
       "id": "n3-f-054",
@@ -8370,7 +8370,7 @@
         "そう"
       ],
       "answer": 2,
-      "explanation": "からだ expresa el motivo de parar.",
+      "explanation": "からだ expresa el motivo de parar. ほど grado, だけ exclusión y そう información/apariencia; からだ causa de detenerse.",
       "passage": " 自転車で通勤するようになってから、私は毎朝同じ角で止まる。その角で止まるのは、道路が狭く、横から来る車が見えにくい（１）だ。以前は「車が少ない時間なら大丈夫だろう」と思っていた。しかし、いつもより早く出た日に、配送の車が急に曲がってきたことがあった。\nそれ以来、時間に（２）その角では必ず止まっている。また、同じ道を使う友人にも、見通しが悪い（３）伝えた。すると友人が「私もその角は心配だった」と言ったので、二人で町の窓口へ相談に行った。\nすぐに工事が始まった（４）。だが、担当者が現場を見に来て、鏡を取り付ける場合の条件を説明してくれた。鏡が設置されても、自分で確かめなくてよい（５）。便利な道具と、一人一人の行動の両方が必要なのだ。",
       "groupId": "n3-f-g01"
     },
@@ -8386,7 +8386,7 @@
         "代わって"
       ],
       "answer": 2,
-      "explanation": "時間にかかわらず indica que se detiene sea la hora que sea.",
+      "explanation": "時間にかかわらず indica que se detiene sea la hora que sea. 応じて según, 比べても comparación y 代わって sustitución; にかかわらず independientemente de la hora.",
       "passage": " 自転車で通勤するようになってから、私は毎朝同じ角で止まる。その角で止まるのは、道路が狭く、横から来る車が見えにくい（１）だ。以前は「車が少ない時間なら大丈夫だろう」と思っていた。しかし、いつもより早く出た日に、配送の車が急に曲がってきたことがあった。\nそれ以来、時間に（２）その角では必ず止まっている。また、同じ道を使う友人にも、見通しが悪い（３）伝えた。すると友人が「私もその角は心配だった」と言ったので、二人で町の窓口へ相談に行った。\nすぐに工事が始まった（４）。だが、担当者が現場を見に来て、鏡を取り付ける場合の条件を説明してくれた。鏡が設置されても、自分で確かめなくてよい（５）。便利な道具と、一人一人の行動の両方が必要なのだ。",
       "groupId": "n3-f-g01"
     },
@@ -8402,7 +8402,7 @@
         "しか"
       ],
       "answer": 2,
-      "explanation": "と introduce lo comunicado al amigo.",
+      "explanation": "と introduce lo comunicado al amigo. まで límite, こそ énfasis, しか exclusión negativa; と marca el contenido comunicado.",
       "passage": " 自転車で通勤するようになってから、私は毎朝同じ角で止まる。その角で止まるのは、道路が狭く、横から来る車が見えにくい（１）だ。以前は「車が少ない時間なら大丈夫だろう」と思っていた。しかし、いつもより早く出た日に、配送の車が急に曲がってきたことがあった。\nそれ以来、時間に（２）その角では必ず止まっている。また、同じ道を使う友人にも、見通しが悪い（３）伝えた。すると友人が「私もその角は心配だった」と言ったので、二人で町の窓口へ相談に行った。\nすぐに工事が始まった（４）。だが、担当者が現場を見に来て、鏡を取り付ける場合の条件を説明してくれた。鏡が設置されても、自分で確かめなくてよい（５）。便利な道具と、一人一人の行動の両方が必要なのだ。",
       "groupId": "n3-f-g01"
     },
@@ -8418,7 +8418,7 @@
         "ばかりだった"
       ],
       "answer": 2,
-      "explanation": "わけではない niega que las obras comenzaran enseguida.",
+      "explanation": "わけではない niega que las obras comenzaran enseguida. に決まっている certeza, ようになった cambio y ばかりだった pasado reciente/solo; わけではない niega que obras empezaran inmediatamente.",
       "passage": " 自転車で通勤するようになってから、私は毎朝同じ角で止まる。その角で止まるのは、道路が狭く、横から来る車が見えにくい（１）だ。以前は「車が少ない時間なら大丈夫だろう」と思っていた。しかし、いつもより早く出た日に、配送の車が急に曲がってきたことがあった。\nそれ以来、時間に（２）その角では必ず止まっている。また、同じ道を使う友人にも、見通しが悪い（３）伝えた。すると友人が「私もその角は心配だった」と言ったので、二人で町の窓口へ相談に行った。\nすぐに工事が始まった（４）。だが、担当者が現場を見に来て、鏡を取り付ける場合の条件を説明してくれた。鏡が設置されても、自分で確かめなくてよい（５）。便利な道具と、一人一人の行動の両方が必要なのだ。",
       "groupId": "n3-f-g01"
     },
@@ -8434,7 +8434,7 @@
         "ということではない"
       ],
       "answer": 3,
-      "explanation": "No se deduce que ya no se deba mirar uno mismo.",
+      "explanation": "No se deduce que ya no se deba mirar uno mismo. という話だった relato, と思い始めた inicio de opinión y に決まっている certeza; ということではない niega que un espejo sustituya comprobación.",
       "passage": " 自転車で通勤するようになってから、私は毎朝同じ角で止まる。その角で止まるのは、道路が狭く、横から来る車が見えにくい（１）だ。以前は「車が少ない時間なら大丈夫だろう」と思っていた。しかし、いつもより早く出た日に、配送の車が急に曲がってきたことがあった。\nそれ以来、時間に（２）その角では必ず止まっている。また、同じ道を使う友人にも、見通しが悪い（３）伝えた。すると友人が「私もその角は心配だった」と言ったので、二人で町の窓口へ相談に行った。\nすぐに工事が始まった（４）。だが、担当者が現場を見に来て、鏡を取り付ける場合の条件を説明してくれた。鏡が設置されても、自分で確かめなくてよい（５）。便利な道具と、一人一人の行動の両方が必要なのだ。",
       "groupId": "n3-f-g01"
     },
@@ -8450,7 +8450,7 @@
         "駅員に聞かず別の路線へ移る"
       ],
       "answer": 2,
-      "explanation": "Antes de salir de los torniquetes, se indica la estación de destino al personal. La exención depende de la ruta y del billete que ya tiene.",
+      "explanation": "Antes de salir de los torniquetes, se indica la estación de destino al personal. La exención depende de la ruta y del billete que ya tiene. Salir y comprar otro pierde posible transbordo sin cargo; reembolso es otro procedimiento, cambiar sin consultar no verifica condiciones; indicar destino primero.",
       "passage": "運転見合わせ時のご案内\nご利用中の電車が止まった場合、改札を出ずに別の路線に乗り換えると、追加料金がかからないことがあります。利用できる路線は行き先やお持ちの切符によって異なります。改札を出る前に、近くの駅員に目的の駅をお伝えください。すでに改札を出た方は、別の路線の切符をお買い求めください。払い戻しをご希望の方は、購入時の領収書を持って窓口へお越しください。"
     },
     {
@@ -8465,7 +8465,7 @@
         "一人一枚ずつ同時に持っていく"
       ],
       "answer": 2,
-      "explanation": "El límite es un futón por hogar y día, no uno por persona ni por franja. El segundo se debe secar otro día.",
+      "explanation": "El límite es un futón por hogar y día, no uno por persona ni por franja. El segundo se debe secar otro día. No requiere reserva y el límite es hogar/día, no por persona o visita; otra manta otro día.",
       "passage": "住民のみなさまへ　屋上の利用について\n洗濯物は午前七時から午後六時まで屋上に干せます。予約はいりません。ただし、干す場所が限られているため、大きな布団は一世帯につき一日一枚までです。同じ家の方が時間をずらして来ても、二枚目は別の日に干してください。風が強い日は、時間内でも屋上を閉めることがあります。利用できるかどうかは、一階の掲示板でお確かめください。"
     },
     {
@@ -8480,7 +8480,7 @@
         "売店で入場券を買って企画展を見る"
       ],
       "answer": 0,
-      "explanation": "Ese día se cierra a las 19:00 y las entradas para la exposición se venden hasta las 18:30. La tienda está cerrada desde las 18:00.",
+      "explanation": "Ese día se cierra a las 19:00 y las entradas para la exposición se venden hasta las 18:30. La tienda está cerrada desde las 18:00. Tienda cierra 18:00, venta de entrada 18:30 y museo 19:00; a las 18:15 puede comprar y entrar, no en tienda ni a las siete.",
       "passage": "町の博物館　五月の開館時間のお知らせ\n普段は午後六時に閉まりますが、五月一日から七日までは午後七時まで開館します。企画展の入場券は閉館三十分前まで販売します。売店は期間中も通常どおり午後六時に閉まります。売店だけをご利用の場合は入場券は不要ですので、一階の入口から直接お入りください。なお、展示室に入るには、来館時刻に関係なく入場券が必要です。"
     },
     {
@@ -8495,7 +8495,7 @@
         "木を全部切ってもらう必要があると考えた"
       ],
       "answer": 1,
-      "explanation": "Inicialmente quería talar todo, pero al notar el beneficio de la sombra prefirió conservar el árbol y solicitar que cortaran solo las ramas que podrían tocar su casa.",
+      "explanation": "Inicialmente quería talar todo, pero al notar el beneficio de la sombra prefirió conservar el árbol y solicitar que cortaran solo las ramas que podrían tocar su casa. No quiere reducir sombra ni cortar por su cuenta; antes pensó talar todo, luego descubrió sombra y conserva árbol podando ramas riesgosas.",
       "passage": "隣の家の木から、私の庭に葉が落ちてくる。毎朝掃くのが面倒で、はじめは木を全部切ってほしいと頼むつもりだった。ところが、夏の午後に庭へ出てみると、その木のおかげで庭の半分が日陰になっていた。家の中まで涼しいのは、この日陰があるからだと気づいた。そこで、家に当たりそうな枝だけ切ってもらい、ほかの枝は残せないか、隣の人に話してみることにした。"
     },
     {
@@ -8510,7 +8510,7 @@
         "箱の場所が突然毎日変わるようになった"
       ],
       "answer": 2,
-      "explanation": "No podía comprar cuando no llevaba monedas.",
+      "explanation": "No podía comprar cuando no llevaba monedas. La lluvia afectaba legibilidad del precio, no disponibilidad; venta sin personal no exige esperar ni cambia de lugar. Sin monedas no podía pagar.",
       "passage": " 最近、家の近所で野菜の無人販売が始まった。棚から欲しい野菜を取り、金額を箱に入れる仕組みだ。私は、店の人と話さなくてよいので楽だと思っていた。だが、小銭がない日は何も買えず、雨の翌日には値段を書いた札が読めないこともあった。\nある日、販売する人がたまたま来ていたので、札を水に強いものに変えてほしいと頼んだ。すると次の週には、札が袋に入れられ、支払い方法も小銭と電子決済から選べるようになっていた。新しい機械だけを増やすのではなく、今までの客も困らないように選べる方法を残したのだという。\n無人だからこそ、買う側の困った点が店に届きにくい。店に人がいない便利さを保つには、声を伝える方法も必要なのだと感じた。",
       "groupId": "n3-f-g06"
     },
@@ -8526,7 +8526,7 @@
         "販売の棚を店の外から部屋の中へ移した"
       ],
       "answer": 0,
-      "explanation": "Protegió el cartel y añadió pago electrónico sin retirar las monedas.",
+      "explanation": "Protegió el cartel y añadió pago electrónico sin retirar las monedas. Conserva precio visible protegido y monedas, añade pago digital; no elimina cartel ni traslada puesto.",
       "passage": " 最近、家の近所で野菜の無人販売が始まった。棚から欲しい野菜を取り、金額を箱に入れる仕組みだ。私は、店の人と話さなくてよいので楽だと思っていた。だが、小銭がない日は何も買えず、雨の翌日には値段を書いた札が読めないこともあった。\nある日、販売する人がたまたま来ていたので、札を水に強いものに変えてほしいと頼んだ。すると次の週には、札が袋に入れられ、支払い方法も小銭と電子決済から選べるようになっていた。新しい機械だけを増やすのではなく、今までの客も困らないように選べる方法を残したのだという。\n無人だからこそ、買う側の困った点が店に届きにくい。店に人がいない便利さを保つには、声を伝える方法も必要なのだと感じた。",
       "groupId": "n3-f-g06"
     },
@@ -8542,7 +8542,7 @@
         "以前の支払い方を残す必要はない"
       ],
       "answer": 0,
-      "explanation": "Sin personal presente, hace falta una vía para conocer dificultades.",
+      "explanation": "Sin personal presente, hace falta una vía para conocer dificultades. No propone contratar personal, imponer tecnología o abandonar pagos anteriores; necesita canal para recibir inquietudes.",
       "passage": " 最近、家の近所で野菜の無人販売が始まった。棚から欲しい野菜を取り、金額を箱に入れる仕組みだ。私は、店の人と話さなくてよいので楽だと思っていた。だが、小銭がない日は何も買えず、雨の翌日には値段を書いた札が読めないこともあった。\nある日、販売する人がたまたま来ていたので、札を水に強いものに変えてほしいと頼んだ。すると次の週には、札が袋に入れられ、支払い方法も小銭と電子決済から選べるようになっていた。新しい機械だけを増やすのではなく、今までの客も困らないように選べる方法を残したのだという。\n無人だからこそ、買う側の困った点が店に届きにくい。店に人がいない便利さを保つには、声を伝える方法も必要なのだと感じた。",
       "groupId": "n3-f-g06"
     },
@@ -8558,7 +8558,7 @@
         "参加者と一緒に話す時間が全くなかった"
       ],
       "answer": 1,
-      "explanation": "El ritmo y la distancia eran exigentes para quien camina despacio.",
+      "explanation": "El ritmo y la distancia eran exigentes para quien camina despacio. No había prohibición de salir, entrada con ticket ni falta total de conversación; ritmo y recorrido resultaban difíciles.",
       "passage": " 会社には、昼休みに一緒に歩く小さな集まりがある。始まったころは遠くまで速く歩く人が多く、私のように歩くのが遅い人は入りにくかった。そこで集まりの人は、距離を短くするだけでなく、歩く道を二つに分けた。遠い道を選ぶ人も、近い道を選ぶ人も、最後は同じ公園の入口に戻る。\n短い道ができてから、その日の体調で選べるようになった。先週はいつも長い道を選ぶ人が、靴を替えたばかりだからと言って私と短い道を歩いた。どちらか一方を上級者向けと決めなかったため、気を遣わずに変えられるようだ。参加しやすくするには、すべてを同じにそろえるより、違う選択を持ったまま会える場所を作る方がよい場合もある。",
       "groupId": "n3-f-g07"
     },
@@ -8574,7 +8574,7 @@
         "毎日選べる道が一方に決まっている"
       ],
       "answer": 2,
-      "explanation": "Las dos rutas convergen en la entrada del parque.",
+      "explanation": "Las dos rutas convergen en la entrada del parque. No son misma distancia ni ruta fija; ambos caminos se reúnen al final en la entrada del parque.",
       "passage": " 会社には、昼休みに一緒に歩く小さな集まりがある。始まったころは遠くまで速く歩く人が多く、私のように歩くのが遅い人は入りにくかった。そこで集まりの人は、距離を短くするだけでなく、歩く道を二つに分けた。遠い道を選ぶ人も、近い道を選ぶ人も、最後は同じ公園の入口に戻る。\n短い道ができてから、その日の体調で選べるようになった。先週はいつも長い道を選ぶ人が、靴を替えたばかりだからと言って私と短い道を歩いた。どちらか一方を上級者向けと決めなかったため、気を遣わずに変えられるようだ。参加しやすくするには、すべてを同じにそろえるより、違う選択を持ったまま会える場所を作る方がよい場合もある。",
       "groupId": "n3-f-g07"
     },
@@ -8590,7 +8590,7 @@
         "全員が先週から同じ道を歩いているから"
       ],
       "answer": 1,
-      "explanation": "No son categorías jerárquicas; cualquiera puede cambiar según su situación.",
+      "explanation": "No son categorías jerárquicas; cualquiera puede cambiar según su situación. No exige zapatos nuevos, ambos senderos siguen en uso y no todos van por uno; no hay jerarquía, se elige según estado.",
       "passage": " 会社には、昼休みに一緒に歩く小さな集まりがある。始まったころは遠くまで速く歩く人が多く、私のように歩くのが遅い人は入りにくかった。そこで集まりの人は、距離を短くするだけでなく、歩く道を二つに分けた。遠い道を選ぶ人も、近い道を選ぶ人も、最後は同じ公園の入口に戻る。\n短い道ができてから、その日の体調で選べるようになった。先週はいつも長い道を選ぶ人が、靴を替えたばかりだからと言って私と短い道を歩いた。どちらか一方を上級者向けと決めなかったため、気を遣わずに変えられるようだ。参加しやすくするには、すべてを同じにそろえるより、違う選択を持ったまま会える場所を作る方がよい場合もある。",
       "groupId": "n3-f-g07"
     },
@@ -8606,7 +8606,7 @@
         "本人が気に入った店を描けばよいと考えていた"
       ],
       "answer": 2,
-      "explanation": "Al empezar a trabajar, concebía la exactitud geográfica como el único objetivo.",
+      "explanation": "Al empezar a trabajar, concebía la exactitud geográfica como el único objetivo. De niño hacía mapas imaginarios, pero al comenzar oficio valoraba ubicación exacta; no solo recorridos cómodos o tiendas.",
       "passage": " 子どものころ、雨の日は外に出られないため、私は家の中で小さな地図を作っていた。机を山、いすを駅と決めると、狭い部屋でも遠くへ旅行する話を考えられた。大人になって実際の地図を使う仕事に就いたが、正しい場所を載せるだけが地図を作ることだと思うようになり、遊びの地図のことは忘れていた。\n数年前、海が近い町に住み始めた。引っ越したばかりの人に道を教えると、駅と役所だけでなく、「暑い日に日陰を通れる道はどこですか」「急がないならどこを歩くと楽しいですか」と聞かれた。町の公式の地図には建物の位置が正しく載っている。それでも、その質問にそのまま答えられるわけではなかった。\nそこで、町を散歩する人に、どんな道を選んでいるか聞いてみた。ある人は、花が咲く場所を通りたいと言った。別の人は、朝だけ開く店を目印にしていた。同じ場所への道でも、歩く理由によって選び方が違った。その違いを忘れないように、私は散歩の目的別に小さな地図を作った。通る時間によって道の様子も変わるので、歩いた日と時刻も書くようにした。\n地図を見せると、自分の好きな道がないと言う人もいた。初めは失敗だと思ったが、その人は白い紙に自分の好きな道を描いてくれた。私の地図は町の全てを示せなくても、誰かが自分の見方を話すきっかけになったのだ。場所を正確に伝える地図は今も必要だが、場所をどう感じるかを伝える地図も、それとは別の役割を持つのだと思う。",
       "groupId": "n3-f-g08"
     },
@@ -8622,7 +8622,7 @@
         "暑い日に日陰を通れる道はどこか"
       ],
       "answer": 3,
-      "explanation": "La sombra y el disfrute de una ruta no se deducen solo de ubicar edificios.",
+      "explanation": "La sombra y el disfrute de una ruta no se deducen solo de ubicar edificios. Mapa oficial indica edificios, estaciones y ubicación; no permite deducir fácilmente sombra.",
       "passage": " 子どものころ、雨の日は外に出られないため、私は家の中で小さな地図を作っていた。机を山、いすを駅と決めると、狭い部屋でも遠くへ旅行する話を考えられた。大人になって実際の地図を使う仕事に就いたが、正しい場所を載せるだけが地図を作ることだと思うようになり、遊びの地図のことは忘れていた。\n数年前、海が近い町に住み始めた。引っ越したばかりの人に道を教えると、駅と役所だけでなく、「暑い日に日陰を通れる道はどこですか」「急がないならどこを歩くと楽しいですか」と聞かれた。町の公式の地図には建物の位置が正しく載っている。それでも、その質問にそのまま答えられるわけではなかった。\nそこで、町を散歩する人に、どんな道を選んでいるか聞いてみた。ある人は、花が咲く場所を通りたいと言った。別の人は、朝だけ開く店を目印にしていた。同じ場所への道でも、歩く理由によって選び方が違った。その違いを忘れないように、私は散歩の目的別に小さな地図を作った。通る時間によって道の様子も変わるので、歩いた日と時刻も書くようにした。\n地図を見せると、自分の好きな道がないと言う人もいた。初めは失敗だと思ったが、その人は白い紙に自分の好きな道を描いてくれた。私の地図は町の全てを示せなくても、誰かが自分の見方を話すきっかけになったのだ。場所を正確に伝える地図は今も必要だが、場所をどう感じるかを伝える地図も、それとは別の役割を持つのだと思う。",
       "groupId": "n3-f-g08"
     },
@@ -8638,7 +8638,7 @@
         "子どもと大人では町に住める期間が違うこと"
       ],
       "answer": 1,
-      "explanation": "Cada objetivo, como ver flores u orientarse por una tienda, cambia la ruta preferida.",
+      "explanation": "Cada objetivo, como ver flores u orientarse por una tienda, cambia la ruta preferida. No cambia nombre de estación, duración de residencia o técnica cartográfica; el propósito de caminar modifica itinerario.",
       "passage": " 子どものころ、雨の日は外に出られないため、私は家の中で小さな地図を作っていた。机を山、いすを駅と決めると、狭い部屋でも遠くへ旅行する話を考えられた。大人になって実際の地図を使う仕事に就いたが、正しい場所を載せるだけが地図を作ることだと思うようになり、遊びの地図のことは忘れていた。\n数年前、海が近い町に住み始めた。引っ越したばかりの人に道を教えると、駅と役所だけでなく、「暑い日に日陰を通れる道はどこですか」「急がないならどこを歩くと楽しいですか」と聞かれた。町の公式の地図には建物の位置が正しく載っている。それでも、その質問にそのまま答えられるわけではなかった。\nそこで、町を散歩する人に、どんな道を選んでいるか聞いてみた。ある人は、花が咲く場所を通りたいと言った。別の人は、朝だけ開く店を目印にしていた。同じ場所への道でも、歩く理由によって選び方が違った。その違いを忘れないように、私は散歩の目的別に小さな地図を作った。通る時間によって道の様子も変わるので、歩いた日と時刻も書くようにした。\n地図を見せると、自分の好きな道がないと言う人もいた。初めは失敗だと思ったが、その人は白い紙に自分の好きな道を描いてくれた。私の地図は町の全てを示せなくても、誰かが自分の見方を話すきっかけになったのだ。場所を正確に伝える地図は今も必要だが、場所をどう感じるかを伝える地図も、それとは別の役割を持つのだと思う。",
       "groupId": "n3-f-g08"
     },
@@ -8654,7 +8654,7 @@
         "位置を伝える地図と感じ方を伝える地図には別々の役割がある"
       ],
       "answer": 3,
-      "explanation": "Defiende dos funciones distintas, sin reemplazar la exactitud.",
+      "explanation": "Defiende dos funciones distintas, sin reemplazar la exactitud. La ubicación exacta sigue importando; no hay que incluir todos los gustos ni reemplazarla. Mapas de percepciones cumplen otra función.",
       "passage": " 子どものころ、雨の日は外に出られないため、私は家の中で小さな地図を作っていた。机を山、いすを駅と決めると、狭い部屋でも遠くへ旅行する話を考えられた。大人になって実際の地図を使う仕事に就いたが、正しい場所を載せるだけが地図を作ることだと思うようになり、遊びの地図のことは忘れていた。\n数年前、海が近い町に住み始めた。引っ越したばかりの人に道を教えると、駅と役所だけでなく、「暑い日に日陰を通れる道はどこですか」「急がないならどこを歩くと楽しいですか」と聞かれた。町の公式の地図には建物の位置が正しく載っている。それでも、その質問にそのまま答えられるわけではなかった。\nそこで、町を散歩する人に、どんな道を選んでいるか聞いてみた。ある人は、花が咲く場所を通りたいと言った。別の人は、朝だけ開く店を目印にしていた。同じ場所への道でも、歩く理由によって選び方が違った。その違いを忘れないように、私は散歩の目的別に小さな地図を作った。通る時間によって道の様子も変わるので、歩いた日と時刻も書くようにした。\n地図を見せると、自分の好きな道がないと言う人もいた。初めは失敗だと思ったが、その人は白い紙に自分の好きな道を描いてくれた。私の地図は町の全てを示せなくても、誰かが自分の見方を話すきっかけになったのだ。場所を正確に伝える地図は今も必要だが、場所をどう感じるかを伝える地図も、それとは別の役割を持つのだと思う。",
       "groupId": "n3-f-g08"
     },
@@ -8670,7 +8670,7 @@
         "D 野菜の収穫"
       ],
       "answer": 0,
-      "explanation": "C admite a menores de primaria acompañados, se realiza bajo techo y la inscripción sigue abierta hasta las 10. El turno B ya cerró y no admite a niños de primaria; A y D se cancelan por la lluvia.",
+      "explanation": "C admite a menores de primaria acompañados, se realiza bajo techo y la inscripción sigue abierta hasta las 10. El turno B ya cerró y no admite a niños de primaria; A y D se cancelan por la lluvia. A pasó y se cancela por lluvia, B exige secundaria y plazo vencido, D exige secundaria y se cancela; C admite a niño y reserva hasta 10.",
       "passage": "市民農園　春の体験日\n【コース・参加費・道具】\nA 種まき｜9:00｜小学生以上｜800円｜手袋を持参\nB 土の手入れ｜10:00｜中学生以上｜600円｜道具貸し出し\nC ハーブ摘み｜13:00｜小学生以上｜900円｜持ち帰り用の袋を持参\nD 野菜の収穫｜14:30｜中学生以上｜1,000円｜長靴貸し出し\n\n小学生は大人と一緒に申し込んでください。付き添いの大人にも、子どもと同じ参加費がかかります。中学生以上の方は一人で申し込めます。各回は一時間で、畑や道具の説明を初めの十分で行います。経験がなくても参加できますが、安全のため途中から入ることはできません。当日は開始の十五分前までに農園の管理室にお越しください。\n\n【申し込み方法】午前の回は前日の正午、午後の回は当日の午前十時が申し込みの締め切りです。電話で希望のコースと人数をお知らせください。定員に達したコースは早めに受け付けを終えることがあります。参加費は当日、管理室でお支払いください。\n\n【天気と持ち物】雨の場合、AとDは中止します。BとCは屋根のある場所で予定どおり行います。Aで使う手袋とCの持ち帰り用の袋は、農園では貸し出しも販売もしません。Dでは作業中の長靴を無料で借りられます。数に限りがあるため、借りたい方は、申し込みのときに靴の大きさをお知らせください。収穫した野菜やハーブは、当日に持ち帰れます。",
       "groupId": "n3-f-g09"
     },
@@ -8686,7 +8686,7 @@
         "受付で長靴の代金を先に支払う"
       ],
       "answer": 1,
-      "explanation": "En D se pueden pedir botas prestadas gratis. El aviso dice que son limitadas y hay que indicar la talla al inscribirse.",
+      "explanation": "En D se pueden pedir botas prestadas gratis. El aviso dice que son limitadas y hay que indicar la talla al inscribirse. La talla debe indicarse al inscribirse; llegar tarde incumple reglas, bolsa corresponde a otro curso y botas son gratuitas.",
       "passage": "市民農園　春の体験日\n【コース・参加費・道具】\nA 種まき｜9:00｜小学生以上｜800円｜手袋を持参\nB 土の手入れ｜10:00｜中学生以上｜600円｜道具貸し出し\nC ハーブ摘み｜13:00｜小学生以上｜900円｜持ち帰り用の袋を持参\nD 野菜の収穫｜14:30｜中学生以上｜1,000円｜長靴貸し出し\n\n小学生は大人と一緒に申し込んでください。付き添いの大人にも、子どもと同じ参加費がかかります。中学生以上の方は一人で申し込めます。各回は一時間で、畑や道具の説明を初めの十分で行います。経験がなくても参加できますが、安全のため途中から入ることはできません。当日は開始の十五分前までに農園の管理室にお越しください。\n\n【申し込み方法】午前の回は前日の正午、午後の回は当日の午前十時が申し込みの締め切りです。電話で希望のコースと人数をお知らせください。定員に達したコースは早めに受け付けを終えることがあります。参加費は当日、管理室でお支払いください。\n\n【天気と持ち物】雨の場合、AとDは中止します。BとCは屋根のある場所で予定どおり行います。Aで使う手袋とCの持ち帰り用の袋は、農園では貸し出しも販売もしません。Dでは作業中の長靴を無料で借りられます。数に限りがあるため、借りたい方は、申し込みのときに靴の大きさをお知らせください。収穫した野菜やハーブは、当日に持ち帰れます。",
       "groupId": "n3-f-g09"
     },
@@ -8702,7 +8702,7 @@
         "写真を明るくして提出する"
       ],
       "answer": 1,
-      "explanation": "Le piden bajar la iluminación y volver a tomar la foto, sin alterar la ubicación de las letras.",
+      "explanation": "Le piden bajar la iluminación y volver a tomar la foto, sin alterar la ubicación de las letras. No cambia ubicación/tipo de letras ni brillo de foto editada. Baja intensidad de iluminación física y vuelve a tomar foto.",
       "script": "男の人はどうしますか。\n男：写真に写った照明が明るすぎて、奥の字が読めません。\n女：写真の明るさを直すのではなく、照明を少し下げて撮り直してください。文字が入る場所は変えなくていいです。\n男：では、同じ場所から撮ります。\n男の人はどうしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-075.mp3"
     },
@@ -8718,7 +8718,7 @@
         "予約を変えなかった人にメールを出す"
       ],
       "answer": 2,
-      "explanation": "Ella confirmará por teléfono si la persona recibió el mensaje.",
+      "explanation": "Ella confirmará por teléfono si la persona recibió el mensaje. Nombres ya colocados, solo una persona no tiene recepción confirmada; telefonea a esa persona.",
       "script": "女の人は何をしますか。\n女：この部屋は今日から予約を変えた人だけ使えますね。\n男：そうです。入口に名前を貼ってあります。ただ、一人だけメールが届いたか分かりません。\n女：その人の番号があるので、電話して確かめます。\n女の人は何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-076.mp3"
     },
@@ -8734,7 +8734,7 @@
         "通路の幅を測る"
       ],
       "answer": 3,
-      "explanation": "Mide el ancho antes de trasladar la máquina.",
+      "explanation": "Mide el ancho antes de trasladar la máquina. No instala toma ni traslada máquina aún, no vacía agua; mide paso para verificar que quede suficiente anchura.",
       "script": "男の人はまず何をしますか。\n男：給水機を置く場所、壁の近くが邪魔にならなくていいと思います。\n女：そこには電源がありませんよ。柱の横なら使えますが、通路の幅を測ってください。\n男：移す前に確認します。\n男の人はまず何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-077.mp3"
     },
@@ -8750,7 +8750,7 @@
         "座席が変わっていない人の名前"
       ],
       "answer": 0,
-      "explanation": "En la puerta posterior solo revisa el número del asiento nuevo.",
+      "explanation": "En la puerta posterior solo revisa el número del asiento nuevo. Importe se verifica delante, las entradas antiguas no hacen falta y pasan solo personas con cambio de asiento; número nuevo.",
       "script": "女の人は後ろの入口で何を確かめますか。\n女：音楽会の券、前後の入口で同じものを確認しますか。\n男：前では金額を確認します。後ろは座席が変更になった人だけ通ります。\n女：後ろでは新旧両方の券を見せてもらいますね。\n男：古い券はもう必要ありません。新しい券の席番号だけを見てください。\n女の人は後ろの入口で何を確かめますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-078.mp3"
     },
@@ -8766,7 +8766,7 @@
         "点検の係に電話する"
       ],
       "answer": 0,
-      "explanation": "Anota la temperatura de partida para la persona de mantenimiento.",
+      "explanation": "Anota la temperatura de partida para la persona de mantenimiento. No sube calefacción ni abre ventana antes, no llama al técnico; registra temperatura primero para inspección.",
       "script": "男の人は先に何をしますか。\n男：窓が閉まっているのに、会議室が寒いですね。\n女：暖房を強くしたいところですが、先に温度計を見て記録してください。午後に設備を点検する係が見るそうです。\n男：温度を書いてから暖房ですね。\n男の人は先に何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-079.mp3"
     },
@@ -8782,7 +8782,7 @@
         "下の紙をテープで完全に留める"
       ],
       "answer": 2,
-      "explanation": "El problema se soluciona con un peso mayor, sin más cinta.",
+      "explanation": "El problema se soluciona con un peso mayor, sin más cinta. No quita papel ni agrega cinta; cambia peso de abajo, manteniendo fácil retirada.",
       "script": "女の人はどう直しますか。\n女：外に置いたポスターが風で動いているようです。\n男：上の二か所は留めてありますか。\n女：はい。下は紙を外したいときに困るので、重しを載せるだけにしました。\n男：では、重しを重いものに替えてください。テープは増やさなくていいです。\n女の人はどう直しますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-080.mp3"
     },
@@ -8798,7 +8798,7 @@
         "九時半"
       ],
       "answer": 3,
-      "explanation": "Una hora después de las 8:30 son las 9:30.",
+      "explanation": "Una hora después de las 8:30 son las 9:30. Ocho y media es sede principal; una hora después es nueve y media, no nueve ni diez y media.",
       "script": "別館の点検は何時に始まりますか。\n女：建物の点検は何時に始まりますか。\n男：本館は八時半です。別館も同時の予定でしたが、朝の会議が続くため、一時間遅らせます。\n女：終わる時刻も一時間ずれますね。\n別館の点検は何時に始まりますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-081.mp3"
     },
@@ -8814,7 +8814,7 @@
         "買うたびに別の人が案内するから"
       ],
       "answer": 2,
-      "explanation": "Lo decisivo es que puede pedir ayuda a la misma persona.",
+      "explanation": "Lo decisivo es que puede pedir ayuda a la misma persona. La tienda anterior estaba frente a estación y tenía más productos; ahora consulta a mismo encargado, no diferente cada vez.",
       "script": "女の人が今の店に変えた理由は何ですか。\n男：前は駅の向かいの店を使っていましたよね。\n女：はい。品数は少し多かったんですけど、作り方を聞こうとすると説明する人がいないことが多くて。今の店は同じ担当者に直接聞けるんです。\n女の人が今の店に変えた理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-082.mp3"
     },
@@ -8830,7 +8830,7 @@
         "一階より静かな部屋と決まっているから"
       ],
       "answer": 0,
-      "explanation": "La batería está baja y necesita una toma.",
+      "explanation": "La batería está baja y necesita una toma. No dice que esté lleno primer piso, que haya ordenadores ni que segundo piso sea más silencioso; necesita enchufe por batería baja.",
       "script": "男の人が二階を使う理由は何ですか。\n男：今日使える自習室、どこも同じですか。\n女：隣の部屋は静かですが、机に電源がありません。二階は電源があって、夕方は予約もいりません。\n男：パソコンの電池が少ないので、二階へ行きます。\n男の人が二階を使う理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-083.mp3"
     },
@@ -8846,7 +8846,7 @@
         "閉じたまま雨に長く当たったから"
       ],
       "answer": 0,
-      "explanation": "El viento dobló una varilla; abrirlo con dificultad no causó la rotura.",
+      "explanation": "El viento dobló una varilla; abrirlo con dificultad no causó la rotura. Abrir costaba, pero la causa directa fue viento que dobló varilla; no se menciona tela rota ni exposición larga cerrado.",
       "script": "前の傘が壊れた直接の理由は何ですか。\n女：前に買った傘、すぐ壊れたそうですね。どこがよくなかったんですか。\n男：開くときに力がいるのを除けば悪くなかったんです。でも閉じる前に強い風で骨が曲がりました。\n女：今度は骨がしっかりしたものにしますか。\n男：ええ。\n前の傘が壊れた直接の理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-084.mp3"
     },
@@ -8862,7 +8862,7 @@
         "読者が画像はいらないと言ったから"
       ],
       "answer": 1,
-      "explanation": "Pospone la publicación hasta resolver el permiso de uso.",
+      "explanation": "Pospone la publicación hasta resolver el permiso de uso. Texto se revisa hoy, no se menciona reunión larga y la imagen es esencial; falta autorización para utilizarla.",
       "script": "配信が遅れる理由は何ですか。\n男：この資料の配信は今夜の予定でしたが、画像の許可が間に合わず、明日の朝に変えます。\n女：画像なしなら今夜でも出せませんか。\n男：今回はその画像が大事です。本文の確認は今日中に済ませます。\n配信が遅れる理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-085.mp3"
     },
@@ -8870,7 +8870,7 @@
       "id": "n3-f-086",
       "type": "listening-point",
       "section": "listening",
-      "prompt": "男の人が受け取る一回目の料金はどうなりますか。",
+      "prompt": "男の人が一回目に受け取る野菜セットの料金はどうなりますか。",
       "options": [
         "無料になる",
         "普通の料金になる",
@@ -8878,9 +8878,9 @@
         "二回分をまとめて払う"
       ],
       "answer": 2,
-      "explanation": "El plan quincenal da un 50 % de descuento en el primer envío.",
-      "script": "男の人が受け取る一回目の料金はどうなりますか。\n女：野菜セットを毎週申し込むと、一回目が無料になります。\n男：一週間おきでもいいですか。\n女：その場合は一回目は半額です。申し込まずに一回だけ買うと普通の料金です。\n男：毎週は受け取れないので、二週間に一度でお願いします。\n男の人が受け取る一回目の料金はどうなりますか。",
-      "audio": "data/jlpt-simulacro/v6/audios/n3-f-086.mp3"
+      "explanation": "La primera entrega semanal sería gratis, y la compra suelta se paga al precio normal. Él elige una cesta cada dos semanas, cuya primera entrega cuesta la mitad. No se exige pagar dos entregas juntas.",
+      "script": "男の人が一回目に受け取る野菜セットの料金はどうなりますか。\n女：野菜セットを毎週申し込むと、一回目が無料になります。\n男：一週間おきでもいいですか。\n女：その場合は一回目は半額です。申し込まずに一回だけ買うと普通の料金です。\n男：毎週は受け取れないので、二週間に一度でお願いします。\n男の人が一回目に受け取る野菜セットの料金はどうなりますか。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n3-f-086.mp3"
     },
     {
       "id": "n3-f-087",
@@ -8894,7 +8894,7 @@
         "途中で確認できる目印を示すと道が伝わりやすい"
       ],
       "answer": 3,
-      "explanation": "El oyente puede verificar la referencia por su cuenta.",
+      "explanation": "El oyente puede verificar la referencia por su cuenta. Contar esquinas produjo confusión; no elimina mapas ni exige recibir al visitante; referencia visible permite verificar ruta.",
       "script": "初めての人に道を教えるとき、曲がる角の数を細かく言えば十分だと思っていました。しかし、その人は一つ手前の角を数に入れてしまいました。次は大きな時計が見えたら右という説明に変えたところ、迷わずに来られました。正しい数を言うだけでなく、途中で自分でも確かめられる目印が役に立つのですね。\n話し手は何を強調していますか。\n1番。曲がる回数を二人で数えれば地図は不要になる\n2番。最も近い角を最初と決めるのは避けられない\n3番。道を教える人がそこまで迎えに行くのが一番よい\n4番。途中で確認できる目印を示すと道が伝わりやすい",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-087.mp3"
     },
@@ -8910,7 +8910,7 @@
         "工事をすると雨が降る量が必ず少なくなること"
       ],
       "answer": 0,
-      "explanation": "Los registros llevaron a considerar infraestructura, no solo el clima.",
+      "explanation": "Los registros llevaron a considerar infraestructura, no solo el clima. Registros de lluvia comparados sí fueron útiles; no desaconseja preguntar ni afirma que obras cambien precipitaciones; examina intervención humana.",
       "script": "公園の池の水が以前より少なくなったと聞き、初めのうちは雨が少ないせいだと思っていました。記録を調べると、雨は去年とほぼ同じでした。いつもの場所から池に水が入っていないので調べてみると、水を送る管の工事をしていることが分かりました。自然の変化だと決める前に、人が何を変えたかも調べる必要がありました。\nこの人はこの経験から何を学びましたか。\n1番。自然だけでなく人の行動も原因として調べること\n2番。雨の記録は去年と比べると意味がないこと\n3番。水を送る管の場所は誰にも聞かないほうがよいこと\n4番。工事をすると雨が降る量が必ず少なくなること",
       "audio": "./audios/jlpt-simulacro/v8/n3-f-088.mp3"
     },
@@ -8926,7 +8926,7 @@
         "一度休んだ人は運動の種類を必ず変えるべきだ"
       ],
       "answer": 2,
-      "explanation": "No compensa cada pausa aumentando el esfuerzo; retoma lo sostenible.",
+      "explanation": "No compensa cada pausa aumentando el esfuerzo; retoma lo sostenible. Duplicar tiempo produjo cansancio, no deja ejercicio ni cambia tipo obligatoriamente; retoma duración inicial.",
       "script": "以前の私は、運動をやめた翌日に「昨日の分も」と考えて長く運動することがありました。すると、その次の日は疲れてまた休みました。今は休んだことを取り返そうとせず、次の一日を元の長さに戻します。続けるには、休まないことより、休んだあとで戻りやすいことが大事だと思っています。\nこの人の考えに合うものはどれですか。\n1番。休みの後は運動時間を二倍にして調整したい\n2番。休んだ回数を減らすため途中で完全にやめたい\n3番。休んだあと元の負担に戻る方が続けやすい\n4番。一度休んだ人は運動の種類を必ず変えるべきだ",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-089.mp3"
     },
@@ -8941,7 +8941,7 @@
         "もう返したので延長をお願いできますか。"
       ],
       "answer": 0,
-      "explanation": "Pregunta por devolverlo antes del horario acordado.",
+      "explanation": "Pregunta por devolverlo antes del horario acordado. Pide devolución anticipada, no alquilar antes ni extender después de devolver.",
       "script": "レンタカーを返すところです。契約に書かれた時刻より少し早く返しても問題ないか、受付で確かめます。\nこのとき、何と言いますか。\n1番。予定より早く返却しても大丈夫ですか。\n2番。予定より早く車を借りられますか。\n3番。もう返したので延長をお願いできますか。",
       "scene": "レンタカーを返すところです。契約に書かれた時刻より少し早く返しても問題ないか、受付で確かめます。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-090.mp3"
@@ -8957,7 +8957,7 @@
         "すみません、今の話はここで終わりですか。"
       ],
       "answer": 0,
-      "explanation": "Pregunta solo por el término desconocido.",
+      "explanation": "Pregunta solo por el término desconocido. Reiniciar reunión interrumpe demasiado y preguntar si terminó no aclara significado; solicita solo la palabra.",
       "script": "会議で初めて聞く言葉が出ました。相手を止めすぎず、今の用語だけ意味を確認したいです。\nこのとき、何と言いますか。\n1番。すみません、今の言葉はどういう意味ですか。\n2番。すみません、会議を初めからやり直せますか。\n3番。すみません、今の話はここで終わりですか。",
       "scene": "会議で初めて聞く言葉が出ました。相手を止めすぎず、今の用語だけ意味を確認したいです。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-091.mp3"
@@ -8973,7 +8973,7 @@
         "荷物を配達するのに何時間かかりますか。"
       ],
       "answer": 0,
-      "explanation": "Consulta el límite para recuperar lo ya depositado.",
+      "explanation": "Consulta el límite para recuperar lo ya depositado. Inicio de depósito y duración del transporte no son hora límite para retirar equipaje ya entregado.",
       "script": "宿で荷物を預けました。午後に取りに戻りますが、何時まで受け取れるか聞きます。\nこのとき、何と言いますか。\n1番。預けた荷物は何時まで受け取れますか。\n2番。荷物を預け始めるのは何時ですか。\n3番。荷物を配達するのに何時間かかりますか。",
       "scene": "宿で荷物を預けました。午後に取りに戻りますが、何時まで受け取れるか聞きます。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-092.mp3"
@@ -8989,7 +8989,7 @@
         "よかったら、今の作業は全部やめたらどうかな。"
       ],
       "answer": 0,
-      "explanation": "Ofrece encargarse de parte del trabajo en vez de cambiar la fecha.",
+      "explanation": "Ofrece encargarse de parte del trabajo en vez de cambiar la fecha. Cambiar fecha o abandonar tarea contradice mantener plan; ofrece cubrir parte pendiente.",
       "script": "友人の作業が終わりそうにありません。予定を変えずに、できる部分だけ引き受けようと思います。\nこのとき、何と言いますか。\n1番。よかったら、手が足りないところは私がやろうか。\n2番。よかったら、終わるまで約束の日を延ばそうか。\n3番。よかったら、今の作業は全部やめたらどうかな。",
       "scene": "友人の作業が終わりそうにありません。予定を変えずに、できる部分だけ引き受けようと思います。",
       "audio": "data/jlpt-simulacro/v6/audios/n3-f-093.mp3"
@@ -9005,7 +9005,7 @@
         "分かりました。持って比べてみます。"
       ],
       "answer": 2,
-      "explanation": "Acepta determinar cuál es la más ligera.",
+      "explanation": "Acepta determinar cuál es la más ligera. Llevar primero pesada contradice instrucción, poner ligera en carrito después pospone tarea; compara pesos.",
       "script": "女：この中から一番軽い箱を持っていってもらえませんか。重い方は後で台車を使います。\n最もよい返事を選んでください。\n1番。はい、重い方から持ちます。\n2番。では、軽い方も後で台車に載せて運びましょう。\n3番。分かりました。持って比べてみます。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-094.mp3",
       "optionsSpoken": true
@@ -9021,7 +9021,7 @@
         "明日の朝、工事を始める時間を教えていただけますか。"
       ],
       "answer": 1,
-      "explanation": "Responde a la franja horaria solicitada.",
+      "explanation": "Responde a la franja horaria solicitada. Pedir que no hagan ruido o solicitar hora de inicio no informa horario; indica nueve a once.",
       "script": "男：明日の朝、工事の音が出る時間だけ教えてくれませんか。\n最もよい返事を選んでください。\n1番。午前九時から十一時までは、工事の音を出さないでください。\n2番。音が出る作業は、明日の午前九時から十一時までの予定です。\n3番。明日の朝、工事を始める時間を教えていただけますか。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-095.mp3",
       "optionsSpoken": true
@@ -9037,7 +9037,7 @@
         "結末を教えてもらえますか。"
       ],
       "answer": 0,
-      "explanation": "Respeta la petición de no revelar el final.",
+      "explanation": "Respeta la petición de no revelar el final. Explicar desde final o preguntar cuál es revela lo que pidió no contar.",
       "script": "女：この映画、最後の場面の話はしないでください。私はまだ見ていないんです。\n最もよい返事を選んでください。\n1番。分かりました。そこは話さないようにします。\n2番。分かりました。結末から順番に説明していきます。\n3番。結末を教えてもらえますか。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-096.mp3",
       "optionsSpoken": true
@@ -9053,7 +9053,7 @@
         "五時以降なら一部屋空いていますよ。"
       ],
       "answer": 2,
-      "explanation": "Indica que queda una sala a partir de las cinco.",
+      "explanation": "Indica que queda una sala a partir de las cinco. Pregunta por disponibilidad mañana, no asistentes pasados ni reservar pasado mañana; una sala disponible desde cinco.",
       "script": "男：会議室を借りたいのですが、明日の夕方はもう埋まっていますか。\n最もよい返事を選んでください。\n1番。明日の会議では何人参加したのですか。\n2番。では、明後日の夕方を予約しておきますね。\n3番。五時以降なら一部屋空いていますよ。",
       "audio": "./assets/jlpt-audio-audit-v3/n3-f-097.mp3",
       "optionsSpoken": true
@@ -9069,7 +9069,7 @@
         "それはよかったですね。大切に使えますね。"
       ],
       "answer": 2,
-      "explanation": "Se alegra de que pueda volver a usar algo querido.",
+      "explanation": "Se alegra de que pueda volver a usar algo querido. Reloj volvió a funcionar; no sigue averiado ni falta enviarlo a reparación.",
       "script": "女：お父さんにもらった時計、修理に出したらまた動くようになったんです。\n最もよい返事を選んでください。\n1番。修理に出したのに、まだ動かないんですね。\n2番。これから修理に出すんですね。\n3番。それはよかったですね。大切に使えますね。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-098.mp3",
       "optionsSpoken": true
@@ -9085,7 +9085,7 @@
         "では、説明書を見ないようにして作りましょう。"
       ],
       "answer": 0,
-      "explanation": "Comparte la preocupación y propone consultar las instrucciones.",
+      "explanation": "Comparte la preocupación y propone consultar las instrucciones. Montar antes de estudiar instrucciones o evitarlas agrava el problema; comprobar pasos primero.",
       "script": "男：説明書なしで組み立てるのは、さすがに無理じゃないですか。\n最もよい返事を選んでください。\n1番。そうですね。先に手順を確認しましょう。\n2番。そうですね。先に組み立ててから手順を確かめましょう。\n3番。では、説明書を見ないようにして作りましょう。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-099.mp3",
       "optionsSpoken": true
@@ -9101,7 +9101,7 @@
         "じゃあ、後ろの窓も私が開けておきます。"
       ],
       "answer": 1,
-      "explanation": "Acepta la tarea que le corresponde: cerrar con llave la entrada.",
+      "explanation": "Acepta la tarea que le corresponde: cerrar con llave la entrada. Dejar entrada sin llave y abrir ventana contradice reparto de tareas; debe cerrar entrada.",
       "script": "女：私が後ろの窓を閉めますから、玄関に鍵をかけてください。\n最もよい返事を選んでください。\n1番。分かりました。玄関の鍵はかけずにおきます。\n2番。分かりました。玄関の鍵は私がかけます。\n3番。じゃあ、後ろの窓も私が開けておきます。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-100.mp3",
       "optionsSpoken": true
@@ -9117,7 +9117,7 @@
         "申し訳ありません。注文の記録をお調べします。"
       ],
       "answer": 2,
-      "explanation": "Se disculpa y comprueba qué se pidió.",
+      "explanation": "Se disculpa y comprueba qué se pidió. Añadir otro pedido cobraría algo que ya debía llegar; afirmar entrega completa contradice reclamo; verificar registro.",
       "script": "男：この番号で注文したんですが、届いた品が一つ足りません。\n最もよい返事を選んでください。\n1番。かしこまりました。注文を一つ追加いたします。\n2番。そうでしたか。全てお届けできたんですね。\n3番。申し訳ありません。注文の記録をお調べします。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-101.mp3",
       "optionsSpoken": true
@@ -9133,7 +9133,7 @@
         "新しいやり方をまだ試していないんですね。"
       ],
       "answer": 1,
-      "explanation": "Aunque al principio parecía engorroso, ahora prefiere el método nuevo: ya no quiere volver al anterior.",
+      "explanation": "Aunque al principio parecía engorroso, ahora prefiere el método nuevo: ya no quiere volver al anterior. Ya probó método nuevo y no quiere volver al anterior: prefiere actual.",
       "script": "女：新しいやり方、最初は面倒だったんですが、もう前のやり方には戻りたくないです。\n最もよい返事を選んでください。\n1番。では、前のやり方のほうが気に入ったんですね。\n2番。今のやり方のほうが気に入ったんですね。\n3番。新しいやり方をまだ試していないんですね。",
       "audio": "./assets/jlpt-audio-revision-v1/n3-f-102.mp3",
       "optionsSpoken": true

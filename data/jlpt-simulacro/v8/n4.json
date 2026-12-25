@@ -4646,9 +4646,9 @@
         "午後の陶芸体験"
       ],
       "answer": 1,
-      "explanation": "午後の陶芸体験 está lleno; 金工なら午後の組はあと二人入れる y 午後の金工にしよう confirman metalurgia por la tarde. Por la mañana estarán en autobús.",
-      "script": "二人は、このあと何を予約しますか。\n男：午後の陶芸体験はまだ入れるかな。\n女：もういっぱい。金工なら、午後の組はあと二人入れるよ。\n男：午前の組にも席はある？\n女：あるけど、午前はバスで移動してるよ。\n男：そっか。じゃ、午後の金工にしよう。\n質問。二人は、このあと何を予約しますか。",
-      "audio": "data/jlpt-simulacro/v6/audios/n4-d-060.mp3"
+      "explanation": "金属を使って小物を作る体験 significa actividad de trabajo del metal, 金工. Confirman 午後の金工にしよう: la sesión de tarde. La cerámica ya está llena y por la mañana viajarán en autobús.",
+      "script": "二人はこのあと何を予約しますか。\n男：午後の陶芸体験、土で器を作る体験はまだ入れるかな。\n女：もういっぱい。金工、金属を使って小物を作る体験なら、午後の組にあと二人入れるよ。\n男：午前の組にも席はある？\n女：あるけど、午前はバスで移動してるよ。\n男：そっか。じゃ、午後の金工にしよう。\n質問。二人はこのあと何を予約しますか。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n4-d-060.mp3"
     },
     {
       "id": "n4-d-061",
