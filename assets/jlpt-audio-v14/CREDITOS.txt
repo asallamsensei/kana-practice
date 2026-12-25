@@ -1,0 +1,7 @@
+Audios originales de práctica JLPT — Asallam Sensei
+
+Guiones originales, sintetizados mediante Open JTalk (https://open-jtalk.sourceforge.net/) y los modelos de voz:
+- NITech Japanese ATR503 M001, © 2003–2012 Nagoya Institute of Technology, Department of Computer Science; © 2003–2008 Tokyo Institute of Technology, Interdisciplinary Graduate School of Science and Engineering. Modelo CC BY 3.0: https://creativecommons.org/licenses/by/3.0/ . Fuente: https://packages.debian.org/trixie/hts-voice-nitech-jp-atr503-m001 .
+- tohoku-f01-neutral, © 2015 Intelligent Communication Network (Ito-Nose) Laboratory, Tohoku University. Modelo CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Fuente: https://github.com/icn-lab/htsvoice-tohoku-f01 ; aviso: https://github.com/icn-lab/htsvoice-tohoku-f01/blob/master/COPYRIGHT.txt .
+
+Se utilizaron ambos modelos para sintetizar segmentos de guiones originales; se ajustó el nivel, se agregaron pausas y se codificaron como MP3. Los creadores de los modelos no avalan ni patrocinan estos ejercicios. No son voces ni preguntas oficiales del JLPT.
