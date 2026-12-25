@@ -5908,15 +5908,15 @@
       "section": "listening",
       "prompt": "このとき、何と言いますか。",
       "options": [
-        "日付さえなければ、ほかは全部直してください。",
-        "資料を作った人に日付を聞かないでください。",
-        "日付だけ、もう一度確認してもらえますか。"
+        "その部分以外も、全部直してもらえますか。",
+        "資料を作った人には、何月何日か聞かないでください。",
+        "何月何日かだけ、もう一度確認してもらえますか。"
       ],
       "answer": 2,
-      "explanation": "Pide revisar únicamente el dato problemático sin acusar. No pide corregir todo salvo fecha ni evitar consultar autor; solicita con cortesía comprobar solo fecha.",
-      "script": "後輩が作った資料で日付だけが違っています。責めずに直してもらいたいです。\nこのとき、何と言いますか。\n1番。日付さえなければ、ほかは全部直してください。\n2番。資料を作った人に日付を聞かないでください。\n3番。日付だけ、もう一度確認してもらえますか。",
+      "explanation": "Solo le pide que compruebe la fecha de nuevo, sin acusarlo. Corregir también el resto va más allá de lo necesario y evitar consultarle no resuelve el problema.",
+      "script": "後輩が作った資料に書いてある何月何日かの部分が違っています。責めずに直してもらいたいです。\nこのとき、何と言いますか。\n1番。その部分以外も、全部直してもらえますか。\n2番。資料を作った人には、何月何日か聞かないでください。\n3番。何月何日かだけ、もう一度確認してもらえますか。",
       "scene": "後輩が作った資料で日付だけが違っています。責めずに直してもらいたいです。",
-      "audio": "data/jlpt-simulacro/v6/audios/n3-d-091.mp3"
+      "audio": "./assets/jlpt-audio-rubric-v1/n3-d-091.mp3"
     },
     {
       "id": "n3-d-092",
