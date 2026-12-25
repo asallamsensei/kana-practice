@@ -4145,7 +4145,7 @@
         "温泉に入る前に、受付に財布を預けました。"
       ],
       "answer": 3,
-      "explanation": "財布を受付に預ける es dejar la cartera bajo la custodia de recepción."
+      "explanation": "財布を受付に預けました significa dejar la cartera bajo custodia de recepción antes de entrar al baño termal. Sacar la cartera de la mochila no especifica custodia; cerrar ventana no encaja y pedir orientación con un mapa no es dejarlo en custodia."
     },
     {
       "id": "n4-d-027",
@@ -4159,7 +4159,7 @@
         "今日は昨日より水を二本増えました。"
       ],
       "answer": 2,
-      "explanation": "増える es intransitivo: 人が増える. Para aumentar algo se usa 増やす."
+      "explanation": "人が増えました indica que aumentó el número de personas que llegan en bicicleta. 増える es intransitivo, con が; para aumentar sillas o botellas se usa を増やす. Aumentar tiendas no hace que disminuyan."
     },
     {
       "id": "n4-d-028",
@@ -4173,7 +4173,7 @@
         "今から出かけるので、昨夜はとうとう新しい靴を買いに行きます。"
       ],
       "answer": 2,
-      "explanation": "とうとう presenta el desenlace tras un proceso, aquí lograr nadar tras un mes."
+      "explanation": "一か月練習して、とうとう…泳げるようになりました expresa el desenlace tras un proceso: finalmente aprendió a nadar solo. Una rutina fija o periódica no es desenlace y 昨夜 contradice la acción futura de ir a comprar."
     },
     {
       "id": "n4-d-029",
@@ -4187,7 +4187,7 @@
         "聞こえなく"
       ],
       "answer": 3,
-      "explanation": "La forma negativa adverbial 聞こえなく se une a なる: el ruido dejó de oírse."
+      "explanation": "聞こえなくなる expresa que dejó de oírse el sonido. La forma adverbial de 聞こえない es 聞こえなく, necesaria ante なる; 聞こえずに, 聞こえない y 聞こえなくて no conectan así."
     },
     {
       "id": "n4-d-030",
@@ -4201,7 +4201,7 @@
         "そうに"
       ],
       "answer": 1,
-      "explanation": "Verb negativo + ように marca el propósito de no despertarlo."
+      "explanation": "起こさないように pide cerrar la puerta silenciosamente procurando no despertar al bebé. のに expresa contraste o uso, ところに lugar/momento y そうに apariencia; no expresan aquí el objetivo preventivo."
     },
     {
       "id": "n4-d-031",
@@ -4215,7 +4215,7 @@
         "ほど"
       ],
       "answer": 1,
-      "explanation": "だけ va bien con el verbo afirmativo y significa solo ropa. しか necesitaría negación."
+      "explanation": "服だけ入っています significa que solo hay ropa en la caja. しか requiere verbo negativo, までに es límite temporal y ほど grado o cantidad aproximada."
     },
     {
       "id": "n4-d-032",
@@ -4229,7 +4229,7 @@
         "終わりましたか"
       ],
       "answer": 3,
-      "explanation": "La raíz + 終わる indica terminar de usar la copiadora; por eso se pregunta por el turno siguiente."
+      "explanation": "使い終わりましたか pregunta si ya terminó de usar la fotocopiadora para que el hablante pueda usarla ahora. 始める es comenzar, 続ける continuar y 直す reparar; no preguntan si quedó disponible."
     },
     {
       "id": "n4-d-033",
@@ -4243,7 +4243,7 @@
         "すぎる"
       ],
       "answer": 3,
-      "explanation": "高すぎるなら significa si resulta demasiado cara; antes de なら cabe la forma simple."
+      "explanation": "高すぎるなら significa «si resulta demasiado caro», aceptaría vista a la ciudad. なら sigue a la forma simple 高すぎる; 高すぎます, 高すぎて y 高すぎると no se combinan así."
     },
     {
       "id": "n4-d-034",
@@ -4257,7 +4257,7 @@
         "後ろに"
       ],
       "answer": 3,
-      "explanation": "並ぶ usa に para indicar el lugar donde formarse."
+      "explanation": "水色の線の後ろに並ぶ indica formarse detrás de la línea celeste. に marca el lugar donde se hace fila; が sería sujeto y からの/までの exigirían un sustantivo modificado."
     },
     {
       "id": "n4-d-035",
@@ -4271,7 +4271,7 @@
         "あったんです"
       ],
       "answer": 0,
-      "explanation": "片付けておく expresa preparar el espacio de antemano."
+      "explanation": "片付けておきます expresa ordenar los libros de antemano por la visita de mañana. あげました y きました son pasado y no corresponden a 今から; てあったんです describe un resultado ya existente."
     },
     {
       "id": "n4-d-036",
@@ -4285,7 +4285,7 @@
         "に"
       ],
       "answer": 3,
-      "explanation": "En 〜に聞いてもらう, に identifica a la persona a quien se pide que pregunte."
+      "explanation": "妹に来る時間を聞いてもらいます indica que pedirá a la hermana que pregunte la hora de llegada. に marca a quien presta el favor; で, と y を no cumplen esa función."
     },
     {
       "id": "n4-d-037",
@@ -4299,7 +4299,7 @@
         "しか"
       ],
       "answer": 2,
-      "explanation": "Incluso si llueve, saldrán de excursión: sustantivo + でも."
+      "explanation": "雨でも遠足には行きます significa que incluso si llueve harán la excursión. でも tras sustantivo expresa concesión; まで límite, ほど grado y しか necesita negación. Llevar paraguas confirma que no se cancela por lluvia."
     },
     {
       "id": "n4-d-038",
@@ -4313,7 +4313,7 @@
         "ごろ"
       ],
       "answer": 1,
-      "explanation": "二個ずつ indica una distribución igual: dos manzanas a cada niño."
+      "explanation": "二個ずつ indica repartir dos manzanas a cada niño por igual. ほど expresa aproximación, ごろ se refiere a tiempo aproximado y ずつに no se añade así al contador en esta oración."
     },
     {
       "id": "n4-d-039",
@@ -4327,7 +4327,7 @@
         "忘れたら"
       ],
       "answer": 0,
-      "explanation": "忘れないうちに: antes de olvidarse de devolverlo."
+      "explanation": "忘れないうちに significa antes de que se le olvide, devolvió el libro. La forma simple negativa modifica うち; 忘れないで, 忘れません y 忘れたら no forman esta construcción."
     },
     {
       "id": "n4-d-040",
@@ -4341,7 +4341,7 @@
         "どころ"
       ],
       "answer": 0,
-      "explanation": "方（かた） es una manera respetuosa de decir persona."
+      "explanation": "方（かた） designa respetuosamente a la persona del bolso azul y conecta con お会いした. ところ indica lugar/momento, こと hecho y どころ lugar o alcance, no personas."
     },
     {
       "id": "n4-d-041",
@@ -4355,7 +4355,7 @@
         "つつ"
       ],
       "answer": 0,
-      "explanation": "ので presenta la causa de solicitar que lo hagan por la mañana."
+      "explanation": "出られないので indica la causa de pedir limpiar el jardín por la mañana: por la tarde no se puede salir. ながら y つつ son simultaneidad y のに contrasta, no justifican aquí la petición."
     },
     {
       "id": "n4-d-042",
@@ -4369,7 +4369,7 @@
         "を"
       ],
       "answer": 1,
-      "explanation": "冷たい → 牛乳 → を → 買って. Pasó por la tienda de camino a casa y compró leche fría. ★ corresponde a 牛乳."
+      "explanation": "Orden 冷たい → 牛乳 → を → 買って: estrella 牛乳, modificado por 冷たい. を marca lo comprado; 買って来ました indica que compró leche fría de camino."
     },
     {
       "id": "n4-d-043",
@@ -4383,7 +4383,7 @@
         "ない"
       ],
       "answer": 2,
-      "explanation": "Orden: 三回も → 見たので → 見たく → ない. Como ya la vio tres veces, no quiere verla otra vez."
+      "explanation": "Orden 三回も → 見たので → 見たく → ない: estrella 見たく. ので aporta razón (ya la vio tres veces), y 見たくない expresa que no desea verla otra vez."
     },
     {
       "id": "n4-d-044",
@@ -4397,7 +4397,7 @@
         "番号"
       ],
       "answer": 0,
-      "explanation": "Orden: 電話 → 番号 → が → 書いて. El teléfono está escrito en el papel."
+      "explanation": "Orden 電話 → 番号 → が → 書いて: estrella 書いて. 電話番号 es número de teléfono y が書いてあります indica que está escrito en el papel."
     },
     {
       "id": "n4-d-045",
@@ -4411,7 +4411,7 @@
         "名前の"
       ],
       "answer": 2,
-      "explanation": "Orden: 名前の → 読み方 → を → ゆっくり. Pide que le digan despacio cómo se lee el nombre de la montaña."
+      "explanation": "Orden 名前の → 読み方 → を → ゆっくり: estrella 読み方, cómo se lee el nombre de la montaña. を señala el objeto de 教えてください y ゆっくり pide que lo explique despacio."
     },
     {
       "id": "n4-d-046",
@@ -4425,7 +4425,7 @@
         "その前に"
       ],
       "answer": 2,
-      "explanation": "ところが presenta una dificultad inesperada pese a que ya había muchos libros.",
+      "explanation": "ところが introduce la dificultad inesperada: había muchos libros, pero no sabían cómo colocarlos para que los niños los encontraran. たとえば ejemplifica, つまり resume y その前に sitúa antes.",
       "passage": "商店街の古い店を使って、子どもが本を読める場所を作りました。大人が家で読まなくなった本を持ってきたので、最初の日から本はたくさんありました。【１】、本をどこに置けば小さい子でも探せるか、すぐには分かりませんでした。\nそこで、本の種類ごとに色のついた紙を棚に【２】。例えば、動物の本は緑の紙のところです。次の週に子どもたちが来ると、紙の色を見て自分で本を見つけて【３】。準備を手伝った私たちは、その様子を見て安心しました。\n日曜日には大人が子どもに本を読みます。本が好きな人だけでなく、聞くだけの人も来られます。この場所が長く【４】ように、近所の人たちと少しずつできることを考えています。",
       "groupId": "n4-d-text-grammar-01"
     },
@@ -4441,7 +4441,7 @@
         "折れました"
       ],
       "answer": 0,
-      "explanation": "棚に紙を貼る es pegar un papel en el estante; aquí indica el tipo de libros.",
+      "explanation": "色のついた紙を棚に貼りました explica pegar papeles de colores en los estantes; los libros de animales están junto al papel verde. 消える y 折れる son intransitivos, y 閉める significa cerrar.",
       "passage": "商店街の古い店を使って、子どもが本を読める場所を作りました。大人が家で読まなくなった本を持ってきたので、最初の日から本はたくさんありました。【１】、本をどこに置けば小さい子でも探せるか、すぐには分かりませんでした。\nそこで、本の種類ごとに色のついた紙を棚に【２】。例えば、動物の本は緑の紙のところです。次の週に子どもたちが来ると、紙の色を見て自分で本を見つけて【３】。準備を手伝った私たちは、その様子を見て安心しました。\n日曜日には大人が子どもに本を読みます。本が好きな人だけでなく、聞くだけの人も来られます。この場所が長く【４】ように、近所の人たちと少しずつできることを考えています。",
       "groupId": "n4-d-text-grammar-01"
     },
@@ -4457,7 +4457,7 @@
         "いました"
       ],
       "answer": 3,
-      "explanation": "見つけていました relata lo que observaron que hacían los niños, con agente 子どもたち.",
+      "explanation": "子どもたちが…自分で本を見つけていました describe lo que vieron hacer a los niños y que tranquilizó a los responsables. おきます es preparación, ください petición y もらいます recepción de un favor, no el hecho pasado observado.",
       "passage": "商店街の古い店を使って、子どもが本を読める場所を作りました。大人が家で読まなくなった本を持ってきたので、最初の日から本はたくさんありました。【１】、本をどこに置けば小さい子でも探せるか、すぐには分かりませんでした。\nそこで、本の種類ごとに色のついた紙を棚に【２】。例えば、動物の本は緑の紙のところです。次の週に子どもたちが来ると、紙の色を見て自分で本を見つけて【３】。準備を手伝った私たちは、その様子を見て安心しました。\n日曜日には大人が子どもに本を読みます。本が好きな人だけでなく、聞くだけの人も来られます。この場所が長く【４】ように、近所の人たちと少しずつできることを考えています。",
       "groupId": "n4-d-text-grammar-01"
     },
@@ -4473,7 +4473,7 @@
         "続く"
       ],
       "answer": 3,
-      "explanation": "続くように quiere decir con el fin de que el lugar siga funcionando; この場所が es el sujeto.",
+      "explanation": "この場所が長く続くように indica el propósito de que el espacio siga funcionando durante mucho tiempo. 続く es intransitivo para この場所が; 続けない niega, 続けるため duplica la finalidad con ように y 続きたい atribuye deseo al lugar.",
       "passage": "商店街の古い店を使って、子どもが本を読める場所を作りました。大人が家で読まなくなった本を持ってきたので、最初の日から本はたくさんありました。【１】、本をどこに置けば小さい子でも探せるか、すぐには分かりませんでした。\nそこで、本の種類ごとに色のついた紙を棚に【２】。例えば、動物の本は緑の紙のところです。次の週に子どもたちが来ると、紙の色を見て自分で本を見つけて【３】。準備を手伝った私たちは、その様子を見て安心しました。\n日曜日には大人が子どもに本を読みます。本が好きな人だけでなく、聞くだけの人も来られます。この場所が長く【４】ように、近所の人たちと少しずつできることを考えています。",
       "groupId": "n4-d-text-grammar-01"
     },
@@ -4489,7 +4489,7 @@
         "公園の出口の売店"
       ],
       "answer": 0,
-      "explanation": "Se solicita escribiendo el nombre en la mesa de la entrada; recoger flores y plantarlas son otros pasos.",
+      "explanation": "公園の入口にある机で名前を書いてください indica que quien quiera flores debe anotar su nombre en la mesa de entrada. No hay inscripción en caja del aula, zona de plantación ni tienda de salida.",
       "passage": "公園の花について\n手入れの日に、係の人といっしょに古い花を取ります。その日に取った花なら、新しい花を植えたあとで、希望する人にお渡しします。ほしい人は、公園の入口にある机で名前を書いてください。"
     },
     {
@@ -4504,7 +4504,7 @@
         "公園のそばでパンを買う"
       ],
       "answer": 0,
-      "explanation": "Tanaka ya pagó y estará en el parque; Emi debe recoger el pan por el camino.",
+      "explanation": "来る途中で店に寄ってパンを受け取ってください: Emi recoge el pan en la tienda frente a la estación antes de reunirse. Tanaka ya pagó y reserva el lugar en el parque; no debe comprar otro pan ni pagar.",
       "passage": "エミさんへ\n明日の昼、公園でみんなで食べるパンを駅前の店に注文しました。お金はもう払いました。私は先に公園で場所を取るので、エミさんは来る途中で店に寄ってパンを受け取ってください。\n田中"
     },
     {
@@ -4519,7 +4519,7 @@
         "住所が変わった人は紙を出す。"
       ],
       "answer": 3,
-      "explanation": "El aviso distingue la notificación por escrito para el domicilio y por teléfono para el número.",
+      "explanation": "住所が変わったとき…新しい住所を書いた紙を受付に出す exige entregar papel si cambia el domicilio. Si solo cambia teléfono, lo comunica por teléfono; si nada cambia no hace falta contacto. No se exige renovación anual ni correo.",
       "passage": "会員のみなさまへ\n住所が変わったときは、新しい住所を書いた紙を受付に出してください。電話番号だけが変わった場合は、受付に新しい番号を電話で伝えてください。何も変わらない場合は、ご連絡はいりません。"
     },
     {
@@ -4534,7 +4534,7 @@
         "川の近くに住んでいることを知らなかったから"
       ],
       "answer": 0,
-      "explanation": "Sabía de la actividad, pero le costaba madrugar.",
+      "explanation": "前からその会を知っていましたが、朝早く起きるのが苦手で… no había participado por dificultad para madrugar. Conocía la actividad; no atribuye su ausencia al hermano ni a ignorar su proximidad al río.",
       "passage": "うちの近くを通る川で、ごみを拾う会があります。前からその会を知っていましたが、朝早く起きるのが苦手で、参加したことがありませんでした。ところが先月、弟が「土曜日にぼくと一緒に行かない？」と言ったので、思い切って行ってみました。\n川では、近くに住む人たちと一緒に作業しました。最初はペットボトルだけを拾っていましたが、先輩から、道に捨てられた袋が風で水に入ると聞きました。それから、川のそばの道にも目を向けるようになりました。作業の終わりに橋の上から川を見ると、いつもの川が少し明るく見えました。\n家に帰ってから、毎月参加したいと思いました。弟は来月、学校の予定で行けません。私はもう知っている人ができたので、今度は一人でも行ってみるつもりです。朝が苦手なことは変わりませんが、金曜日の夜は早く寝ようと思っています。",
       "groupId": "n4-d-reading-medium-01"
     },
@@ -4550,7 +4550,7 @@
         "川のそばの道にあるごみにも注意しました。"
       ],
       "answer": 3,
-      "explanation": "Tras descubrir cómo llegan las bolsas al agua, se fijó también en el camino junto al río.",
+      "explanation": "川のそばの道にも目を向けるようになりました: al saber que las bolsas de la calle acaban en el agua, empezó a fijarse en la basura junto al río. Antes recogía solo botellas; no limpió exclusivamente el puente ni abrió bolsas.",
       "passage": "うちの近くを通る川で、ごみを拾う会があります。前からその会を知っていましたが、朝早く起きるのが苦手で、参加したことがありませんでした。ところが先月、弟が「土曜日にぼくと一緒に行かない？」と言ったので、思い切って行ってみました。\n川では、近くに住む人たちと一緒に作業しました。最初はペットボトルだけを拾っていましたが、先輩から、道に捨てられた袋が風で水に入ると聞きました。それから、川のそばの道にも目を向けるようになりました。作業の終わりに橋の上から川を見ると、いつもの川が少し明るく見えました。\n家に帰ってから、毎月参加したいと思いました。弟は来月、学校の予定で行けません。私はもう知っている人ができたので、今度は一人でも行ってみるつもりです。朝が苦手なことは変わりませんが、金曜日の夜は早く寝ようと思っています。",
       "groupId": "n4-d-reading-medium-01"
     },
@@ -4566,7 +4566,7 @@
         "弟が行ける月まで、参加を休む。"
       ],
       "answer": 0,
-      "explanation": "El hermano no podrá ir, pero ya conoce a gente y se propone ir solo.",
+      "explanation": "今度は一人でも行ってみるつもりです expresa que planea participar solo, aunque su hermano no pueda ir por asuntos escolares. Ya participó antes y seguirá madrugando; no espera al hermano ni faltará por ayudarlo.",
       "passage": "うちの近くを通る川で、ごみを拾う会があります。前からその会を知っていましたが、朝早く起きるのが苦手で、参加したことがありませんでした。ところが先月、弟が「土曜日にぼくと一緒に行かない？」と言ったので、思い切って行ってみました。\n川では、近くに住む人たちと一緒に作業しました。最初はペットボトルだけを拾っていましたが、先輩から、道に捨てられた袋が風で水に入ると聞きました。それから、川のそばの道にも目を向けるようになりました。作業の終わりに橋の上から川を見ると、いつもの川が少し明るく見えました。\n家に帰ってから、毎月参加したいと思いました。弟は来月、学校の予定で行けません。私はもう知っている人ができたので、今度は一人でも行ってみるつもりです。朝が苦手なことは変わりませんが、金曜日の夜は早く寝ようと思っています。",
       "groupId": "n4-d-reading-medium-01"
     },
@@ -4582,7 +4582,7 @@
         "受付で名前を書いて、資料室の中で見る。"
       ],
       "answer": 3,
-      "explanation": "El mapa de fuera del municipio exige anotar el nombre y solo se consulta en sala.",
+      "explanation": "地図（市外） indica 受付で名前を書く para consulta en sala y 借りられない para préstamo. Por tanto anota su nombre y lo consulta allí; ni siete ni catorce días de préstamo son posibles.",
       "passage": "あおば資料室　使い方\n資料室は火曜から土曜の午前十時〜午後五時まで開いています。\n資料｜館内で見る｜家に借りて帰る\n去年までの町の新聞｜手続きなし｜借りられない\n地図（町内）｜手続きなし｜七日間\n地図（市外）｜受付で名前を書く｜借りられない\n写真集｜受付で名前を書く｜十四日間\n※ 地図や写真集を借りる人は利用カードが必要です。初めての人は、住所が分かる物を受付に見せてください。コピーは一枚十円です。写真はコピーできません。",
       "groupId": "n4-d-reading-information-01"
     },
@@ -4598,7 +4598,7 @@
         "住所の分かる物を見せてカードを作れば、七日間借りられる。"
       ],
       "answer": 0,
-      "explanation": "Para obtener la tarjeta debe mostrar algo con su domicilio; el préstamo del libro de fotos es de catorce días.",
+      "explanation": "写真集 se presta 十四日間. 利用カードが必要 y 初めての人は住所が分かる物を受付に見せる: debe mostrar documento de domicilio para obtener tarjeta. Siete días corresponden a mapas municipales; no basta escribir el nombre.",
       "passage": "あおば資料室　使い方\n資料室は火曜から土曜の午前十時〜午後五時まで開いています。\n資料｜館内で見る｜家に借りて帰る\n去年までの町の新聞｜手続きなし｜借りられない\n地図（町内）｜手続きなし｜七日間\n地図（市外）｜受付で名前を書く｜借りられない\n写真集｜受付で名前を書く｜十四日間\n※ 地図や写真集を借りる人は利用カードが必要です。初めての人は、住所が分かる物を受付に見せてください。コピーは一枚十円です。写真はコピーできません。",
       "groupId": "n4-d-reading-information-01"
     },
@@ -4614,7 +4614,7 @@
         "作業の説明を聞く"
       ],
       "answer": 1,
-      "explanation": "Primero se quita el reloj; los guantes y la explicación van después.",
+      "explanation": "時計を外してから、入口の白い手袋… y まず時計を外します confirman que se quita primero el reloj. Guantes y explicación vienen después; limpiar mesa no es indicado.",
       "script": "男の人は、工房に入ったらまず何をしますか。\n女：作業を始める前に、腕時計や指輪は外してください。\n男：手袋は先にはめたほうがいいですか。\n女：時計を外してから、入口の白い手袋を使ってください。そのあと説明します。\n男：分かりました。では、まず時計を外します。\n質問。男の人は、工房に入ったらまず何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-058.mp3"
     },
@@ -4630,7 +4630,7 @@
         "倉庫の入口"
       ],
       "answer": 1,
-      "explanation": "Usará la entrada trasera; los vehículos ocuparán la del frente.",
+      "explanation": "裏口なら通れます y 裏口から入ります: usará mañana la entrada trasera, porque vehículos ocuparán la frontal. No está bajo tierra; el acceso de almacén no se indica.",
       "script": "女の人は、明日どちらの入口を使いますか。\n女：明日、荷物を運ぶんですが、正面から入れますか。\n男：明日は正面に作業の車が来ます。裏口なら通れます。\n女：地下を通るんですか。\n男：いいえ、裏口は道路の高さにありますよ。\n女：分かりました。では、裏口から入ります。\n質問。女の人は、明日どちらの入口を使いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-059.mp3"
     },
@@ -4646,7 +4646,7 @@
         "午後の陶芸体験"
       ],
       "answer": 1,
-      "explanation": "La cerámica no tiene plazas; la actividad de metal por la tarde sí admite a los dos.",
+      "explanation": "午後の陶芸体験 está lleno; 金工なら午後の組はあと二人入れる y 午後の金工にしよう confirman metalurgia por la tarde. Por la mañana estarán en autobús.",
       "script": "二人は、このあと何を予約しますか。\n男：午後の陶芸体験はまだ入れるかな。\n女：もういっぱい。金工なら、午後の組はあと二人入れるよ。\n男：午前の組にも席はある？\n女：あるけど、午前はバスで移動してるよ。\n男：そっか。じゃ、午後の金工にしよう。\n質問。二人は、このあと何を予約しますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-060.mp3"
     },
@@ -4662,7 +4662,7 @@
         "発表の題を考える"
       ],
       "answer": 3,
-      "explanation": "Para la próxima clase solo tiene que decidir el tema.",
+      "explanation": "次の授業までに題を決めてください pide elegir el tema para próxima clase. Los materiales se elaboran después, no se necesita grabación y las presentaciones de los demás no son la tarea.",
       "script": "学生は、次の授業までに何をしますか。\n女：来週から一人ずつ発表します。次の授業までに題を決めてください。\n男：資料も作りますか。\n女：資料は題を決めたあとで作ります。録音は必要ありません。\n男：じゃ、題を一つ考えてきます。\n質問。学生は、次の授業までに何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-061.mp3"
     },
@@ -4678,7 +4678,7 @@
         "一番"
       ],
       "answer": 1,
-      "explanation": "Usará la caja 2 porque la tapa de la 1 no cierra.",
+      "explanation": "今日は二番にお願いします y 二番を使います indican caja 2 para productos calientes. La caja 1 ya no cierra; la 3 es para fríos y no hay instrucción de usar la 4.",
       "script": "女の人は、温かい品を何番の箱に入れますか。\n女：運ぶ品を箱に入れますね。温かい物はどの箱ですか。\n男：前は一番でしたが、ふたが閉まらないので今日は二番にお願いします。三番は冷たい品です。\n女：はい。じゃあ、二番を使います。\n質問。女の人は、温かい品を何番の箱に入れますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-062.mp3"
     },
@@ -4694,7 +4694,7 @@
         "時計"
       ],
       "answer": 0,
-      "explanation": "Antes de comprar reloj, probará cambiar la pila.",
+      "explanation": "まず電池を買ってきて替えてみたら？ indica comprar primero una pila y probarla. El reloj quizá no necesite sustitución; el marco se deja para próxima semana y no se menciona bolsa.",
       "script": "男の人は、最初に何を買いに行きますか。\n男：店で時計も見てこようかな。\n女：動かないのは電池がないからよ。まず電池を買ってきて替えてみたら？\n男：そうする。写真立ては来週でいい？\n女：うん。写真立ては来週で。\n質問。男の人は、最初に何を買いに行きますか。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-d-063.mp3"
     },
@@ -4710,7 +4710,7 @@
         "広場の柱"
       ],
       "answer": 2,
-      "explanation": "El tablero al pie de la escalera sí se usa para avisos.",
+      "explanation": "階段を下りた所にお知らせ用の板があります y 階段の下の板ですね confirman que pegará el cartel en el tablero al pie de la escalera. No se permite el cristal y no se menciona pared superior ni columna.",
       "script": "女の人は、新しいポスターをどこに貼りますか。\n女：玄関のガラスに貼ってもいいですか。\n男：外からはよく見えるんですが、ガラスには貼れません。階段を下りた所にお知らせ用の板があります。\n女：階段の下の板ですね。そこに貼ります。\n質問。女の人は、新しいポスターをどこに貼りますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-064.mp3"
     },
@@ -4726,7 +4726,7 @@
         "新しい鍵"
       ],
       "answer": 0,
-      "explanation": "Recogerá los zapatos ya arreglados; los otros pedidos aún no se retiran.",
+      "explanation": "直した靴はもうできた y 靴を受け取って帰る indican que recoge los zapatos reparados al volver del trabajo. Las llaves aún no están listas y la tienda de abrigo cierra; no se menciona fotografía.",
       "script": "男の人は、仕事のあと何を受け取りますか。\n女：頼んでいた鍵はまだできていないそうよ。\n男：じゃあ仕事のあと、上着を取りに行くだけだね。\n女：上着のお店、今日は休み。でも直した靴はもうできたから、帰りに取ってくれる？\n男：うん、分かった。靴を受け取って帰るよ。\n質問。男の人は、仕事のあと何を受け取りますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-065.mp3"
     },
@@ -4742,7 +4742,7 @@
         "売るパンの種類が変わったから"
       ],
       "answer": 0,
-      "explanation": "Se cambia el nombre porque el anterior es largo y difícil de recordar.",
+      "explanation": "今の名前は長くて、お客さんが覚えにくい motiva un nombre más fácil de recordar. La tienda no cambia de ubicación y el pan sigue igual; no hay otro negocio con el mismo nombre.",
       "script": "パン屋の新しい名前を選んだ理由は何ですか。\n男：店を移さないのに、名前を変えるんですか。\n女：ええ。今の名前は長くて、お客さんが覚えにくいんです。パンは今までと同じです。\n男：新しい名前なら、道を聞くときにも言いやすいですね。\n質問。パン屋の新しい名前を選んだ理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-066.mp3"
     },
@@ -4758,7 +4758,7 @@
         "新しい色に変えたかったから"
       ],
       "answer": 0,
-      "explanation": "No encontró una silla nueva de tamaño adecuado para la mesa.",
+      "explanation": "この机に合う大きさのいすが店になくて explica que reparó su silla porque no encontró otra del tamaño adecuado. No se menciona mesa vieja ni reparador ausente; mantuvo el color.",
       "script": "女の人はなぜ自分でいすを直しましたか。\n男：そのいす、店で直してもらったの？\n女：ううん、自分で直したの。新しいものを探したけど、この机に合う大きさのいすが店になくて。\n男：色は前と同じにしたんだね。\n質問。女の人はなぜ自分でいすを直しましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-067.mp3"
     },
@@ -4774,7 +4774,7 @@
         "窓側の前の席"
       ],
       "answer": 0,
-      "explanation": "Prefiere delante para ver al ponente y lejos de la ventana por la luz.",
+      "explanation": "前がいい y 窓側はちょっと confirman delante, lejos de la ventana: quiere ver al ponente y evitar el resplandor. Los asientos traseros o junto a la ventana no reúnen ambas preferencias.",
       "script": "女の人はどの席を選びましたか。\n男：前がいい？ 後ろなら窓のそばが空いてるよ。\n女：今日は話す人の顔をよく見たいから、前がいい。でも光がまぶしいので窓側はちょっと。\n男：じゃ、前の奥の席だね。\n女：うん、そこにする。\n質問。女の人はどの席を選びましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-068.mp3"
     },
@@ -4790,7 +4790,7 @@
         "二週間"
       ],
       "answer": 2,
-      "explanation": "La obra dura dos semanas, pero el cierre del paso es de solo tres días.",
+      "explanation": "工事は二週間 pero 通れなくなるのはそのうち三日だけ distingue dos semanas de obras de tres días de cierre. No es ayer solamente ni hasta fin de mes.",
       "script": "町の新聞によると、橋はどのくらいの期間使えませんか。\n女：橋の工事、二週間かかるって聞きました。\n男：それは工事の期間ですよ。町の新聞には、橋が通れなくなるのはそのうち三日だけと書いてあります。\n女：ああ、工事中ずっと閉まるわけではないんですね。\n質問。町の新聞によると、橋はどのくらいの期間使えませんか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-069.mp3"
     },
@@ -4806,7 +4806,7 @@
         "郵便局で出す前になくした"
       ],
       "answer": 0,
-      "explanation": "La carta regresó porque había un número equivocado en la dirección.",
+      "explanation": "手紙が戻ってきた y 住所の数字が一つ間違っていた indican que la carta volvió por error de dirección. Tenía sello; no recibió respuesta ni se perdió o mojó.",
       "script": "男の人が出した手紙はどうなりましたか。\n男：手紙が戻ってきたよ。\n女：切手を忘れた？\n男：貼ったよ。相手の住所の数字が一つ間違っていたんだ。次はよく見てから出すよ。\n質問。男の人が出した手紙はどうなりましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-070.mp3"
     },
@@ -4822,7 +4822,7 @@
         "友達を駅で迎えるから"
       ],
       "answer": 2,
-      "explanation": "Estará en casa para recibir un paquete a las seis.",
+      "explanation": "午後六時に荷物が届くので家を空けられない indica que debe quedarse para recibir una entrega. La tarea ya terminó y no tiene prevista compra ni recoger a un amigo.",
       "script": "女の人が夕方に外へ行けない理由は何ですか。\n男：夕方、広場へ来られますか。\n女：宿題は終わったんだけど、午後六時に荷物が届くので、家を空けられないんです。\n男：受け取る人が必要なんですね。\n質問。女の人が夕方に外へ行けない理由は何ですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-071.mp3"
     },
@@ -4838,7 +4838,7 @@
         "自分の一冊をなくしたため"
       ],
       "answer": 2,
-      "explanation": "Compró una copia para ella y otra para regalar a quien quería leerla.",
+      "explanation": "一冊は自分に、もう一冊は来週誕生日の友達にあげる: una copia propia y otra para regalar. No estaban rebajados ni se menciona que fueran los últimos o que perdiera su ejemplar.",
       "script": "女の人は、なぜ同じ本を二冊買いましたか。\n男：同じ本が二冊あるけど、安かったの？\n女：いいえ。一冊は自分に、もう一冊は来週誕生日の友達にあげるの。前から読みたがっていたから。\n男：なるほど、喜びそうだね。\n質問。女の人は、なぜ同じ本を二冊買いましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-072.mp3"
     },
@@ -4853,7 +4853,7 @@
         "それは私のではありませんよ。"
       ],
       "answer": 2,
-      "explanation": "私のではありません corrige la identificación sin reclamar el paraguas.",
+      "explanation": "それは私のではありませんよ corrige que el paraguas no le pertenece. 私も持っています dice que también tiene uno y 返してください reclama una devolución, justo lo contrario de la situación.",
       "script": "友達が、別の人のかさをあなたのかさだと思って、渡そうとしています。自分のものではないと伝えます。何と言いますか。\n一番。それ、私も持っていますよ。\n二番。それは私に返してくださいね。\n三番。それは私のではありませんよ。",
       "scene": "友達が、別の人のかさをあなたのかさだと思って、渡そうとしています。自分のものではないと伝えます。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-073.mp3"
@@ -4869,7 +4869,7 @@
         "音が聞こえにくいので、少し上げますね。"
       ],
       "answer": 0,
-      "explanation": "音を小さくできますか solicita bajar el volumen, no subirlo ni cambiar de audio.",
+      "explanation": "音が少し大きいので、小さくできますか pide bajar el volumen que le impide concentrarse. Escuchar otro sonido o subirlo no resuelve el problema.",
       "script": "同僚が携帯電話で動画を見ています。音が大きくて仕事に集中できません。音を下げてほしいです。何と言いますか。\n一番。音が少し大きいので、小さくできますか。\n二番。小さい音から、先に聞いてみましょうか。\n三番。音が聞こえにくいので、少し上げますね。",
       "scene": "同僚が携帯電話で動画を見ています。音が大きくて仕事に集中できません。音を下げてほしいです。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-074.mp3"
@@ -4885,7 +4885,7 @@
         "使った紙は、こちらに置いておきます。"
       ],
       "answer": 1,
-      "explanation": "もう一枚…いただけませんか pide una hoja adicional con cortesía.",
+      "explanation": "もう一枚、紙をいただけませんか solicita cortésmente otra hoja. Decir que ya tiene papel o que dejará el usado allí no pide reemplazar la hoja manchada.",
       "script": "書いていた紙を汚しました。受付の人に、同じ紙を新しく一枚ほしいと言います。何と言いますか。\n一番。その紙なら、自分で用意してあります。\n二番。もう一枚、紙をいただけませんか。\n三番。使った紙は、こちらに置いておきます。",
       "scene": "書いていた紙を汚しました。受付の人に、同じ紙を新しく一枚ほしいと言います。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-075.mp3"
@@ -4901,7 +4901,7 @@
         "間に合いそうだから、ここで少し待っていて。"
       ],
       "answer": 1,
-      "explanation": "先に入っていて le dice que entre sin esperar a la persona que llegará tarde.",
+      "explanation": "間に合いそうにないので、先に入っていて indica que probablemente llegará tarde y pide a su amigo entrar antes. La alternativa de esperar o que el hablante llegue primero contradice su retraso.",
       "script": "友達と劇を見る予定ですが、電車が遅れています。自分を待たずに、先に中に入ってほしいと伝えます。何と言いますか。\n一番。私のほうが早そうだから、あとで来てね。\n二番。間に合いそうにないので、先に入っていて。\n三番。間に合いそうだから、ここで少し待っていて。",
       "scene": "友達と劇を見る予定ですが、電車が遅れています。自分を待たずに、先に中に入ってほしいと伝えます。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-076.mp3"
@@ -4917,7 +4917,7 @@
         "この辺りで郵便局を探しているんですが。"
       ],
       "answer": 2,
-      "explanation": "探しているんですが explica que busca la oficina y abre una petición de indicaciones.",
+      "explanation": "この辺りで郵便局を探しているんですが expresa que está buscando una oficina de correos cercana y solicita implícitamente orientación. Preguntar distancia desde la oficina o permiso para dejar equipaje no busca su localización.",
       "script": "外で場所を尋ねます。荷物を出すために、近くの郵便局へ行きたいです。何と言いますか。\n一番。郵便局から、ここまでどのくらいでしたか。\n二番。この店の前に、荷物を置いてもいいですか。\n三番。この辺りで郵便局を探しているんですが。",
       "scene": "外で場所を尋ねます。荷物を出すために、近くの郵便局へ行きたいです。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-077.mp3"
@@ -4933,7 +4933,7 @@
         "うん、ぼくも席を探してくるよ。"
       ],
       "answer": 1,
-      "explanation": "見ていてくれる pide vigilar el equipaje mientras va un momento a comprar.",
+      "explanation": "荷物を見ていてくれる？ pide vigilar el equipaje momentáneamente. 荷物はぼくが見ておくよ acepta cuidarlo; transportar la carga conjuntamente o buscar asientos no responde a esa tarea.",
       "script": "ちょっと飲み物を買ってくるから、ここで荷物を見ていてくれる？\n一番。じゃ、その荷物を一緒に運ぼう。\n二番。うん、荷物はぼくが見ておくよ。\n三番。うん、ぼくも席を探してくるよ。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-078.mp3"
     },
@@ -4948,7 +4948,7 @@
         "いいえ、スープだけ先にお願いします。"
       ],
       "answer": 2,
-      "explanation": "Le preguntan si pueden traer todos los platos juntos. La respuesta más adecuada pide traer primero solo la sopa.",
+      "explanation": "全部いっしょにお持ちしてもよろしいですか consulta si pueden traer todo junto. スープだけ先にお願いします pide que primero sirvan la sopa. Informar que no incluye sopa ni dar el precio de cuenta responde a otras preguntas.",
       "script": "ご注文の料理は、全部いっしょにお持ちしてもよろしいですか。\n一番。いいえ、スープはついていません。\n二番。お会計は二千円です。\n三番。いいえ、スープだけ先にお願いします。",
       "audio": "./audios/jlpt-simulacro/v8/n4-d-079.mp3"
     },
@@ -4963,7 +4963,7 @@
         "昨日、感想文の提出日を確認しました。"
       ],
       "answer": 1,
-      "explanation": "まだです contesta que no la ha entregado; indica cuándo lo hará.",
+      "explanation": "もう出しましたか pregunta si ya entregó el comentario escrito. まだです。今夜書いて、明日出します responde que no y concreta el plan. Hablar de otra petición o de verificar la fecha no confirma entrega.",
       "script": "昨日頼まれた感想文、もう出しましたか。\n一番。感想文は昨日、先生に読むように頼まれました。\n二番。まだです。今夜書いて、明日出します。\n三番。昨日、感想文の提出日を確認しました。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-d-080.mp3"
     },
@@ -4978,7 +4978,7 @@
         "名前は受付で確認しましたが、住所はまだです。"
       ],
       "answer": 0,
-      "explanation": "Se responde a la elección entre apellido y nombre: debe escribir el apellido.",
+      "explanation": "名字と下の名前のどちら pregunta cuál escribir. 下の名前ではなく、名字を書いてください indica el apellido. Autorizar hiragana o mencionar verificación en recepción no determina cuál de los dos.",
       "script": "この欄には名字と下の名前のどちらを書けばいいですか。\n一番。下の名前ではなく、名字を書いてください。\n二番。漢字が難しいなら、ひらがなで書けます。\n三番。名前は受付で確認しましたが、住所はまだです。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-081.mp3"
     },
@@ -4993,7 +4993,7 @@
         "じゃ、ぬれないように中へ入れましょう。"
       ],
       "answer": 2,
-      "explanation": "Ante la posible lluvia, propone meter la ropa para que no se moje.",
+      "explanation": "雨が降りそう plantea qué hacer con la ropa tendida. ぬれないように中へ入れましょう propone meterla para evitar que se moje. Sacarla de nuevo o comentar que acaba de tendirse no la protege.",
       "script": "雨が降りそうですよ。外の洗濯物、どうしますか。\n一番。まだ外に出したばかりだから、乾いています。\n二番。じゃ、乾いてから外へ持っていきましょう。\n三番。じゃ、ぬれないように中へ入れましょう。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-082.mp3"
     },
@@ -5008,7 +5008,7 @@
         "この道は、車なら五分で通れます。"
       ],
       "answer": 0,
-      "explanation": "La respuesta sitúa el comercio; las demás hablan del camino sin dar su ubicación.",
+      "explanation": "次の信号の手前に薬局はありますか pregunta por una farmacia antes del próximo semáforo. 信号の少し手前、右側にあります confirma ubicación. Hablar del funcionamiento del semáforo o del tiempo de recorrer la calle no la localiza.",
       "script": "すみません。次の信号の手前に薬局はありますか。\n一番。はい、信号の少し手前、右側にあります。\n二番。その信号は、昨日から使えるようになりました。\n三番。この道は、車なら五分で通れます。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-083.mp3"
     },
@@ -5023,7 +5023,7 @@
         "もう一度、冷たい水で洗ってみてください。"
       ],
       "answer": 2,
-      "explanation": "Pide consejo para quitar una mancha; lavarla otra vez es una respuesta pertinente.",
+      "explanation": "汚れが落ちない…どうしたらいい pide consejo para quitar suciedad de la camisa. もう一度、冷たい水で洗ってみて propone volver a lavarla. Fecha de compra y probarse prendas no aportan una solución.",
       "script": "シャツの汚れが落ちないんですが、どうしたらいいですか。\n一番。そのシャツは、去年の冬にここで買いました。\n二番。そうですね。色を選ぶ前に、試着してみます。\n三番。もう一度、冷たい水で洗ってみてください。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-084.mp3"
     },
@@ -5038,7 +5038,7 @@
         "開くのは六時ですが、始まるのは七時です。"
       ],
       "answer": 2,
-      "explanation": "Distingue apertura a las seis del comienzo a las siete.",
+      "explanation": "開く時間と始まる時間が同じですか pregunta si apertura e inicio coinciden. 開くのは六時ですが、始まるのは七時です los distingue explícitamente. Haber abierto antes o marcharse al terminar no contesta.",
       "script": "会場は開く時間と始まる時間が同じですか。\n一番。七時までずっと開けておきました。\n二番。終わったら、すぐ家に帰ってください。\n三番。開くのは六時ですが、始まるのは七時です。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-d-085.mp3"
     },
@@ -5054,7 +5054,7 @@
         "ちょうおう"
       ],
       "answer": 2,
-      "explanation": "中央（ちゅうおう） es el centro."
+      "explanation": "中央 se lee ちゅうおう, centro, donde se coloca una flor en la mesa. No se lee ちゅうこう, ちゅうよう ni ちょうおう."
     },
     {
       "id": "n4-e-002",
@@ -5068,7 +5068,7 @@
         "つよい"
       ],
       "answer": 0,
-      "explanation": "深い（ふかい） significa profundo."
+      "explanation": "深い se lee ふかい, profundo, como el río incluso cerca de la orilla. あさい significa poco profundo, かたい duro y つよい fuerte."
     },
     {
       "id": "n4-e-003",
@@ -5082,7 +5082,7 @@
         "こつう"
       ],
       "answer": 1,
-      "explanation": "交通（こうつう） se refiere al tránsito o tráfico."
+      "explanation": "交通 se lee こうつう, tráfico. 駅前の交通の量 indica volumen de tránsito ante la estación. こうどう puede corresponder a 行動, acción, pero no es lectura de 交通; こうとう y こつう tampoco."
     },
     {
       "id": "n4-e-004",
@@ -5096,7 +5096,7 @@
         "かゆくて"
       ],
       "answer": 1,
-      "explanation": "痛い（いたい） significa doler; la forma て es いたくて."
+      "explanation": "痛くて se lee いたくて, forma conectiva de 痛い, doler: no puede correr por dolor de rodilla. さむくて es tener frío, つらくて penoso y かゆくて tener picor."
     },
     {
       "id": "n4-e-005",
@@ -5110,7 +5110,7 @@
         "きおん"
       ],
       "answer": 3,
-      "explanation": "気温（きおん） es la temperatura del aire. 気圧（きあつ） significa presión atmosférica."
+      "explanation": "気温 se lee きおん, temperatura del aire, que subió desde la mañana. 気圧（きあつ） es presión atmosférica; きほん y けおん tampoco son lecturas de 気温."
     },
     {
       "id": "n4-e-006",
@@ -5124,7 +5124,7 @@
         "けんばん"
       ],
       "answer": 0,
-      "explanation": "看板（かんばん） es el letrero que anuncia un local."
+      "explanation": "看板 se lee かんばん, letrero de un local. El segundo elemento se sonoriza a ばん; no かんはん, かんぽん ni けんばん."
     },
     {
       "id": "n4-e-007",
@@ -5138,7 +5138,7 @@
         "つの"
       ],
       "answer": 1,
-      "explanation": "角 se lee かど en este contexto, la esquina de una calle; つの significa cuerno."
+      "explanation": "角 se lee かど cuando se trata de girar en una esquina. つの es otra lectura válida del mismo kanji, pero significa cuerno y no encaja; すみ es rincón y さき punta/extremo."
     },
     {
       "id": "n4-e-008",
@@ -5152,7 +5152,7 @@
         "音"
       ],
       "answer": 1,
-      "explanation": "色（いろ） significa color."
+      "explanation": "色 se lee いろ, color del cielo que cambia. 光 es luz, 形 forma y 音 sonido; no son las grafías de いろ."
     },
     {
       "id": "n4-e-009",
@@ -5166,7 +5166,7 @@
         "練集"
       ],
       "answer": 2,
-      "explanation": "練習 significa práctica o entrenamiento."
+      "explanation": "練習 significa práctica o entrenamiento; repetir la práctica mejora la lectura. 練 es entrenar y 習 aprender; 連 es conectar y 集 reunir, no forman el compuesto correcto."
     },
     {
       "id": "n4-e-010",
@@ -5180,7 +5180,7 @@
         "練絡"
       ],
       "answer": 0,
-      "explanation": "連絡 es el aviso o contacto; aquí, hay que avisar antes de la clase."
+      "explanation": "連絡 se lee れんらく, aviso o contacto, aquí notificar la ausencia antes de clase. 運, 練 y 格 sustituyen caracteres por otros que no forman el término estándar."
     },
     {
       "id": "n4-e-011",
@@ -5194,7 +5194,7 @@
         "呼んで"
       ],
       "answer": 1,
-      "explanation": "飲む (beber) tiene la forma て 飲んで."
+      "explanation": "飲んで es la forma て de 飲む, beber agua. 読んで se lee よんで y significa leer; 飛んで y 呼んで son volar/saltar y llamar, とんで y よんで."
     },
     {
       "id": "n4-e-012",
@@ -5208,7 +5208,7 @@
         "友"
       ],
       "answer": 2,
-      "explanation": "左（ひだり） significa izquierda."
+      "explanation": "左 se lee ひだり, izquierda, donde debe escribirse la fecha. 右 es derecha, 石 piedra y 友 amigo."
     },
     {
       "id": "n4-e-013",
@@ -5222,7 +5222,7 @@
         "沈んで"
       ],
       "answer": 3,
-      "explanation": "沈む significa hundirse, de acuerdo con 池の底, el fondo del estanque."
+      "explanation": "水に沈んで significa hundirse en el agua: la pelota llegó al fondo. 浮いて indica flotar, 回って girar y 流れて ser arrastrada por corriente."
     },
     {
       "id": "n4-e-014",
@@ -5236,7 +5236,7 @@
         "よう"
       ],
       "answer": 1,
-      "explanation": "開けたままにする es dejar algo tal como está: en este caso, la puerta abierta."
+      "explanation": "開けたままにする significa dejar la puerta abierta tal como está. Con un gato no debe hacerse; ため indica finalidad/causa, ころ tiempo y よう forma o modo, no estado conservado."
     },
     {
       "id": "n4-e-015",
@@ -5250,7 +5250,7 @@
         "忘れ物"
       ],
       "answer": 2,
-      "explanation": "席に空きがある indica que hay plazas libres."
+      "explanation": "席に空きがあります significa que hay asientos disponibles porque el tren matutino tiene menos pasajeros. 遅れ es un retraso; 落とし物 y 忘れ物 son objetos perdidos u olvidados, no plazas libres."
     },
     {
       "id": "n4-e-016",
@@ -5264,7 +5264,7 @@
         "はこ"
       ],
       "answer": 0,
-      "explanation": "さく（柵） es una cerca que delimita el terreno."
+      "explanation": "柵（さく） es una cerca para rodear el huerto, aquí de madera y baja. はし puente/palillos según escritura, いす silla y はこ caja no delimitan así el terreno."
     },
     {
       "id": "n4-e-017",
@@ -5278,7 +5278,7 @@
         "発音"
       ],
       "answer": 1,
-      "explanation": "紹介される implica que esas personas y su trabajo son presentados."
+      "explanation": "人が紹介されています indica que la revista presenta a varios trabajadores y su trabajo. 出席 asistencia, 運転 conducir y 発音 pronunciación no encajan con esa presentación."
     },
     {
       "id": "n4-e-018",
@@ -5292,7 +5292,7 @@
         "そば"
       ],
       "answer": 3,
-      "explanation": "すぐそば significa justo al lado; se puede reconocer fácilmente la ubicación."
+      "explanation": "すぐそば significa justo al lado del portón escolar, referencia fácil para señalar dónde está la policía. 奥のほう es al fondo, 遠く lejos y 反対側の奥 al fondo del lado opuesto: no expresan proximidad inmediata."
     },
     {
       "id": "n4-e-019",
@@ -5306,7 +5306,7 @@
         "数えて"
       ],
       "answer": 0,
-      "explanation": "体を温める es calentar el cuerpo, que explica que no se enfríen los pies."
+      "explanation": "体を温めてから寝る es acostarse después de calentar el cuerpo en el baño, para no tener los pies fríos. 曲げる doblar, 冷やす enfriar y 数える contar no explican ese efecto."
     },
     {
       "id": "n4-e-020",
@@ -5320,7 +5320,7 @@
         "気がつきました"
       ],
       "answer": 3,
-      "explanation": "気がつく significa percatarse. Al oír la voz de su hermana mayor, se dio cuenta de que había regresado."
+      "explanation": "姉が帰ったことに気がつきました se dio cuenta del regreso de su hermana al oír su voz. Lavarse la cara, despertarse o tensarse no se combinan con ことに para expresar comprensión."
     },
     {
       "id": "n4-e-021",
@@ -5334,7 +5334,7 @@
         "今は無理なので、次の機会を待ってください。"
       ],
       "answer": 0,
-      "explanation": "慌てないで pide mantener la calma porque todavía se llega a tiempo."
+      "explanation": "まだ間に合う時間なので、落ち着いてください conserva el sentido: aún hay tiempo, mantenga la calma. Esperar porque ya es tarde, apresurarse o esperar otra oportunidad contradicen esa indicación."
     },
     {
       "id": "n4-e-022",
@@ -5348,7 +5348,7 @@
         "びんを新聞紙で包んで、布は使いませんでした。"
       ],
       "answer": 2,
-      "explanation": "包む es envolver; 割れないように expresa para que no se rompa."
+      "explanation": "びんを守るために、布で外をおおいました equivale a envolver la botella en tela para que no se rompa. Colocar tela dentro, limpiar tras romperse o envolver con papel sin tela no preservan la acción preventiva."
     },
     {
       "id": "n4-e-023",
@@ -5362,7 +5362,7 @@
         "帰る前に靴を机の上に出してください。"
       ],
       "answer": 1,
-      "explanation": "足元 indica el lugar alrededor de los pies; se pide cuidado al caminar de vuelta."
+      "explanation": "足元に気をつける indica mirar por dónde se pisa; 歩く所に注意して帰る expresa el mismo cuidado. Dolor de pie, regresar en coche o dejar los zapatos en una mesa no son instrucciones equivalentes."
     },
     {
       "id": "n4-e-024",
@@ -5376,7 +5376,7 @@
         "帰るとき、あなたが私を駅まで迎えに来ます。"
       ],
       "answer": 2,
-      "explanation": "お送りする expresa acompañar a alguien, no ir a su encuentro ni enviar equipaje en este contexto."
+      "explanation": "駅までお送りします significa acompañar a la persona hasta la estación; 私があなたと駅まで行きます preserva ese sentido. No significa enviar equipaje, encontrarse e irse por separado ni que el destinatario recoja al hablante."
     },
     {
       "id": "n4-e-025",
@@ -5390,7 +5390,7 @@
         "宿題が多くて、今日の五時までに似合いません。"
       ],
       "answer": 2,
-      "explanation": "服や帽子が人に似合う significa que le sienta bien; 似る es parecerse."
+      "explanation": "帽子が青木さんに似合う expresa que el sombrero le sienta bien a Aoki. Comparar dos perros por semejanza requiere 似る; llegar a tiempo para el autobús o deberes requiere 間に合う."
     },
     {
       "id": "n4-e-026",
@@ -5404,7 +5404,7 @@
         "前より色が明るく間違ったかさを買いました。"
       ],
       "answer": 0,
-      "explanation": "AをBと間違える significa tomar A equivocadamente por B."
+      "explanation": "AをBと間違える indica confundir A con B: tomó el paraguas ajeno por el suyo. Escribir el nombre suele evitar la confusión, no causarla; decir que el paraguas se equivocó en casa o que su color se equivocó no encaja."
     },
     {
       "id": "n4-e-027",
@@ -5412,13 +5412,13 @@
       "type": "usage",
       "prompt": "「遠慮する」の使い方として正しい文はどれですか。",
       "options": [
-        "外で買ったお菓子を遠慮してよく洗いました。",
-        "電車を遠慮して、予定どおり駅に着きました。",
-        "店の名前を遠慮して、お客さんに説明しました。",
+        "駅の近くの店の場所を、地図で遠慮しました。",
+        "道路工事で、バスが別の道に遠慮しました。",
+        "お客さんの注文を受けて、厨房に内容を遠慮しました。",
         "お菓子は今は遠慮します。さっき食べたばかりです。"
       ],
       "answer": 3,
-      "explanation": "遠慮します puede usarse para rechazar cortésmente lo que ofrecen."
+      "explanation": "遠慮する es abstenerse o rechazar con cortesía, como rechazar un dulce al acabar de comer. Localizar una tienda en mapa es 確かめる; un autobús que toma rodeo cambia de ruta, 別の道を通る; comunicar pedido a cocina es 伝える."
     },
     {
       "id": "n4-e-028",
@@ -5432,7 +5432,7 @@
         "好きな色が三つに分けましたが、青を選びました。"
       ],
       "answer": 0,
-      "explanation": "AをBで分ける es clasificar A según B, aquí según el día de uso."
+      "explanation": "券を使う日と使わない日で二つに分ける significa clasificar los billetes en dos grupos según día de uso. Para encontrar al profesor es 見つける, para oír la radio 聞く, y 分ける transitivo exige 好きな色を, no が."
     },
     {
       "id": "n4-e-029",
@@ -5446,7 +5446,7 @@
         "うちに"
       ],
       "answer": 3,
-      "explanation": "〜ているうちに: mientras conversaban, sin notarlo se hizo de tarde."
+      "explanation": "話しているうちにもう夕方になりました indica que mientras conversaban pasó el tiempo y se hizo tarde. ために expresa causa/finalidad, あとで posterioridad (requeriría otra forma) y までに límite."
     },
     {
       "id": "n4-e-030",
@@ -5460,7 +5460,7 @@
         "ながら"
       ],
       "answer": 2,
-      "explanation": "疲れていたらしく indica que al parecer estaba cansada; de ahí que se acostara sin comer."
+      "explanation": "疲れていたらしく expresa inferencia: parecía cansada, pues se acostó sin cenar. つもりで intención, のような modifica sustantivo y ながら requiere otra conexión para acción simultánea."
     },
     {
       "id": "n4-e-031",
@@ -5474,7 +5474,7 @@
         "前に"
       ],
       "answer": 3,
-      "explanation": "名前を書く前に significa antes de escribir el nombre."
+      "explanation": "名前を書く前に indica escribir primero la dirección y después el nombre. 間に合い, ままに y ままで no forman la expresión temporal que pide esa secuencia."
     },
     {
       "id": "n4-e-032",
@@ -5488,7 +5488,7 @@
         "で"
       ],
       "answer": 0,
-      "explanation": "一人に一枚 relaciona una entrada con cada persona como beneficiaria."
+      "explanation": "子どもは一人に一枚…もらえます relaciona una entrada con cada beneficiario. を marca objeto, と compañía y で medio o grupo; no asignan una entrada a cada niño en esta estructura."
     },
     {
       "id": "n4-e-033",
@@ -5502,7 +5502,7 @@
         "はずに"
       ],
       "answer": 2,
-      "explanation": "電話するようにしてください pide que hagan la llamada como regla o instrucción."
+      "explanation": "電話するようにしてください pide realizar la llamada como instrucción habitual si va a retrasarse. ことが, つもりを y はずに no forman esa construcción imperativa."
     },
     {
       "id": "n4-e-034",
@@ -5516,7 +5516,7 @@
         "始まり"
       ],
       "answer": 2,
-      "explanation": "読み終える significa terminar de leer; la raíz 終え recibe たい."
+      "explanation": "読み終えたい significa querer terminar de leer (読み終える + たい), coherente con aún no llegar a la mitad. 読み直す sería releer pero necesita 読み直したい; 終わりに y 始まり no se conectan así con たい."
     },
     {
       "id": "n4-e-035",
@@ -5530,7 +5530,7 @@
         "ように"
       ],
       "answer": 3,
-      "explanation": "飲むように言われる significa que alguien le indicó que tomara agua a diario."
+      "explanation": "毎日水を多めに飲むように言われました significa que el médico le indicó tomar más agua a diario. そうで transmite información/apariencia según forma, ながら simultaneidad y ところ lugar/momento, no orden indirecta."
     },
     {
       "id": "n4-e-036",
@@ -5544,7 +5544,7 @@
         "出すために"
       ],
       "answer": 1,
-      "explanation": "出すと presenta una consecuencia normal: si hacen ruido, los demás se asustan."
+      "explanation": "大きな音を出すと expresa consecuencia habitual: si hace ruido fuerte, los demás se sobresaltan. のに contrasta, ながら expresa simultaneidad y ために finalidad/causa en otra estructura."
     },
     {
       "id": "n4-e-037",
@@ -5558,7 +5558,7 @@
         "覚えたそうです"
       ],
       "answer": 0,
-      "explanation": "覚えていますか pregunta si recuerda que había una floristería."
+      "explanation": "あったのを覚えていますか pregunta si recuerda la floristería que había ante la estación. 覚えのことです y 覚えますようです no son construcciones adecuadas; 覚えたそうです pregunta de oídas, no por el recuerdo propio."
     },
     {
       "id": "n4-e-038",
@@ -5572,7 +5572,7 @@
         "に"
       ],
       "answer": 3,
-      "explanation": "ほめられる es la forma pasiva de ほめる (elogiar). に marca a quien hizo el elogio: su madre."
+      "explanation": "母にほめられました significa que fue elogiado por su madre; に marca agente de la pasiva. を objeto, が sujeto y で lugar/medio no cumplen esa función en esta oración."
     },
     {
       "id": "n4-e-039",
@@ -5586,7 +5586,7 @@
         "つもりが"
       ],
       "answer": 0,
-      "explanation": "飲むことにしている expresa un hábito decidido por quien habla."
+      "explanation": "飲むことにしています expresa decisión mantenida como hábito de beber agua al despertar. ところで introduce tema/condición, ためを y つもりが no se conectan así con しています."
     },
     {
       "id": "n4-e-040",
@@ -5600,7 +5600,7 @@
         "せいだ"
       ],
       "answer": 2,
-      "explanation": "弱くなったはずなのに expresa que, pese a que debería haber amainado, el barco no sale."
+      "explanation": "弱くなったはずなのに expresa contraste con la expectativa de que el viento ya amainó, pero el barco aún no zarpa. どころ no forma esa expectativa; ようだ y せいだ no se enlazan con なのに tal como están."
     },
     {
       "id": "n4-e-041",
@@ -5614,7 +5614,7 @@
         "たばかり"
       ],
       "answer": 0,
-      "explanation": "聞いてから indica que primero escucha y luego puede pensar antes de responder."
+      "explanation": "聞いてから indica escuchar primero; después puede pensar y responder. てしか requiere negación en otro patrón, たために expresa causa y たばかり inmediatez de acción terminada, no la secuencia solicitada."
     },
     {
       "id": "n4-e-042",
@@ -5628,7 +5628,7 @@
         "で行く"
       ],
       "answer": 1,
-      "explanation": "Orden: 船 → で行く → ことに → し. Decidió ir en barco debido a la distancia."
+      "explanation": "Orden 船 → で行く → ことに → し: estrella ことに. 船で indica medio y 行くことにしました expresa decisión de ir por la distancia."
     },
     {
       "id": "n4-e-043",
@@ -5642,7 +5642,7 @@
         "大きな皿"
       ],
       "answer": 1,
-      "explanation": "大きな皿 → を → 少しずつ → 出して, o 少しずつ → 大きな皿 → を → 出して. En ambos casos ★ es 出して: saque de a pocos los platos grandes."
+      "explanation": "La estrella es 出して, que se conecta con ください. Tanto 大きな皿→を→少しずつ→出して como 少しずつ→大きな皿→を→出して son naturales y dan la misma clave: sacar poco a poco los platos grandes del armario."
     },
     {
       "id": "n4-e-044",
@@ -5656,7 +5656,7 @@
         "魚が"
       ],
       "answer": 3,
-      "explanation": "Orden: どんな → 魚が → 取れる → か. Le preguntó a su hermano qué tipo de peces se pueden pescar allí."
+      "explanation": "Orden どんな → 魚が → 取れる → か: estrella 魚が. どんな modifica 魚, が marca sujeto y か cierra interrogación indirecta antes de 兄に聞きました."
     },
     {
       "id": "n4-e-045",
@@ -5670,7 +5670,7 @@
         "長さを"
       ],
       "answer": 3,
-      "explanation": "Orden: 必要な → 長さを → 測る → ことが. Antes de comprar tela es importante medir el largo necesario."
+      "explanation": "Orden 必要な → 長さを → 測る → ことが: estrella 長さを. 必要な modifica longitud; 測ることが大切 expresa que medir es importante antes de comprar tela."
     },
     {
       "id": "n4-e-046",
@@ -5684,7 +5684,7 @@
         "落とします"
       ],
       "answer": 0,
-      "explanation": "値段が違う es que el precio varía; puede cambiar aun con la misma forma.",
+      "explanation": "同じ形の皿でも値段が違います significa que aun con igual forma los precios varían porque compradores y vendedores los deciden libremente. 入れる meter, 比べる comparar y 落とす dejar caer son transitivos y no describen al precio con が.",
       "passage": "この春、はじめて駅前の広場で開かれる古い物の市場に参加しました。売る人も買う人も自由に値段を決められるので、同じ形の皿でも値段が【１】。私は子どものころ使っていた机を持っていきました。\n机には小さいきずがあったので、買う人はいないだろうと思いました。昼になると、木で物を作るのが好きな人が来ました。その人は「古い木の色を【２】、そのままで使いたい」と言いました。私は、きずも机の歴史だと考える人がいることを知って、おもしろいと思いました。\n机を売ったお金で、帰りに手作りの木の皿を【３】。今は朝ご飯にその皿を使っています。新しい物を買うのも楽しいですが、自分の物を別の人に使って【４】喜びもあると感じました。",
       "groupId": "n4-e-text-grammar-01"
     },
@@ -5700,7 +5700,7 @@
         "変わらずに"
       ],
       "answer": 2,
-      "explanation": "色を変えずに expresa sin modificar el color; 変わる carece de objeto directo.",
+      "explanation": "古い木の色を変えずに、そのままで使いたい dice que desea conservar el color sin cambiarlo. 変えるように orienta a cambiar, 変えたので da una causa de cambio y 変わらずに es intransitivo, incompatible con 色を.",
       "passage": "この春、はじめて駅前の広場で開かれる古い物の市場に参加しました。売る人も買う人も自由に値段を決められるので、同じ形の皿でも値段が【１】。私は子どものころ使っていた机を持っていきました。\n机には小さいきずがあったので、買う人はいないだろうと思いました。昼になると、木で物を作るのが好きな人が来ました。その人は「古い木の色を【２】、そのままで使いたい」と言いました。私は、きずも机の歴史だと考える人がいることを知って、おもしろいと思いました。\n机を売ったお金で、帰りに手作りの木の皿を【３】。今は朝ご飯にその皿を使っています。新しい物を買うのも楽しいですが、自分の物を別の人に使って【４】喜びもあると感じました。",
       "groupId": "n4-e-text-grammar-01"
     },
@@ -5716,7 +5716,7 @@
         "売りました"
       ],
       "answer": 1,
-      "explanation": "Con el dinero de la mesa compró el plato que ahora usa.",
+      "explanation": "机を売ったお金で…木の皿を買いました: con el dinero de la mesa compró un plato que usa ahora para desayunar. Perderlo, devolverlo o venderlo no explica que tenga ese plato.",
       "passage": "この春、はじめて駅前の広場で開かれる古い物の市場に参加しました。売る人も買う人も自由に値段を決められるので、同じ形の皿でも値段が【１】。私は子どものころ使っていた机を持っていきました。\n机には小さいきずがあったので、買う人はいないだろうと思いました。昼になると、木で物を作るのが好きな人が来ました。その人は「古い木の色を【２】、そのままで使いたい」と言いました。私は、きずも机の歴史だと考える人がいることを知って、おもしろいと思いました。\n机を売ったお金で、帰りに手作りの木の皿を【３】。今は朝ご飯にその皿を使っています。新しい物を買うのも楽しいですが、自分の物を別の人に使って【４】喜びもあると感じました。",
       "groupId": "n4-e-text-grammar-01"
     },
@@ -5732,7 +5732,7 @@
         "くれる"
       ],
       "answer": 0,
-      "explanation": "別の人に使ってもらう es conseguir que otra persona use lo de uno; くれる tomaría a esa persona como sujeto con が.",
+      "explanation": "別の人に使ってもらう喜び indica alegría de que otra persona use lo propio. 〜てもらう marca al beneficiario desde su perspectiva y al agente con に. いただきます cortés no modifica 喜び, あげる daría un favor a otro y くれる requeriría agente 別の人が.",
       "passage": "この春、はじめて駅前の広場で開かれる古い物の市場に参加しました。売る人も買う人も自由に値段を決められるので、同じ形の皿でも値段が【１】。私は子どものころ使っていた机を持っていきました。\n机には小さいきずがあったので、買う人はいないだろうと思いました。昼になると、木で物を作るのが好きな人が来ました。その人は「古い木の色を【２】、そのままで使いたい」と言いました。私は、きずも机の歴史だと考える人がいることを知って、おもしろいと思いました。\n机を売ったお金で、帰りに手作りの木の皿を【３】。今は朝ご飯にその皿を使っています。新しい物を買うのも楽しいですが、自分の物を別の人に使って【４】喜びもあると感じました。",
       "groupId": "n4-e-text-grammar-01"
     },
@@ -5748,7 +5748,7 @@
         "正面の入口に番号を書く。"
       ],
       "answer": 1,
-      "explanation": "Se entra por detrás y se dice en recepción el número escrito en esa entrada.",
+      "explanation": "裏口に書いてある番号を受付で伝えると…かぎを受け取れます: al llegar comunica en recepción el número de la entrada trasera. Ya pagó, devuelve llave al salir y la entrada principal está averiada.",
       "passage": "会議室を予約した方へ\n今日は正面のかぎが壊れているため、裏口からお入りください。裏口に書いてある番号を受付で伝えると、会議室のかぎを受け取れます。料金は予約のときに払ってあるので、今日は払う必要はありません。かぎは帰る前に受付へ返してください。"
     },
     {
@@ -5763,7 +5763,7 @@
         "布で白い袋も作ってほしい。"
       ],
       "answer": 0,
-      "explanation": "Pide a Mika que le comparta el hilo blanco que pudiera haberle sobrado, no que acabe la bolsa.",
+      "explanation": "もし白い糸が残っていたら、少し分けてくれませんか pide compartir hilo blanco sobrante. Quiere terminar la bolsa a tiempo; no pide cambiar fecha, devolver hilo comprado ni que otra persona confeccione la bolsa.",
       "passage": "みかさんへ\n先週いっしょに買った白い糸で袋を作っていますが、糸があと少し足りません。糸を売る店は今日まで休みです。もし白い糸が残っていたら、少し分けてくれませんか。約束した日までに袋を仕上げたいです。\nあき"
     },
     {
@@ -5778,7 +5778,7 @@
         "底が乾いていて、入口で土を落とした場合"
       ],
       "answer": 3,
-      "explanation": "Para entrar con los mismos zapatos, quita la tierra de la suela; la regla general también requiere que estén secos.",
+      "explanation": "底についた土を落としてください y ぬれた靴では入れません exigen limpiar tierra y que la suela esté seca para usar el mismo calzado. Cambiar zapatos no conserva los mismos; cambiar ropa o envolver calzado húmedo no cumple.",
       "passage": "庭と作業室を行き来する方へ\n外用の靴のまま作業室に入るときは、入口のブラシで底についた土を落としてください。ぬれた靴では入れません。乾くまで待つか、入口にある室内用の靴に替えてください。"
     },
     {
@@ -5793,7 +5793,7 @@
         "作文を読み終えた祖父に返すため。"
       ],
       "answer": 2,
-      "explanation": "El padre recomendó preguntar a la tía, que había ayudado en el negocio.",
+      "explanation": "店を手伝ったおばさんのほうがくわしい indica que el padre recomendó consultar a la tía, que conocía el negocio antiguo. No iban a abrir tienda, ordenar papel ni devolver una redacción al abuelo.",
       "passage": "学校で遠くに住む祖父のことを書く宿題が出ました。祖父は紙の店をしていましたが、私が生まれる前にやめました。私は店のことをほとんど知らなかったので、父に聞けばすぐ作文を書けると思いました。父は「店を手伝ったおばさんのほうがくわしいよ」と言って、おばさんの家まで一緒に行ってくれました。\nおばさんは机の中から紙の袋を出しました。袋には、店の名前や電話番号が古い字で書いてありました。昔は袋を別の店から買ったのではなく、祖父が店で一枚ずつ作ったそうです。おばさん自身も小さいころそのための紙を折る手伝いをしていました。私は話を聞いて、袋の写真を撮り、折り方を一度見せてもらいました。\n作文では店のことだけでなく、客のために一枚ずつ作った人の気持ちも書きました。来月会うときに、昔の字の読み方を祖父に教えてもらいたいです。おばさんの話を聞いたので、それまでに聞きたいことがたくさんできました。",
       "groupId": "n4-e-reading-medium-01"
     },
@@ -5809,7 +5809,7 @@
         "祖父が作り、おばさんが紙を折るのを手伝った。"
       ],
       "answer": 3,
-      "explanation": "El abuelo elaboraba las bolsas y la tía ayudaba a doblar el papel.",
+      "explanation": "祖父が店で一枚ずつ作った y おばさん自身も…紙を折る手伝いをしていました confirman que el abuelo hacía las bolsas y la tía ayudaba doblando papel. No las compraban fuera, ni el padre aprendió a hacerlas en la escuela.",
       "passage": "学校で遠くに住む祖父のことを書く宿題が出ました。祖父は紙の店をしていましたが、私が生まれる前にやめました。私は店のことをほとんど知らなかったので、父に聞けばすぐ作文を書けると思いました。父は「店を手伝ったおばさんのほうがくわしいよ」と言って、おばさんの家まで一緒に行ってくれました。\nおばさんは机の中から紙の袋を出しました。袋には、店の名前や電話番号が古い字で書いてありました。昔は袋を別の店から買ったのではなく、祖父が店で一枚ずつ作ったそうです。おばさん自身も小さいころそのための紙を折る手伝いをしていました。私は話を聞いて、袋の写真を撮り、折り方を一度見せてもらいました。\n作文では店のことだけでなく、客のために一枚ずつ作った人の気持ちも書きました。来月会うときに、昔の字の読み方を祖父に教えてもらいたいです。おばさんの話を聞いたので、それまでに聞きたいことがたくさんできました。",
       "groupId": "n4-e-reading-medium-01"
     },
@@ -5825,7 +5825,7 @@
         "作文の代わりに袋をもう一度折ってもらう。"
       ],
       "answer": 2,
-      "explanation": "Quiere preguntarle cómo se leen los caracteres antiguos que vio en la bolsa.",
+      "explanation": "昔の字の読み方を祖父に教えてもらいたい expresa deseo de que su abuelo le enseñe a leer caracteres antiguos escritos en la bolsa. No quiere cambiar teléfono, reabrir negocio ni reemplazar redacción con una bolsa.",
       "passage": "学校で遠くに住む祖父のことを書く宿題が出ました。祖父は紙の店をしていましたが、私が生まれる前にやめました。私は店のことをほとんど知らなかったので、父に聞けばすぐ作文を書けると思いました。父は「店を手伝ったおばさんのほうがくわしいよ」と言って、おばさんの家まで一緒に行ってくれました。\nおばさんは机の中から紙の袋を出しました。袋には、店の名前や電話番号が古い字で書いてありました。昔は袋を別の店から買ったのではなく、祖父が店で一枚ずつ作ったそうです。おばさん自身も小さいころそのための紙を折る手伝いをしていました。私は話を聞いて、袋の写真を撮り、折り方を一度見せてもらいました。\n作文では店のことだけでなく、客のために一枚ずつ作った人の気持ちも書きました。来月会うときに、昔の字の読み方を祖父に教えてもらいたいです。おばさんの話を聞いたので、それまでに聞きたいことがたくさんできました。",
       "groupId": "n4-e-reading-medium-01"
     },
@@ -5841,7 +5841,7 @@
         "二千百円"
       ],
       "answer": 3,
-      "explanation": "Para sentarse juntos, el adulto usa la entrada del día (1500) y el menor la suya (600).",
+      "explanation": "La nota pide 大人も当日券 para sentarse junto al escolar. Adulto 1500 yenes y escolar 600: total 2100. La entrada anticipada de adulto de 1200 daría 1800 pero no garantiza asientos juntos.",
       "passage": "かもめホール　音楽会のお知らせ\n入場方法｜入場できる時間｜席｜料金\n前売り券｜開始三十分前から｜番号の席｜千二百円\n当日券｜開始十分前から｜空いている席｜千五百円\n小学生券｜開始十分前から｜空いている席｜六百円\n※ 大人と小学生が隣に座りたいときは、大人も当日券にしてください。前売り券は開催日の二日前まで、受付でお買い求めください。開始後は曲と曲の間だけ入場できますが、小学生は必ず大人と一緒に入ってください。",
       "groupId": "n4-e-reading-information-01"
     },
@@ -5857,7 +5857,7 @@
         "開始十分前まで待ち、空いている席に座る。"
       ],
       "answer": 1,
-      "explanation": "La entrada anticipada permite entrar desde 30 minutos antes y lleva asiento numerado.",
+      "explanation": "前売り券 permite entrar desde 開始三十分前 y ocupa 番号の席. A 20 minutos del comienzo ya puede entrar y sentarse en su asiento numerado; no necesita cambiar a entrada del día ni esperar diez minutos.",
       "passage": "かもめホール　音楽会のお知らせ\n入場方法｜入場できる時間｜席｜料金\n前売り券｜開始三十分前から｜番号の席｜千二百円\n当日券｜開始十分前から｜空いている席｜千五百円\n小学生券｜開始十分前から｜空いている席｜六百円\n※ 大人と小学生が隣に座りたいときは、大人も当日券にしてください。前売り券は開催日の二日前まで、受付でお買い求めください。開始後は曲と曲の間だけ入場できますが、小学生は必ず大人と一緒に入ってください。",
       "groupId": "n4-e-reading-information-01"
     },
@@ -5873,7 +5873,7 @@
         "電話番号の欄"
       ],
       "answer": 2,
-      "explanation": "Solo cambia el lugar de entrega; cantidad, fecha y teléfono quedan confirmados.",
+      "explanation": "届け先の欄は新しい建物にしてください y 住所だけ書き直します indican corregir solo el lugar de entrega. Confirman cantidad diez, fecha día 3 y teléfono.",
       "script": "男の人は、注文を出す前にどの欄を直しますか。\n女：この注文、十個でよかったですね。届ける日は来月三日です。\n男：はい。電話番号も今見て、合っています。\n女：ただ、三日は別の建物で集まるので、届け先の欄は新しい建物にしてください。\n男：分かりました。住所だけ書き直します。\n質問。男の人は、注文を出す前にどの欄を直しますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-058.mp3"
     },
@@ -5889,7 +5889,7 @@
         "西の小部屋"
       ],
       "answer": 3,
-      "explanation": "La pieza pequeña del oeste está libre; no usa la habitual ni la del segundo piso.",
+      "explanation": "西の小部屋が空いています y 西の小部屋へ行きます confirman el cuarto pequeño oeste. Recepción está ocupada por equipaje, segundo piso en uso y no requiere tienda exterior.",
       "script": "女の人は、練習の前にどこで上着を着替えますか。\n女：いつもの受付の横の部屋で着替えますか。\n男：今日は荷物を置いています。二階はもう練習が始まっていますし、西の小部屋が空いています。\n女：外のテントでなくていいんですね。じゃ、西の小部屋へ行きます。\n質問。女の人は、練習の前にどこで上着を着替えますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-059.mp3"
     },
@@ -5905,7 +5905,7 @@
         "工事の場所"
       ],
       "answer": 1,
-      "explanation": "La obra ya está señalada. El dato que debe añadir es la entrada al edificio.",
+      "explanation": "工事の場所にはもう赤い丸 y この建物に入る所を書いてください: debe indicar entrada al edificio. El lugar de obras ya está marcado y el nombre de estación sirve de referencia; no añade horario de autobús.",
       "script": "男の人は、地図に何を書きますか。\n男：工事の場所に印をつけますか。\n女：工事の場所にはもう赤い丸がついています。駅の名前の横に、この建物に入る所を書いてください。入口が道から見えにくいんです。\n男：はい、入口を書きます。\n質問。男の人は、地図に何を書きますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-060.mp3"
     },
@@ -5921,7 +5921,7 @@
         "卵の入った箱"
       ],
       "answer": 0,
-      "explanation": "Sacará solo el pescado de ayer: la carne es de mañana, los huevos no se necesitan y la verdura está lista.",
+      "explanation": "昨日の魚は今日中に食べないと y 今日は魚だけ出して identifican el pescado de ayer. Carne para mañana, huevos no se sacan y verduras ya cortadas.",
       "script": "女の人は、冷蔵庫から何を出しますか。\n女：今夜は肉を使う？\n男：肉は明日の分だから、そのままでいいよ。昨日の魚は今日中に食べないと。今日は魚だけ出して、卵は出さないでね。\n女：野菜も冷蔵庫？\n男：今日使う野菜はもう切ってあるよ。\n質問。女の人は、冷蔵庫から何を出しますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-061.mp3"
     },
@@ -5937,7 +5937,7 @@
         "別の店で自分で買う"
       ],
       "answer": 3,
-      "explanation": "No espera el pedido: lo cancela y comprará en otra tienda.",
+      "explanation": "今回の注文は取り消してください。その店で買います anula pedido porque necesita el libro hoy y lo encontró en otra tienda. No espera hasta miércoles, solicita otra copia ni mantiene pedido.",
       "script": "男の人は、頼んだ本についてどうしますか。\n女：ご注文の本は来週水曜日に入ります。\n男：今日必要なんです。別の店にあることが分かったので、今回の注文は取り消してください。その店で買います。\n女：かしこまりました。\n質問。男の人は、頼んだ本についてどうしますか。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-e-062.mp3"
     },
@@ -5953,7 +5953,7 @@
         "体育館で音を確かめる"
       ],
       "answer": 2,
-      "explanation": "Las sillas ya están y el sonido es para después de clases. En el descanso colocarán las fotos.",
+      "explanation": "受付の近くに写真を出す y 昼に並べよう indican que colocarán las fotos a la hora de almuerzo. Ya las trajeron; las sillas están ubicadas y el sonido se prueba después de clases.",
       "script": "二人は、昼休みに何をしますか。\n男：昼休みは体育館のいすを並べるんだっけ。\n女：いすは先に先生が並べてくれたよ。音の確認は放課後。私たちは受付の近くに写真を出すんだよ。\n男：写真、もう持ってきてあるよ。じゃ、昼に並べよう。\n質問。二人は、昼休みに何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-063.mp3"
     },
@@ -5969,7 +5969,7 @@
         "緑と黄色"
       ],
       "answer": 1,
-      "explanation": "Mantiene la tela verde y sustituye la amarilla por blanca.",
+      "explanation": "黄色の代わりに白 y 緑はそのままで determinan verde y blanco, dos de cada uno. Amarillo no está disponible y no compra solamente blanco.",
       "script": "女の人は、どの色の布を買いますか。\n女：緑と黄色を二枚ずつください。\n男：黄色は今ありません。白ならありますが。\n女：では黄色の代わりに白をください。緑はそのままで、どちらも二枚お願いします。\n質問。女の人は、どの色の布を買いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-064.mp3"
     },
@@ -5985,7 +5985,7 @@
         "水を入れたたらい"
       ],
       "answer": 0,
-      "explanation": "Envuelve el vidrio en papel y lo deja en la caja izquierda de la cocina.",
+      "explanation": "紙で包んで、台所の左の箱に置いて indica que envuelve el vaso roto y lo deja en caja izquierda. Caja derecha contiene vajilla nueva, bolsa azul está prohibida y no pide recipiente con agua.",
       "script": "男の人は、どこに割れたコップを置きますか。\n男：コップが割れました。普通の青いごみ袋でいいですか。\n女：いいえ。紙で包んで、台所の左の箱に置いて。右の箱には新しい食器が入っているから、そちらは使わないで。\n男：分かりました。左ですね。\n質問。男の人は、どこに割れたコップを置きますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-065.mp3"
     },
@@ -6001,7 +6001,7 @@
         "お湯がもう出るようになったから"
       ],
       "answer": 1,
-      "explanation": "Regresó para esperar a quien revisaría el suministro de agua.",
+      "explanation": "家の水道が使えなくて、夕方に見てもらうことになった explica que volvió para esperar la revisión del agua. Los amigos irán mañana, no menciona comida del gato y el agua aún no funciona.",
       "script": "女の人が家に早く帰ったのは、なぜですか。\n男：今日は外で食べないで帰ったんだね。\n女：うん。家の水道が使えなくて、夕方に見てもらうことになったの。待っていないといけないから、友達は明日呼ぶことにしたよ。\n質問。女の人が家に早く帰ったのは、なぜですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-066.mp3"
     },
@@ -6017,7 +6017,7 @@
         "数字が見やすいところ"
       ],
       "answer": 3,
-      "explanation": "Le gusta que puede leer los números grandes con facilidad.",
+      "explanation": "数字が大きくてすぐ読めるのが気に入った indica que le gustan números grandes y legibles. La correa ligera era del reloj anterior, sonido demasiado fuerte y no menciona cambio de color.",
       "script": "男の人が買った時計のどこが好きですか。\n女：買った時計、ベルトが軽そう。\n男：軽いのは前の時計だよ。これは数字が大きくてすぐ読めるのが気に入ったんだ。音は少し大きすぎるけどね。\n質問。男の人が買った時計のどこが好きですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-067.mp3"
     },
@@ -6033,7 +6033,7 @@
         "昨日買った野菜がまだ残っているから"
       ],
       "answer": 1,
-      "explanation": "No compró porque pudo llevarse a casa las verduras que cultivó en la escuela.",
+      "explanation": "学校の畑で育てたのを持って帰っていい dice que pudo traer verduras cultivadas en escuela. No compró porque ya tenía esas; no falta de stock, precio elevado ni sobras de ayer.",
       "script": "男の人は、どうして野菜を買いませんでしたか。\n女：野菜、何も買ってこなかったの？\n男：今日は何も買わなかったよ。今日、学校の畑で育てたのを持って帰っていいと先生に言われてね。この袋に入ってるよ。\n質問。男の人は、どうして野菜を買いませんでしたか。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-e-068.mp3"
     },
@@ -6049,7 +6049,7 @@
         "六人"
       ],
       "answer": 0,
-      "explanation": "Para la siguiente ronda caben diez; seis era al inicio y doce será luego.",
+      "explanation": "次からは椅子を増やしたので、十人で大丈夫 indica diez por turno. Seis al inicio, doce posteriormente en sala más grande y ocho no es el número elegido.",
       "script": "二人は、次に発表を聞く人を何人ずつ入れますか。\n男：次は十人ずつ入れていいですか。最初の時間は六人でした。\n女：次からは椅子を増やしたので、十人で大丈夫です。後の時間はもっと広い部屋で十二人入れます。\n男：分かりました。\n質問。二人は、次に発表を聞く人を何人ずつ入れますか。",
       "audio": "./audios/jlpt-simulacro/v8/n4-e-069.mp3"
     },
@@ -6065,7 +6065,7 @@
         "予定より一時間遅くした"
       ],
       "answer": 1,
-      "explanation": "Cambia el final de las tres a las dos: una hora antes.",
+      "explanation": "三時まで予定 pero 二時までにしました: terminó a las dos en vez de tres, una hora antes. No son dos horas, una hora después ni horario sin cambios.",
       "script": "女の人は、作業が終わる時間をどのように変えましたか。\n男：今日は三時まで作業する予定でしたね。\n女：ええ。でも、二時に部屋を使いたい人がいるので、今日は二時までにしました。始まる時間は変えていません。\n男：分かりました。\n質問。女の人は、作業が終わる時間をどのように変えましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-070.mp3"
     },
@@ -6081,7 +6081,7 @@
         "車の後ろの席"
       ],
       "answer": 0,
-      "explanation": "Lo vio en la cesta de la entrada; los otros lugares contienen objetos distintos o nada.",
+      "explanation": "帽子はさっき玄関のかごの中にあった dice que vio el sombrero en cesta de la entrada. En cocina había chaqueta, bajo ventana caja vacía y coche no contenía el sombrero.",
       "script": "女の人は、どこで男の人の帽子を見ましたか。\n男：帽子を見なかった？ 車にはなかったよ。\n女：台所のいすには上着だけだった。帽子はさっき玄関のかごの中にあったよ。窓の下には空の箱しかないよ。\n男：見に行ってくる。\n質問。女の人は、どこで男の人の帽子を見ましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-071.mp3"
     },
@@ -6097,7 +6097,7 @@
         "外は黄色で、中に二つポケットがある。"
       ],
       "answer": 3,
-      "explanation": "Terminó usando tela amarilla por fuera y añadió dos bolsillos interiores, uno más que antes.",
+      "explanation": "赤い布は無かったから外は黄色 y 今回は中に二つ付けた indican exterior amarillo y dos bolsillos interiores. Rojo era intención inicial y un bolsillo correspondía al bolso anterior.",
       "script": "女の人が作ったかばんはどんなかばんですか。\n男：次は赤いかばんを作るって言ってたね。\n女：赤い布は無かったから、外は黄色になったよ。この前はポケットを一つだけ作ったけど、今回は中に二つ付けたの。\n男：便利だね。\n質問。女の人が作ったかばんはどんなかばんですか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-072.mp3"
     },
@@ -6112,7 +6112,7 @@
         "雨の日は、どこの入口を使えばいいですか。"
       ],
       "answer": 2,
-      "explanation": "どこの入口を使えばいいですか pregunta concretamente por el acceso adecuado.",
+      "explanation": "雨の日は、どこの入口を使えばいいですか pregunta qué acceso debe usar cuando llueve. Afirmar uso previo o proponer cerrar la entrada no solicita información.",
       "script": "市の建物で働き始めました。雨の日に使う入口が分かりません。受付の人に聞きます。何と言いますか。\n一番。雨の日も、同じ入口を使っていましたね。\n二番。その入口は、雨がやむまで閉めておきます。\n三番。雨の日は、どこの入口を使えばいいですか。",
       "scene": "市の建物で働き始めました。雨の日に使う入口が分かりません。受付の人に聞きます。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-073.mp3"
@@ -6128,7 +6128,7 @@
         "その本なら、あとで読んでおきましょうか。"
       ],
       "answer": 1,
-      "explanation": "読んでもらえますか solicita la ayuda concreta que necesita.",
+      "explanation": "小さい字のところだけ、読んでもらえますか pide que le lean solo las letras pequeñas que no distingue. Reescribir letras grandes o prometer leer un libro después no proporciona esa ayuda.",
       "script": "説明の紙を読みましたが、小さい字だけ見えません。隣の人に読んでほしいです。何と言いますか。\n一番。大きい字のところを、書き直してもいいですか。\n二番。小さい字のところだけ、読んでもらえますか。\n三番。その本なら、あとで読んでおきましょうか。",
       "scene": "説明の紙を読みましたが、小さい字だけ見えません。隣の人に読んでほしいです。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-074.mp3"
@@ -6144,7 +6144,7 @@
         "すみません。ここで少しお待ちください。"
       ],
       "answer": 1,
-      "explanation": "通ってもいいですか pide permiso para pasar en un lugar ocupado.",
+      "explanation": "すみません。お先に通ってもいいですか pide permiso para atravesar el pasillo ocupado. Preguntar por alguien que espera detrás o pedir a otros que aguarden no permite pasar.",
       "script": "通路の真ん中に人が何人か立っています。自分は奥へ行きたいので、その人たちに言います。何と言いますか。\n一番。すみません。後ろから来る方を待っていますか。\n二番。すみません。お先に通ってもいいですか。\n三番。すみません。ここで少しお待ちください。",
       "scene": "通路の真ん中に人が何人か立っています。自分は奥へ行きたいので、その人たちに言います。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-075.mp3"
@@ -6160,7 +6160,7 @@
         "今電話をいただきたいのですが、ご都合はどうですか。"
       ],
       "answer": 0,
-      "explanation": "電話をいただいたようですが reconoce la llamada recibida y pregunta su motivo.",
+      "explanation": "さっき電話をいただいたようですが reconoce una llamada recibida a la que no pudo contestar y pregunta su motivo. Afirmar que él llamó invierte la llamada; pedir una nueva llamada no es devolver la anterior.",
       "script": "知り合いから電話がありましたが、出られませんでした。自分からかけ直します。何と言いますか。\n一番。さっき電話をいただいたようですが、どうしましたか。\n二番。さっき私から電話したのですが、またかけましょうか。\n三番。今電話をいただきたいのですが、ご都合はどうですか。",
       "scene": "知り合いから電話がありましたが、出られませんでした。自分からかけ直します。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-076.mp3"
@@ -6176,7 +6176,7 @@
         "袋は要りません。このままで大丈夫です。"
       ],
       "answer": 2,
-      "explanation": "袋は要りません rechaza la bolsa cortés y directamente.",
+      "explanation": "袋は要りません。このままで大丈夫です rechaza bolsa porque puede llevarlo tal cual. Las otras respuestas solicitan una bolsa, contrarias a la situación.",
       "script": "店で小さい物を買いました。手で持って帰れるので、店員に袋はいらないと伝えます。何と言いますか。\n一番。袋に入れて、ここに置いていただけますか。\n二番。袋もお願いします。中を見せてください。\n三番。袋は要りません。このままで大丈夫です。",
       "scene": "店で小さい物を買いました。手で持って帰れるので、店員に袋はいらないと伝えます。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-077.mp3"
@@ -6192,7 +6192,7 @@
         "蛇口の横に、ぬれた布を置きました。"
       ],
       "answer": 1,
-      "explanation": "Pide hacia qué lado girar para que salga agua caliente; 向き se responde con 右.",
+      "explanation": "どちらに回すとお湯になりますか pregunta dirección del grifo. 右に回すと…出ます responde que hacia la derecha sale agua caliente. Lavar taza tras enfriarse o colocar paño junto al grifo no indica dirección.",
       "script": "この蛇口、どちらに回すとお湯になりますか。\n一番。お湯が冷めたら、コップを洗いましょう。\n二番。右に回すと、温かいお湯が出ます。\n三番。蛇口の横に、ぬれた布を置きました。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-078.mp3"
     },
@@ -6207,7 +6207,7 @@
         "急いで先に入ったので、後ろはまだ見ていません。"
       ],
       "answer": 0,
-      "explanation": "La respuesta aclara si tiene prisa por entregar el formulario mañana.",
+      "explanation": "明日の朝までに出したほうがいいですか consulta si debe entregar a más tardar mañana por la mañana. 明日は休みなので、あさってで大丈夫です dice que puede hacerlo pasado mañana. Hablar de tareas acabadas o de entrar primero no establece plazo.",
       "script": "この用紙、必ず明日の朝までに出したほうがいいですか。\n一番。いいえ、明日は休みなので、あさってで大丈夫です。\n二番。朝の仕事を終えて、もう家へ帰りました。\n三番。急いで先に入ったので、後ろはまだ見ていません。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-079.mp3"
     },
@@ -6222,7 +6222,7 @@
         "そこに古い箱がいくつか並んでいました。"
       ],
       "answer": 1,
-      "explanation": "Se le indica un lugar concreto para dejar el equipaje.",
+      "explanation": "どこに置けばいいですか pregunta dónde dejar el equipaje. 近くの机に置いてください da una ubicación concreta. Abrir algo después y describir cajas antiguas no son instrucciones de dónde ponerlo.",
       "script": "この荷物はどこに置けばいいですか。\n1番。今は立っていますが、あとで開けますよ。\n2番。近くの机に置いてください。\n3番。そこに古い箱がいくつか並んでいました。",
       "audio": "./audios/jlpt-simulacro/v8/n4-e-080.mp3"
     },
@@ -6237,7 +6237,7 @@
         "新しい表は窓の近くに貼りましたか。"
       ],
       "answer": 1,
-      "explanation": "見ました contesta y añade que el formato se entiende con claridad.",
+      "explanation": "新しい時間の表、もう見ましたか pregunta si ya vio el horario. 見ました confirma y añade que números grandes facilitan lectura. No decidir qué leer mañana o preguntar si lo pegaron cerca de ventana no responde directamente.",
       "script": "新しい時間の表、もう見ましたか。\n一番。明日から何を読むか、まだ決めていません。\n二番。見ました。数字が大きくて分かりやすいですね。\n三番。新しい表は窓の近くに貼りましたか。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-e-081.mp3"
     },
@@ -6252,7 +6252,7 @@
         "二時ごろです。受付に持っていきますよ。"
       ],
       "answer": 0,
-      "explanation": "いくつ pide cantidad; llegaron tres artículos.",
+      "explanation": "全部でいくつ届きましたか pide cantidad total. 三つです responde tres artículos y añade que cada uno está en caja separada. Tamaño de caja y hora no indican cuántos llegaron.",
       "script": "注文した品、全部でいくつ届きましたか。\n一番。三つです。一つずつ、別の箱に入れました。\n二番。小さい箱です。持って帰るときは気をつけて。\n三番。二時ごろです。受付に持っていきますよ。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-082.mp3"
     },
@@ -6267,7 +6267,7 @@
         "そうだね。明日も時間どおりに来よう。"
       ],
       "answer": 1,
-      "explanation": "Agradece el aviso que le permitió llegar un poco antes.",
+      "explanation": "開始が早くなる…連絡しておきました informa del aviso sobre adelanto. ありがとう。少し前に来られて助かったよ agradece haber podido llegar antes. Haberse ido ya o planear puntualidad mañana no responde al beneficio.",
       "script": "開始が早くなると聞いたので、連絡しておきましたよ。\n一番。それなら、今日はもう帰ってしまったよ。\n二番。ありがとう。少し前に来られて助かったよ。\n三番。そうだね。明日も時間どおりに来よう。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-083.mp3"
     },
@@ -6282,7 +6282,7 @@
         "そうですね。少し高いので見上げました。"
       ],
       "answer": 1,
-      "explanation": "Confirma que hay un ascensor útil en esa planta y describe dónde.",
+      "explanation": "車いすで使えるエレベーターは、この階にありますか pregunta si hay ascensor accesible en esa planta. ええ、向こうの柱のそばにあります confirma y localiza. Prohibir pegar papel o mirar hacia arriba no responde.",
       "script": "車いすで使えるエレベーターは、この階にありますか。\n一番。あの柱には、紙を貼ってはいけません。\n二番。ええ、向こうの柱のそばにありますよ。\n三番。そうですね。少し高いので見上げました。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-084.mp3"
     },
@@ -6297,7 +6297,7 @@
         "今日は寒いので、持ってきた上着を着ます。"
       ],
       "answer": 0,
-      "explanation": "貸し出せません niega que pueda llevárselo hoy, pero ofrece mañana.",
+      "explanation": "今日ここから持ち出してもいいですか pregunta permiso para sacar herramienta hoy. 今日は貸し出せませんが、明日ならできます niega préstamo hoy pero permite mañana. Cerrar ventana y ponerse chaqueta no guardan relación.",
       "script": "この道具、今日ここから持ち出してもいいですか。\n一番。今日は貸し出せませんが、明日ならできます。\n二番。明日になったら、窓を閉めて帰りましょう。\n三番。今日は寒いので、持ってきた上着を着ます。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-e-085.mp3"
     },
@@ -6313,7 +6313,7 @@
         "ざいりょう"
       ],
       "answer": 3,
-      "explanation": "材料（ざいりょう） significa ingredientes o materiales."
+      "explanation": "材料 se lee ざいりょう, ingredientes de la sopa. No se omite う, no se desonoriza ざ ni se cambia りょう por ろう."
     },
     {
       "id": "n4-f-002",
@@ -6327,7 +6327,7 @@
         "たに"
       ],
       "answer": 0,
-      "explanation": "坂（さか） significa cuesta o pendiente."
+      "explanation": "坂 se lee さか, pendiente empinada hacia el pueblo. さけ es salmón o sake según escritura, はし puente/palillos y たに valle."
     },
     {
       "id": "n4-f-003",
@@ -6341,7 +6341,7 @@
         "おくね"
       ],
       "answer": 1,
-      "explanation": "屋根（やね） es el techo exterior que cubre el edificio."
+      "explanation": "屋根 se lee やね, techo exterior bajo el cual espera por lluvia. Las lecturas おくこん, やこん y おくね no corresponden al compuesto."
     },
     {
       "id": "n4-f-004",
@@ -6355,7 +6355,7 @@
         "へんし"
       ],
       "answer": 1,
-      "explanation": "返事（へんじ） significa respuesta."
+      "explanation": "返事 se lee へんじ, respuesta que puede dejarse para mañana. へいじ, へいし y へんし no son lecturas de 返事."
     },
     {
       "id": "n4-f-005",
@@ -6369,7 +6369,7 @@
         "むかい"
       ],
       "answer": 1,
-      "explanation": "向こう（むこう） significa el otro lado o allá enfrente."
+      "explanation": "向こう se lee むこう, el otro lado, aquí isla visible al otro lado desde la ventana. むこ omite う, むかい es otra palabra y しょうこ no es lectura."
     },
     {
       "id": "n4-f-006",
@@ -6383,7 +6383,7 @@
         "うえました"
       ],
       "answer": 3,
-      "explanation": "植える（うえる） significa plantar; aquí, árboles de mandarina."
+      "explanation": "植えました se lee うえました, pasado cortés de 植える, plantar mandarinos. ふえました aumentar, そえました acompañar/añadir y かえました cambiar no corresponden."
     },
     {
       "id": "n4-f-007",
@@ -6397,7 +6397,7 @@
         "ないとう"
       ],
       "answer": 2,
-      "explanation": "内容（ないよう） significa contenido; aquí, en qué consiste el trabajo."
+      "explanation": "内容 se lee ないよう, contenido o características del nuevo trabajo. ないゆう, なかよう y ないとう no son lecturas correctas."
     },
     {
       "id": "n4-f-008",
@@ -6411,7 +6411,7 @@
         "苦しい"
       ],
       "answer": 2,
-      "explanation": "難しい se lee むずかしい y significa difícil."
+      "explanation": "難しい se lee むずかしい, difícil, como la última pregunta. 珍しい es raro (めずらしい), 恥ずかしい vergonzoso (はずかしい) y 苦しい penoso (くるしい)."
     },
     {
       "id": "n4-f-009",
@@ -6425,7 +6425,7 @@
         "三歩"
       ],
       "answer": 1,
-      "explanation": "散歩 es paseo; 三歩 se leería さんぽ pero significa tres pasos, no sirve con しました aquí."
+      "explanation": "散歩 se lee さんぽ, paseo; 散歩する significa pasear por el campo. 三歩 puede leerse さんぽ pero significa tres pasos, no «pasear»; 散方 y 散保 no son la grafía estándar."
     },
     {
       "id": "n4-f-010",
@@ -6439,7 +6439,7 @@
         "戻って"
       ],
       "answer": 3,
-      "explanation": "戻る se lee もどる y significa regresar al lugar de antes."
+      "explanation": "戻って se lee もどって, volver al asiento original. 走って correr, 曲がって girar y 返って regresar en otras construcciones (かえって) no se leen もどって."
     },
     {
       "id": "n4-f-011",
@@ -6453,7 +6453,7 @@
         "祈り"
       ],
       "answer": 2,
-      "explanation": "祭り significa fiesta o festival; 祈り significa oración."
+      "explanation": "祭り se lee まつり, festival anual en septiembre. 帰り es regreso, 通り calle/manera y 祈り oración, no festival."
     },
     {
       "id": "n4-f-012",
@@ -6467,7 +6467,7 @@
         "順版"
       ],
       "answer": 2,
-      "explanation": "順番 es el turno o el orden en que se hace algo."
+      "explanation": "順番 significa orden o turno, aquí decidir en qué orden hablan. 順 indica orden y 番 turno; 準番, 巡番 y 順版 no son la grafía estándar de じゅんばん."
     },
     {
       "id": "n4-f-013",
@@ -6481,7 +6481,7 @@
         "事情"
       ],
       "answer": 3,
-      "explanation": "事情 significa las circunstancias o detalles de lo que pasó."
+      "explanation": "事情を話しました significa explicar las circunstancias al dependiente: el medicamento comprado no estaba en la bolsa. 売り場 sección de venta, 行き先 destino y 気温 temperatura no describen lo ocurrido."
     },
     {
       "id": "n4-f-014",
@@ -6495,7 +6495,7 @@
         "鮮やかに"
       ],
       "answer": 2,
-      "explanation": "真っ暗 indica que se puso completamente oscura la pantalla."
+      "explanation": "画面が真っ暗になった significa que la pantalla quedó totalmente oscura, por eso no ve texto. なめらかに suave, 真っ直ぐに recto y 鮮やかに vívido no explican la desaparición del texto."
     },
     {
       "id": "n4-f-015",
@@ -6509,7 +6509,7 @@
         "通う"
       ],
       "answer": 2,
-      "explanation": "いくらかかる pregunta cuánto cuesta la actividad."
+      "explanation": "月にいくらかかる pregunta cuánto cuesta al mes la actividad. 使える poder usar, つくる fabricar y 通う asistir no expresan el coste mensual de iniciarla."
     },
     {
       "id": "n4-f-016",
@@ -6523,7 +6523,7 @@
         "届きそうです"
       ],
       "answer": 1,
-      "explanation": "使えそう describe la expectativa de poder seguir usando la bici."
+      "explanation": "手入れをしたらまだ長く使えそうです expresa expectativa de poder seguir usando la bicicleta cuidándola. 動かせなさそう indica que parece no poder moverla, 戻れそう poder volver y 届きそう que parece llegar."
     },
     {
       "id": "n4-f-017",
@@ -6537,7 +6537,7 @@
         "霧"
       ],
       "answer": 0,
-      "explanation": "虹 es el arcoíris, el arco de colores que aparece tras la lluvia."
+      "explanation": "虹 es arcoíris, siete colores visibles después de lluvia. 影 sombra, 波 ola y 霧 niebla no corresponden a esa descripción."
     },
     {
       "id": "n4-f-018",
@@ -6551,7 +6551,7 @@
         "たしかに"
       ],
       "answer": 2,
-      "explanation": "ほとんど + negación significa casi no; apenas oye tráfico."
+      "explanation": "ほとんど聞こえません significa que apenas se oye el tráfico. だんだん es gradualmente, ときどき a veces y たしかに ciertamente; no transmiten casi ausencia de sonido."
     },
     {
       "id": "n4-f-019",
@@ -6565,7 +6565,7 @@
         "スケジュール"
       ],
       "answer": 1,
-      "explanation": "インスタント es instantáneo: se prepara solo con agua caliente."
+      "explanation": "インスタントスープ es sopa instantánea: se prepara solo añadiendo agua caliente. カレンダー calendario, デザイン diseño y スケジュール horario no describen la preparación de la sopa."
     },
     {
       "id": "n4-f-020",
@@ -6579,7 +6579,7 @@
         "置きました"
       ],
       "answer": 3,
-      "explanation": "Puso una piedra debajo para impedir que el viento cerrara la puerta."
+      "explanation": "下に重い石を置きました indica colocar una piedra pesada debajo para que no cierre la puerta por viento. Moverla, buscarla o lavarla no expresa su uso como tope."
     },
     {
       "id": "n4-f-021",
@@ -6593,7 +6593,7 @@
         "五時までには仕事が終わりません。"
       ],
       "answer": 0,
-      "explanation": "終わりそうです expresa que parece que acabará alrededor de las cinco. No se afirma con certeza."
+      "explanation": "終わりそうです expresa previsión de terminar alrededor de las cinco, equivalente a たぶん五時ごろに仕事が終わります. Las demás opciones cambian a comienzo del trabajo o afirman que no se acabará a esa hora."
     },
     {
       "id": "n4-f-022",
@@ -6607,7 +6607,7 @@
         "店によって同じ物を買える日が違いました。"
       ],
       "answer": 2,
-      "explanation": "どの…ても…同じ afirma que no dependía de la tienda."
+      "explanation": "どの店へ行っても同じ値段 indica que el precio no varió según tienda (店によって値段が違うことはありませんでした). Cambios por día, diferencia entre tiendas y días de disponibilidad no son equivalentes."
     },
     {
       "id": "n4-f-023",
@@ -6621,7 +6621,7 @@
         "明日、予定を知らせてから一緒に決めます。"
       ],
       "answer": 1,
-      "explanation": "〜たら introduce la condición de avisar una vez decidido el plan. はっきりしたあとで conserva el mismo orden: primero se aclara el plan, después avisa."
+      "explanation": "予定が決まったら連絡します expresa que avisará después de que el plan quede decidido, equivalente a はっきりしたあとでお知らせします. Avisar antes, anunciar que no se decide o decidir después del aviso cambia el orden."
     },
     {
       "id": "n4-f-024",
@@ -6635,7 +6635,7 @@
         "漢字が間違っているとは思いませんでした。"
       ],
       "answer": 3,
-      "explanation": "気づかない significa no darse cuenta: no advirtió el error."
+      "explanation": "漢字の間違いに気づきませんでした indica que no advirtió el error; 間違っているとは思いませんでした es la opción más próxima. Corregirlo, encontrarlo y reescribirlo o borrar todo aunque sea correcto no expresa falta de detección."
     },
     {
       "id": "n4-f-025",
@@ -6649,7 +6649,7 @@
         "机を動かしたら、コップの水がこぼれました。"
       ],
       "answer": 3,
-      "explanation": "こぼれる es intransitivo: el agua se derrama, 水がこぼれる; causarlo es こぼす."
+      "explanation": "コップの水がこぼれました significa que el agua se derramó al mover la mesa. こぼれる es intransitivo; causar el derrame exige 水をこぼす. Las opciones con 水をこぼれる emplean partícula errónea."
     },
     {
       "id": "n4-f-026",
@@ -6663,7 +6663,7 @@
         "朝寒かったので、温かい服に確かめました。"
       ],
       "answer": 0,
-      "explanation": "確かめる es comprobar; か introduce la interrogación indirecta."
+      "explanation": "窓が閉まっているか確かめます indica comprobar si está cerrada la ventana antes de salir. か cierra pregunta indirecta. Las otras frases confunden 確かめる con ver/escuchar o con cambiarse ropa."
     },
     {
       "id": "n4-f-027",
@@ -6677,7 +6677,7 @@
         "朝、テレビで天気を見送ってから出ました。"
       ],
       "answer": 1,
-      "explanation": "空港で人を見送る significa despedirlo mientras se marcha."
+      "explanation": "帰国する友達を空港で見送りました expresa despedir a alguien que regresa a su país. Para mirar por dónde pisa es 足元に気をつける; para ver dentro de tienda o pronóstico sería 見る, no 見送る."
     },
     {
       "id": "n4-f-028",
@@ -6691,7 +6691,7 @@
         "友達から時計の使い方を取り替えました。"
       ],
       "answer": 1,
-      "explanation": "取り替える significa sustituir una cosa por otra, aquí la pila."
+      "explanation": "電池を取り替えました es reemplazar la pila de un reloj parado. No se sustituye tiempo para recordarlo, ni la mano para escribir hora ni instrucciones recibidas de un amigo."
     },
     {
       "id": "n4-f-029",
@@ -6705,7 +6705,7 @@
         "を"
       ],
       "answer": 3,
-      "explanation": "ふたを外す es quitar la tapa; を marca lo que se quita."
+      "explanation": "ふたを外して significa quitar la tapa: を marca el objeto de 外す. と compañía, に destino y が sujeto no cumplen esa función."
     },
     {
       "id": "n4-f-030",
@@ -6719,7 +6719,7 @@
         "続かないで"
       ],
       "answer": 1,
-      "explanation": "続いているあいだ expresa mientras dura la fiesta."
+      "explanation": "お祭りが続いているあいだ significa mientras dura el festival; la forma simple continua modifica あいだ. 続きです, 続けているを y 続かないで no forman esa expresión temporal."
     },
     {
       "id": "n4-f-031",
@@ -6733,7 +6733,7 @@
         "ほど"
       ],
       "answer": 0,
-      "explanation": "この袋は presenta la bolsa como tema de la advertencia."
+      "explanation": "この袋は持ち上げないでください introduce la bolsa como tema o contraste de la advertencia: no la levante porque el asa está rota. しか significaría exclusividad con negación y cambiaría el sentido; までに límite temporal y ほど grado."
     },
     {
       "id": "n4-f-032",
@@ -6747,7 +6747,7 @@
         "乾かします"
       ],
       "answer": 1,
-      "explanation": "た + ほうがいい aconseja que se seque el cabello antes de salir."
+      "explanation": "乾かしたほうがいい aconseja secar el pelo antes de salir. Para recomendación positiva se usa forma た + ほうがいい; 乾かさ, 乾かして y 乾かします no son la conexión correspondiente."
     },
     {
       "id": "n4-f-033",
@@ -6761,7 +6761,7 @@
         "分かったのに"
       ],
       "answer": 1,
-      "explanation": "〜なければ introduce una condición negativa: si no sabe dónde es la cita, que avise antes de llegar."
+      "explanation": "分からなければ significa si no conoce el lugar de la cita, condición de la petición de avisar. 分かりながら y 分かったのに implican saberlo; 分からないですから afirmaría causa en vez de la condición natural."
     },
     {
       "id": "n4-f-034",
@@ -6775,7 +6775,7 @@
         "見えそう"
       ],
       "answer": 3,
-      "explanation": "La raíz 見え + そうです indica que parece a punto de verse la luna."
+      "explanation": "見えそうです expresa que parece que la luna estará visible cuando se abran las nubes. 見え + そう indica apariencia; 見えるため finalidad/causa y las otras configuraciones con そう no conectan correctamente a です."
     },
     {
       "id": "n4-f-035",
@@ -6789,7 +6789,7 @@
         "されてしまいました"
       ],
       "answer": 0,
-      "explanation": "してもらう expresa que alguien le hizo el favor de cambiar el dinero en monedas pequeñas."
+      "explanation": "細かくしてもらいました significa que recibió el favor de cambiar dinero por monedas pequeñas. El hecho ocurrió ayer y agradeció; してほしいです es deseo, なる予定です plan y されてしまいました pasiva de efecto no deseado."
     },
     {
       "id": "n4-f-036",
@@ -6803,7 +6803,7 @@
         "ように"
       ],
       "answer": 2,
-      "explanation": "帰ることになった señala una decisión o circunstancia que se estableció."
+      "explanation": "帰ることになった expresa que quedó establecido que ambos regresarían y por eso aplazaron la reunión. もの, ため y ように no forman la estructura de decisión o circunstancia ことになった."
     },
     {
       "id": "n4-f-037",
@@ -6817,7 +6817,7 @@
         "からには"
       ],
       "answer": 1,
-      "explanation": "〜ないために puede expresar la finalidad de prevenir un resultado: no perder la llave."
+      "explanation": "鍵を落とさないために indica finalidad: para no perder la llave, la ata a la cuerda. ごとに cada vez, それに además y からには dado que no conectan así con dicha finalidad."
     },
     {
       "id": "n4-f-038",
@@ -6831,7 +6831,7 @@
         "まで"
       ],
       "answer": 3,
-      "explanation": "冷えるまで expresa mantener la bebida dentro hasta que se enfríe."
+      "explanation": "冷えるまで expresa que deja bebida en nevera hasta que se enfríe. までに marca fecha límite para realizar otra acción, からには presupone condición asumida y だけで indica solo con algo, no duración."
     },
     {
       "id": "n4-f-039",
@@ -6845,7 +6845,7 @@
         "替えて"
       ],
       "answer": 3,
-      "explanation": "La forma て indica cómo piensa seguir usándolo: tras cambiarle la tinta."
+      "explanation": "インクを替えて使い続けたい significa cambiar tinta y seguir usando el bolígrafo de su padre. 替えるのに expresa contraste/uso, 替えたばかり acción recién hecha y 替えるほど grado, no secuencia apropiada."
     },
     {
       "id": "n4-f-040",
@@ -6859,7 +6859,7 @@
         "なっても"
       ],
       "answer": 2,
-      "explanation": "La condicional なれば expresa el requisito de tener veinte años para entrar en el club."
+      "explanation": "二十歳になれば、このクラブに入れます expresa requisito: al cumplir veinte puede ingresar. なったのに sería contraste, なりながら simultaneidad y なっても concesión; no se puede a los diecinueve."
     },
     {
       "id": "n4-f-041",
@@ -6873,7 +6873,7 @@
         "たほうがいいです"
       ],
       "answer": 1,
-      "explanation": "〜ないでほしい expresa el deseo de que otra persona no haga algo."
+      "explanation": "予定を変えないでほしいです expresa deseo de que otra persona no cambie de repente los planes ya preparados. でみたい, ておきたい y たほうがいい no se unen a 変えない en esta estructura."
     },
     {
       "id": "n4-f-042",
@@ -6887,7 +6887,7 @@
         "説明が"
       ],
       "answer": 2,
-      "explanation": "Orden posible: 足音で → 説明が → 聞こえ → ません. El ruido de los pasos tapa la explicación; si se invierten los dos primeros segmentos la estrella sigue en 聞こえ."
+      "explanation": "La estrella es 聞こえ antes de ません. 足音で→説明が→聞こえ→ません o 説明が→足音で→聞こえ→ません conservan la clave: el ruido de pasos al correr impide oír la explicación."
     },
     {
       "id": "n4-f-043",
@@ -6901,7 +6901,7 @@
         "封筒"
       ],
       "answer": 0,
-      "explanation": "Orden: 封筒 → に入れて → から → 渡して. Mete el papel en el sobre antes de entregarlo."
+      "explanation": "Orden 封筒→に入れて→から→渡して: estrella に入れて. 封筒に indica destino del papel y 入れてから expresa que se entrega después de introducirlo en el sobre."
     },
     {
       "id": "n4-f-044",
@@ -6915,7 +6915,7 @@
         "たら"
       ],
       "answer": 0,
-      "explanation": "鳴っ → たら → 機械 → を. Si suena el timbre, detenga la máquina de inmediato. ★ corresponde a 機械."
+      "explanation": "Orden 鳴っ→たら→機械→を: estrella 機械. ベルが鳴ったら indica la condición; 機械を marca objeto de 止めてください, detener la máquina de inmediato."
     },
     {
       "id": "n4-f-045",
@@ -6929,7 +6929,7 @@
         "ので"
       ],
       "answer": 3,
-      "explanation": "Orden: 前の学校の → 先生に → 会った → ので. Se sorprendió porque se encontró con su antiguo profesor delante del hotel."
+      "explanation": "Orden 前の学校の→先生に→会った→ので: estrella ので. La relativa del profesor de la escuela anterior y 先生に会う describen el encuentro; ので conecta causa con 驚きました."
     },
     {
       "id": "n4-f-046",
@@ -6943,7 +6943,7 @@
         "送っていた"
       ],
       "answer": 0,
-      "explanation": "妹を誘って significa invitar a la hermana a que lo acompañe.",
+      "explanation": "妹を誘って会に行く indica invitar a su hermana y asistir con ella. 借りる pedir prestado, 届ける entregar y 送っていた enviar/acompañar en pasado no corresponden al plan de ir juntos.",
       "passage": "先日、住んでいる町で初めて夜の星を見る会がありました。私は星を見たことはありますが、名前をほとんど知りません。そこで、妹を【１】会に行くことにしました。\n会場では、初めはみんなで空を見ました。町の明かりが強くてよく見えませんでしたが、係の人が「目が暗さに【２】まで、少し待ってみましょう」と言いました。十分ぐらいあとで、さっき見えなかった小さい星も見えてきました。\n次に、星の名前を書いた紙と小さい赤いライトをもらいました。紙を赤いライトで【３】と、周りはほとんど明るくなりません。だから星を見ながら紙を読むことができます。遠くに行か【４】、町の中で新しい発見ができました。",
       "groupId": "n4-f-text-grammar-01"
     },
@@ -6959,7 +6959,7 @@
         "直す"
       ],
       "answer": 0,
-      "explanation": "目が暗さに慣れる significa acostumbrarse los ojos a la oscuridad.",
+      "explanation": "目が暗さに慣れるまで significa esperar hasta que la vista se adapte a la oscuridad; después de diez minutos vio estrellas pequeñas. 感じた, 思う y 直す no expresan esa adaptación ocular.",
       "passage": "先日、住んでいる町で初めて夜の星を見る会がありました。私は星を見たことはありますが、名前をほとんど知りません。そこで、妹を【１】会に行くことにしました。\n会場では、初めはみんなで空を見ました。町の明かりが強くてよく見えませんでしたが、係の人が「目が暗さに【２】まで、少し待ってみましょう」と言いました。十分ぐらいあとで、さっき見えなかった小さい星も見えてきました。\n次に、星の名前を書いた紙と小さい赤いライトをもらいました。紙を赤いライトで【３】と、周りはほとんど明るくなりません。だから星を見ながら紙を読むことができます。遠くに行か【４】、町の中で新しい発見ができました。",
       "groupId": "n4-f-text-grammar-01"
     },
@@ -6975,7 +6975,7 @@
         "照らす"
       ],
       "answer": 3,
-      "explanation": "Con una luz se ilumina el papel: ライトで紙を照らす.",
+      "explanation": "紙を赤いライトで照らす significa iluminar el papel con luz roja, pudiendo leerlo sin aclarar apenas el entorno. 落とす tirar, 消す apagar/borrar y 回す girar no corresponden.",
       "passage": "先日、住んでいる町で初めて夜の星を見る会がありました。私は星を見たことはありますが、名前をほとんど知りません。そこで、妹を【１】会に行くことにしました。\n会場では、初めはみんなで空を見ました。町の明かりが強くてよく見えませんでしたが、係の人が「目が暗さに【２】まで、少し待ってみましょう」と言いました。十分ぐらいあとで、さっき見えなかった小さい星も見えてきました。\n次に、星の名前を書いた紙と小さい赤いライトをもらいました。紙を赤いライトで【３】と、周りはほとんど明るくなりません。だから星を見ながら紙を読むことができます。遠くに行か【４】、町の中で新しい発見ができました。",
       "groupId": "n4-f-text-grammar-01"
     },
@@ -6991,7 +6991,7 @@
         "なくても"
       ],
       "answer": 3,
-      "explanation": "遠くに行かなくても: aun sin ir lejos, pudo descubrir algo nuevo.",
+      "explanation": "遠くに行かなくても indica concesión: aun sin ir lejos, descubrió cosas nuevas en su localidad. なければ y なかったら presentan hipótesis condicional, y なくてから no forma esa relación temporal.",
       "passage": "先日、住んでいる町で初めて夜の星を見る会がありました。私は星を見たことはありますが、名前をほとんど知りません。そこで、妹を【１】会に行くことにしました。\n会場では、初めはみんなで空を見ました。町の明かりが強くてよく見えませんでしたが、係の人が「目が暗さに【２】まで、少し待ってみましょう」と言いました。十分ぐらいあとで、さっき見えなかった小さい星も見えてきました。\n次に、星の名前を書いた紙と小さい赤いライトをもらいました。紙を赤いライトで【３】と、周りはほとんど明るくなりません。だから星を見ながら紙を読むことができます。遠くに行か【４】、町の中で新しい発見ができました。",
       "groupId": "n4-f-text-grammar-01"
     },
@@ -7007,7 +7007,7 @@
         "試しに飲んだお茶は必ず買って帰る。"
       ],
       "answer": 0,
-      "explanation": "A diferencia de lo habitual, ese miércoles no hace falta comprar ni venir acompañado.",
+      "explanation": "今週の水曜日…買わなくても一杯飲めます permite probar gratis una taza sin comprar. Normalmente solo compradores reciben muestra; pueden ir solos y no se exige adquirir el té probado.",
       "passage": "お茶のお試しについて\nいつもは茶を買った方に、お試しの茶を一杯差し上げています。今週の水曜日は新しい茶の紹介をしますので、買わなくても一杯飲めます。お一人で来た方も、ご利用ください。"
     },
     {
@@ -7022,7 +7022,7 @@
         "ノートを持ち帰って、家で答えを書く。"
       ],
       "answer": 1,
-      "explanation": "La nota pide poner el nombre en la portada, dejarlo en la estantería del fondo y conservar las respuestas.",
+      "explanation": "表紙に名前を書いて y 教室の後ろの棚へ置いて pide escribir nombre en portada y dejar cuaderno en estante al fondo. 中に書いた答えは消さない descarta borrar respuestas; no debe llevarlo a casa ni dejarlo delante.",
       "passage": "山田さんへ\n今日集める予定だったノートは、授業の終わりに教室の後ろの棚へ置いてください。だれのノートか分かるように、表紙に名前も書いておいてください。中に書いた答えは消さないでください。\n佐藤"
     },
     {
@@ -7037,7 +7037,7 @@
         "道具を乾いた布で拭く。"
       ],
       "answer": 1,
-      "explanation": "Se limpia, se comprueba y guarda en su lugar, y por último se devuelve la tarjeta.",
+      "explanation": "それから…カードを受付に返してください: último paso tras limpiar herramienta, comprobar número y devolverla a su soporte es devolver tarjeta a recepción. No debe entregar la herramienta allí.",
       "passage": "道具を使った方へ\n使い終わったら、まず布で道具を拭いてください。次に道具の番号を見て、同じ番号の台に戻してください。それから、道具を借りるときに渡したカードを受付に返してください。\n※道具は受付に持って来ないでください。"
     },
     {
@@ -7052,7 +7052,7 @@
         "同僚に朝の写真を見せてもらったこと"
       ],
       "answer": 0,
-      "explanation": "La primera vez tomó el camino del río por las obras cerca de la estación.",
+      "explanation": "駅の近くで工事をしていたので…川に沿った道を初めて歩きました explica las obras cerca de estación. No fue por más semáforos, una cita para ver aves ni fotos de colegas.",
       "passage": "私は最近、通勤のときにいつもと違う道を通るようになりました。以前は電車を降りたら、大きい道を歩いて会社へ行きました。信号は少ないのですが、歩く人が多くて、速く歩けないこともありました。ある日、駅の近くで工事をしていたので、小さい川に沿った道を初めて歩きました。\n川の道は大きい道より少し長いです。でも、歩いている間に川の鳥や花が見られます。小さな橋から見た朝の空がきれいだったので、その日から時々写真を撮るようになりました。初めは会社に遅れないように急いで通りましたが、今は家を五分早く出て、一枚だけ写真を撮る時間を作っています。\n同僚に写真を見せると、「こんなところが会社の近くにあるとは知らなかった」と言われました。私も同じでした。遠くへ出かけなくても、歩く道を一つ変えるだけで、知らない場所が見つかるのだと思いました。",
       "groupId": "n4-f-reading-medium-01"
     },
@@ -7068,7 +7068,7 @@
         "川の道を前より速く歩くようにします。"
       ],
       "answer": 2,
-      "explanation": "Sale cinco minutos antes para poder tomar una sola foto sin retrasarse.",
+      "explanation": "今は家を五分早く出て、一枚だけ写真を撮る時間を作っています indica que sale cinco minutos antes de casa para una foto. No omite desayunar, termina antes de trabajar ni camina más rápido.",
       "passage": "私は最近、通勤のときにいつもと違う道を通るようになりました。以前は電車を降りたら、大きい道を歩いて会社へ行きました。信号は少ないのですが、歩く人が多くて、速く歩けないこともありました。ある日、駅の近くで工事をしていたので、小さい川に沿った道を初めて歩きました。\n川の道は大きい道より少し長いです。でも、歩いている間に川の鳥や花が見られます。小さな橋から見た朝の空がきれいだったので、その日から時々写真を撮るようになりました。初めは会社に遅れないように急いで通りましたが、今は家を五分早く出て、一枚だけ写真を撮る時間を作っています。\n同僚に写真を見せると、「こんなところが会社の近くにあるとは知らなかった」と言われました。私も同じでした。遠くへ出かけなくても、歩く道を一つ変えるだけで、知らない場所が見つかるのだと思いました。",
       "groupId": "n4-f-reading-medium-01"
     },
@@ -7084,7 +7084,7 @@
         "近所でも、通る道を変えると発見がある。"
       ],
       "answer": 3,
-      "explanation": "Concluye que incluso en lugares que frecuentamos, cambiar la ruta basta para descubrir cosas.",
+      "explanation": "遠くへ出かけなくても、歩く道を一つ変えるだけで、知らない場所が見つかる concluye que cambiar una ruta permite descubrir lugares cercanos. No recomienda camino principal, montañas lejanas ni preguntar a colegas dónde fotografiar.",
       "passage": "私は最近、通勤のときにいつもと違う道を通るようになりました。以前は電車を降りたら、大きい道を歩いて会社へ行きました。信号は少ないのですが、歩く人が多くて、速く歩けないこともありました。ある日、駅の近くで工事をしていたので、小さい川に沿った道を初めて歩きました。\n川の道は大きい道より少し長いです。でも、歩いている間に川の鳥や花が見られます。小さな橋から見た朝の空がきれいだったので、その日から時々写真を撮るようになりました。初めは会社に遅れないように急いで通りましたが、今は家を五分早く出て、一枚だけ写真を撮る時間を作っています。\n同僚に写真を見せると、「こんなところが会社の近くにあるとは知らなかった」と言われました。私も同じでした。遠くへ出かけなくても、歩く道を一つ変えるだけで、知らない場所が見つかるのだと思いました。",
       "groupId": "n4-f-reading-medium-01"
     },
@@ -7100,7 +7100,7 @@
         "四番のロッカーに行き、翌日もう一度来る。"
       ],
       "answer": 2,
-      "explanation": "El pequeño no refrigerado corresponde a la taquilla 1, abierta hasta las 22; se desbloquea con el código.",
+      "explanation": "一番: 常温の小さい荷物, abierto hasta las 22; las 21 están dentro. Debe introducir 届く六つの数字. Taquilla 2 es refrigerada y cierra a las 20, 3 es grande, 4 refrigerada; el teléfono no es el código.",
       "passage": "駅前の受け取りロッカー\n店で買った品物を、仕事のあとなどに受け取れます。\nロッカー｜入る物｜取り出せる時間｜翌日も入れておけるか\n一番｜常温の小さい荷物｜朝七時から夜十時まで｜可\n二番｜冷たい小さい荷物｜朝九時から夜八時まで｜不可\n三番｜常温の大きい荷物｜朝九時から夜十時まで｜可\n四番｜冷たい大きい荷物｜朝九時から夜八時まで｜不可\n※ 受け取るときは、店から届く六つの数字を入力してください。冷たい荷物を夜八時までに取り出せないときは、当日午後五時までに店に電話し、別の日を決めてください。",
       "groupId": "n4-f-reading-information-01"
     },
@@ -7116,7 +7116,7 @@
         "電話しなくても、翌日同じ番号のロッカーへ行く。"
       ],
       "answer": 0,
-      "explanation": "Los refrigerados no se guardan de un día a otro; hay que llamar a más tardar a las 17 para cambiar el día.",
+      "explanation": "冷たい荷物を夜八時までに取り出せないときは当日午後五時までに店に電話し、別の日を決める prescribe llamar antes de las 17 y cambiar día. Las taquillas refrigeradas cierran a las 20 y no conservan hasta mañana.",
       "passage": "駅前の受け取りロッカー\n店で買った品物を、仕事のあとなどに受け取れます。\nロッカー｜入る物｜取り出せる時間｜翌日も入れておけるか\n一番｜常温の小さい荷物｜朝七時から夜十時まで｜可\n二番｜冷たい小さい荷物｜朝九時から夜八時まで｜不可\n三番｜常温の大きい荷物｜朝九時から夜十時まで｜可\n四番｜冷たい大きい荷物｜朝九時から夜八時まで｜不可\n※ 受け取るときは、店から届く六つの数字を入力してください。冷たい荷物を夜八時までに取り出せないときは、当日午後五時までに店に電話し、別の日を決めてください。",
       "groupId": "n4-f-reading-information-01"
     },
@@ -7132,7 +7132,7 @@
         "名前の後ろに数字がある方"
       ],
       "answer": 2,
-      "explanation": "Debe abrir la versión corregida, identificada por el círculo después del nombre.",
+      "explanation": "今直したものは名前の後ろに丸をつけました identifica versión corregida por círculo después del nombre. Los números detrás identifican archivo de ayer; puntos o círculos delante no corresponden.",
       "script": "女の人は、次にどのファイルを使いますか。\n男：ファイルが二つありますね。昨日作ったものには名前の後ろに数字がついています。\n女：今日はどちらを使いますか。\n男：今直したものは名前の後ろに丸をつけました。そちらを開いてください。\n女：分かりました。後ろに丸がある方ですね。\n質問。女の人は、次にどのファイルを使いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-058.mp3"
     },
@@ -7148,7 +7148,7 @@
         "電話をかけた時間"
       ],
       "answer": 1,
-      "explanation": "Ya tienen los demás datos; él proporciona el color azul marino.",
+      "explanation": "色はまだ書いていない y 色は紺です confirman que indica color azul marino del objeto perdido. Ya preguntaron qué tren y conocen número de teléfono; nombre de receptor y hora de llamada no solicitan.",
       "script": "男の人は、次に何を知らせますか。\n男：駅に荷物の忘れ物が届いていませんか。\n女：いつの電車か、もうお聞きしました。電話番号もあります。色はまだ書いていないので、教えていただけますか。\n男：はい、色は紺です。\n質問。男の人は、次に何を知らせますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-059.mp3"
     },
@@ -7164,7 +7164,7 @@
         "箱を布で巻いてから袋に入れる。"
       ],
       "answer": 0,
-      "explanation": "Primero envuelve directamente el plato con tela para protegerlo, y luego lo mete en la caja.",
+      "explanation": "お皿を直接布で巻いてから、箱に入れる exige envolver primero plato con tela y después meterlo en caja. El periódico es demasiado fino; envolver la caja o poner tela por fuera no sigue instrucción.",
       "script": "女の人は、送る皿をどのように包みますか。\n女：このお皿を送るには、新聞で包めばいいですか。\n男：新聞は薄いので、布を使ってください。お皿を直接布で巻いてから、箱に入れるといいですよ。\n女：分かりました。先にお皿に布を巻きます。\n質問。女の人は、送る皿をどのように包みますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-060.mp3"
     },
@@ -7180,7 +7180,7 @@
         "新しい電池"
       ],
       "answer": 0,
-      "explanation": "Traerá el alargador largo; el corto no alcanza.",
+      "explanation": "短い延長コードでは足りない y 長い方を持ってきて pide alargador largo de sala de preparación. La lámpara ya está en el escritorio y no necesita pilas.",
       "script": "男の人は、何を持ってきますか。\n女：机の上の電気をつけたいけど、線が壁まで届かないの。\n男：前に使った短い延長コードは？\n女：あれだと、あと少し足りない。準備室から長い方を持ってきてくれない？\n男：分かった。電池は必要ないね。\n質問。男の人は、何を持ってきますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-061.mp3"
     },
@@ -7196,7 +7196,7 @@
         "入口の小さい窓"
       ],
       "answer": 2,
-      "explanation": "Dejará abierta solo la pequeña del fondo, cerca del escritorio.",
+      "explanation": "入口の窓は大小とも閉める y 奥は机に近い小さい方を開ける indican abrir pequeña del fondo. Las dos de entrada dejan entrar ruido y la grande del fondo no se mueve bien.",
       "script": "女の人は、帰る前にどの窓を開けますか。\n女：帰る前に、どの窓を開けておけばいいですか。\n男：入口の窓は工事の音が入るので、大小とも閉めておいてください。奥は、机に近い小さい方を開けておいて。大きい方は動きにくいですから。\n女：はい。奥の小さい窓だけですね。\n質問。女の人は、帰る前にどの窓を開けますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-062.mp3"
     },
@@ -7212,7 +7212,7 @@
         "四枚"
       ],
       "answer": 2,
-      "explanation": "De cinco cartas, a dos ya les pusieron sello: solo necesita tres.",
+      "explanation": "手紙が五通 y 二通にはもう切手が貼ってあります: 5 − 2 = 3 sellos. Cinco contaría todas las cartas y uno/cuatro no corresponden al resto.",
       "script": "男の人は、切手を何枚買いますか。\n男：手紙が五通あるので、切手を五枚ください。\n女：この二通にはもう切手が貼ってありますよ。必要なのは残りだけです。\n男：あ、本当ですね。じゃ、切手のない手紙の分だけお願いします。\n質問。男の人は、切手を何枚買いますか。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-f-063.mp3"
     },
@@ -7228,7 +7228,7 @@
         "中の紙を取って、箱を捨てる。"
       ],
       "answer": 1,
-      "explanation": "Debe abrir, comprobar la cantidad y comunicársela al profesor antes de llevarlo al aula.",
+      "explanation": "開けて…注文した数と同じか数えて y 私に知らせてください instruyen comprobar cantidad y comunicarla al profesor. No llevar directamente sin abrir, registrar hora ni desechar caja.",
       "script": "女の人は、荷物を受け取ったら何をしますか。\n女：先生、注文してあった紙が届きそうです。受け取ったらすぐ教室に運びますか。\n男：その前に開けて、注文した数と同じか数えてください。それから先生たちの部屋にいる私に知らせてください。\n女：分かりました。数をお知らせします。\n質問。女の人は、荷物を受け取ったら何をしますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-064.mp3"
     },
@@ -7244,7 +7244,7 @@
         "机を布で拭く"
       ],
       "answer": 2,
-      "explanation": "Primero recogen la basura de la entrada porque aún hay cosas en el escenario.",
+      "explanation": "先に入口のごみを拾おう cambia orden: primero basura de entrada porque objetos ocupan suelo del escenario. Otras personas moverán sillas y después limpiarán mesas.",
       "script": "二人は、午後の会場の掃除を何で始めますか。\n女：午後は舞台の床から掃除する予定でしたね。\n男：床にまだ大きな物が置いてあるので、先に入口のごみを拾おう。通路のいすは別の人が運んでくれるよ。\n女：分かった。机はそのあと拭こうね。\n質問。二人は、午後の会場の掃除を何で始めますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-065.mp3"
     },
@@ -7260,7 +7260,7 @@
         "小さい物を入れる所がなかった。"
       ],
       "answer": 0,
-      "explanation": "El cierre del bolso antiguo estaba duro; sí tenía bolsillos.",
+      "explanation": "口を閉める金具が固くて、すぐにかばんを閉められない identifica cierre duro del bolso viejo. Tenía bolsillos y no menciona rotura de correa o cambio de color por agua.",
       "script": "女の人は、前のかばんを使って、どんなことで困っていましたか。\n男：新しいかばんは、前よりポケットが多いですね。\n女：前のものにもポケットはありましたよ。困っていたのは、口を閉める金具が固くて、すぐにかばんを閉められないことでした。\n男：新しいのは簡単に閉まりますね。\n質問。女の人は、前のかばんを使って、どんなことで困っていましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-066.mp3"
     },
@@ -7276,7 +7276,7 @@
         "参加する人が昼に毎日集まっていたから"
       ],
       "answer": 0,
-      "explanation": "Amplían el horario para que puedan acudir quienes trabajan durante el día.",
+      "explanation": "昼までだと仕事のある人が来られない motiva ampliar horario para quienes no pueden asistir al mediodía, permitiendo llegar por la tarde. Horario matutino no cambió y no hay traslado de sede.",
       "script": "町の人たちは、なぜ会の時間を長くしましたか。\n女：町の会は、今度から夜七時までやるそうですね。\n男：うん。昼までだと仕事のある人が来られないという意見があったんだ。そこで、夕方から来ても間に合うようにしたんだよ。朝の時間は変わっていないよ。\n質問。町の人たちは、なぜ会の時間を長くしましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-067.mp3"
     },
@@ -7292,7 +7292,7 @@
         "朝早くから温かい飲み物を買える。"
       ],
       "answer": 3,
-      "explanation": "Ahora vende bebidas calientes desde las siete, antes que el comercio anterior.",
+      "explanation": "今は朝七時から温かい飲み物を売っています, antes a las 10: ahora pueden comprarse bebidas calientes temprano. Horario de cierre y cantidad de asientos son iguales; no menciona rebaja de frías ni entregas.",
       "script": "新しくできた店は、前の店と何が違いますか。\n男：新しい店、席の数は前の店と同じですね。\n女：閉まる時間も同じですよ。でも、今は朝七時から温かい飲み物を売っています。前は十時にならないと買えなかったんです。\n男：出かける前に寄れますね。\n質問。新しくできた店は、前の店と何が違いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-068.mp3"
     },
@@ -7308,7 +7308,7 @@
         "鍋に入れる水が多すぎた。"
       ],
       "answer": 2,
-      "explanation": "Apagó el fuego demasiado pronto por leer mal la hora y las verduras quedaron duras.",
+      "explanation": "時計を見間違えて火を止めた時、まだじゅっぷんしか… y もっと長く煮ればよかった indican que apagó fuego demasiado pronto y verduras quedaron duras. Agua fue cantidad habitual; no menciona sal ni cortar ingredientes.",
       "script": "何が理由で、男の人の料理はうまくできませんでしたか。\n女：煮た野菜、まだ中がかたいね。水は多くなかった？\n男：いつもと同じ量だよ。ただ、時計を見間違えて火を止めた時、まだじゅっぷんしかたっていなかったんだ。もっと長く煮ればよかった。\n女：もう一度、火にかけようか。\n質問。何が理由で、男の人の料理はうまくできませんでしたか。",
       "audio": "./audios/jlpt-simulacro/v8/n4-f-069.mp3"
     },
@@ -7324,7 +7324,7 @@
         "花屋の前を通り過ぎた女の人"
       ],
       "answer": 0,
-      "explanation": "Quien le indicó el camino fue la esposa de la pareja de la floristería.",
+      "explanation": "花屋の前で店の夫婦に会って、奥さんに細い道を教えてもらった identifica a la mujer de la pareja de la floristería. El hombre del puente tampoco conocía camino; no fue esposo ni transeúnte.",
       "script": "女の人は、どの人から道のことを教えてもらいましたか。\n男：会場が見つかってよかったね。橋のところで道を聞いたの？\n女：最初に橋の前の男の人に聞いたけど、その人も初めて来たみたいで。花屋の前で店の夫婦に会って、奥さんに細い道を教えてもらったの。\n質問。女の人は、どの人から道のことを教えてもらいましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-070.mp3"
     },
@@ -7340,7 +7340,7 @@
         "着いてから泊まる所まで近くなった。"
       ],
       "answer": 3,
-      "explanation": "El alojamiento estaba al lado de la estación de llegada, así que no cargó mucho tiempo el equipaje.",
+      "explanation": "泊まる所が着いた駅の隣だった hizo más corto el trayecto al alojamiento con equipaje. Hora de salida y tren iguales; no menciona mejora desde empresa a estación ni sitio para maleta dentro del tren.",
       "script": "男の人は、前の出張のときより何が楽になりましたか。\n女：出張からお帰りなさい。今回は楽でしたか。\n男：家を出た時間も電車も前と同じだったけれど、今回は泊まる所が着いた駅の隣だったので、荷物を長い時間持って歩かなくてすみました。\n女：それはよかったですね。\n質問。男の人は、前の出張のときより何が楽になりましたか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-071.mp3"
     },
@@ -7356,7 +7356,7 @@
         "広場に水がたまっているから"
       ],
       "answer": 0,
-      "explanation": "El viento podría llevarse las hojas de lectura, aunque ya dejó de llover.",
+      "explanation": "風が強い y 紙…外だと飛んでしまいそう expresan que las hojas podrían volar. Ya no queda agua en suelo; oscuridad ni uso por otras personas son razones mencionadas.",
       "script": "女の人は、今日なぜ外で練習しませんか。\n男：雨はやんだし、広場で練習する？\n女：地面にはもう水はないけど、風が強いよ。今日読む紙は何枚もあって、外だと飛んでしまいそうだから、部屋で練習しよう。\n男：じゃ、いつもの部屋でね。\n質問。女の人は、今日なぜ外で練習しませんか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-072.mp3"
     },
@@ -7371,7 +7371,7 @@
         "今は話せないので、十分あとでもいい？"
       ],
       "answer": 2,
-      "explanation": "十分あとでもいい pide aplazar la charla diez minutos.",
+      "explanation": "今は話せないので、十分あとでもいい？ pide aplazar conversación diez minutos porque está trabajando. Hablar de inmediato o terminar porque ya pasaron diez minutos no solicita esa espera.",
       "script": "仕事が終わるまであとじゅっぷんです。友達が今話したいと言いました。友達に、じゅっぷん待ってほしいと伝えます。何と言いますか。\n一番。今すぐ聞きたいから、少し近くに来て。\n二番。もうじゅっぷん過ぎたから、話を終わりにしよう。\n三番。今は話せないので、じゅっぷんあとでもいい？",
       "scene": "仕事が終わるまであと十分です。友達が今話したいと言いました。友達に、十分待ってほしいと伝えます。何と言いますか。",
       "audio": "./audios/jlpt-simulacro/v8/n4-f-073.mp3"
@@ -7387,7 +7387,7 @@
         "歩いて来たんですが、道に人は少なかったです。"
       ],
       "answer": 1,
-      "explanation": "どちらの道が安全 pregunta cuál camino es más seguro.",
+      "explanation": "歩いて行くなら、どちらの道が安全ですか pregunta cuál de dos caminos es seguro a pie. Ofrecer esperar o comentar cuánta gente había no pide orientación de seguridad.",
       "script": "山の入り口で、二つの道のうちどちらを歩くほうが安全か、案内の人に聞きたいです。何と言いますか。\n一番。どちらの道でも、私がここで待ちますよ。\n二番。歩いて行くなら、どちらの道が安全ですか。\n三番。歩いて来たんですが、道に人は少なかったです。",
       "scene": "山の入り口で、二つの道のうちどちらを歩くほうが安全か、案内の人に聞きたいです。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-074.mp3"
@@ -7403,7 +7403,7 @@
         "片付けは、もう終わったか教えてください。"
       ],
       "answer": 0,
-      "explanation": "私にやらせてください pide que le permitan hacerlo a él, no que lo ayuden.",
+      "explanation": "片付けは、私にやらせてください pide permiso para encargarse personalmente de recoger mesa. 手伝ってもらってもいい solicita ayuda de otro; preguntar si ya acabó no ofrece hacerlo.",
       "script": "友達の家で食事をしました。食事のあと、友達に代わって自分で机の上を片付けたいです。何と言いますか。\n一番。片付けは、私にやらせてください。\n二番。片付けを手伝ってもらってもいいですか。\n三番。片付けは、もう終わったか教えてください。",
       "scene": "友達の家で食事をしました。食事のあと、友達に代わって自分で机の上を片付けたいです。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-075.mp3"
@@ -7419,7 +7419,7 @@
         "あとから注文した方へ、私の名前も伝えてください。"
       ],
       "answer": 1,
-      "explanation": "こちらは少し待ちます cede el turno a quien llegó antes en el pedido.",
+      "explanation": "先に注文した方が来たので、こちらは少し待ちます cede turno a quien pidió antes. Pedir que atiendan su pedido de inmediato o transmitir el nombre a alguien posterior no respeta ese propósito.",
       "script": "受付に着いたところ、あなたより先に注文した人が来ました。その人を先にして、自分は待つと伝えます。何と言いますか。\n一番。こちらの注文は、今すぐ出せるか見てください。\n二番。先に注文した方が来たので、こちらは少し待ちます。\n三番。あとから注文した方へ、私の名前も伝えてください。",
       "scene": "受付に着いたところ、あなたより先に注文した人が来ました。その人を先にして、自分は待つと伝えます。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-076.mp3"
@@ -7435,7 +7435,7 @@
         "これ、机の上の物と一緒に片付けたよ。"
       ],
       "answer": 0,
-      "explanation": "探していた物かな pregunta si coincide con lo que buscaba.",
+      "explanation": "これ、机の下にあったよ。探していた物かな muestra lo encontrado bajo mesa y pregunta si es lo buscado. Pedir dejarlo allí o informar que guardó cosas de encima no confirma identificación.",
       "script": "家族が探している鍵とよく似たものが机の下にありました。見つけた物を見せて、合っているか聞きます。何と言いますか。\n一番。これ、机の下にあったよ。探していた物かな。\n二番。これ、机の下に置いておいてくれないかな。\n三番。これ、机の上の物と一緒に片付けたよ。",
       "scene": "家族が探している鍵とよく似たものが机の下にありました。見つけた物を見せて、合っているか聞きます。何と言いますか。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-077.mp3"
@@ -7451,7 +7451,7 @@
         "休みの曜日は、来月まで変えられません。"
       ],
       "answer": 1,
-      "explanation": "Indica que el próximo martes está disponible hasta la tarde.",
+      "explanation": "来週また会えますか。都合のいい日 pide indicar disponibilidad próxima semana. 次の火曜なら夕方まで何もありません ofrece martes disponible hasta tarde. Martes pasado o decir que no puede cambiar días libres no concreta una fecha.",
       "script": "来週また会えますか。都合のいい日を教えてください。\n一番。先週の火曜は、朝から店にいました。\n二番。次の火曜なら、夕方まで何もありません。\n三番。休みの曜日は、来月まで変えられません。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-078.mp3"
     },
@@ -7466,7 +7466,7 @@
         "はい、昨日は別の番号が書いてありました。"
       ],
       "answer": 1,
-      "explanation": "Confirma que verificará el número antes de introducirlo.",
+      "explanation": "入れる前に、番号が合っているか見て… pide comprobar número antes de introducir. 先に番号を確認してから入れます acepta y conserva secuencia; hablar de uso ya posible o número de ayer no confirma verificación.",
       "script": "それを入れる前に、番号が合っているか見ていただけますか。\n一番。はい、入れたらすぐ使えるようになりました。\n二番。はい、先に番号を確認してから入れます。\n三番。はい、昨日は別の番号が書いてありました。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-079.mp3"
     },
@@ -7478,12 +7478,12 @@
       "options": [
         "ありがとうございます。きれいに使わせてもらいます。",
         "少々お待ちください。今、使える人を呼びます。",
-        "お待たせしました。お先にお使いください。"
+        "お待たせしました。どうぞお使いください。"
       ],
       "answer": 2,
-      "explanation": "Confirma que terminó y le deja usar la mesa.",
-      "script": "もうそちらの机を使い終わりましたか。\n一番。ありがとうございます。きれいに使わせてもらいます。\n二番。少々お待ちください。今、使える人を呼びます。\n三番。お待たせしました。お先にお使いください。",
-      "audio": "data/jlpt-simulacro/v6/audios/n4-f-080.mp3"
+      "explanation": "お待たせしました reconoce la espera y どうぞお使いください cede la mesa. きれいに使わせてもらいます habla desde el punto de vista de quien solicita usarla, y llamar a otro usuario no responde si la mesa está libre.",
+      "script": "もうそちらの机を使い終わりましたか。\n一番。ありがとうございます。きれいに使わせてもらいます。\n二番。少々お待ちください。今、使える人を呼びます。\n三番。お待たせしました。どうぞお使いください。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n4-f-080.mp3"
     },
     {
       "id": "n4-f-081",
@@ -7496,7 +7496,7 @@
         "そう？ じゃあ日が沈む前に、そこへ行こう。"
       ],
       "answer": 1,
-      "explanation": "Acepta esperar hasta que salga el sol en vez de salir antes.",
+      "explanation": "日の出まで待ったほうがいい propone esperar amanecer porque sigue oscuro. 日が出るまでここで休もう acepta. Comprar agua cuando haga calor o ir antes de puesta del sol no responde a esperar amanecer.",
       "script": "まだ外は暗いから、日の出まで待ったほうがいいよ。\n一番。そう？ じゃあ暑くなってから水を買おう。\n二番。そう？ じゃあ日が出るまで、ここで休もう。\n三番。そう？ じゃあ日が沈む前に、そこへ行こう。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-081.mp3"
     },
@@ -7511,7 +7511,7 @@
         "右の段にはまだ入れられないと思うよ。"
       ],
       "answer": 1,
-      "explanation": "Recuerda dónde lo puso: un estante más abajo.",
+      "explanation": "赤い箱がない…知らない？ pregunta por ubicación de caja roja. 一つ下の段を見てみて。そこに置いたよ señala estante inferior. Recomendar guardarla en caja o decir que no cabe en escalón derecho no la localiza.",
       "script": "いつもの棚の上に赤い箱がないんだけど、知らない？\n一番。棚に置くより、箱に入れたほうがいいよ。\n二番。一つ下の段を見てみて。そこに置いたよ。\n三番。右の段にはまだ入れられないと思うよ。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-082.mp3"
     },
@@ -7526,7 +7526,7 @@
         "いいえ、部屋の中なら、帽子はなくても大丈夫です。"
       ],
       "answer": 2,
-      "explanation": "Aclara si es obligatoria dentro: no hace falta.",
+      "explanation": "帽子をかぶらなければなりませんか consulta obligación de gorro dentro del edificio. いいえ、部屋の中なら、帽子はなくても大丈夫です indica no hace falta dentro. Calor del pasillo o gorro depositado ayer no responden a obligación.",
       "script": "この建物の中でも、作業用の帽子をかぶらなければなりませんか。\n一番。ええ、部屋の中より、廊下の方が暑いですよ。\n二番。ええ、昨日の帽子は、すでに受付に預けてあります。\n三番。いいえ、部屋の中なら、帽子はなくても大丈夫です。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-083.mp3"
     },
@@ -7541,7 +7541,7 @@
         "はい、箱は今日の受付にも届きました。"
       ],
       "answer": 0,
-      "explanation": "Acepta dejar la caja pesada sin mover; llevará únicamente las ligeras.",
+      "explanation": "重い箱…そのまま置いておいてもらえますか pide dejar pesada donde está por seguridad. 軽い箱だけ奥へ運びます acepta mover únicamente ligeras. Abrir caja o confirmar llegada en recepción no garantiza dejar la pesada.",
       "script": "重い箱は危ないので、そのまま置いておいてもらえますか。\n一番。はい、今日は軽い箱だけ、奥へ運びます。\n二番。はい、箱を開けたら台の上で中を見ます。\n三番。はい、箱は今日の受付にも届きました。",
       "audio": "data/jlpt-simulacro/v6/audios/n4-f-084.mp3"
     },
@@ -7556,7 +7556,7 @@
         "かしこまりました。来月からはこちらへ送ります。"
       ],
       "answer": 2,
-      "explanation": "El encargado confirma que a partir del próximo mes usará la dirección indicada.",
+      "explanation": "来月からこの新しい住所 pide enviar información a dirección nueva desde próximo mes. 来月からはこちらへ送ります cumple fecha y dirección. Usar dirección anterior el mes próximo o cambiar desde mes subsiguiente contradice la instrucción.",
       "script": "来月からは、この新しい住所に案内を送ってください。\n一番。かしこまりました。来月分も前の住所にお送りします。\n二番。かしこまりました。新しい住所には再来月からお送りします。\n三番。かしこまりました。来月からはこちらへ送ります。",
       "audio": "./assets/jlpt-audio-audit-v3/n4-f-085.mp3"
     }
