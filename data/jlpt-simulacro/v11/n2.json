@@ -7956,14 +7956,14 @@
       "prompt": "最もよい返事を選んでください。",
       "options": [
         "月曜が過ぎてから渡せばいいんですね。",
-        "では、でき次第お渡しします。",
+        "では、準備ができたらすぐにお渡しします。",
         "今日中でないと間に合わないんですね。"
       ],
       "answer": 1,
       "explanation": "Aclara que antes es preferible pero hoy no es obligatorio; cuando esté listo es una respuesta apropiada. Lunes es límite, hoy no obligatorio; でき次第 indica entregar en cuanto esté listo.",
       "optionsSpoken": true,
-      "script": "女：来週の月曜までにって言いましたけど、早ければ早いほど助かるという意味で、無理に今日中でなくても大丈夫です。\n最もよい返事を選んでください。\n1番。月曜が過ぎてから渡せばいいんですね。\n2番。では、でき次第お渡しします。\n3番。今日中でないと間に合わないんですね。",
-      "audio": "./audios/jlpt-simulacro/v10/n2/n2-c-092.mp3"
+      "script": "女：来週の月曜までにって言いましたけど、早ければ早いほど助かるという意味で、無理に今日中でなくても大丈夫です。\n最もよい返事を選んでください。\n1番。月曜が過ぎてから渡せばいいんですね。\n2番。では、準備ができたらすぐにお渡しします。\n3番。今日中でないと間に合わないんですね。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n2-c-092.mp3"
     },
     {
       "id": "n2-c-093",
@@ -8704,8 +8704,8 @@
       "answer": 1,
       "explanation": "La prioridad es ensayar conjuntamente las transiciones; solo la reunión virtual reúne a todos. Jueves sala llena, grabaciones no permiten transición y sábado solo parte del grupo; videollamada jueves incluye todos.",
       "optionsSpoken": false,
-      "script": "二人はどの練習方法を選びますか。\n男：発表まであと一週間です。全員が会場に来られるのは本番当日だけですが、できれば一度、発表の切り替えを確認したいです。\n女：オンライン会議なら木曜夜に全員参加できます。会場を借りると舞台で練習できますが、木曜はすでに埋まっています。録画を別々に送る方法では、誰から誰へ引き継ぐか試せませんね。\n男：土曜に一部の人だけ集まっても、発表順は通せません。今回は場所より、全員で順番を確認できる方法にしましょう。\n女：了解しました。木曜夜の参加リンクを送ります。\n二人はどの練習方法を選びますか。",
-      "audio": "./audios/jlpt-simulacro/v10/n2/n2-d-105.mp3"
+      "script": "二人はどの練習方法を選びますか。\n男：発表まであと一週間です。全員が会場に来られるのは本番当日だけですが、できれば一度、発表の切り替えを確認したいです。\n女：オンライン会議なら木曜日の夜に全員参加できます。会場を借りると舞台で練習できますが、木曜日はすでに埋まっています。録画を別々に送る方法では、誰から誰へ引き継ぐか試せませんね。\n男：土曜に一部の人だけ集まっても、発表順は通せません。今回は場所より、全員で順番を確認できる方法にしましょう。\n女：了解しました。木曜日の夜の参加リンクを送ります。\n二人はどの練習方法を選びますか。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n2-d-105.mp3"
     },
     {
       "id": "n2-d-106",
@@ -9067,15 +9067,15 @@
       "type": "listening-response",
       "prompt": "最もよい返事を選んでください。",
       "options": [
-        "それなら、最初の期日は変更されません。",
+        "それなら、最初の期限は変更されません。",
         "いいえ、提出したものはお返しできません。",
-        "いえ、変更後の期日までにお願いします。"
+        "いえ、変更後の期限までにお願いします。"
       ],
       "answer": 2,
       "explanation": "Agradece una prórroga concedida; la respuesta mantiene una nueva fecha de entrega. No vuelve a plazo inicial ni habla de devolver documento presentado; confirma fecha modificada.",
       "optionsSpoken": true,
-      "script": "女：提出の期限を延ばしていただけるとは思っていませんでした。ご対応、ありがとうございます。\n最もよい返事を選んでください。\n1番。それなら、最初の期日は変更されません。\n2番。いいえ、提出したものはお返しできません。\n3番。いえ、変更後の期日までにお願いします。",
-      "audio": "./audios/jlpt-simulacro/v10/n2/n2-e-095.mp3"
+      "script": "女：提出の期限を延ばしていただけるとは思っていませんでした。ご対応、ありがとうございます。\n最もよい返事を選んでください。\n1番。それなら、最初の期限は変更されません。\n2番。いいえ、提出したものはお返しできません。\n3番。いえ、変更後の期限までにお願いします。",
+      "audio": "./assets/jlpt-audio-rubric-v1/n2-e-095.mp3"
     },
     {
       "id": "n2-e-096",
