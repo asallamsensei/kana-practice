@@ -67,9 +67,10 @@
       pump();
     } : null;
     if (done) playing = job;
-    if (!job.answer) tone(NOTES[job.index % NOTES.length] * Math.pow(2, Math.floor(job.index / NOTES.length)), now, 0.23, 0.23 * matchGain, job.complete ? null : done);
+    const celebrate = job.answer || (job.complete && job.board.fanfare !== false);
+    if (!job.answer) tone(NOTES[job.index % NOTES.length] * Math.pow(2, Math.floor(job.index / NOTES.length)), now, 0.23, 0.23 * matchGain, celebrate ? null : done);
     let duration = 0.29;
-    if (job.complete || job.answer) {
+    if (celebrate) {
       const offset = job.answer ? -0.30 : 0;
       // A separate rising flourish followed by a major chord. Chord gain: .33; the brief preceding tail keeps the total below .4.
       [523.2511,659.2551,783.9909].forEach(function (frequency, index) {
@@ -129,7 +130,7 @@
   }
   function create(options) {
     options = options || {};
-    const board = {isBusy:typeof options.isBusy === 'function' ? options.isBusy : function () { return false; },matchGain:Number.isFinite(options.matchGain) ? Math.min(1.6, Math.max(0, options.matchGain)) : 1,generation:0, index:0, finished:false, answered:new Set()};
+    const board = {isBusy:typeof options.isBusy === 'function' ? options.isBusy : function () { return false; },matchGain:Number.isFinite(options.matchGain) ? Math.min(1.6, Math.max(0, options.matchGain)) : 1,fanfare:options.fanfare !== false,generation:0, index:0, finished:false, answered:new Set()};
     updateButton();
     return {
       cancel: function () { keepJobs(function (job) { return job.board !== board; }, true); if (playing?.board === board) { settle(playing, true); playing = null; } },

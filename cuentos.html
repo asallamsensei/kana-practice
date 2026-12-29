@@ -691,7 +691,7 @@
 
   </main>
 
-  <script src="assets/match-music.js?v=20261103"></script>
+  <script src="assets/match-music.js?v=20261229-cuentos"></script>
 <script>
     "use strict";
 
@@ -748,7 +748,7 @@ const state = {
   }
 };
 
-const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio && !state.audio.paused && !state.audio.ended) });
+const pairMusic = window.MatchMusic?.create({ fanfare:false, isBusy: () => Boolean(state.audio && !state.audio.paused && !state.audio.ended) });
     const $ = id => document.getElementById(id);
 
     
@@ -906,10 +906,18 @@ function startNewStudy() {
     function loadVoices(){ voices=window.speechSynthesis?speechSynthesis.getVoices():[] }
     loadVoices(); if(window.speechSynthesis) speechSynthesis.onvoiceschanged=loadVoices;
     function speak(text){
-      if(!window.speechSynthesis||!text)return;
-      speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
+      if(!window.speechSynthesis||!text)return Promise.resolve();
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
       u.lang="ja-JP"; u.rate=.82; u.pitch=1;
-      u.voice=voices.find(v=>/^ja[-_]/i.test(v.lang))||null; speechSynthesis.speak(u);
+      u.voice=voices.find(v=>/^ja[-_]/i.test(v.lang))||null;
+      return new Promise(resolve=>{
+        let done=false;
+        const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};
+        const timer=setTimeout(()=>{finish();try{speechSynthesis.cancel()}catch{}},15000);
+        u.onend=finish;u.onerror=finish;
+        try{speechSynthesis.speak(u)}catch{finish()}
+      });
     }
     function stopAudio(){
       try{state.audio?.pause();if(state.audio)state.audio.currentTime=0}catch{}
@@ -920,14 +928,27 @@ function startNewStudy() {
       const base=String(item.audioBase??state.data?.audio?.basePath??"");
       return new URL(base+encodeURIComponent(item.audio),document.baseURI).href;
     }
-    function playCurrent(){ if(state.current) playItem(state.current); }
+    function playCurrent(){ if(state.current) void playItem(state.current); }
     function playItem(item){
       stopAudio();
-      if(state.audioMode==="tts" || !item.audio){speak(item.japanese);return}
-      const audio=new Audio(audioUrl(item)); state.audio=audio;
-      let fellBack=false; const fallback=()=>{if(fellBack||state.audio!==audio)return;fellBack=true;speak(item.japanese)};
-      audio.addEventListener("error",fallback,{once:true});
-      const p=audio.play(); if(p?.catch)p.catch(fallback);
+      if(state.audioMode==="tts" || !item.audio)return speak(item.japanese);
+      const audio=new Audio(audioUrl(item));state.audio=audio;
+      return new Promise(resolve=>{
+        let settled=false,fellBack=false;
+        const clean=()=>{clearTimeout(timer);audio.removeEventListener("ended",finish);audio.removeEventListener("pause",finish);audio.removeEventListener("error",fallback)};
+        const finish=()=>{if(settled)return;settled=true;clean();resolve()};
+        const fallback=()=>{
+          if(settled||fellBack)return;
+          if(state.audio!==audio){finish();return}
+          fellBack=true;clean();state.audio=null;
+          Promise.resolve(speak(item.japanese)).then(finish,finish);
+        };
+        const timer=setTimeout(()=>{finish();try{audio.pause()}catch{}},15000);
+        audio.addEventListener("ended",finish,{once:true});
+        audio.addEventListener("pause",finish,{once:true});
+        audio.addEventListener("error",fallback,{once:true});
+        try{const p=audio.play();if(p?.catch)p.catch(fallback)}catch{fallback()}
+      });
     }
 
     function buildStoryButtons(){
@@ -1163,13 +1184,6 @@ function selectMatch(index, button) {
 
   const card = state.match.cards[index];
   
-  /* Reproducir la palabra cuando se pulsa
-     un botón japonés */
-  if (card.type === "jp") {
-    state.current = card.item;
-    playCurrent();
-  }
-  
   button.classList.add("selected");
 
   if (!state.match.first) {
@@ -1182,6 +1196,11 @@ function selectMatch(index, button) {
   }
 
   const first = state.match.first;
+  if (first.card.type === card.type) {
+    first.button.classList.remove("selected");
+    state.match.first = {card,button};
+    return;
+  }
 
   const correct =
     first.card.pair === card.pair &&
@@ -1211,21 +1230,23 @@ function selectMatch(index, button) {
 
     saveStats();
     const complete = state.match.matched === state.match.cards.length / 2;
-    pairMusic?.match({ complete });
-
+    state.match.locked=true;
     updateStudyProgress();
-    if (complete) {
-      state.match.rounds++;
-
-      setTimeout(() => {
-        if(epoch!==state.activityEpoch)return;
-        if (sessionDone()) {
-          showStudyResults();
-        } else {
-          renderMatchRound(true);
-        }
-      }, 650);
-    }
+    const item=card.item;
+    let triggered=false;
+    const after=async cancelled=>{
+      if(triggered||epoch!==state.activityEpoch)return;
+      triggered=true;
+      if(cancelled){state.match.locked=false;return}
+      state.current=item;
+      if(prefs.autoAudio) await playItem(item);
+      if(epoch!==state.activityEpoch)return;
+      if(complete){
+        state.match.rounds++;
+        if(sessionDone())showStudyResults();else renderMatchRound();
+      }else state.match.locked=false;
+    };
+    if(pairMusic)pairMusic.match({complete,after});else void after(false);
 
     return;
   }
