@@ -14,10 +14,11 @@
     "source": {
       "work": "鏡のない村",
       "publisher": "NPO多言語多読",
-      "author": "作田奈苗",
-      "website": "https://tadoku.org",
+      "author": "NPO多言語多読（再話）",
+      "website": "https://tadoku.org/japanese/book/61371/",
       "license": "CC BY-NC-ND 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "illustrator": "池田あきつ"
     }
   },
   "features": {
@@ -357,7 +358,7 @@
         }
       ],
       "romaji": "motsu",
-      "spanish": "llevar, sostener, tener",
+      "spanish": "llevar, sostener, tener (持っていく: llevar; 持ってくる: traer)",
       "partOfSpeech": "verbo",
       "audio": "motsu.mp3"
     },
@@ -481,7 +482,7 @@
         }
       ],
       "romaji": "hontou",
-      "spanish": "verdad, realmente",
+      "spanish": "verdad (本当に: realmente, de verdad)",
       "partOfSpeech": "sustantivo/adverbio",
       "audio": "hontou.mp3"
     },
@@ -686,7 +687,7 @@
         }
       ],
       "romaji": "chiisana koe",
-      "spanish": "voz baja, voz suave",
+      "spanish": "voz baja (小さな声で: en voz baja)",
       "partOfSpeech": "expresión",
       "audio": "chiisana_koe.mp3"
     },
@@ -892,7 +893,7 @@
         }
       ],
       "romaji": "taisetsu",
-      "spanish": "importante, valioso, preciado",
+      "spanish": "importante, valioso, preciado (大切にする: cuidar, tratar con cuidado)",
       "partOfSpeech": "adjetivo-na",
       "audio": "taisetsu.mp3"
     },
@@ -1151,7 +1152,7 @@
         }
       ],
       "romaji": "bikkuri suru",
-      "spanish": "sorprenderse, asustarse",
+      "spanish": "sorprenderse, sobresaltarse",
       "partOfSpeech": "verbo",
       "audio": "bikkuri_suru.mp3"
     },
@@ -1393,9 +1394,296 @@
         }
       ],
       "romaji": "owaru",
-      "spanish": "terminar, acabarse",
+      "spanish": "terminar, acabarse (終わり: fin, final; forma que aparece en el cuento)",
       "partOfSpeech": "verbo",
       "audio": "owaru.mp3"
+    },
+    {
+      "id": "v083",
+      "japanese": "聞く",
+      "reading": "きく",
+      "furigana": [
+        {
+          "text": "聞",
+          "reading": "き"
+        },
+        {
+          "text": "く"
+        }
+      ],
+      "romaji": "kiku",
+      "spanish": "oír, escuchar; preguntar",
+      "partOfSpeech": "verbo",
+      "audio": "kiku.mp3"
+    },
+    {
+      "id": "v084",
+      "japanese": "言う",
+      "reading": "いう",
+      "furigana": [
+        {
+          "text": "言",
+          "reading": "い"
+        },
+        {
+          "text": "う"
+        }
+      ],
+      "romaji": "iu",
+      "spanish": "decir",
+      "partOfSpeech": "verbo",
+      "audio": "iu.mp3"
+    },
+    {
+      "id": "v085",
+      "japanese": "思う",
+      "reading": "おもう",
+      "furigana": [
+        {
+          "text": "思",
+          "reading": "おも"
+        },
+        {
+          "text": "う"
+        }
+      ],
+      "romaji": "omou",
+      "spanish": "pensar, creer",
+      "partOfSpeech": "verbo",
+      "audio": "omou.mp3"
+    },
+    {
+      "id": "v086",
+      "japanese": "知る",
+      "reading": "しる",
+      "furigana": [
+        {
+          "text": "知",
+          "reading": "し"
+        },
+        {
+          "text": "る"
+        }
+      ],
+      "romaji": "shiru",
+      "spanish": "saber, conocer (知らない: no conocer)",
+      "partOfSpeech": "verbo",
+      "audio": "shiru.mp3"
+    },
+    {
+      "id": "v087",
+      "japanese": "いる",
+      "reading": "いる",
+      "furigana": [
+        {
+          "text": "いる"
+        }
+      ],
+      "romaji": "iru",
+      "spanish": "estar, haber (personas y animales)",
+      "partOfSpeech": "verbo",
+      "audio": "iru.mp3"
+    },
+    {
+      "id": "v088",
+      "japanese": "なる",
+      "reading": "なる",
+      "furigana": [
+        {
+          "text": "なる"
+        }
+      ],
+      "romaji": "naru",
+      "spanish": "llegar a ser, convertirse en; ponerse (en cierto estado)",
+      "partOfSpeech": "verbo",
+      "audio": "naru.mp3"
+    },
+    {
+      "id": "v089",
+      "japanese": "出てくる",
+      "reading": "でてくる",
+      "furigana": [
+        {
+          "text": "出",
+          "reading": "で"
+        },
+        {
+          "text": "てくる"
+        }
+      ],
+      "romaji": "dete kuru",
+      "spanish": "salir, venir de dentro hacia fuera",
+      "partOfSpeech": "expresión verbal",
+      "audio": "dete_kuru.mp3"
+    },
+    {
+      "id": "v090",
+      "japanese": "人",
+      "reading": "ひと",
+      "furigana": [
+        {
+          "text": "人",
+          "reading": "ひと"
+        }
+      ],
+      "romaji": "hito",
+      "spanish": "persona, gente",
+      "partOfSpeech": "sustantivo",
+      "audio": "hito.mp3"
+    },
+    {
+      "id": "v091",
+      "japanese": "今",
+      "reading": "いま",
+      "furigana": [
+        {
+          "text": "今",
+          "reading": "いま"
+        }
+      ],
+      "romaji": "ima",
+      "spanish": "ahora",
+      "partOfSpeech": "adverbio",
+      "audio": "ima.mp3"
+    },
+    {
+      "id": "v092",
+      "japanese": "もう",
+      "reading": "もう",
+      "furigana": [
+        {
+          "text": "もう"
+        }
+      ],
+      "romaji": "mou",
+      "spanish": "ya (en este contexto)",
+      "partOfSpeech": "adverbio",
+      "audio": "mou.mp3"
+    },
+    {
+      "id": "v093",
+      "japanese": "だれ",
+      "reading": "だれ",
+      "furigana": [
+        {
+          "text": "だれ"
+        }
+      ],
+      "romaji": "dare",
+      "spanish": "quién",
+      "partOfSpeech": "pronombre",
+      "audio": "dare.mp3"
+    },
+    {
+      "id": "v094",
+      "japanese": "どうして",
+      "reading": "どうして",
+      "furigana": [
+        {
+          "text": "どうして"
+        }
+      ],
+      "romaji": "doushite",
+      "spanish": "por qué, cómo es que",
+      "partOfSpeech": "adverbio",
+      "audio": "doushite.mp3"
+    },
+    {
+      "id": "v095",
+      "japanese": "大丈夫",
+      "reading": "だいじょうぶ",
+      "furigana": [
+        {
+          "text": "大",
+          "reading": "だい"
+        },
+        {
+          "text": "丈夫",
+          "reading": "じょうぶ"
+        }
+      ],
+      "romaji": "daijoubu",
+      "spanish": "está bien, no hay problema",
+      "partOfSpeech": "adjetivo-na",
+      "audio": "daijoubu.mp3"
+    },
+    {
+      "id": "v096",
+      "japanese": "悪いこと",
+      "reading": "わるいこと",
+      "furigana": [
+        {
+          "text": "悪",
+          "reading": "わる"
+        },
+        {
+          "text": "いこと"
+        }
+      ],
+      "romaji": "warui koto",
+      "spanish": "algo malo, una mala acción",
+      "partOfSpeech": "expresión",
+      "audio": "warui_koto.mp3"
+    },
+    {
+      "id": "v097",
+      "japanese": "すると",
+      "reading": "すると",
+      "furigana": [
+        {
+          "text": "すると"
+        }
+      ],
+      "romaji": "suruto",
+      "spanish": "entonces, en ese momento",
+      "partOfSpeech": "conjunción",
+      "audio": "suruto.mp3"
+    },
+    {
+      "id": "v098",
+      "japanese": "それから",
+      "reading": "それから",
+      "furigana": [
+        {
+          "text": "それから"
+        }
+      ],
+      "romaji": "sorekara",
+      "spanish": "después, a partir de entonces",
+      "partOfSpeech": "conjunción",
+      "audio": "sorekara.mp3"
+    },
+    {
+      "id": "v099",
+      "japanese": "でも",
+      "reading": "でも",
+      "furigana": [
+        {
+          "text": "でも"
+        }
+      ],
+      "romaji": "demo",
+      "spanish": "pero, sin embargo",
+      "partOfSpeech": "conjunción",
+      "audio": "demo.mp3"
+    },
+    {
+      "id": "v100",
+      "japanese": "見たことがない",
+      "reading": "みたことがない",
+      "furigana": [
+        {
+          "text": "見",
+          "reading": "み"
+        },
+        {
+          "text": "たことがない"
+        }
+      ],
+      "romaji": "mita koto ga nai",
+      "spanish": "no haber visto nunca",
+      "partOfSpeech": "expresión verbal",
+      "audio": "mita_koto_ga_nai.mp3"
     }
   ],
   "sentences": [],
