@@ -705,8 +705,8 @@
 
     const STORAGE_KEY = "asallam_cuentos_vocab_stats_v1";
 const state = {
-  storyId:STORY_CATALOG[0].id,
-  previousStoryId:STORY_CATALOG[0].id,
+  storyId:STORY_CATALOG[2].id,
+  previousStoryId:STORY_CATALOG[2].id,
   storyRequest:0,
   activityEpoch:0,
   writeLastId:null,
@@ -736,7 +736,7 @@ const state = {
   study:{
     correct:0,
     wrong:0,
-    target:40
+    target:100
   },
 
   match:{
@@ -760,10 +760,12 @@ const pairMusic = window.MatchMusic?.create({ isBusy: () => Boolean(state.audio 
     };
     const pick = list => list[Math.floor(Math.random()*list.length)];
     const prefKey="asallam_cuentos_preferences_v1", lengths=[10,20,40,60,100,0];
-    const prefs={quizLength:40,writeLength:40,matchLength:40,boardPairs:4,autoAudio:true,furigana:true,mode:"mix"};
+    const prefs={quizLength:40,writeLength:40,matchLength:100,boardPairs:4,autoAudio:true,furigana:true,mode:"mix",matchDefaultVersion:2};
     try {
       const saved=JSON.parse(localStorage.getItem(prefKey)||"{}");
       for(const [key,allowed] of Object.entries({quizLength:lengths,writeLength:lengths,matchLength:lengths,boardPairs:[2,3,4,6],autoAudio:[true,false],furigana:[true,false],mode:["mix","jp_es","es_jp","dictation"]})){
+        // Migra únicamente el valor anterior por defecto; las elecciones diferentes se conservan.
+        if(key==="matchLength"&&saved?.matchDefaultVersion!==2&&saved?.matchLength===40)continue;
         if(allowed.includes(saved?.[key]))prefs[key]=saved[key];
       }
     } catch {}
