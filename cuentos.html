@@ -744,7 +744,8 @@ const state = {
     first:null,
     locked:false,
     matched:0,
-    rounds:0
+    rounds:0,
+    feedbackToken:0
   }
 };
 
@@ -1230,21 +1231,25 @@ function selectMatch(index, button) {
 
     saveStats();
     const complete = state.match.matched === state.match.cards.length / 2;
-    state.match.locked=true;
+    // Una nueva pareja correcta interrumpe la pronunciación anterior.
+    // Las notas mantienen su orden; solo la pronunciación vigente se reproduce.
+    const feedbackToken=++state.match.feedbackToken;
+    state.match.locked=complete;
+    stopAudio();
     updateStudyProgress();
     const item=card.item;
+    state.current=item;
     let triggered=false;
+    const current=()=>epoch===state.activityEpoch&&feedbackToken===state.match.feedbackToken;
     const after=async cancelled=>{
-      if(triggered||epoch!==state.activityEpoch)return;
+      if(triggered||!current())return;
       triggered=true;
-      if(cancelled){state.match.locked=false;return}
-      state.current=item;
       if(prefs.autoAudio) await playItem(item);
-      if(epoch!==state.activityEpoch)return;
+      if(!current())return;
       if(complete){
         state.match.rounds++;
         if(sessionDone())showStudyResults();else renderMatchRound();
-      }else state.match.locked=false;
+      }
     };
     if(pairMusic)pairMusic.match({complete,after});else void after(false);
 
