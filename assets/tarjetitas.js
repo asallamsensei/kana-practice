@@ -4,7 +4,7 @@
 const TZ='America/Bogota';
 const FORMATS={'1-1':[1080,1080],'3-4':[1080,1440],'9-16':[1080,1920],'4-5':[1080,1350]};
 const BACKGROUND_FORMATS=['1-1','3-4','9-16'];
-const MAX_CHARACTERS=300,CAST_RELEASE='originales-250-20270101';
+const MAX_CHARACTERS=300,CAST_RELEASE='preferencia-plus-20270101';
 const THEMES=[
  {name:'Durazno y lavanda',base:'#fbefd9',top:'#f7e4d4',mid:'#f1e5fb',accent:'#8c4765',doodle:'#df8da6',ink:'#32283f',panel:'#fffaf0f1',soft:'#5e4263'},
  {name:'Laguna menta',base:'#fff2dd',top:'#e2f0dc',mid:'#d5ebf1',accent:'#28695c',doodle:'#86bba7',ink:'#263a38',panel:'#fffff1f3',soft:'#3c625d'},
@@ -55,7 +55,7 @@ function rng(seed){
 }
 const pick=(a,r)=>a.length?a[Math.floor(r()*a.length)]:null;
 const chooseDaily=(cards,day,kind)=>pick(cards,rng(day+'|'+kind+'|contenido-v1'));
-const assetName=(value,types)=>typeof value==='string'&&new RegExp('^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\\.('+types+')$','i').test(value)&&!value.includes('..')?value:null;
+const assetName=(value,types)=>typeof value==='string'&&new RegExp('^[A-Za-z0-9][A-Za-z0-9._-]{0,120}(?:[+])?\\.('+types+')$','i').test(value)&&!value.includes('..')?value:null;
 function manifestLists(raw){
  const items=(value,types,limit=100)=>Array.isArray(value)?[...new Set(value.map(x=>assetName(x,types)).filter(Boolean))].slice(0,limit):[];
  const imageTypes='png|webp|jpe?g',backgroundsByFormat={};
@@ -63,9 +63,22 @@ function manifestLists(raw){
   const pool=items(raw?.backgroundsByFormat?.[key],imageTypes);
   if(pool.length)backgroundsByFormat[key]=pool;
  }
- const characters=items(raw?.characters,'png',MAX_CHARACTERS);
+ // A single '+' immediately before the extension denotes a preferred revision.
+ // Preserve the original catalog order and keep the legacy image available for older recipes.
+ const rawCharacters=items(raw?.characters,'png',MAX_CHARACTERS*2),preferred=new Map(),characterFallbacks={};
+ for(const name of rawCharacters){
+  const base=name.replace(/[+](?=\.png$)/i,'');
+  const prior=preferred.get(base);
+  if(!prior||name!==base)preferred.set(base,name);
+ }
+ const characters=[...preferred.values()].slice(0,MAX_CHARACTERS);
+ const originals=new Set(rawCharacters);
+ for(const name of characters){
+  const base=name.replace(/[+](?=\.png$)/i,'');
+  if(base!==name&&originals.has(base))characterFallbacks[name]=base;
+ }
  const characterScales=castScalesFor(characters,raw?.characterScales);
- return {backgrounds:items(raw?.backgrounds,imageTypes),backgroundsByFormat,characters,characterScales,portrait:assetName(raw?.portrait,imageTypes)};
+ return {backgrounds:items(raw?.backgrounds,imageTypes),backgroundsByFormat,characters,characterScales,characterFallbacks,portrait:assetName(raw?.portrait,imageTypes)};
 }
 function compose(day,itemId,revision,format,lists,palette,formatKey){
  const r=rng([day,itemId,revision,'diseño-v1'].join('|'));
@@ -1184,7 +1197,7 @@ function frameFor(snapshot,format,size){
  return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,layoutStyle:2,languages:['ja','es'],castScales:castScalesFor(castNames(design),lists.characterScales)};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
- const art=name=>loadImage(name&&'data/palabras/'+name,cache);
+ const art=name=>loadImage(name&&'data/palabras/'+encodeURIComponent(name),cache);
  const backgroundReady=art(design.background).then(async image=>{
   if(image)return {image,name:design.background};
   if(!valid()||design.fallbackBackground===design.background)return {image:null,name:null};
@@ -1192,10 +1205,21 @@ async function frameImages(design,snapshot,valid=()=>true,cache=images){
   return {image:fallback,name:fallback?design.fallbackBackground:null};
  });
  const fontReady=design.fontStyle!==undefined&&document.fonts?.load?Promise.all([400,700,800].map(weight=>document.fonts.load(weight+' 30px '+(CARD_FONTS[design.fontStyle]?.family||LATIN_FONT),'Español 123').catch(()=>[]))):document.fonts?.ready;
- const [background,characters,portrait,extraCharacter,guests]=await Promise.all([
-  backgroundReady,Promise.all(design.characters.map(art)),
+ const loadCharacter=async name=>{
+  const image=await art(name);
+  if(image||!valid())return {image,name};
+  const fallback=snapshot.lists.characterFallbacks?.[name];
+  if(!fallback)return {image:null,name};
+  const original=await art(fallback);
+  return {image:original,name:original?fallback:name};
+ };
+ const [background,resolvedChars,portrait,extraCharacter,guests]=await Promise.all([
+  backgroundReady,Promise.all(design.characters.map(loadCharacter)),
   snapshot.localPortrait||art(snapshot.lists.portrait),art(design.extraCharacter),Promise.all((design.guests||[]).map(group=>Promise.all(group.map(art)))),fontReady
  ]);
+ // Capture the actually loaded asset in a recipe. Historical recipe playback uses its exact original filename.
+ design.characters=resolvedChars.map(row=>row.name);design.character=design.characters[0]||null;
+ const characters=resolvedChars.map(row=>row.image);
  return {background:background.image,backgroundName:background.name,characters,portrait,extraCharacter,guests};
 }
 async function render(){
