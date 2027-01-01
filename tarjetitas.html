@@ -4,6 +4,10 @@
 <title>Palabra del día · Asallam Sensei</title>
 <meta name="description" content="Una tarjeta japonesa al día. Explora palabras, frases y kanji, cambia el diseño y descarga tu PNG.">
 <style>
+@font-face{font-family:"Tarjetitas Comic";src:url("assets/brasil-comic-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Tarjetitas Comic";src:url("assets/brasil-comic-bold.woff") format("woff");font-weight:500 900;font-display:swap}
+@font-face{font-family:"Tarjetitas Fraunces";src:url("data/proverbios/fuentes/Fraunces-titulos.woff") format("woff");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Tarjetitas Lectura";src:url("data/proverbios/fuentes/AsallamLectura.woff") format("woff");font-weight:400 900;font-display:swap}
 :root{color-scheme:dark;--bg:#101321;--panel:#1a2031;--ink:#f9f6ef;--muted:#c3c9d8;--line:#3c465f;--accent:#ffc974}
 :root[data-theme=light]{color-scheme:light;--bg:#f7f3ed;--panel:#fffdf8;--ink:#231d35;--muted:#524d66;--line:#c9bdd8;--accent:#87501c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#b22a6120,transparent 55%),var(--bg);color:var(--ink);font:16px system-ui,sans-serif;line-height:1.5}
@@ -29,27 +33,58 @@ button{cursor:pointer;line-height:1.2}button:disabled{cursor:wait;opacity:.6}but
 .batch-form{display:grid;gap:10px}.batch-form fieldset{border:1px solid var(--line);min-width:0;margin:0;padding:6px 10px;border-radius:8px}.batch-form legend{font-size:14px;font-weight:700}.batch-form .box-range input{width:100%;min-width:0}.batch-form progress{width:100%;height:9px;accent-color:var(--accent)}.batch-form [hidden]{display:none}
 #recipeCanvas{width:100%;height:auto;border-radius:8px}
 .batch-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.batch-samples[hidden]{display:none}.batch-samples figure{min-width:0;margin:0}.batch-samples canvas{display:block;width:100%;height:auto;border-radius:6px}.batch-samples figcaption{font-size:12px;overflow-wrap:anywhere}
+
+[hidden]{display:none!important}
+.layout{grid-template-columns:minmax(0,1fr) minmax(300px,390px);align-items:start}
+.preview{position:sticky;top:12px;align-self:start;min-height:0}
+.hero{margin:14px 0 12px}.hero h1{font-size:clamp(32px,4.1vw,52px)}
+.preview canvas{width:auto;max-width:100%;max-height:clamp(220px,calc(100dvh - 190px),820px);height:auto;object-fit:contain}
+.editor-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+.editor-tabs button{padding:8px 3px;border:0;min-height:42px;font-size:14px;font-weight:750;background:transparent}
+.editor-tabs button[aria-selected=true]{color:var(--accent);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.editor-panel{display:grid;gap:14px;min-width:0}
+.quick-actions{position:sticky;top:8px;background:var(--panel);z-index:2;padding-block:3px}
+#mainCast{grid-template-columns:1fr}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr;gap:12px}
+ .preview{grid-row:1;top:0;z-index:4;padding:7px 0 5px;background:var(--bg);gap:3px}
+ .preview canvas{max-height:39dvh;max-width:100%;width:auto}
+ .controls{grid-row:2;padding:12px}
+ .quick-actions{position:static}
+ .hero h1{font-size:34px}.hero p{font-size:14px}
+}
 </style></head>
 <body><div class="shell">
 <header class="top"><a href="./" aria-label="Asallam Sensei, inicio"><span>文</span> Asallam Sensei</a><button id="themeToggle" type="button" aria-pressed="false">Modo claro</button></header>
 <main><div class="hero"><h1>Palabra del día</h1><p>Japonés en una tarjeta lista para compartir.</p></div>
 <div class="layout">
 <figure class="preview"><canvas id="card" width="1080" height="1080" role="img" aria-labelledby="card-description">Tarjeta de japonés</canvas><figcaption id="dimensions">1080 × 1080 px</figcaption><div id="card-description" class="sr-only" aria-live="polite"></div></figure>
-<section class="controls" aria-label="Ajustes de la tarjeta">
-<div class="box"><label for="kind">Contenido</label><select id="kind"><option value="word">Palabra</option><option value="phrase">Frase</option><option value="kanji">Kanji</option></select><label for="cardSearch">Buscar tarjeta</label><div class="search-row"><input id="cardSearch" type="search" maxlength="120" placeholder="Japonés, romaji o español" autocomplete="off" spellcheck="false" aria-describedby="searchCount" disabled><button id="clearSearch" type="button" aria-label="Limpiar búsqueda" hidden>Limpiar</button></div><p id="searchCount" class="note search-count" role="status"></p><label for="selection" class="sr-only">Elegir tarjeta</label><select id="selection"></select><div class="row"><button id="today" type="button">Volver a hoy</button><button id="random" type="button">Al azar</button></div></div>
-<div class="box"><span class="note" id="format-label">Formato</span><div class="row" id="formats" role="group" aria-labelledby="format-label"><button data-format="1-1" type="button" aria-pressed="true">1:1</button><button data-format="3-4" type="button" aria-pressed="false">3:4</button><button data-format="9-16" type="button" aria-pressed="false">9:16</button></div></div>
-<div class="row"><button id="design" type="button">Cambiar diseño</button><button id="download" type="button" class="primary" disabled>Descargar PNG</button></div>
-<details class="social" id="mainEditor"><summary>Personalizar diseño</summary>
+<section class="controls" aria-label="Ajustes de la tarjeta"><nav class="editor-tabs" role="tablist" aria-label="Editor de tarjetas"><button type="button" role="tab" id="tabContenido" aria-controls="panelContenido" data-tab="contenido" aria-selected="true">Contenido</button><button type="button" role="tab" id="tabDiseno" aria-controls="panelDiseno" data-tab="diseno" aria-selected="false" tabindex="-1">Diseño</button><button type="button" role="tab" id="tabExportar" aria-controls="panelExportar" data-tab="exportar" aria-selected="false" tabindex="-1">Exportar</button></nav><div class="row quick-actions"><button id="design" type="button">Cambiar diseño</button><button id="download" type="button" class="primary" disabled>Descargar PNG</button></div><div class="editor-panel" id="panelContenido" role="tabpanel" aria-labelledby="tabContenido"><div class="box"><label for="kind">Contenido</label><select id="kind"><option value="word">Palabra</option><option value="phrase">Frase</option><option value="kanji">Kanji</option></select><label for="cardSearch">Buscar tarjeta</label><div class="search-row"><input id="cardSearch" type="search" maxlength="120" placeholder="Japonés, romaji o español" autocomplete="off" spellcheck="false" aria-describedby="searchCount" disabled><button id="clearSearch" type="button" aria-label="Limpiar búsqueda" hidden>Limpiar</button></div><p id="searchCount" class="note search-count" role="status"></p><label for="selection" class="sr-only">Elegir tarjeta</label><select id="selection"></select><div class="row"><button id="today" type="button">Volver a hoy</button><button id="random" type="button">Al azar</button></div></div>
+<details class="social"><summary>Kanji definitivos</summary><div class="box"><label for="approvedJson">Cargar kanji-definitivos.json</label><input id="approvedJson" type="file" accept="application/json,.json" disabled><p class="note">Colección local, separada del catálogo. Solo se usa en este navegador; no se publica ni se sube el archivo.</p><p class="status" id="approvedStatus" role="status"></p></div></details><details class="social" id="editCard"><summary>Editar tarjeta</summary>
+<div class="box edit-fields">
+<label for="cardSpanish">Traducción al español</label><textarea id="cardSpanish" rows="3" maxlength="500" aria-describedby="cardSpanishHint" disabled></textarea>
+<p id="cardSpanishHint" class="note">Por defecto, las aclaraciones entre paréntesis van en otro renglón. Puedes mover o quitar el salto aquí.</p>
+<label for="cardNumber">Número visible</label><input id="cardNumber" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{1,6}" aria-describedby="cardNumberHelp" disabled>
+<p class="note" id="cardNumberHelp">Del 1 al 999999. No cambia el orden del catálogo.</p>
+<p class="note" id="cardEditStatus" role="status"></p>
+<button id="resetCard" type="button" disabled>Restaurar original</button>
+</div></details>
+</div><div class="editor-panel" id="panelDiseno" role="tabpanel" aria-labelledby="tabDiseno" hidden><div class="box"><span class="note" id="format-label">Formato</span><div class="row" id="formats" role="group" aria-labelledby="format-label"><button data-format="1-1" type="button" aria-pressed="true">1:1</button><button data-format="3-4" type="button" aria-pressed="false">3:4</button><button data-format="9-16" type="button" aria-pressed="false">9:16</button><button data-format="4-5" type="button" aria-pressed="false">4:5</button></div></div>
+<div class="box"><label for="castCount">Cantidad de personajes</label><select id="castCount"><option value="3" selected>3</option><option value="2">2</option><option value="1">1</option><option value="0">Sin personajes</option></select>
+<label for="fontStyle">Tipografía</label><select id="fontStyle"></select><label for="composition">Composición</label><select id="composition"></select></div>
+<details class="social" id="randomControls"><summary>Aleatorización</summary><div class="box">
+<p class="note">Al pulsar Cambiar diseño, varían los elementos marcados. Desmarca para conservarlos.</p>
+<label class="check"><input type="checkbox" id="randomBackground" checked> Fondos</label><label class="check"><input type="checkbox" id="randomPalette" checked> Colores</label><label class="check"><input type="checkbox" id="randomCast" checked> Personajes</label><label class="check"><input type="checkbox" id="randomFont" checked> Tipografía</label><label class="check"><input type="checkbox" id="randomComposition" checked> Composición</label></div></details><details class="social" id="mainEditor"><summary>Personalizar diseño</summary>
 <div class="batch-form">
 <div class="box"><label for="mainBackground">Fondo de la tarjeta</label><select id="mainBackground"></select>
 <label for="mainPalette">Color de la tarjeta</label><select id="mainPalette"></select></div>
 <fieldset><legend>Personajes de la tarjeta</legend><div id="mainCast" class="box"></div>
-<p class="note">Si no hay espacio para todos, se prioriza que se lea el texto.</p></fieldset>
+<p class="note">Hasta tres personajes. Puedes elegir ninguno.</p></fieldset>
 <div class="row"><button id="mainApply" type="button" disabled>Aplicar a la tarjeta</button><button id="mainReset" type="button" disabled>Volver al diseño automático</button></div>
 <p id="mainStatus" class="status" role="status"></p>
 </div></details>
-<button id="downloadThree" type="button" disabled>Descargar en 3 tamaños</button>
-<details class="social" id="batchCards"><summary>Generar lote de tarjetas</summary>
+<details><summary>Más opciones</summary><div class="box"><label for="palette">Familia de color</label><select id="palette"></select><label class="check" for="furigana"><input id="furigana" type="checkbox" checked> Mostrar furigana</label><label for="textScale">Tamaño del texto</label><input id="textScale" type="range" min="0.82" max="1.12" step="0.03" value="1"><div class="row"><label>Ancho<input id="customWidth" type="number" min="360" max="2160" step="1" value="1080"></label><label>Alto<input id="customHeight" type="number" min="360" max="2400" step="1" value="1080"></label></div><button id="custom" type="button" aria-pressed="false">Formato personalizado</button><label for="localPortrait">Añadir tu foto</label><input id="localPortrait" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="portraitPrivacy portraitStatus"><p class="note" id="portraitPrivacy">La foto se usa solo en este navegador. No se sube a internet.</p><button id="removePortrait" type="button" hidden>Quitar foto</button><p class="note" id="portraitStatus" role="status"></p></div></details>
+</div><div class="editor-panel" id="panelExportar" role="tabpanel" aria-labelledby="tabExportar" hidden><div class="box"><label for="noteNetwork">Texto del TXT</label><select id="noteNetwork"><option value="general">General (japonés, lectura, español y hashtags)</option><option value="x">X</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option></select><label class="check"><input id="includeNotes" type="checkbox" checked> Incluir TXT en los ZIP de lotes y tres tamaños</label><p class="note">MiniDot: cada PNG lleva un TXT del mismo nombre, en la misma carpeta.</p></div><button id="downloadPair" class="primary" type="button" disabled>Descargar PNG + TXT</button><button id="downloadThree" type="button" disabled>Descargar en 3 tamaños</button><details class="social" id="batchCards"><summary>Generar lote de tarjetas</summary>
 <form class="batch-form" id="batchForm" novalidate>
 <div class="box"><label for="batchKind">Categoría del lote</label><select id="batchKind"><option value="word">Palabras</option><option value="phrase">Frases</option><option value="kanji">Kanji</option></select></div>
 <div class="row box-range"><label>Desde la tarjeta<input id="batchStart" type="number" min="1" step="1" value="1"></label><label>Hasta la tarjeta<input id="batchEnd" type="number" min="1" step="1" value="100"></label></div>
@@ -87,29 +122,23 @@ button{cursor:pointer;line-height:1.2}button:disabled{cursor:wait;opacity:.6}but
 </div></details>
 </form>
 </details>
-<details class="social" id="editCard"><summary>Editar tarjeta</summary>
-<div class="box edit-fields">
-<label for="cardSpanish">Traducción al español</label><textarea id="cardSpanish" rows="3" maxlength="500" aria-describedby="cardSpanishHint" disabled></textarea>
-<p id="cardSpanishHint" class="note">Por defecto, las aclaraciones entre paréntesis van en otro renglón. Puedes mover o quitar el salto aquí.</p>
-<label for="cardNumber">Número visible</label><input id="cardNumber" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{1,6}" aria-describedby="cardNumberHelp" disabled>
-<p class="note" id="cardNumberHelp">Del 1 al 999999. No cambia el orden del catálogo.</p>
-<p class="note" id="cardEditStatus" role="status"></p>
-<button id="resetCard" type="button" disabled>Restaurar original</button>
-</div></details>
 <details class="social" id="socialCopy"><summary>Textos para redes</summary>
 <div class="social-body">
 <div class="social-card"><div class="social-top"><h2>Facebook</h2><button type="button" data-copy="facebook" aria-label="Copiar texto de Facebook">Copiar</button></div><p class="caption-text" id="socialFacebook"></p></div>
 <div class="social-card"><div class="social-top"><h2>Instagram</h2><button type="button" data-copy="instagram" aria-label="Copiar texto de Instagram">Copiar</button></div><p class="caption-text" id="socialInstagram"></p></div>
 <div class="social-card"><div class="social-top"><h2>TikTok</h2><button type="button" data-copy="tiktok" aria-label="Copiar texto de TikTok">Copiar</button></div><p class="caption-text" id="socialTikTok"></p></div>
-<div class="social-card"><div class="social-top"><h2>Hashtags</h2><button type="button" data-copy="hashtags" aria-label="Copiar los cinco hashtags">Copiar</button></div><p class="caption-text" id="socialTags"></p></div>
+<div class="social-card"><div class="social-top"><h2>X</h2><button type="button" data-copy="x" aria-label="Copiar texto de X">Copiar</button></div><p class="caption-text" id="socialX"></p></div><div class="social-card"><div class="social-top"><h2>Hashtags</h2><button type="button" data-copy="hashtags" aria-label="Copiar los cinco hashtags">Copiar</button></div><p class="caption-text" id="socialTags"></p></div>
 <label class="sr-only" for="socialManual">Texto para copiar manualmente</label><textarea id="socialManual" readonly hidden rows="5"></textarea>
 <p class="note" id="socialStatus" role="status"></p>
 </div></details>
-<details><summary>Más opciones</summary><div class="box"><label for="palette">Familia de color</label><select id="palette"></select><label class="check" for="furigana"><input id="furigana" type="checkbox" checked> Mostrar furigana</label><label for="textScale">Tamaño del texto</label><input id="textScale" type="range" min="0.82" max="1.12" step="0.03" value="1"><div class="row"><button data-format="4-5" type="button" aria-pressed="false">4:5</button></div><div class="row"><label>Ancho<input id="customWidth" type="number" min="360" max="2160" step="1" value="1080"></label><label>Alto<input id="customHeight" type="number" min="360" max="2400" step="1" value="1080"></label></div><button id="custom" type="button" aria-pressed="false">Formato personalizado</button><label for="localPortrait">Añadir foto de Tu profe</label><input id="localPortrait" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="portraitPrivacy portraitStatus"><p class="note" id="portraitPrivacy">La foto se usa solo en este navegador. No se sube a internet.</p><button id="removePortrait" type="button" hidden>Quitar foto</button><p class="note" id="portraitStatus" role="status"></p></div></details>
+</div>
+
+
 <p class="status" id="status" role="status"></p>
 </section></div></main>
 <footer><a href="./">asallamsensei.com</a></footer>
-</div><script src="assets/tarjetitas.js?v=escala-visual-20261128" data-background-manifest="manifest-fondos-vivos.json" defer></script></body></html>
+</div><script src="assets/tarjetitas.js?v=editor-20270101" data-background-manifest="manifest-fondos-vivos.json" defer></script></body></html>
+
 
 
 

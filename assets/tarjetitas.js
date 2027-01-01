@@ -13,10 +13,29 @@ const THEMES=[
  {name:'Cielo de papel',base:'#fbf0e1',top:'#e1e7f8',mid:'#e7ddfa',accent:'#50509a',doodle:'#a6a4d4',ink:'#302b4b',panel:'#fffaf0f1',soft:'#4f4673'},
  {name:'Lápiz terracota',base:'#fcf0e3',top:'#efdec8',mid:'#f9dcc8',accent:'#874c3e',doodle:'#d69a85',ink:'#422d34',panel:'#fff9eff1',soft:'#624352'}
 ];
-const LABELS={word:'Palabra',phrase:'Frase',kanji:'Kanji'};
+const LABELS={word:'Palabra',phrase:'Frase',kanji:'Kanji','kanji-approved':'Kanji'};
 const KANJI_RE=/\p{Script=Han}/u;
 const JP_FONT='"Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 const LATIN_FONT='system-ui, sans-serif';
+const CARD_FONTS=[
+ {name:'Redonda',family:'"Tarjetitas Comic", "Trebuchet MS", system-ui, sans-serif'},
+ {name:'Editorial',family:'"Tarjetitas Fraunces", Georgia, serif'},
+ {name:'Moderna',family:'"Tarjetitas Lectura", system-ui, sans-serif'},
+ {name:'Cartel',family:'"DejaVu Sans", system-ui, sans-serif'}
+];
+const COMPOSITIONS=['Centrada','En diagonal','Escalonada'];
+const LANGUAGE_FLAGS=['ja','es','en','pt','zh','ko'];
+function modernDesign(day,itemId,revision,format,lists,palette,formatKey,count,font,composition,locks={}){
+ const d=compose(day,itemId,revision,format,lists,palette,formatKey);
+ const random=rng([day,itemId,revision,'estilo-v2'].join('|'));
+ count=Math.max(0,Math.min(3,Number.isInteger(count)?count:3));
+ const names=d.characters.slice(0,count);
+ d.characters=names;d.character=names[0]||null;d.extraCharacter=null;d.guests=[[],[]];d.bottomCount=Math.max(1,names.length);d.manual=true;
+ d.fontStyle=font>=0&&CARD_FONTS[font]?font:Math.floor(random()*CARD_FONTS.length);
+ d.composition=composition>=0&&COMPOSITIONS[composition]?composition:Math.floor(random()*COMPOSITIONS.length);
+ for(const [key,value] of Object.entries(locks))d[key]=value;
+ return d;
+}
 const DEFAULTS={
  word:[{id:'local-jikan',jp:'時間',romaji:'jikan',es:'tiempo, hora',kana:'じかん',extra:'Se usa para hablar de duración y horas específicas.'}],
  phrase:[{id:'local-gakkou',jp:'学校へ行きます。',romaji:'gakkou e ikimasu.',es:'Voy a la escuela.',segmentos:[{texto:'学校',lectura:'がっこう'},{texto:'へ',lectura:'へ'},{texto:'行きます',lectura:'いきます'},{texto:'。',lectura:''}]}],
@@ -348,6 +367,17 @@ function makeCatalog(curated,vocab,phraseData,kanjiData){
  }
  return {cards:result,kanjiMap};
 }
+// The approved file is an explicit local collection, never merged with the old kanji pool.
+function approvedKanjiCards(raw){
+ if(!Array.isArray(raw?.kanji)||!raw.kanji.length||raw.kanji.length>5000)throw Error('Selecciona un JSON de kanji definitivos con al menos un registro.');
+ const seen=new Set();
+ return raw.kanji.map((r,i)=>{
+  const jp=str(r?.kanji),es=str(r?.significado_es);
+  if([...jp].length!==1||!KANJI_RE.test(jp)||!es||es.length>500||seen.has(jp))throw Error('Registro inválido o repetido en la posición '+(i+1)+'.');
+  seen.add(jp);const ex=Array.isArray(r.ejemplos)?r.ejemplos.find(e=>str(e?.palabra)&&str(e?.significado_es)):null;
+  return {id:'aprobado-'+jp,jp,es,romaji:'',ruby:[{base:jp}],kana:'',extra:'',example:ex?(str(ex.palabra)+' · '+str(ex.significado_es)).slice(0,180):'',nivel:'',tags:[],number:i+1};
+ });
+}
 // Fold Latin accents without erasing Japanese voicing marks.
 function searchText(value){
  return str(value).normalize('NFKC').toLowerCase().normalize('NFD')
@@ -511,15 +541,16 @@ function rubyRows(ctx,tokens,size,weight,width){
  }
  flush();return rows;
 }
-function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeStyle){
- const x=104,y=Math.max(h*.16,h*.19-27),bottom=h*BODY_BOTTOM,maxW=w-2*x-84,maxH=bottom-y-62;
+function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeStyle,layout=null){
+ const x=104,y=layout?.y??Math.max(h*.16,h*.19-27),bottom=layout?.bottom??h*BODY_BOTTOM,maxW=w-2*x-84,maxH=bottom-y-62;
+ const latin=layout?.font||LATIN_FONT;
  const extra=item.extra;
  const example=item.example;
  const blocks=[
-  {text:item.jp,size:kind==='phrase'?72:kind==='kanji'?170:126,weight:750,font:JP_FONT,color:t.ink,jp:true,ruby:furigana&&item.ruby?.some(x=>x.ruby)?item.ruby:null,gap:10},
-  {text:item.romaji,size:38,bump:3,weight:560,font:LATIN_FONT,color:t.accent,gap:20},
-  {text:item.es,size:56,bump:4,weight:780,font:LATIN_FONT,color:t.ink,gap:18},
-  {text:extra,size:26,weight:450,font:LATIN_FONT,color:t.soft,gap:8},
+  {text:item.jp,size:kind==='phrase'?72:kind.startsWith('kanji')?170:126,weight:750,font:JP_FONT,color:t.ink,jp:true,ruby:furigana&&item.ruby?.some(x=>x.ruby)?item.ruby:null,gap:10},
+  {text:item.romaji,size:layout?.modern?49:38,bump:layout?.modern?4:3,weight:layout?.modern?650:560,font:latin,color:t.accent,gap:20},
+  {text:item.es,size:56,bump:4,weight:780,font:latin,color:t.ink,gap:18},
+  {text:extra,size:26,weight:450,font:latin,color:t.soft,gap:8},
   {text:example,size:25,weight:510,font:JP_FONT,color:t.soft,gap:4}
  ].filter(b=>b.text);
  let layouts,total,fit=scale,usedFit=fit;
@@ -539,7 +570,7 @@ function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeSty
   ({layouts,total}=layoutAt(fit,0));
   if(total<=maxH&&layouts.every(b=>!b.rubyLines||b.rubyLines.every(line=>line.width<=maxW)))break;
   fit*=.94;
- }while(fit>.25);
+ }while(fit>(layout?.modern ? .12 : .25));
  // Never shrink the Japanese text to make room for the slightly larger Latin lines.
  if(typeStyle===2&&total<=maxH){
   for(const boost of [1,.5]){
@@ -599,6 +630,124 @@ function writeBody(ctx,w,h,item,kind,t,scale,illustrated,furigana,bounds,typeSty
   yy+=b.gap*fit;
  }
 }
+// Flags are vector drawings: exported PNGs do not depend on an installed emoji font.
+function drawFlag(ctx,id,x,y,w,h){
+ ctx.save();panelPath(ctx,x,y,w,h,5);ctx.clip();
+ const fill=(c,a,b,cw,ch)=>{ctx.fillStyle=c;ctx.fillRect(x+a*w,y+b*h,cw*w,ch*h);};
+ if(id==='ja'){fill('#fff',0,0,1,1);ctx.fillStyle='#bc002d';ctx.beginPath();ctx.arc(x+w/2,y+h/2,h*.30,0,Math.PI*2);ctx.fill();}
+ else if(id==='es'){fill('#aa151b',0,0,1,1);fill('#f1bf00',0,.25,1,.5);}
+ else if(id==='pt'){fill('#046a38',0,0,1,1);fill('#da291c',.4,0,.6,1);ctx.fillStyle='#ffce00';ctx.beginPath();ctx.arc(x+w*.4,y+h*.5,h*.25,0,Math.PI*2);ctx.fill();}
+ else if(id==='zh'){fill('#de2910',0,0,1,1);star(ctx,x+w*.22,y+h*.27,h*.16,'#ffde00',0);}
+ else if(id==='ko'){fill('#fff',0,0,1,1);ctx.fillStyle='#cd2e3a';ctx.beginPath();ctx.arc(x+w/2,y+h/2,h*.25,Math.PI,0);ctx.fill();ctx.fillStyle='#0047a0';ctx.beginPath();ctx.arc(x+w/2,y+h/2,h*.25,0,Math.PI);ctx.fill();}
+ else{fill('#fff',0,0,1,1);for(let i=0;i<7;i++)fill('#b22234',0,i*2/13,1,1/13);fill('#3c3b6e',0,0,.42,7/13);}
+ ctx.restore();ctx.lineWidth=1.3;box(ctx,x,y,w,h,5,'#0000','#0003');
+}
+function modernCast(w,h,images,design,cropFor,bounds=[],scales={}){
+ const rows=(images.characters||[]).map((image,i)=>({image,name:design.characters[i]})).filter(x=>x.image).slice(0,3);
+ if(!rows.length)return [];
+ const n=rows.length,mode=design.composition??0;
+ const flip=rng(design.seed+'|composición')()<.5;
+ const patterns=[
+  [[.50,.18],[.23,.80],[.77,.80]],
+  [[.22,.18],[.82,.44],[.39,.80]],
+  [[.22,.20],[.78,.20],[.50,.82]]
+ ];
+ const goals=patterns[mode].map(([x,y])=>[flip?1-x:x,y]);
+ const candidates=n===1?[goals[mode===2?2:0]]:n===2?[goals[0],goals[2]]:goals;
+ const frame=40,startY=38,floor=h-137,gap=12;
+ const listBounds=bounds.map(o=>({...o}));
+ const clip=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+ function place(row,goal,obstacles){
+  const crop=cropFor(row.image),boost=(scales[row.name]||100)/100;
+  const sizeMax=Math.min(n===1?510:n===2?440:400,h*.36);
+  const sizes=[...new Set([sizeMax,380,355,330,305,280,255,230,205,180,155,130,110,90,70].filter(v=>v<=sizeMax))];
+  let best=null;
+  const [gx,gy]=[goal[0]*w,goal[1]*h];
+  for(const base of sizes){
+   const ratio=base*boost/(crop.inkH||crop.h),width=crop.w*ratio,height=crop.h*ratio;
+   if(width>w-2*frame||height>floor-startY)continue;
+   const tx=clip(gx-width/2,frame,w-frame-width),ty=clip(gy-height/2,startY,floor-height);
+   const xs=[tx,frame,w-frame-width,w*.5-width/2,w*.24-width/2,w*.76-width/2];
+   const ys=[ty,startY,floor-height,h*.5-height/2,h*.22-height/2,h*.80-height/2];
+   for(const o of obstacles){xs.push(o.x-width-gap,o.x+o.w+gap);ys.push(o.y-height-gap,o.y+o.h+gap);}
+   const xx=[...new Set(xs.map(v=>clip(Math.round(v),frame,w-frame-width)))];
+   const yy=[...new Set(ys.map(v=>clip(Math.round(v),startY,floor-height)))];
+   for(const x of xx)for(const y of yy){
+    const rect={x,y,w:width,h:height};
+    if(obstacles.some(o=>overlaps(rect,o,gap)))continue;
+    const dx=x+width/2-gx,dy=y+height/2-gy;
+    const cost=Math.hypot(dx,dy);
+    const score=base*1.25-cost*.40;
+    if(!best||score>best.score)best={...rect,image:row.image,crop,anchor:true,visibleHeight:base*boost,score};
+   }
+   // Even a perfectly positioned smaller sprite cannot beat this choice.
+   if(best&&best.score>=base*1.25)break;
+  }
+  return best;
+ }
+ // Try different orders so a wide sprite cannot needlessly displace another.
+ const orders=n===3?[[0,1,2],[0,2,1],[1,0,2],[2,1,0]]:n===2?[[0,1],[1,0]]:[[0]];
+ let best=null;
+ for(const order of orders){
+  const parts=[],obstacles=[...listBounds];
+  for(const i of order){
+   const rect=place(rows[i],candidates[i],obstacles);
+   if(rect){parts.push(rect);obstacles.push(rect);}
+  }
+  const score=parts.length*10000+parts.reduce((sum,p)=>sum+p.score,0);
+  if(!best||score>best.score)best={parts,score};
+ }
+ return (best?.parts||[]).map(p=>({x:0,y:0,w:p.w,h:p.h,parts:[p],zone:'around'}));
+}
+function modernChrome(ctx,w,h,item,kind,t,design,images,card){
+ const font=CARD_FONTS[design.fontStyle]?.family||LATIN_FONT;
+ const label=cardLabel(kind,item);
+ const right=76,flagW=58,flagH=38,flagGap=12,flagsW=flagW*2+flagGap+28;
+ const flagsX=w-right-flagsW;
+ let size=30;
+ ctx.font='800 '+size+'px '+font;
+ while(ctx.measureText(label).width+86>flagsX-98&&size>17){size--;ctx.font='800 '+size+'px '+font;}
+ const labelWidth=ctx.measureText(label).width,titleW=labelWidth+86;
+ box(ctx,76,63,titleW,62,26,t.panel,t.doodle+'a0');
+ star(ctx,99,94,12,t.accent,0);
+ write(ctx,label,119,95,size,820,t.accent,font);
+ star(ctx,119+labelWidth+20,94,12,t.accent,0);
+ box(ctx,flagsX,63,flagsW,62,22,t.panel,t.doodle+'a0');
+ const langs=card.languages||['ja','es'];
+ drawFlag(ctx,langs[0],flagsX+14,75,flagW,flagH);
+ drawFlag(ctx,langs[1],flagsX+14+flagW+flagGap,75,flagW,flagH);
+ const hasCast=images.characters?images.characters.some(Boolean):design.characters.some(Boolean);
+ const center=h/2,band=hasCast?Math.min(h*.44,610):Math.min(h*.75,h-280);
+ const bodyY=center-band/2,bodyBottom=center+band/2;
+ const bounds=[];
+ writeBody(ctx,w,h,item,kind,t,card.scale,Boolean(images.background),card.furigana!==false,bounds,card.typeStyle??2,{modern:true,y:bodyY,bottom:bodyBottom,font});
+ const obstacles=[{x:76,y:63,w:titleW,h:62},{x:flagsX,y:63,w:flagsW,h:62},...bounds];
+ const groups=modernCast(w,h,images,design,a=>spriteCrop(a,ctx),obstacles,card.castScales);
+ if(card.recordDesign){card.renderedSprites=new Set(groups.flatMap(g=>g.parts.map(p=>p.image)));card.textBounds=bounds;card.artBounds=groups.flatMap(g=>g.parts);}
+ const r=rng(design.seed);
+ if(hasCast)for(const side of [-1,1]){
+  const x=w*(.5+.41*side),stageMid=h*.69,sz=28;
+  ornament(ctx,x,stageMid,sz,t.doodle,design.seed+side);
+  for(let i=0;i<2;i++)star(ctx,x+(r()-.5)*55,stageMid+(r()-.5)*sz,7+r()*8,t.doodle,r());
+ }
+ for(const g of groups)paintGroup(ctx,g);
+ const footY=h-125,mid=footY+45;
+ box(ctx,64,footY,w-128,90,26,t.panel,t.doodle+'85');
+ const handle='@asallamsensei',site='asallamsensei.com',photoSize=67;
+ const start=92,gap=24,iconGap=9,limit=w-92-(images.portrait?photoSize+18:0);
+ let contactSize=39,iconSize=40;
+ ctx.font='700 '+contactSize+'px '+font;
+ const total=()=>ctx.measureText(handle).width+ctx.measureText(site).width+2*(iconGap+iconSize)+gap;
+ while(total()>limit-start&&contactSize>22){contactSize--;iconSize--;ctx.font='700 '+contactSize+'px '+font;}
+ const hx=start+iconSize+iconGap;
+ whatsAppIcon(ctx,start,mid,iconSize);
+ write(ctx,handle,hx,mid,contactSize,700,t.accent,font);
+ const gx=hx+ctx.measureText(handle).width+gap;
+ globeIcon(ctx,gx,mid,iconSize,t.accent);
+ write(ctx,site,gx+iconSize+iconGap,mid,contactSize,700,t.accent,font);
+ if(images.portrait)photo(ctx,images.portrait,w-92-photoSize,footY+(90-photoSize)/2,photoSize);
+ return ctx.canvas;
+}
 function drawCard(canvas,card){
  const {format,item,kind,design,images,scale,furigana=true,typeStyle=1,castStyle=1,castScales}=card;
  const [W,H]=format,w=1080,h=H*1080/W;
@@ -618,6 +767,7 @@ function drawCard(canvas,card){
  if(!image){
   ctx.lineWidth=1.6;box(ctx,35,33,w-70,h-66,42,'#fff0',t.doodle+'65');
  }
+ if(card.layoutStyle===2)return modernChrome(ctx,w,h,item,kind,t,design,images,card);
  const title={x:76,y:63,w:440,h:62};
  box(ctx,title.x,title.y,title.w,title.h,26,t.panel,t.doodle+'a0');
  write(ctx,'✦  '+cardLabel(kind,item),99,95,30,820,t.accent);
@@ -670,16 +820,25 @@ const socialTypes={
  phrase:{intro:'Una frase en japonés',prompt:'¿En qué situación usarías esta frase?',tags:['#FrasesEnJapones','#JaponesEnContexto']},
  kanji:{intro:'Un kanji para repasar',prompt:'¿Ya reconocías este kanji?',tags:['#AprendeKanji','#KanjiJapones']}
 };
+function publicationNote(item,kind,network='general'){
+ const copy=socialCopy(item,kind);
+ const text=network==='general'?[item.jp,item.romaji,item.es,'asallamsensei.com'].filter(Boolean).join('\n'):copy[network]||copy.instagram;
+ return text+'\n\n'+copy.hashtags+'\n';
+}
+function appendNote(entries,recipe,network='general'){
+ entries.push({name:recipe.file.replace(/\.png$/i,'.txt'),bytes:new TextEncoder().encode(publicationNote(recipe.item,recipe.kind,network))});
+}
 function socialCopy(item,kind){
- const type=Object.hasOwn(socialTypes,kind)?socialTypes[kind]:socialTypes.word;
+ const type=kind==='kanji-approved'?socialTypes.kanji:Object.hasOwn(socialTypes,kind)?socialTypes[kind]:socialTypes.word;
  const line=value=>str(value).replace(/\s+/gu,' ');
  const jp=line(item?.jp),romaji=line(item?.romaji),es=str(item?.es);
- if(!jp||!es)return {facebook:'',instagram:'',tiktok:'',hashtags:''};
+ if(!jp||!es)return {facebook:'',instagram:'',tiktok:'',x:'',hashtags:''};
  const credit='Asallam Sensei · asallamsensei.com';
  const profile=[jp,romaji,es].filter(Boolean).join('\n');
  return {
   facebook:[type.intro+': '+jp+(romaji?' ('+romaji+')':'')+' = '+es,type.prompt,'Más japonés con '+credit].join('\n\n'),
   instagram:[type.intro+' ✨',profile,'Guárdalo para tu próximo repaso.\n'+credit].join('\n\n'),
+  x:[jp,romaji,es,'asallamsensei.com'].filter(Boolean).join(' · '),
   tiktok:['Reto rápido: ¿qué significa «'+jp+'»?',(romaji?romaji+' → ':'')+es,credit].join('\n'),
   hashtags:['#AprendeJapones','#JaponesDesdeCero',...type.tags,'#AsallamSensei'].join(' ')
  };
@@ -798,6 +957,7 @@ function parseRecipes(text){
       !Number.isInteger(a.bottomCount)||a.bottomCount<1||a.bottomCount>3||
       !Array.isArray(a.characters)||a.characters.length>4||!Array.isArray(a.guests)||a.guests.length!==2||
       a.guests.some(g=>!Array.isArray(g)||g.length>2)||!Number.isFinite(r.scale)||r.scale<.5||r.scale>1.5||
+      (r.layoutStyle!==undefined&&![1,2].includes(r.layoutStyle))||(r.layoutStyle===2&&(!Number.isInteger(a.fontStyle)||!CARD_FONTS[a.fontStyle]||!Number.isInteger(a.composition)||!COMPOSITIONS[a.composition]||a.characters.length>3||a.extraCharacter!==null||a.guests.some(g=>g.length)||!Array.isArray(r.languages)||r.languages.length!==2||r.languages.some(l=>!LANGUAGE_FLAGS.includes(l))))||
       (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||(r.castStyle!==undefined&&![1,2,3].includes(r.castStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
   [a.background,...a.characters,a.extraCharacter,...a.guests.flat(),r.portrait].forEach(recipeAsset);
   if(r.castStyle===3){
@@ -830,13 +990,14 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
  return {code,file,visible,kind:frame.kind,format:frame.format,scale:frame.scale,furigana:Boolean(frame.furigana),
   item:{jp,romaji,es,number,ruby,extra,example},
   typeStyle:frame.typeStyle??1,castStyle:frame.castStyle??1,
+  ...(frame.layoutStyle===2?{layoutStyle:2,languages:frame.languages||['ja','es']}:{}),
   ...(frame.castStyle===3?{castScales:castScalesFor([
    ...d.characters.filter((_,i)=>a.characters[i]),...(a.extraCharacter?[d.extraCharacter]:[]),
    ...d.guests.flatMap((g,j)=>g.filter((_,i)=>a.guests[j][i]))
   ],frame.castScales)}:{}),
   localPortrait:Boolean(snapshot.localPortrait&&a.portrait),
   portrait:a.portrait&&!snapshot.localPortrait?snapshot.lists.portrait:null,
-  design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,...(d.manual?{manual:true}:{}),background:a.backgroundName||null,
+  design:{theme:d.theme,seed:d.seed,bottomCount:d.bottomCount,...(frame.layoutStyle===2?{fontStyle:d.fontStyle,composition:d.composition}:{}),...(d.manual?{manual:true}:{}),background:a.backgroundName||null,
    characters:d.characters.map((name,i)=>a.characters[i]?name:null),
    extraCharacter:a.extraCharacter?d.extraCharacter:null,
    guests:d.guests.map((group,j)=>group.map((name,i)=>a.guests[j][i]?name:null))}};
@@ -844,11 +1005,11 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
 function appendRecipes(entries,records){
  entries.push({name:'recetas-tarjetitas.txt',bytes:new TextEncoder().encode(recipeDocument(records))});
 }
-const api={TZ,FORMATS,THEMES,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,castScalesFor,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
+const api={TZ,FORMATS,THEMES,CARD_FONTS,COMPOSITIONS,modernDesign,modernCast,approvedKanjiCards,publicationNote,appendNote,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,castScalesFor,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
-const state={day:dateKey(),kind:'word',revision:0,format:'1-1',size:FORMATS['1-1'],palette:-1,scale:1,furigana:true,lists:manifestLists(null),catalog:makeCatalog(),item:null,token:0,localPortrait:null,portraitRequest:0};
+const state={day:dateKey(),kind:'word',revision:0,format:'1-1',size:FORMATS['1-1'],palette:-1,castCount:3,fontStyle:-1,composition:-1,scale:1,furigana:true,lists:manifestLists(null),catalog:makeCatalog(),item:null,token:0,localPortrait:null,portraitRequest:0};
 const activeManifest=root.document.currentScript?.dataset.backgroundManifest||'manifest-fondos-vivos.json';
 const files={curated:'data/tarjetas.json',words:'data/Vocabulario_N5.json',phrases:'data/Oraciones_N5_Bloque_01.json',kanji:'data/kanji_n5.json',manifest:'data/palabras/'+activeManifest+'?v='+CAST_RELEASE};
 function request(url){
@@ -906,7 +1067,7 @@ $('cardSearch').onkeydown=e=>{
 $('clearSearch').onclick=()=>{clearSearch();$('cardSearch').focus();};
 const currentDaily=()=>chooseDaily(state.catalog.cards[state.kind],state.day,state.kind);
 let activeSocial={},copyRun=0;
-const socialFields={facebook:'socialFacebook',instagram:'socialInstagram',tiktok:'socialTikTok',hashtags:'socialTags'};
+const socialFields={facebook:'socialFacebook',instagram:'socialInstagram',tiktok:'socialTikTok',x:'socialX',hashtags:'socialTags'};
 function updateSocial(item,kind){
  activeSocial=socialCopy(item,kind);copyRun++;
  for(const [key,id] of Object.entries(socialFields))$(id).textContent=activeSocial[key];
@@ -993,7 +1154,7 @@ $('resetCard').onclick=()=>{
  if(!state.item)return;
  saveEdit({});syncEditFields();refreshSocial();void render();
 };
-let mainOverride=null,mainReady=null,mainBase=null,mainSlots=[],mainSync=true;
+let mainOverride=null,mainReady=null,mainBase=null,mainSlots=[],mainSync=true,designLocks={};
 function resetMainEditor(){
  mainOverride=null;mainSync=true;mainBase=null;$('mainStatus').textContent='';
 }
@@ -1009,18 +1170,18 @@ function syncTrio(){
 }
 function clickSnapshot(){
  const item=displayedItem();
- const {kind,day,revision,lists,palette,scale,furigana,localPortrait}=state;
- return {item,kind,day,revision,lists,palette,scale,furigana,localPortrait,mainOverride};
+ const {kind,day,revision,lists,palette,castCount,fontStyle,composition,scale,furigana,localPortrait}=state;
+ return {item,kind,day,revision,lists,palette,castCount,fontStyle,composition,scale,furigana,localPortrait,mainOverride,locks:{...designLocks},notes:$('includeNotes').checked,network:$('noteNetwork').value};
 }
 function frameFor(snapshot,format,size){
  const {item,kind,day,revision,lists,palette,scale,furigana}=snapshot;
  const [W,H]=size;
- const design=compose(day,item.id,revision,[1080,H*1080/W],lists,palette,format);
+ const design=modernDesign(day,item.id,revision,[1080,H*1080/W],lists,palette,format,snapshot.castCount,snapshot.fontStyle,snapshot.composition,snapshot.locks);
  if(snapshot.mainOverride){
   Object.assign(design,snapshot.mainOverride);
   if(Object.hasOwn(snapshot.mainOverride,'background'))design.fallbackBackground=null;
  }
- return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,castScales:castScalesFor(castNames(design),lists.characterScales)};
+ return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,layoutStyle:2,languages:['ja','es'],castScales:castScalesFor(castNames(design),lists.characterScales)};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
  const art=name=>loadImage(name&&'data/palabras/'+name,cache);
@@ -1030,9 +1191,10 @@ async function frameImages(design,snapshot,valid=()=>true,cache=images){
   const fallback=await art(design.fallbackBackground);
   return {image:fallback,name:fallback?design.fallbackBackground:null};
  });
+ const fontReady=design.fontStyle!==undefined&&document.fonts?.load?Promise.all([400,700,800].map(weight=>document.fonts.load(weight+' 30px '+(CARD_FONTS[design.fontStyle]?.family||LATIN_FONT),'Español 123').catch(()=>[]))):document.fonts?.ready;
  const [background,characters,portrait,extraCharacter,guests]=await Promise.all([
   backgroundReady,Promise.all(design.characters.map(art)),
-  snapshot.localPortrait||art(snapshot.lists.portrait),art(design.extraCharacter),Promise.all((design.guests||[]).map(group=>Promise.all(group.map(art)))),document.fonts?.ready
+  snapshot.localPortrait||art(snapshot.lists.portrait),art(design.extraCharacter),Promise.all((design.guests||[]).map(group=>Promise.all(group.map(art)))),fontReady
  ]);
  return {background:background.image,backgroundName:background.name,characters,portrait,extraCharacter,guests};
 }
@@ -1045,10 +1207,10 @@ async function render(){
  $('dimensions').textContent=W+' × '+H+' px';
  $('card-description').textContent=[cardLabel(kind,item),item.jp,item.romaji,item.es,item.extra,item.example].filter(Boolean).join('. ');
  canvas.style.setProperty('--preview-width',H>W?Math.max(420,700*W/H)+'px':'660px');
- drawCard(canvas,frame);$('download').disabled=true;
+ drawCard(canvas,frame);$('download').disabled=$('downloadPair').disabled=true;
  frame.images=await frameImages(frame.design,snapshot,()=>token===state.token);
  if(token!==state.token)return;
- frame.recordDesign=true;drawCard(canvas,frame);$('download').disabled=false;
+ frame.recordDesign=true;drawCard(canvas,frame);$('download').disabled=$('downloadPair').disabled=false;
  mainReady={frame,snapshot};
  $('mainReset').disabled=!mainOverride;
  if($('mainEditor').open){
@@ -1064,6 +1226,23 @@ function format(key,size=FORMATS[key]){
  $('custom').setAttribute('aria-pressed',String(key==='custom'));
  void render();
 }
+$('approvedJson').onchange=async e=>{
+ const file=e.target.files?.[0],status=$('approvedStatus');
+ if(!file)return;
+ try{
+  if(file.size>8*1024*1024)throw Error('El JSON supera 8 MB.');
+  const cards=approvedKanjiCards(JSON.parse(await file.text()));
+  state.catalog.cards['kanji-approved']=cards;
+  for(const id of ['kind','batchKind']){
+   const select=$(id);
+   if(!Array.from(select.options).some(o=>o.value==='kanji-approved'))select.append(new Option('Kanji definitivos (local)','kanji-approved'));
+  }
+  $('kind').value='kanji-approved';$('kind').onchange({target:$('kind')});
+  $('batchKind').value='kanji-approved';$('batchKind').onchange();
+  status.textContent=cards.length+' kanji definitivos cargados. No se mezclan con el catálogo original.';
+ }catch(err){status.textContent='No se pudo cargar: '+err.message;}
+ finally{e.target.value='';}
+};
 $('kind').onchange=e=>{state.kind=e.target.value;if(!LABELS[state.kind])state.kind='word';clearSearch();choose(currentDaily());};
 $('selection').onchange=e=>{const item=state.catalog.cards[state.kind].find(x=>x.id===e.target.value);if(item)choose(item);};
 $('today').onclick=()=>{state.day=dateKey();clearSearch();choose(currentDaily());};
@@ -1072,7 +1251,22 @@ $('random').onclick=()=>{
  if($('cardSearch').value)clearSearch();
  choose(pick(other,Math.random)||cards[0]);
 };
-$('design').onclick=()=>{resetMainEditor();state.revision++;void render();};
+const lockFields={randomBackground:['background','fallbackBackground'],randomPalette:['theme'],randomCast:['characters','character','bottomCount'],randomFont:['fontStyle'],randomComposition:['composition']};
+function captureDesignLocks(){
+ const d=mainReady?.frame.design;
+ if(!d)return;
+ for(const [id,keys] of Object.entries(lockFields))for(const key of keys){
+  if($(id).checked)delete designLocks[key];else designLocks[key]=d[key];
+ }
+}
+for(const id of Object.keys(lockFields))$(id).onchange=()=>{captureDesignLocks();checkSample();};
+$('design').onclick=()=>{captureDesignLocks();resetMainEditor();state.revision++;void render();};
+$('castCount').onchange=e=>{state.castCount=Number(e.target.value);for(const k of lockFields.randomCast)delete designLocks[k];if(mainOverride){const {characters,character,bottomCount,extraCharacter,guests,manual,...rest}=mainOverride;mainOverride=Object.keys(rest).length?rest:null;}mainSync=true;void render();};
+$('fontStyle').replaceChildren(new Option('Automática','-1'),...CARD_FONTS.map((f,i)=>new Option(f.name,String(i))));
+$('fontStyle').onchange=e=>{state.fontStyle=Number(e.target.value);delete designLocks.fontStyle;void render();};
+$('composition').replaceChildren(new Option('Automática','-1'),...COMPOSITIONS.map((v,i)=>new Option(v,String(i))));
+$('composition').onchange=e=>{state.composition=Number(e.target.value);delete designLocks.composition;void render();};
+$('includeNotes').onchange=$('noteNetwork').onchange=()=>checkSample();
 document.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>format(b.dataset.format));
 function customSize(){
  const w=Number($('customWidth').value),h=Number($('customHeight').value);
@@ -1123,7 +1317,7 @@ $('removePortrait').onclick=()=>{
 };
 $('palette').append(new Option('Automática (según diseño)','-1'),...THEMES.map((t,i)=>new Option(t.name,String(i))));
 $('palette').onchange=e=>{
- state.palette=Number(e.target.value);
+ state.palette=Number(e.target.value);delete designLocks.theme;
  if(mainOverride){const {theme,...rest}=mainOverride;mainOverride=Object.keys(rest).length?rest:null;}
  mainSync=true;void render();
 };
@@ -1152,6 +1346,22 @@ function canvasPng(canvas){
   else reject(Error('No se pudo generar una imagen.'));
  },'image/png'));
 }
+$('downloadPair').onclick=async()=>{
+ if(!mainReady||initializing||preparingTrio||batchRunning)return;
+ const {frame,snapshot}=mainReady;
+ const button=$('downloadPair'),status=$('status');button.disabled=true;
+ try{
+  const copy=document.createElement('canvas');copy.width=canvas.width;copy.height=canvas.height;copy.getContext('2d').drawImage(canvas,0,0);
+  const recipe=captureRecipe(frame,snapshot,snapshot.item.number,state.format,recipePrefix(),'asallam-'+LABELS[snapshot.kind].toLowerCase()+'-'+snapshot.item.number);
+  const png=await canvasPng(copy),entries=[{name:recipe.file,bytes:new Uint8Array(await png.arrayBuffer())}];
+  appendNote(entries,recipe,$('noteNetwork').value);appendRecipes(entries,[recipe]);
+  const a=document.createElement('a'),url=URL.createObjectURL(makePngZip(entries));
+  try{a.download='tarjetita-'+recipe.code+'.zip';a.href=url;document.body.append(a);a.click();}
+  finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  status.textContent='ZIP listo: PNG, TXT y receta.';
+ }catch(e){status.textContent='No se pudo preparar el ZIP.';}
+ finally{button.disabled=!mainReady;}
+};
 $('downloadThree').onclick=async()=>{
  if(preparingTrio||batchRunning||batchSampleBusy||initializing||!state.item)return;
  const snapshot=clickSnapshot();
@@ -1168,6 +1378,7 @@ $('downloadThree').onclick=async()=>{
    const blob=await canvasPng(scratch);
    const recipe=captureRecipe(frame,snapshot,snapshot.item.number,key,prefix,badge+'-'+key);
    records.push(recipe);entries.push({name:recipe.file,bytes:new Uint8Array(await blob.arrayBuffer())});
+   if(snapshot.notes)appendNote(entries,recipe,snapshot.network);
   }
   appendRecipes(entries,records);
   const url=URL.createObjectURL(makePngZip(entries)),a=document.createElement('a');
@@ -1176,7 +1387,7 @@ $('downloadThree').onclick=async()=>{
   }finally{
    a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
-  status.textContent='ZIP listo con los 3 tamaños.';
+  status.textContent='ZIP listo con los 3 tamaños'+(snapshot.notes?' y sus TXT.':'.');
  }catch(e){
   status.textContent='No se pudo preparar el ZIP. Vuelve a intentarlo.';
  }finally{
@@ -1196,7 +1407,7 @@ let batchSamplePlan=null,batchSampleBusy=false;
 function batchMaterial({kind,rows,range,keys,custom}){
  const cards=rows.slice(range.first-1,range.last).map(item=>({index:item.number,item:presentationItem(kind,item)}));
  const snapshot={...clickSnapshot(),kind,mainOverride:null};
- const stamp=JSON.stringify([kind,range.first,range.last,keys,custom,snapshot.day,snapshot.palette,snapshot.scale,snapshot.furigana,cards]);
+ const stamp=JSON.stringify([kind,range.first,range.last,keys,custom,snapshot.day,snapshot.palette,snapshot.scale,snapshot.furigana,snapshot.castCount,snapshot.fontStyle,snapshot.composition,snapshot.locks,snapshot.notes,snapshot.network,cards]);
  return {cards,snapshot,stamp};
 }
 function clearSample(note=''){
@@ -1234,7 +1445,7 @@ const newBatchSeed=()=>String(Date.now())+'|'+String(Math.random());
 async function makeBatchFrame(material,settings,pools,seed,i,key,cache,valid){
  const card={...material.snapshot,revision:hash(seed)+i,item:material.cards[i].item};
  const size=key==='custom'?settings.custom:FORMATS[key],frame=frameFor(card,key,size);
- frame.design=batchBackground(frame.design,pools,key,i);
+ if(!Object.hasOwn(card.locks,'background'))frame.design=batchBackground(frame.design,pools,key,i);
  frame.images=await frameImages(frame.design,card,valid,cache);frame.recordDesign=true;
  return {card,frame,size};
 }
@@ -1302,9 +1513,10 @@ $('batchForm').onsubmit=async e=>{
     const dir=key==='custom'?size.join('x'):key;
     const recipe=captureRecipe(frame,card,index,key,lotCode,dir+'/'+prefix+'-'+String(index).padStart(3,'0'));
     records.push(recipe);entries.push({name:recipe.file,blob,crc});
-    progress.value=entries.length;
-    if(entries.length%keys.length===0||entries.length===1)
-     status.textContent='Generados '+entries.length+' de '+total+' PNG.';
+    if(snapshot.notes)appendNote(entries,recipe,snapshot.network);
+    progress.value=records.length;
+    if(records.length%keys.length===0||records.length===1)
+     status.textContent='Generados '+records.length+' de '+total+' PNG.';
     // Let the browser paint progress and process cancel clicks.
     await new Promise(resolve=>setTimeout(resolve,0));
    }
@@ -1318,7 +1530,7 @@ $('batchForm').onsubmit=async e=>{
   }finally{
    a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
-  status.textContent='ZIP listo: '+range.count+' '+(range.count===1?'tarjeta':'tarjetas')+' en '+keys.length+' '+(keys.length===1?'tamaño':'tamaños')+' ('+total+' PNG).';
+  status.textContent='ZIP listo: '+range.count+' '+(range.count===1?'tarjeta':'tarjetas')+' en '+keys.length+' '+(keys.length===1?'tamaño':'tamaños')+' ('+total+' PNG'+(snapshot.notes?' + '+total+' TXT':'')+').';
  }catch(e){
   status.textContent=batchStopped?'Lote cancelado. No se descargó ningún archivo.':
    'No se pudo preparar el ZIP. Prueba con menos tamaños o un rango más corto.';
@@ -1345,8 +1557,10 @@ function buildOptions(control,names,empty,chosen){
  control.replaceChildren(new Option(empty,''),...sorted.map(name=>new Option(visualName(name),name)));
  control.value=chosen||'';
 }
+const modernSlots=[['recipeBottom1','Personaje 1'],['recipeBottom2','Personaje 2'],['recipeBottom3','Personaje 3']];
 function editorDefaults(r){
  const d=r.design,cast=d.characters.filter(Boolean);
+ if(r.layoutStyle===2)return Array.from({length:3},(_,i)=>d.characters[i]||'');
  const shown=new Set(Array.isArray(r.visible)?r.visible:[...cast,d.extraCharacter,...d.guests.flat()]);
  const keep=name=>shown.has(name)?name||'':'';
  const top=d.manual?d.characters[0]:cast.length>=3?cast[0]:null;
@@ -1361,8 +1575,10 @@ function populateEditor(r,prefix){
  const slots=editorDefaults(r);
  const names=[...state.lists.characters,...r.design.characters,r.design.extraCharacter,...r.design.guests.flat()];
  const options=document.createDocumentFragment();
- for(let i=0;i<playerSlots.length;i++){
-  const [name,text]=playerSlots[i],id=slotId(prefix,name),label=document.createElement('label'),select=document.createElement('select');
+ const useSlots=r.layoutStyle===2?modernSlots:playerSlots;
+ $(prefix+'Cast').dataset.modern=String(r.layoutStyle===2);
+ for(let i=0;i<useSlots.length;i++){
+  const [name,text]=useSlots[i],id=slotId(prefix,name),label=document.createElement('label'),select=document.createElement('select');
   label.htmlFor=id;label.textContent=text;select.id=id;
   buildOptions(select,names,'Sin personaje',slots[i]);options.append(label,select);
  }
@@ -1371,8 +1587,13 @@ function populateEditor(r,prefix){
 }
 function showEditor(r){whichOriginalSlots=populateEditor(r,'recipe');$('recipeEditor').hidden=false;}
 function designChanges(prefix,base,originalSlots){
- const chosen=playerSlots.map(([id])=>$(slotId(prefix,id)).value),present=chosen.filter(Boolean);
+ const modern=$(prefix+'Cast').dataset.modern==='true';
+ const chosen=(modern?modernSlots:playerSlots).map(([id])=>$(slotId(prefix,id)).value),present=chosen.filter(Boolean);
  if(new Set(present).size!==present.length)return {error:'No repitas el mismo personaje en dos espacios.'};
+ if(modern){const updates={},bg=$(prefix+'Background').value||null,theme=Number($(prefix+'Palette').value);
+ if(bg!==base.background)updates.background=bg;if(theme!==base.theme)updates.theme=theme;
+ if(chosen.some((x,i)=>x!==originalSlots[i]))Object.assign(updates,{manual:true,characters:present,character:present[0]||null,extraCharacter:null,guests:[[],[]],bottomCount:Math.max(1,present.length)});
+ return {updates};}
  const [top,top1,top2,left,left1,left2,b1,b2,b3]=chosen;
  if((!top&&(top1||top2))||(!left&&(left1||left2)))return {error:'Si quieres un acompañante, elige también un personaje principal para esa zona.'};
  const updates={},bg=$(prefix+'Background').value||null,theme=Number($(prefix+'Palette').value);
@@ -1398,11 +1619,14 @@ $('mainApply').onclick=()=>{
  const {updates,error}=designChanges('main',mainBase,mainSlots);
  if(error){$('mainStatus').textContent=error;return;}
  if(!Object.keys(updates).length){$('mainStatus').textContent='No hay cambios que aplicar.';return;}
- mainOverride={...mainOverride,...updates};mainSync=true;
+ mainOverride={...mainOverride,...updates};
+ if(updates.characters){state.castCount=updates.characters.length;$('castCount').value=String(state.castCount);delete designLocks.characters;delete designLocks.character;delete designLocks.bottomCount;}
+ if(Object.hasOwn(updates,'background')){delete designLocks.background;delete designLocks.fallbackBackground;}
+ if(Object.hasOwn(updates,'theme'))delete designLocks.theme;mainSync=true;
  $('mainStatus').textContent='Diseño personalizado. Se aplica también al PNG y al ZIP de tres tamaños.';
  void render();
 };
-$('mainReset').onclick=()=>{resetMainEditor();void render();};
+$('mainReset').onclick=()=>{designLocks={};for(const id of Object.keys(lockFields))$(id).checked=true;resetMainEditor();void render();};
 const recipeStatus=()=>$('recipeStatus'),recipeInput=()=>$('recipeCode');
 function clearReplay(){
  replayShown=replayOriginal=replayFrame=null;$('recipeCanvas').hidden=true;$('recipeDownload').hidden=true;
@@ -1482,6 +1706,7 @@ $('recipeVariant').onclick=async ()=>{
   const png=await canvasPng($('recipeCanvas'));
   if(replayShown!==r)return;
   const entries=[{name:recipe.file,bytes:new Uint8Array(await png.arrayBuffer())}];
+  if($('includeNotes').checked)appendNote(entries,recipe,$('noteNetwork').value);
   appendRecipes(entries,[recipe]);
   const a=document.createElement('a'),url=URL.createObjectURL(makePngZip(entries));
   try{a.download='asallam-variante-'+recipe.code+'.zip';a.href=url;document.body.append(a);a.click();}
@@ -1501,8 +1726,23 @@ $('recipeDownload').onclick=async ()=>{
   finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
  }catch(e){recipeStatus().textContent='No se pudo descargar el PNG recuperado.';}
 };
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function activateTab(key){
+ for(const tab of tabs){
+  const on=tab.dataset.tab===key;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;
+  $(tab.getAttribute('aria-controls')).hidden=!on;
+ }
+}
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>activateTab(tab.dataset.tab);
+ tab.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+  tabs[j].focus();activateTab(tabs[j].dataset.tab);
+ };
+});
 async function init(){
- const controls=['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($);
+ const controls=['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard','approvedJson'].map($);
  controls.forEach(x=>x.disabled=true);$('status').textContent='Cargando tarjetas…';
  // Draw an immediate source-verified fallback, then use the complete selection.
  setOptions();choose(currentDaily());
@@ -1513,8 +1753,9 @@ async function init(){
  controls.forEach(x=>x.disabled=false);initializing=false;syncTrio();
  $('status').textContent=curated||words||phrases||kanji?'':'Mostrando tarjetas básicas mientras el catálogo no está disponible.';
 }
-init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard'].map($).forEach(b=>b.disabled=false);});
+init().catch(()=>{initializing=false;syncTrio();$('status').textContent='No se pudieron cargar todas las tarjetas. Puedes seguir usando la vista básica.';['kind','selection','cardSearch','today','random','design','cardSpanish','cardNumber','resetCard','approvedJson'].map($).forEach(b=>b.disabled=false);});
 })(typeof window!=='undefined'?window:globalThis);
+
 
 
 
