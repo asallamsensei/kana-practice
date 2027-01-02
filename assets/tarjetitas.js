@@ -4,7 +4,7 @@
 const TZ='America/Bogota';
 const FORMATS={'1-1':[1080,1080],'3-4':[1080,1440],'9-16':[1080,1920],'4-5':[1080,1350]};
 const BACKGROUND_FORMATS=['1-1','3-4','9-16'];
-const MAX_CHARACTERS=300,CAST_RELEASE='preferencia-archivo-20270102';
+const MAX_CHARACTERS=300,CAST_RELEASE='nombres-limpios-20270102';
 const THEMES=[
  {name:'Durazno y lavanda',base:'#fbefd9',top:'#f7e4d4',mid:'#f1e5fb',accent:'#8c4765',doodle:'#df8da6',ink:'#32283f',panel:'#fffaf0f1',soft:'#5e4263'},
  {name:'Laguna menta',base:'#fff2dd',top:'#e2f0dc',mid:'#d5ebf1',accent:'#28695c',doodle:'#86bba7',ink:'#263a38',panel:'#fffff1f3',soft:'#3c625d'},
@@ -80,8 +80,20 @@ function manifestLists(raw){
  }
  characters.splice(MAX_CHARACTERS);
  const archivedCharacters=items(raw?.archivedCharacters,'png',MAX_CHARACTERS*3).filter(name=>rawCharacters.includes(name));
+ // Versioned recipe identifiers stay stable, while the active PNGs use clean physical names.
+ const activeCharacterFiles={};
+ for(const name of characters){
+  const canonical=name.replace(/[+]{1,2}(?=\.png$)/i,'');
+  if(name!==canonical&&raw?.activeCharacterFiles?.[name]===canonical&&!archivedCharacters.includes(name))activeCharacterFiles[name]=canonical;
+ }
  const characterScales=castScalesFor(characters,raw?.characterScales);
- return {backgrounds:items(raw?.backgrounds,imageTypes),backgroundsByFormat,characters,characterScales,characterFallbacks,archivedCharacters,portrait:assetName(raw?.portrait,imageTypes)};
+ return {backgrounds:items(raw?.backgrounds,imageTypes),backgroundsByFormat,characters,characterScales,characterFallbacks,archivedCharacters,activeCharacterFiles,portrait:assetName(raw?.portrait,imageTypes)};
+}
+function characterFilePath(name,lists){
+ if(!name)return null;
+ const archived=lists.archivedCharacters?.includes(name);
+ const file=archived?name:lists.activeCharacterFiles?.[name]||name;
+ return 'data/palabras/'+(archived?'versiones-anteriores/':'')+encodeURIComponent(file);
 }
 function compose(day,itemId,revision,format,lists,palette,formatKey){
  const r=rng([day,itemId,revision,'diseño-v1'].join('|'));
@@ -1021,7 +1033,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
 function appendRecipes(entries,records){
  entries.push({name:'recetas-tarjetitas.txt',bytes:new TextEncoder().encode(recipeDocument(records))});
 }
-const api={TZ,FORMATS,THEMES,CARD_FONTS,COMPOSITIONS,modernDesign,modernCast,approvedKanjiCards,publicationNote,appendNote,dateKey,hash,rng,chooseDaily,manifestLists,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,castScalesFor,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
+const api={TZ,FORMATS,THEMES,CARD_FONTS,COMPOSITIONS,modernDesign,modernCast,approvedKanjiCards,publicationNote,appendNote,dateKey,hash,rng,chooseDaily,manifestLists,characterFilePath,makeCatalog,searchCards,defaultSpanishLines,compose,uniformCast,castScalesFor,spriteCrop,cardLabel,rubyTokens,sentenceRuby,rubyRows,wrap,drawCard,socialCopy,copyText,makePngZip,pngCrc,batchRange,batchPools,batchBackground,captureRecipe,appendRecipes,recipeDocument,parseRecipes};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 const $=id=>root.document.getElementById(id);
 const canvas=$('card'),images=new Map();
@@ -1200,7 +1212,7 @@ function frameFor(snapshot,format,size){
  return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,layoutStyle:2,languages:['ja','es'],castScales:castScalesFor(castNames(design),lists.characterScales)};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
- const art=name=>loadImage(name&&'data/palabras/'+(snapshot.lists.archivedCharacters?.includes(name)?'versiones-anteriores/':'')+encodeURIComponent(name),cache);
+ const art=name=>loadImage(characterFilePath(name,snapshot.lists),cache);
  const backgroundReady=art(design.background).then(async image=>{
   if(image)return {image,name:design.background};
   if(!valid()||design.fallbackBackground===design.background)return {image:null,name:null};
@@ -1579,8 +1591,8 @@ const playerSlots=[
  ['recipeBottom1','Abajo · personaje 1'],['recipeBottom2','Abajo · personaje 2'],['recipeBottom3','Abajo · personaje 3']
 ];
 function visualName(value){
- return value.replace(/\.(png|webp|jpe?g)$/i,'').replace(/^(?:chibi-original-|chibi-|anime-|fondo-anime-)/,'')
-  .replace(/^(?:1-1|3-4|9-16)-/,'').replace(/-(?:cien|vivo|vivos)$/,'').replace(/-/g,' ');
+ return value.replace(/[+]{0,2}\.(png|webp|jpe?g)$/i,'').replace(/^(?:chibi-original-|chibi-|anime-|fondo-anime-)/,'')
+  .replace(/^(?:1-1|3-4|9-16)-/,'').replace(/-(?:cien|vivo|vivos)$/,'').replace(/-/g,' ')+(state.lists.archivedCharacters?.includes(value)?' (archivo)':'');
 }
 function buildOptions(control,names,empty,chosen){
  const options=new Set(names.filter(Boolean));
@@ -1698,7 +1710,7 @@ async function renderReplay(r,run,original=false){
  status.textContent=original?'Recuperando diseño…':'Preparando la variante…';
  $('recipeDownload').disabled=true;$('recipeVariant').disabled=true;
  try{
-  const shot={...r,localPortrait:r.localPortrait?state.localPortrait:null,lists:{portrait:r.portrait,archivedCharacters:state.lists.archivedCharacters}};
+  const shot={...r,localPortrait:r.localPortrait?state.localPortrait:null,lists:{portrait:r.portrait,archivedCharacters:state.lists.archivedCharacters,activeCharacterFiles:state.lists.activeCharacterFiles}};
   const design={...r.design,fallbackBackground:null};
   const loaded=await frameImages(design,shot,()=>run===replayRun,new Map());
   if(run!==replayRun)return;
