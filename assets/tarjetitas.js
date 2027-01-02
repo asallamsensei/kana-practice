@@ -19,7 +19,8 @@ const JP_FONT='"Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic",
 const LATIN_FONT='system-ui, sans-serif';
 const KLEE_FONT='"Tarjetitas Klee", "Noto Serif CJK JP", "Noto Serif JP", '+JP_FONT;
 const STROKE_MODES=['auto','soft','strong','off'];
-const isModern=style=>style===2||style===3;
+const isModern=style=>style===2||style===3||style===4;
+const styled=style=>style===3||style===4;
 const CARD_FONTS=[
  {name:'Redonda',family:'"Tarjetitas Comic", "Trebuchet MS", system-ui, sans-serif'},
  {name:'Editorial',family:'"Tarjetitas Fraunces", Georgia, serif'},
@@ -707,12 +708,21 @@ function drawFlag(ctx,id,x,y,w,h){
  else{fill('#fff',0,0,1,1);for(let i=0;i<7;i++)fill('#b22234',0,i*2/13,1,1/13);fill('#3c3b6e',0,0,.42,7/13);}
  ctx.restore();ctx.lineWidth=1.3;box(ctx,x,y,w,h,5,'#0000','#0003');
 }
-function modernCast(w,h,images,design,cropFor,bounds=[],scales={},refined=false){
+function modernCast(w,h,images,design,cropFor,bounds=[],scales={},refined=false,adaptive=false){
  const rows=(images.characters||[]).map((image,i)=>({image,name:design.characters[i]})).filter(x=>x.image).slice(0,3);
  if(!rows.length)return [];
  const n=rows.length,mode=design.composition??0;
  const flip=rng(design.seed+'|composición')()<.5;
- const patterns=refined?[
+ const tall=adaptive&&h>=1700,portrait=adaptive&&h>=1250;
+ const patterns=tall?[
+  [[.26,.24],[.74,.24],[.50,.76]],
+  [[.50,.22],[.26,.76],[.74,.76]],
+  [[.25,.23],[.75,.28],[.50,.77]]
+ ]:portrait?[
+  [[.24,.29],[.76,.29],[.50,.76]],
+  [[.22,.23],[.78,.48],[.25,.77]],
+  [[.22,.48],[.76,.23],[.76,.77]]
+ ]:refined?[
   [[.20,.27],[.80,.50],[.20,.73]],
   [[.20,.23],[.80,.34],[.76,.76]],
   [[.22,.44],[.78,.23],[.78,.77]]
@@ -722,14 +732,14 @@ function modernCast(w,h,images,design,cropFor,bounds=[],scales={},refined=false)
   [[.22,.20],[.78,.20],[.50,.82]]
  ];
  const goals=patterns[mode].map(([x,y])=>[flip?1-x:x,y]);
- const candidates=refined?(n===1?[[flip?.78:.22,.5]]:n===2?[[.22,.45],[.78,.55]]:goals):(n===1?[goals[mode===2?2:0]]:n===2?[goals[0],goals[2]]:goals);
+ const candidates=refined?(n===1?(tall?[[.5,.23]]:[[flip?.78:.22,.5]]):n===2?(tall?[[.29,.23],[.71,.77]]:[[.22,.45],[.78,.55]]):goals):(n===1?[goals[mode===2?2:0]]:n===2?[goals[0],goals[2]]:goals);
  const frame=40,startY=38,floor=h-137,gap=12;
  const listBounds=bounds.map(o=>({...o}));
  const clip=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
  function place(row,goal,obstacles,cap=Infinity){
   const crop=cropFor(row.image),boost=refined?Math.max(.9,Math.min(1.10,(scales[row.name]||100)/100)):(scales[row.name]||100)/100;
-  const sizeMax=Math.min(cap,n===1?510:n===2?440:refined?440:400,h*(refined?.35:.36));
-  const sizes=[...new Set([sizeMax,380,355,330,305,280,255,230,205,180,155,130,110,90,70].filter(v=>v<=sizeMax))];
+  const sizeMax=Math.min(cap,tall?(n===1?610:n===2?560:525):portrait?(n===1?550:n===2?480:440):(n===1?510:n===2?440:refined?440:400),h*(refined?.35:.36));
+  const sizes=[...new Set([sizeMax,...(adaptive?[570,540,510,480,455,430,405]:[]),380,355,330,305,280,255,230,205,180,155,130,110,90,70].filter(v=>v<=sizeMax))];
   let best=null;
   const [gx,gy]=[goal[0]*w,goal[1]*h];
   for(const base of sizes){
@@ -746,7 +756,7 @@ function modernCast(w,h,images,design,cropFor,bounds=[],scales={},refined=false)
     if(obstacles.some(o=>overlaps(rect,o,gap)))continue;
     const dx=x+width/2-gx,dy=y+height/2-gy;
     const cost=Math.hypot(dx,dy);
-    const score=base*1.25-cost*(refined?.30:.40)-(refined&&Math.abs(x+width/2-w/2)<w*.16?44:0);
+    const score=base*1.25-cost*(refined?.30:.40)-(refined&&!tall&&Math.abs(x+width/2-w/2)<w*.16?44:0);
     if(!best||score>best.score)best={...rect,image:row.image,crop,anchor:true,visibleHeight:base*boost,score};
    }
    // Even a perfectly positioned smaller sprite cannot beat this choice.
@@ -773,21 +783,21 @@ function modernCast(w,h,images,design,cropFor,bounds=[],scales={},refined=false)
  attempt(Infinity);
  if(refined&&n===3){
   const sizes=best.parts.map(p=>p.visibleHeight);
-  if(sizes.length<3||Math.min(...sizes)<250||Math.max(...sizes)>Math.min(...sizes)*1.4){
+  if(sizes.length<3||Math.min(...sizes)<(tall?385:250)||Math.max(...sizes)>Math.min(...sizes)*1.4){
    // A slightly smaller large figure can free enough room for its companions.
-   for(const cap of [330,290,255])attempt(cap);
+   for(const cap of (tall?[490,445,400]:[330,290,255]))attempt(cap);
    // If a wide phrase occupies both side zones, try a diagonal/corner triangle
    // rather than inserting a miniature figure beneath the text.
    const alternates=[[[.24,.22],[.77,.22],[.76,.77]],[[.24,.24],[.76,.75],[.23,.75]]];
-   if(best.parts.length<3||Math.min(...best.parts.map(p=>p.visibleHeight))<245){
-    for(const alt of alternates)attempt(330,alt.map(([x,y])=>[flip?1-x:x,y]));
+   if(best.parts.length<3||Math.min(...best.parts.map(p=>p.visibleHeight))<(tall?365:245)){
+    for(const alt of alternates)attempt(tall?450:330,alt.map(([x,y])=>[flip?1-x:x,y]));
    }
   }
  }
  return (best?.parts||[]).map(p=>({x:0,y:0,w:p.w,h:p.h,parts:[p],zone:'around'}));
 }
 function modernChrome(ctx,w,h,item,kind,t,design,images,card){
- const font=CARD_FONTS[design.fontStyle]?.family||LATIN_FONT,refined=card.layoutStyle===3;
+ const font=CARD_FONTS[design.fontStyle]?.family||LATIN_FONT,refined=styled(card.layoutStyle),adaptive=card.layoutStyle===4;
  const label=cardLabel(kind,item);
  const right=76,flagW=58,flagH=38,flagGap=12,flagsW=flagW*2+flagGap+28;
  const flagsX=w-right-flagsW;
@@ -807,9 +817,9 @@ function modernChrome(ctx,w,h,item,kind,t,design,images,card){
  const center=h/2,band=hasCast?Math.min(h*(refined?.51:.44),refined?680:610):Math.min(h*.75,h-280);
  const bodyY=center-band/2,bodyBottom=center+band/2;
  const bounds=[];
- writeBody(ctx,w,h,item,kind,t,card.scale,Boolean(images.background),card.furigana!==false,bounds,card.typeStyle??2,{modern:true,y:bodyY,bottom:bodyBottom,font,refined,strokeMode:card.strokeMode,strokeColor:design.theme===1||design.theme===4?'#ffffff':'#fff9ea'});
+ writeBody(ctx,w,h,item,kind,t,card.scale*(adaptive&&h>=1700?(kind==='phrase'?1.04:1.12):adaptive&&h>=1250?1.04:1),Boolean(images.background),card.furigana!==false,bounds,card.typeStyle??2,{modern:true,y:bodyY,bottom:bodyBottom,font,refined,strokeMode:card.strokeMode,strokeColor:design.theme===1||design.theme===4?'#ffffff':'#fff9ea'});
  const obstacles=[{x:76,y:63,w:titleW,h:62},{x:flagsX,y:63,w:flagsW,h:62},...bounds];
- const groups=modernCast(w,h,images,design,a=>spriteCrop(a,ctx),obstacles,card.castScales,refined);
+ const groups=modernCast(w,h,images,design,a=>spriteCrop(a,ctx),obstacles,card.castScales,refined,adaptive);
  if(card.recordDesign){card.renderedSprites=new Set(groups.flatMap(g=>g.parts.map(p=>p.image)));card.textBounds=bounds;card.artBounds=groups.flatMap(g=>g.parts);}
  const r=rng(design.seed);
  if(hasCast)for(const side of [-1,1]){
@@ -1045,7 +1055,7 @@ function parseRecipes(text){
       !Number.isInteger(a.bottomCount)||a.bottomCount<1||a.bottomCount>3||
       !Array.isArray(a.characters)||a.characters.length>4||!Array.isArray(a.guests)||a.guests.length!==2||
       a.guests.some(g=>!Array.isArray(g)||g.length>2)||!Number.isFinite(r.scale)||r.scale<.5||r.scale>1.5||
-      (r.layoutStyle!==undefined&&![1,2,3].includes(r.layoutStyle))||(r.layoutStyle===3&&!STROKE_MODES.includes(r.strokeMode))||(isModern(r.layoutStyle)&&(!Number.isInteger(a.fontStyle)||!CARD_FONTS[a.fontStyle]||!Number.isInteger(a.composition)||!COMPOSITIONS[a.composition]||a.characters.length>3||a.extraCharacter!==null||a.guests.some(g=>g.length)||!Array.isArray(r.languages)||r.languages.length!==2||r.languages.some(l=>!LANGUAGE_FLAGS.includes(l))))||
+      (r.layoutStyle!==undefined&&![1,2,3,4].includes(r.layoutStyle))||(styled(r.layoutStyle)&&!STROKE_MODES.includes(r.strokeMode))||(isModern(r.layoutStyle)&&(!Number.isInteger(a.fontStyle)||!CARD_FONTS[a.fontStyle]||!Number.isInteger(a.composition)||!COMPOSITIONS[a.composition]||a.characters.length>3||a.extraCharacter!==null||a.guests.some(g=>g.length)||!Array.isArray(r.languages)||r.languages.length!==2||r.languages.some(l=>!LANGUAGE_FLAGS.includes(l))))||
       (r.typeStyle!==undefined&&![1,2].includes(r.typeStyle))||(r.castStyle!==undefined&&![1,2,3].includes(r.castStyle))||typeof r.furigana!=='boolean'||typeof r.localPortrait!=='boolean')throw Error('El TXT tiene una receta incompleta o no válida.');
   [a.background,...a.characters,a.extraCharacter,...a.guests.flat(),r.portrait].forEach(recipeAsset);
   if(r.castStyle===3){
@@ -1079,7 +1089,7 @@ function captureRecipe(frame,snapshot,index,key,prefix,fileStem){
   item:{jp,romaji,es,number,ruby,extra,example},
   typeStyle:frame.typeStyle??1,castStyle:frame.castStyle??1,
   ...(isModern(frame.layoutStyle)?{layoutStyle:frame.layoutStyle,languages:frame.languages||['ja','es']}:{}),
-  ...(frame.layoutStyle===3?{strokeMode:frame.strokeMode||'auto'}:{}),
+  ...(styled(frame.layoutStyle)?{strokeMode:frame.strokeMode||'auto'}:{}),
   ...(frame.castStyle===3?{castScales:castScalesFor([
    ...d.characters.filter((_,i)=>a.characters[i]),...(a.extraCharacter?[d.extraCharacter]:[]),
    ...d.guests.flatMap((g,j)=>g.filter((_,i)=>a.guests[j][i]))
@@ -1270,7 +1280,7 @@ function frameFor(snapshot,format,size){
   Object.assign(design,snapshot.mainOverride);
   if(Object.hasOwn(snapshot.mainOverride,'background'))design.fallbackBackground=null;
  }
- return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,layoutStyle:3,strokeMode:snapshot.strokeMode||'auto',languages:['ja','es'],castScales:castScalesFor(castNames(design),lists.characterScales)};
+ return {format:size,item,kind,design,images:{},scale,furigana,typeStyle:2,castStyle:3,layoutStyle:4,strokeMode:snapshot.strokeMode||'auto',languages:['ja','es'],castScales:castScalesFor(castNames(design),lists.characterScales)};
 }
 async function frameImages(design,snapshot,valid=()=>true,cache=images){
  const art=name=>loadImage(characterFilePath(name,snapshot.lists),cache);
