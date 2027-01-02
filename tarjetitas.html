@@ -4,6 +4,7 @@
 <title>Palabra del día · Asallam Sensei</title>
 <meta name="description" content="Una tarjeta japonesa al día. Explora palabras, frases y kanji, cambia el diseño y descarga tu PNG.">
 <style>
+@font-face{font-family:"Tarjetitas Klee";src:url("assets/tarjetitas-klee.woff") format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Tarjetitas Comic";src:url("assets/brasil-comic-regular.woff") format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Tarjetitas Comic";src:url("assets/brasil-comic-bold.woff") format("woff");font-weight:500 900;font-display:swap}
 @font-face{font-family:"Tarjetitas Fraunces";src:url("data/proverbios/fuentes/Fraunces-titulos.woff") format("woff");font-weight:400 900;font-display:swap}
@@ -71,7 +72,7 @@ button{cursor:pointer;line-height:1.2}button:disabled{cursor:wait;opacity:.6}but
 </div></details>
 </div><div class="editor-panel" id="panelDiseno" role="tabpanel" aria-labelledby="tabDiseno" hidden><div class="box"><span class="note" id="format-label">Formato</span><div class="row" id="formats" role="group" aria-labelledby="format-label"><button data-format="1-1" type="button" aria-pressed="true">1:1</button><button data-format="3-4" type="button" aria-pressed="false">3:4</button><button data-format="9-16" type="button" aria-pressed="false">9:16</button><button data-format="4-5" type="button" aria-pressed="false">4:5</button></div></div>
 <div class="box"><label for="castCount">Cantidad de personajes</label><select id="castCount"><option value="3" selected>3</option><option value="2">2</option><option value="1">1</option><option value="0">Sin personajes</option></select>
-<label for="fontStyle">Tipografía</label><select id="fontStyle"></select><label for="composition">Composición</label><select id="composition"></select></div>
+<label for="fontStyle">Tipografía</label><select id="fontStyle"></select><label for="composition">Composición</label><select id="composition"></select><label for="strokeMode">Contorno de texto</label><select id="strokeMode"><option value="auto" selected>Automático</option><option value="soft">Fino</option><option value="strong">Marcado</option><option value="off">Sin contorno</option></select></div>
 <details class="social" id="randomControls"><summary>Aleatorización</summary><div class="box">
 <p class="note">Al pulsar Cambiar diseño, varían los elementos marcados. Desmarca para conservarlos.</p>
 <label class="check"><input type="checkbox" id="randomBackground" checked> Fondos</label><label class="check"><input type="checkbox" id="randomPalette" checked> Colores</label><label class="check"><input type="checkbox" id="randomCast" checked> Personajes</label><label class="check"><input type="checkbox" id="randomFont" checked> Tipografía</label><label class="check"><input type="checkbox" id="randomComposition" checked> Composición</label></div></details><details class="social" id="mainEditor"><summary>Personalizar diseño</summary>
@@ -137,7 +138,7 @@ button{cursor:pointer;line-height:1.2}button:disabled{cursor:wait;opacity:.6}but
 <p class="status" id="status" role="status"></p>
 </section></div></main>
 <footer><a href="./">asallamsensei.com</a></footer>
-</div><script src="assets/tarjetitas.js?v=editor-20270102-nombres-limpios" data-background-manifest="manifest-fondos-vivos.json" defer></script></body></html>
+</div><script src="assets/tarjetitas.js?v=editor-20270102-contornos" data-background-manifest="manifest-fondos-vivos.json" defer></script></body></html>
 
 
 
